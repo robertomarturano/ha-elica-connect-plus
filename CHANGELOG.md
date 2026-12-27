@@ -30,6 +30,8 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- The switch-off timer uses the request of the vendor, because the old one was
+  cancelled by the hood after a few minutes
 - `fan.turn_on` with a preset uses the preset
 - A password changed while the integration runs asks to sign in at once
 - Automatic mode is recognized also while the motor runs at a boost speed

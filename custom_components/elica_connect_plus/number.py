@@ -2,10 +2,11 @@
 
 from homeassistant.components.number import NumberEntity, NumberMode
 from homeassistant.const import UnitOfTime
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .coordinator import ElicaConfigEntry
+from .elica_api import Code
 from .entity import ElicaEntity
 
 PARALLEL_UPDATES = 0
@@ -27,6 +28,7 @@ class ElicaTimer(ElicaEntity, NumberEntity):
     _attr_native_max_value = 240
     _attr_native_step = 1
     _attr_native_unit_of_measurement = UnitOfTime.MINUTES
+    _sent = 0
 
     @property
     def native_value(self) -> int:
@@ -35,4 +37,18 @@ class ElicaTimer(ElicaEntity, NumberEntity):
 
     async def async_set_native_value(self, value: float) -> None:
         """Start, change or cancel the countdown."""
-        await self.async_send({self.coordinator.features.timer: int(value)})
+        code, minutes = self.coordinator.features.timer, int(value)
+        request = None
+        if code == Code.TIMER:
+            request = self.coordinator.cloud.set_timer(self.coordinator.device_id, minutes)
+        await self.async_send({code: minutes}, request)
+        self._sent = minutes
+
+    @callback
+    def _handle_coordinator_update(self) -> None:
+        # The first value of the countdown may already be lower than the one sent.
+        left = self.coordinator.data.get(self.coordinator.features.timer)
+        if self._sent and left and left < self._sent:
+            self._forget(lambda _code, _wait: True)
+            self._sent = 0
+        super()._handle_coordinator_update()

@@ -4,7 +4,7 @@ Bugs known in every release. This page is generated.
 
 ## 2.0.0-beta.1
 
-No known bugs.
+- **E-010** (medium, open): The switch-off timer may return to 0 after a few minutes at most, without switching the hood off.
 
 ## 1.0.0
 
@@ -15,3 +15,4 @@ No known bugs.
 - **E-006** (medium, open): On Home Assistant 2024.11 the options cannot be opened. Later versions are not affected.
 - **E-007** (low, open): The README files describe a test suite that is not in the public repository and an old number of tests.
 - **E-008** (low, open): While the hood runs automatically at a boost speed, the automatic mode is not shown.
+- **E-010** (medium, open): The switch-off timer may return to 0 after a few minutes at most, without switching the hood off.

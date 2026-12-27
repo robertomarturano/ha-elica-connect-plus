@@ -55,6 +55,12 @@ class CloudClient:
         if status >= 300:
             raise ElicaResponseError(f"Command refused (HTTP {status})", status)
 
+    async def set_timer(self, device_id: str, minutes: int) -> None:
+        """Switch the motor off after some minutes; 0 cancels. Writing the code does not last."""
+        status, _ = await self._send("POST", f"/devices/{device_id}/fanTimeout?timeout={minutes}")
+        if status >= 300:
+            raise ElicaResponseError(f"Timer refused (HTTP {status})", status)
+
     async def _send(self, method: str, path: str, body: Any = None) -> tuple[int, str]:
         token = await self._session.token()
         status, text = await self._request(method, path, token, body)

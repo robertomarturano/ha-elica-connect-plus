@@ -1,7 +1,7 @@
 """Base of every entity."""
 
 import time
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 
 from homeassistant.core import HassJob, callback
 from homeassistant.exceptions import HomeAssistantError
@@ -46,15 +46,20 @@ class ElicaEntity(CoordinatorEntity[ElicaCoordinator]):
             return self._expected[code][0]
         return self.coordinator.data.get(code)
 
-    async def async_send(self, codes: dict[int, int]) -> None:
-        """Send codes and show them at once; take them back if refused."""
+    async def async_send(
+        self, codes: dict[int, int], request: Awaitable[None] | None = None
+    ) -> None:
+        """Send codes and show them at once; take them back if refused.
+
+        A function with its own request passes it: the codes are what it will change.
+        """
         end = time.monotonic() + CONFIRMATION_TIME
         sent = {code: (value, end) for code, value in codes.items()}
         self._expected |= sent
         self._wait()
         self.async_write_ha_state()
         try:
-            await self.coordinator.cloud.send(self.coordinator.device_id, codes)
+            await (request or self.coordinator.cloud.send(self.coordinator.device_id, codes))
         except ElicaError as err:
             # A newer command may have replaced some of these values.
             self._forget(lambda code, wait: sent.get(code) is wait)

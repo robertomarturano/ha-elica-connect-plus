@@ -104,7 +104,9 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
             self.features = Features.resolve(self.config_entry.options, hood.model_index)
         self.hood = hood
         self._codes |= hood.codes
-        self._note_hood(hood.connected)
+        if self.hood_connected is None and hood.connected:
+            # Later reads are not used: they were seen saying "false" with a working hood.
+            self._note_hood(True)
         if self.push_active and self.config_entry.options.get(OPT_AGGRESSIVE_KEEPALIVE):
             self._run(self._wake_hood())
         return dict(self._codes)
@@ -148,13 +150,11 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
     # --- link between the hood and the cloud
 
     @callback
-    def _note_hood(self, connected: bool | None) -> None:
-        if connected is None:
-            return
-        if connected or self.hood_connected is None:
+    def _note_hood(self, connected: bool) -> None:
+        if connected:
             self._cancel("hood")
-            self._set_hood_connected(connected)
-        elif self.hood_connected and "hood" not in self._timers:
+            self._set_hood_connected(True)
+        elif self.hood_connected is not False and "hood" not in self._timers:
             self._after("hood", HOOD_LOSS_TOLERANCE, lambda: self._set_hood_connected(False))
 
     @callback
@@ -213,6 +213,7 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
             for line in describe(self._codes, codes, self.features.codes):
                 _LOGGER.info(line)
         self._codes |= codes
+        self._note_hood(True)
         self.async_set_updated_data(dict(self._codes))
         # Every message puts the next read off: do not let it wait forever.
         interval = self.update_interval
