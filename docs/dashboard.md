@@ -35,7 +35,7 @@ your hood):
 
 Preset/effect values are language-neutral slugs and must NOT be translated:
 light effects `very_warm / warm / neutral / cool / very_cool`, fan presets
-`low / medium / high / boost / auto`.
+`low / medium / high / intensive / boost / auto`.
 
 How to add: dashboard → Edit → **Add card** → **Manual** → paste the YAML.
 

@@ -10,11 +10,13 @@ intégré pour activer les fonctions propres au modèle. Codes confirmés pour l
 
 | Code | Fonction | Valeurs |
 |------|----------|---------|
-| 64 | Mode ventilateur | 1=normal, 4=boost, 16=auto (les valeurs suggèrent un masque de bits) |
+| 64 | Mode ventilateur | 1=arrêt/vitesses 1–3, 4=vitesse 4, 8=vitesse 5, 16=auto |
 | 96 | Luminosité éclairage principal | 0–100 (%; 0=éteint) |
 | 97 | Couleur éclairage principal (blanc réglable) | 0=chaude – 100=froide |
 | 100 | Luminosité éclairage d'ambiance | 0–100 ; l'éclairage d'ambiance n'a pas de contrôle de couleur |
-| 110 | Vitesse ventilateur | 0=arrêt, 1–3 (également signalée en mode auto) |
+| 110 | Vitesse ventilateur | 0=arrêt, 1–5 (également signalée en mode auto) |
+| 69 | Minuterie de réduction automatique | minutes avant que le firmware réduise une vitesse intensive ; vitesses 1–3 sans limite (0), vitesse 4 15 min, vitesse 5 5 min |
+| 72 | Handshake cloud | alterne 1/0 à chaque commande (pas un état WiFi stable) — non exposé comme entité |
 | 112 | Qualité de l'air | 1=excellente … 5=très mauvaise |
 | 432 | Minuterie d'arrêt | minutes ; écrire N démarre un compte à rebours de N minutes géré par le firmware, la valeur descend jusqu'à 0 |
 
@@ -68,8 +70,8 @@ le champ `capabilities` contient les codes et valeurs exacts.
   `unavailable` jusqu'à l'arrivée de la première valeur.
 - En mode auto, la vitesse réelle continue d'être signalée dans le code 110 :
   HA affiche à la fois le préréglage `auto` et le pourcentage actuel.
-- Les commandes REST utilisent le `device_id` (p. ex. `Utya8g`), le topic
-  MQTT utilise le `cuid` (p. ex. `J2BDYM2XTVYC`) : identifiants différents,
+- Les commandes REST utilisent le `device_id` (p. ex. `Ab12Cd`), le topic
+  MQTT utilise le `cuid` (p. ex. `EXAMPLECUID1`) : identifiants différents,
   tous deux corrects.
 - Le code **5** apparaît souvent dans les mises à jour à 0 avec d'autres
   changements : il ressemble à un indicateur de transition du firmware et

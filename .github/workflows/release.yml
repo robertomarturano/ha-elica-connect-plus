@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Verify channel, version and notes
+        shell: bash
+        run: |
+          case "$GITHUB_REF_NAME" in
+            *-*) channel=beta ;;
+            *) channel=stable ;;
+          esac
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" "origin/$channel"; then
+            echo "Tag $GITHUB_REF_NAME must point to a commit on $channel"
+            exit 1
+          fi
+          version=$(jq -r .version custom_components/elica_connect_plus/manifest.json)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match manifest version $version"
+            exit 1
+          fi
+          test -s "docs/releases/$version.md"
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          args=(--title "Elica Connect Plus $version" --notes-file "docs/releases/$version.md" --verify-tag)
+          case "$version" in *-*) args+=(--prerelease) ;; esac
+          gh release create "$GITHUB_REF_NAME" "${args[@]}"

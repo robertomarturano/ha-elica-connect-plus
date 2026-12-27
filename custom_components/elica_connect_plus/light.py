@@ -24,18 +24,18 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import (
-    DOMAIN,
-    MANUFACTURER,
     CAP_LIGHT_BRIGHTNESS,
-    LIGHT_BRIGHTNESS_MAX_HA,
+    DOMAIN,
     LIGHT_BRIGHTNESS_MAX_ELICA,
-    OPTIMISTIC_TIMEOUT,
-    OPT_CAP_LIGHT_COLOR,
+    LIGHT_BRIGHTNESS_MAX_HA,
+    LIGHT_COLOR_MAX_KELVIN,
+    LIGHT_COLOR_MIN_KELVIN,
+    LIGHT_EFFECTS,
+    MANUFACTURER,
     OPT_CAP_AMBIENT_BRIGHTNESS,
     OPT_CAP_AMBIENT_COLOR,
-    LIGHT_COLOR_MIN_KELVIN,
-    LIGHT_COLOR_MAX_KELVIN,
-    LIGHT_EFFECTS,
+    OPT_CAP_LIGHT_COLOR,
+    OPTIMISTIC_TIMEOUT,
 )
 from .coordinator import ElicaConnectCoordinator
 

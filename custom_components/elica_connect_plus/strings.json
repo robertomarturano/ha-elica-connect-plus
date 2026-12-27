@@ -38,7 +38,7 @@
     "step": {
       "init": {
         "title": "Advanced capability codes",
-        "description": "Each feature below is disabled by default (0) because capability codes vary by hood model. Enter the code discovered on your hood (see DISCOVERY.md) to enable a feature; set it back to 0 to remove it.",
+        "description": "Discovery mode (top) is a diagnostic tool: enable it to log MQTT updates and find new capability codes for your hood — turn it off when done. The capability fields are disabled by default (0) because codes vary by model; enter the code you discovered (see DISCOVERY.md) to enable a feature, or set 0 to remove it. The advanced settings at the bottom (keep-alive and MQTT broker) rarely need changing.",
         "data": {
           "cap_air_quality": "Air quality sensor capability code",
           "fan_auto_value": "Fan mode value for AUTO (capability 64)",
@@ -49,7 +49,10 @@
           "aggressive_keepalive": "Aggressive keep-alive (send no-op command)",
           "cap_timer": "Auto-off timer capability code",
           "mqtt_host": "MQTT broker host",
-          "mqtt_port": "MQTT broker port"
+          "mqtt_port": "MQTT broker port",
+          "discovery_mode": "Discovery mode (log codes for finding new features)",
+          "cap_speed_timer": "Speed auto-reduction timer capability code",
+          "speed_text_sensor": "Show fan speed as a text sensor"
         },
         "data_description": {
           "cap_air_quality": "0 = no air quality sensor. Code 112 on Elica Illusion (dataModelIdx 8).",
@@ -61,7 +64,10 @@
           "aggressive_keepalive": "On every keep-alive cycle, also send a harmless command (echo of the current light brightness) that forces the hood itself to wake up and acknowledge over MQTT. Enable only if the hood still drops off Wi-Fi with a short poll interval.",
           "cap_timer": "0 = no timer. Code 432 on Elica Illusion (dataModelIdx 8).",
           "mqtt_host": "Elica cloud MQTT broker. Change only if Elica moves it; default cloudprodmqtt.elica.com.",
-          "mqtt_port": "Default 8883 (TLS)."
+          "mqtt_port": "Default 8883 (TLS).",
+          "discovery_mode": "When on, MQTT updates are logged (prefix 🔍 DISCOVERY) highlighting changed and unknown codes. The log level is raised automatically — no restart needed. Turn on, change something in the Elica app, read the log (Settings → System → Logs), then turn off. See DISCOVERY.md.",
+          "cap_speed_timer": "0 = disabled. Code 69 on Elica Illusion (dataModelIdx 8): minutes before the firmware lowers an intensive speed (speed 4=15 min, speed 5=5 min).",
+          "speed_text_sensor": "Adds a sensor showing the current speed as a word (Low…Boost)."
         }
       }
     }
@@ -77,6 +83,7 @@
               "low": "Low",
               "medium": "Medium",
               "high": "High",
+              "intensive": "Intensive",
               "boost": "Boost"
             }
           }
@@ -114,6 +121,20 @@
           "fair": "Fair",
           "poor": "Poor",
           "very_poor": "Very poor"
+        }
+      },
+      "speed_timer": {
+        "name": "Speed timer"
+      },
+      "speed_text": {
+        "name": "Speed",
+        "state": {
+          "off": "Off",
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High",
+          "intensive": "Intensive",
+          "boost": "Boost"
         }
       }
     },

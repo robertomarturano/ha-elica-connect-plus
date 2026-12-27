@@ -20,22 +20,23 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 from homeassistant.util.ssl import client_context
 
 from .const import (
-    DOMAIN,
-    CAP_LIGHT_BRIGHTNESS,
-    SCAN_INTERVAL,
-    SCAN_INTERVAL_MQTT,
-    API_OAUTH_TOKEN,
-    API_DEVICES,
     API_COMMANDS,
     API_DEVICE_STATE,
-    COMMAND_TYPE,
+    API_DEVICES,
+    API_OAUTH_TOKEN,
+    CAP_LIGHT_BRIGHTNESS,
     COMMAND_TIMEOUT,
-    OAUTH_CLIENT_ID,
-    OAUTH_CLIENT_SECRET,
-    OAUTH_APP_UUID,
+    COMMAND_TYPE,
+    DOMAIN,
+    KNOWN_CAP_CODES,
     MQTT_HOST,
     MQTT_PORT,
     MQTT_TOPIC_STATE,
+    OAUTH_APP_UUID,
+    OAUTH_CLIENT_ID,
+    OAUTH_CLIENT_SECRET,
+    SCAN_INTERVAL,
+    SCAN_INTERVAL_MQTT,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -195,6 +196,8 @@ class ElicaConnectCoordinator(DataUpdateCoordinator):
         aggressive_keepalive: bool = False,
         mqtt_host: str = MQTT_HOST,
         mqtt_port: int = MQTT_PORT,
+        discovery_mode: bool = False,
+        known_codes: set[int] | None = None,
     ) -> None:
         # config_entry passed explicitly: the implicit context lookup is
         # deprecated and removed in HA 2026.8.
@@ -215,6 +218,10 @@ class ElicaConnectCoordinator(DataUpdateCoordinator):
         self._aggressive_keepalive = aggressive_keepalive
         self._mqtt_host = mqtt_host or MQTT_HOST
         self._mqtt_port = mqtt_port or MQTT_PORT
+        self._discovery_mode = discovery_mode
+        # Known codes = built-in set + any model-specific codes configured in
+        # the options, so configured features aren't flagged as "unknown".
+        self._known_codes = set(KNOWN_CAP_CODES) | (known_codes or set())
         self.api = api
         self.device_id = device_id
         self.device_name = device_name
@@ -359,7 +366,15 @@ class ElicaConnectCoordinator(DataUpdateCoordinator):
                 payload = json.loads(msg.payload)
                 # Payload: [{"dataModel": {"64": 1, "110": 0, ...}}]
                 data_model = payload[0]["dataModel"]
-                self._state_cache.update({int(k): v for k, v in data_model.items()})
+                incoming = {int(k): v for k, v in data_model.items()}
+
+                # Discovery logging (INFO, visible without editing
+                # configuration.yaml): highlight value changes and codes not
+                # yet mapped, to spot new capabilities as they change.
+                if self._discovery_mode:
+                    self._log_discovery(incoming)
+
+                self._state_cache.update(incoming)
                 new_data = dict(self._state_cache)
                 # Push update to HA entities from the MQTT thread
                 self.hass.loop.call_soon_threadsafe(
@@ -388,6 +403,30 @@ class ElicaConnectCoordinator(DataUpdateCoordinator):
             "Elica MQTT: network loop started for cuid=%s on %s:%s",
             self._cuid, self._mqtt_host, self._mqtt_port,
         )
+
+    def _log_discovery(self, incoming: dict[int, int]) -> None:
+        """Log incoming codes for capability discovery (INFO level).
+
+        Highlights value changes vs the cached state and marks codes not yet
+        mapped by the integration, so a user hunting a new capability can see
+        exactly which code moved when they press a button in the Elica app.
+        """
+        changes = []
+        for code, value in sorted(incoming.items()):
+            old = self._state_cache.get(code)
+            unknown = "" if code in self._known_codes else " [UNKNOWN]"
+            if old is None:
+                changes.append(f"{code}={value} (new){unknown}")
+            elif old != value:
+                changes.append(f"{code}: {old}→{value}{unknown}")
+        if changes:
+            _LOGGER.info("🔍 DISCOVERY | changes: %s", ", ".join(changes))
+        unknown_now = sorted(c for c in incoming if c not in self._known_codes)
+        if unknown_now:
+            _LOGGER.info(
+                "🔍 DISCOVERY | unknown codes present: %s",
+                {c: incoming[c] for c in unknown_now},
+            )
 
     def stop_mqtt(self) -> None:
         """Disconnect MQTT client (called on integration unload)."""

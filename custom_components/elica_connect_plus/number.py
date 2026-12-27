@@ -14,8 +14,8 @@ from .const import (
     DOMAIN,
     MANUFACTURER,
     OPT_CAP_TIMER,
-    TIMER_MAX_MINUTES,
     OPTIMISTIC_TIMEOUT,
+    TIMER_MAX_MINUTES,
 )
 from .coordinator import ElicaConnectCoordinator
 

@@ -24,14 +24,14 @@ rules:
   # Silver
   action-exceptions: done        # optimistic state reverted, exception re-raised
   config-entry-unloading: done   # MQTT loop stopped on unload
-  docs-configuration-parameters: exempt  # no options flow
+  docs-configuration-parameters: done  # options described in README and in the form
   docs-installation-parameters: done
   entity-unavailable: done       # CoordinatorEntity + filter data check
-  integration-owner: todo        # codeowners empty in manifest
+  integration-owner: done
   log-when-unavailable: done     # via DataUpdateCoordinator
   parallel-updates: todo
   reauthentication-flow: done
-  test-coverage: todo            # partial: config flow, API, fan
+  test-coverage: todo            # 82%, the MQTT client is almost untested
 
   # Gold
   devices: done

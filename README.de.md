@@ -3,13 +3,13 @@
 Erweiterte Home-Assistant-Integration für **Elica Connect** Dunstabzugshauben
 (ESP32-C6, App `com.replyconnect.elica`). Fork von
 [benedettosiddi/elica-connect-ha](https://github.com/benedettosiddi/elica-connect-ha)
-mit robuster Cloud-Anbindung, optionalen Funktionen und vollständiger
-Testsuite.
+mit robuster Cloud-Anbindung, optionalen Funktionen und automatischen
+Prüfungen vor jeder Version.
 
 🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md)
 
 > Verifiziert mit: **Elica Illusion** (dataModelIdx 8, PRF0199706) —
-> kompatibel mit allen **Elica Connect** Hauben, siehe Kompatibilität — HA 2024.11+, verifiziert mit 2026.7
+> kompatibel mit allen **Elica Connect** Hauben, siehe Kompatibilität — HA 2026.1+
 
 ## Entitäten
 
@@ -46,7 +46,6 @@ der Ablauf Optionen + Code-Finder gedacht.
 - **Robuster optimistischer Zustand** mit Rollback bei Fehlern
 - **Herunterladbare Diagnose** mit Schwärzung sensibler Daten
 - **Optionen** für Capability-Codes noch nicht zugeordneter Funktionen
-- **Testsuite** (29 Tests)
 
 ## Installation
 
@@ -76,11 +75,11 @@ Konfigurieren* ein.
 
 | Code | Funktion | Werte |
 |------|----------|-------|
-| 64 | Lüftermodus | 1=normal, 4=Boost, 16=Auto (Bitmaske) |
+| 64 | Lüftermodus | 1=aus/Stufen 1–3, 4=Stufe 4, 8=Stufe 5, 16=Auto |
 | 96 | Helligkeit Hauptlicht | 0–100 |
 | 97 | Farbe Hauptlicht | 0=warm – 100=kalt |
 | 100 | Helligkeit Ambientelicht | 0–100 (nur dimmbar) |
-| 110 | Lüftergeschwindigkeit | 0=aus, 1–3 |
+| 110 | Lüftergeschwindigkeit | 0=aus, 1–5 |
 | 112 | Luftqualität | 1=ausgezeichnet … 5=sehr schlecht |
 
 ## Sprachen
@@ -105,12 +104,12 @@ Alexa-Media-Player-Integration).
 ## Entwicklung
 
 ```bash
-pip install -r requirements_test.txt
-pytest tests/
+pip install ruff
+ruff check custom_components
 ```
 
-Die CI führt bei jedem Push die Testsuite sowie hassfest- und
-HACS-Validierung aus.
+Der Maintainer führt vor jeder Veröffentlichung die vollständige Testsuite aus.
+Die CI führt bei jedem Push Ruff sowie die hassfest- und HACS-Validierung aus.
 
 ## Lizenz
 

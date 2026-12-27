@@ -10,11 +10,13 @@ confirmados para la **Elica Illusion** (dataModelIdx 8):
 
 | Código | Función | Valores |
 |--------|---------|---------|
-| 64 | Modo ventilador | 1=normal, 4=boost, 16=auto (los valores sugieren una máscara de bits) |
+| 64 | Modo ventilador | 1=apagado/velocidades 1–3, 4=velocidad 4, 8=velocidad 5, 16=auto |
 | 96 | Brillo luz principal | 0–100 (%; 0=apagado) |
 | 97 | Color luz principal (blanco regulable) | 0=cálida – 100=fría |
 | 100 | Brillo luz ambiental | 0–100; la luz ambiental no tiene control de color |
-| 110 | Velocidad ventilador | 0=apagado, 1–3 (también se informa en modo auto) |
+| 110 | Velocidad ventilador | 0=apagado, 1–5 (también se informa en modo auto) |
+| 69 | Temporizador de reducción automática | minutos antes de que el firmware reduzca una velocidad intensiva; velocidades 1–3 sin límite (0), velocidad 4 15 min, velocidad 5 5 min |
+| 72 | Handshake con la nube | alterna 1/0 con cada comando (no es un estado WiFi estable) — no se expone como entidad |
 | 112 | Calidad del aire | 1=excelente … 5=muy mala |
 | 432 | Temporizador de apagado | minutos; escribir N inicia una cuenta atrás de N minutos gestionada por el firmware, el valor desciende hasta 0 |
 
@@ -65,8 +67,8 @@ los códigos y valores exactos.
   `unavailable` hasta que llega el primer valor.
 - En modo auto, la velocidad real se sigue informando en el código 110: HA
   muestra tanto el preset `auto` como el porcentaje actual.
-- Los comandos REST usan el `device_id` (p. ej. `Utya8g`), el topic MQTT usa
-  el `cuid` (p. ej. `J2BDYM2XTVYC`): identificadores distintos, ambos correctos.
+- Los comandos REST usan el `device_id` (p. ej. `Ab12Cd`), el topic MQTT usa
+  el `cuid` (p. ej. `EXAMPLECUID1`): identificadores distintos, ambos correctos.
 - El código **5** aparece a menudo en las actualizaciones como 0 junto a
   otros cambios: parece un indicador de transición del firmware y puede
   ignorarse.

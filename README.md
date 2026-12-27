@@ -1,29 +1,31 @@
 # Elica Connect Plus
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
-[![Validate](https://github.com/marturano/elica-connect-plus/actions/workflows/validate.yml/badge.svg)](https://github.com/marturano/elica-connect-plus/actions/workflows/validate.yml)
-![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
-![HA min](https://img.shields.io/badge/Home%20Assistant-2024.11%2B-41BDF5.svg)
+[![Validate](https://github.com/robertomarturano/elica-connect-plus/actions/workflows/validate.yml/badge.svg)](https://github.com/robertomarturano/elica-connect-plus/actions/workflows/validate.yml)
+![Version](https://img.shields.io/badge/version-1.1.0--beta.1-blue.svg)
+![HA min](https://img.shields.io/badge/Home%20Assistant-2026.1%2B-41BDF5.svg)
 
 Enhanced Home Assistant integration for **Elica Connect** range hoods
 (ESP32-C6 based, app `com.replyconnect.elica`). Fork of
 [benedettosiddi/elica-connect-ha](https://github.com/benedettosiddi/elica-connect-ha)
-with hardened cloud connectivity, optional features and a full test suite.
+with hardened cloud connectivity, optional features and automatic checks before every release.
 
 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md)
 
-> Verified on: **Elica Illusion** (dataModelIdx 8, PRF0199706) — compatible with all **Elica Connect** hoods, see [Compatibility](#compatibility) — HA 2024.11+, verified on 2026.7
+> Verified on: **Elica Illusion** (dataModelIdx 8, PRF0199706) — compatible with all **Elica Connect** hoods, see [Compatibility](#compatibility) — HA 2026.1+
 
 ## Features
 
 | Entity | Type | Description |
 |--------|------|-------------|
-| Fan | `fan` | Named presets low/medium/high/boost + percentage; optional auto preset |
+| Fan | `fan` | Named presets low/medium/high/intensive/boost + percentage; optional auto preset |
 | Light | `light` | On/off + brightness; optional tunable white with named presets |
 | Ambient light | `light` | Optional secondary light: dimmer + tunable white |
 | Filter | `sensor` | Grease filter efficiency % |
 | Air quality | `sensor` | Optional (see [Optional features](#optional-features)) |
 | Timer | `number` | Optional native auto-off timer (minutes) |
+| Speed timer | `sensor` | Optional speed auto-reduction countdown (minutes) |
+| Speed (text) | `sensor` | Optional current speed as a word |
 
 Real-time state via **cloud MQTT push** (`cloudprodmqtt.elica.com`), with a
 5-minute REST sanity poll. Commands are optimistic: the UI reacts instantly
@@ -57,7 +59,6 @@ enter them, done. Please share what you find via a
 - **Options flow** for capability codes of not-yet-mapped features
 - **Configurable MQTT broker** (host/port) in the Options, so a future
   Elica broker change needs no new release
-- **Test suite** — 20 tests via `pytest-homeassistant-custom-component`
 
 ## Installation
 
@@ -97,13 +98,14 @@ Found the codes for your model? Please
 
 | Code | Function | Values |
 |------|----------|--------|
-| 64 | Fan mode | 1=normal, 4=boost |
+| 64 | Fan power class | 1=off/speeds 1–3, 4=speed 4, 8=speed 5 |
 | 96 | Light brightness | 0–100 (%; 0=off) |
-| 110 | Fan speed | 0=off, 1–3 |
+| 110 | Fan speed | 0=off, 1–5 |
 | 97 | Light color (tunable white) | 0=warm – 100=cold |
-| 64 | Fan mode (extended) | 16=auto (bitmask: 1=normal, 4=boost, 16=auto) |
+| 64 | Fan mode (extended) | 16=auto |
 | 112 | Air quality | 1=ottima … 5=pessima; published only while the sensor is active (auto mode) |
 | 432 | Auto-off timer | minutes (firmware countdown to 0) |
+| 69 | Speed auto-reduction timer | minutes before an intensive speed is lowered |
 | 100 | Ambient light brightness | 0–100 (%; 0=off); dimmer only, no color |
 
 ## Languages
@@ -131,11 +133,11 @@ custom integration).
 ## Development
 
 ```bash
-pip install -r requirements_test.txt
-pytest tests/
+pip install ruff
+ruff check custom_components
 ```
 
-CI runs the test suite plus [hassfest](https://developers.home-assistant.io/docs/creating_integration_manifest/#validation)
+The maintainer runs the complete test suite before every publication. CI runs Ruff, [hassfest](https://developers.home-assistant.io/docs/creating_integration_manifest/#validation)
 and [HACS validation](https://github.com/hacs/action) on every push.
 
 ## License

@@ -3,13 +3,13 @@
 Intégration Home Assistant améliorée pour les hottes **Elica Connect**
 (ESP32-C6, application `com.replyconnect.elica`). Fork de
 [benedettosiddi/elica-connect-ha](https://github.com/benedettosiddi/elica-connect-ha)
-avec une connectivité cloud renforcée, des fonctions optionnelles et une
-suite de tests complète.
+avec une connectivité cloud renforcée, des fonctions optionnelles et des
+contrôles automatiques avant chaque version.
 
 🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md)
 
 > Vérifiée sur : **Elica Illusion** (dataModelIdx 8, PRF0199706) —
-> compatible avec toutes les hottes **Elica Connect**, voir Compatibilité — HA 2024.11+, vérifiée sur 2026.7
+> compatible avec toutes les hottes **Elica Connect**, voir Compatibilité — HA 2026.1+
 
 ## Entités
 
@@ -48,7 +48,6 @@ précisément le rôle du flux Options + chercheur de codes.
 - **État optimiste robuste** avec restauration en cas d'erreur
 - **Diagnostic téléchargeable** avec masquage des données sensibles
 - **Options** pour les codes de capability non encore mappés
-- **Suite de tests** (29 tests)
 
 ## Installation
 
@@ -79,11 +78,11 @@ Configurer*.
 
 | Code | Fonction | Valeurs |
 |------|----------|---------|
-| 64 | Mode ventilateur | 1=normal, 4=boost, 16=auto (masque de bits) |
+| 64 | Mode ventilateur | 1=arrêt/vitesses 1–3, 4=vitesse 4, 8=vitesse 5, 16=auto |
 | 96 | Luminosité éclairage principal | 0–100 |
 | 97 | Couleur éclairage principal | 0=chaude – 100=froide |
 | 100 | Luminosité éclairage d'ambiance | 0–100 (variateur uniquement) |
-| 110 | Vitesse ventilateur | 0=arrêt, 1–3 |
+| 110 | Vitesse ventilateur | 0=arrêt, 1–5 |
 | 112 | Qualité de l'air | 1=excellente … 5=très mauvaise |
 
 ## Langues
@@ -108,12 +107,12 @@ l'intégration Alexa Media Player).
 ## Développement
 
 ```bash
-pip install -r requirements_test.txt
-pytest tests/
+pip install ruff
+ruff check custom_components
 ```
 
-La CI exécute la suite de tests ainsi que les validations hassfest et HACS à
-chaque push.
+Le mainteneur exécute la suite de tests complète avant chaque publication.
+La CI exécute Ruff ainsi que les validations hassfest et HACS à chaque push.
 
 ## Licence
 

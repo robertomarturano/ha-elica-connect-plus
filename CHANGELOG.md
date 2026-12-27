@@ -4,6 +4,33 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
 adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.1.0-beta.1] - Unreleased
+
+### Added
+
+- **Five fan speeds** with the presets low, medium, high, intensive and boost.
+  The firmware limits speed 4 to 15 minutes and speed 5 to 5 minutes
+- **Discovery mode** in the options: logs value changes and unknown capability
+  codes without editing `configuration.yaml`
+- **Speed timer** — optional sensor: minutes before an intensive speed is
+  reduced (code 69)
+- **Speed (text)** — optional sensor with the current speed as a word
+- Release channels `beta` and `stable`, a compatibility page and a list of the
+  known bugs of every release
+
+### Changed
+
+- **Breaking:** Home Assistant 2026.1 or later is required
+- **Breaking:** fan percentages are now 20, 40, 60, 80 and 100 instead of 25,
+  50, 75 and 100, and the `boost` preset is speed 5 instead of speed 4. Check
+  the automations that use a percentage or `boost`
+
+### Fixed
+
+- Repository links point to the current owner
+- The guides list speeds 0-5 for code 110, the values of code 64 for speeds 4
+  and 5, and use invented identifiers in the examples
+
 ## [1.0.0] - 2026-07-11
 
 First stable release of **Elica Connect Plus**, a fork of
@@ -82,4 +109,4 @@ Based on the reverse-engineering work of
 [@benedettosiddi](https://github.com/benedettosiddi). Released under the MIT
 License.
 
-[1.0.0]: https://github.com/marturano/elica-connect-plus/releases/tag/v1.0.0
+[1.0.0]: https://github.com/robertomarturano/elica-connect-plus/releases/tag/v1.0.0

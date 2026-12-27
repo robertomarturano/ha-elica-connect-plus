@@ -3,13 +3,13 @@
 Integración mejorada de Home Assistant para campanas extractoras
 **Elica Connect** (ESP32-C6, app `com.replyconnect.elica`). Fork de
 [benedettosiddi/elica-connect-ha](https://github.com/benedettosiddi/elica-connect-ha)
-con conectividad cloud reforzada, funciones opcionales y una suite de
-pruebas completa.
+con conectividad cloud reforzada, funciones opcionales y
+comprobaciones automáticas antes de cada versión.
 
 🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇫🇷 [Français](README.fr.md)
 
 > Verificada en: **Elica Illusion** (dataModelIdx 8, PRF0199706) —
-> compatible con todas las campanas **Elica Connect**, ver Compatibilidad — HA 2024.11+, verificada en 2026.7
+> compatible con todas las campanas **Elica Connect**, ver Compatibilidad — HA 2026.1+
 
 ## Entidades
 
@@ -47,7 +47,6 @@ Opciones + buscador de códigos.
 - **Estado optimista robusto** con reversión ante errores
 - **Diagnóstico descargable** con ocultación de datos sensibles
 - **Opciones** para códigos de capability aún no mapeados
-- **Suite de pruebas** (29 pruebas)
 
 ## Instalación
 
@@ -77,11 +76,11 @@ Configurar*.
 
 | Código | Función | Valores |
 |--------|---------|---------|
-| 64 | Modo ventilador | 1=normal, 4=boost, 16=auto (máscara de bits) |
+| 64 | Modo ventilador | 1=apagado/velocidades 1–3, 4=velocidad 4, 8=velocidad 5, 16=auto |
 | 96 | Brillo luz principal | 0–100 |
 | 97 | Color luz principal | 0=cálida – 100=fría |
 | 100 | Brillo luz ambiental | 0–100 (solo regulable) |
-| 110 | Velocidad ventilador | 0=apagado, 1–3 |
+| 110 | Velocidad ventilador | 0=apagado, 1–5 |
 | 112 | Calidad del aire | 1=excelente … 5=muy mala |
 
 ## Idiomas
@@ -106,12 +105,12 @@ integración Alexa Media Player).
 ## Desarrollo
 
 ```bash
-pip install -r requirements_test.txt
-pytest tests/
+pip install ruff
+ruff check custom_components
 ```
 
-La CI ejecuta la suite de pruebas y las validaciones hassfest y HACS en cada
-push.
+El responsable ejecuta la suite de pruebas completa antes de cada publicación.
+La CI ejecuta Ruff y las validaciones hassfest y HACS en cada push.
 
 ## Licencia
 

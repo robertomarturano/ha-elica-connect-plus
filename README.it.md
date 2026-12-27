@@ -3,12 +3,12 @@
 Integrazione Home Assistant potenziata per cappe **Elica Connect**
 (ESP32-C6, app `com.replyconnect.elica`). Fork di
 [benedettosiddi/elica-connect-ha](https://github.com/benedettosiddi/elica-connect-ha)
-con connettività cloud irrobustita, funzionalità opzionali e suite di test
-completa.
+con connettività cloud irrobustita, funzionalità opzionali e controlli
+automatici prima di ogni versione.
 
 🇬🇧 [English](README.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md)
 
-> Verificata su: **Elica Illusion** (dataModelIdx 8, PRF0199706) — compatibile con tutte le cappe **Elica Connect**, vedi Compatibilità — HA 2024.11+, verificata su 2026.7
+> Verificata su: **Elica Illusion** (dataModelIdx 8, PRF0199706) — compatibile con tutte le cappe **Elica Connect**, vedi Compatibilità — HA 2026.1+
 
 ## Entità
 
@@ -20,6 +20,8 @@ completa.
 | Filter | `sensor` | Efficienza filtro antigrasso % |
 | Air quality | `sensor` | Opzionale (vedi sotto) |
 | Timer | `number` | Timer di spegnimento nativo opzionale (minuti) |
+| Timer velocità | `sensor` | Countdown auto-riduzione velocità opzionale (minuti) |
+| Velocità (testo) | `sensor` | Velocità corrente a parole, opzionale |
 
 Stato in tempo reale via **push MQTT cloud**, con poll REST di verifica ogni
 5 minuti. I comandi sono ottimistici: la UI reagisce all'istante e torna
@@ -52,7 +54,6 @@ li inserisci, fatto. Condividi quello che trovi con un issue
 - **Broker MQTT configurabile** (host/porta) nelle Opzioni, così un futuro
   cambio del broker Elica non richiede una nuova release
 - **Options flow** per i codici capability delle funzioni non ancora mappate
-- **Suite di test**: 20 test con `pytest-homeassistant-custom-component`
 
 ## Installazione
 
@@ -94,11 +95,11 @@ li documentiamo per tutti.
 
 | Codice | Funzione | Valori |
 |--------|----------|--------|
-| 64 | Modalità ventola | 1=normale, 4=boost |
+| 64 | Classe di potenza ventola | 1=spenta/velocità 1–3, 4=velocità 4, 8=velocità 5 |
 | 96 | Luminosità luce | 0–100 (%; 0=off) |
-| 110 | Velocità ventola | 0=off, 1–3 |
+| 110 | Velocità ventola | 0=off, 1–5 |
 | 97 | Colore luce (tunable white) | 0=calda – 100=fredda |
-| 64 | Modalità ventola (esteso) | 16=auto (bitmask: 1=normale, 4=boost, 16=auto) |
+| 64 | Modalità ventola (esteso) | 16=auto |
 | 112 | Qualità aria | 1=Ottima, 2=Buona, 3=Media, 4=Scarsa, 5=Pessima; pubblicato solo a sensore attivo (auto) |
 | 432 | Timer di spegnimento | minuti (conto alla rovescia firmware fino a 0) |
 | 100 | Luminosità luce ambiente | 0–100 (%; 0=off); solo dimmer, senza colore |
@@ -123,12 +124,15 @@ Usi Amazon Alexa? Vedi la [guida Alexa](docs/alexa.md) opzionale per comandi
 vocali e annunci parlati (alcuni esempi richiedono l'integrazione custom
 Alexa Media Player).
 
-## Sviluppo e test
+## Sviluppo
 
 ```bash
-pip install -r requirements_test.txt
-pytest tests/
+pip install ruff
+ruff check custom_components
 ```
+
+La suite di test completa viene eseguita dal manutentore prima di ogni
+pubblicazione. La CI esegue Ruff, hassfest e la validazione HACS a ogni push.
 
 ## Licenza
 

@@ -17,17 +17,20 @@ Use the **Capability report** issue template.
 ## Development setup
 
 ```bash
-git clone https://github.com/marturano/elica-connect-plus
+git clone https://github.com/robertomarturano/elica-connect-plus
 cd elica-connect-plus
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements_test.txt
-pytest tests/
+pip install ruff
+ruff check custom_components
 ```
 
 ## Pull requests
 
+- Start from `beta` and open the pull request against `beta`; `stable` receives
+  only stable releases
 - One topic per PR (a fix, a feature, a refactor — not all three)
-- New behaviour needs a test; the suite must stay green (`pytest tests/`)
+- Describe how you tested the change; the maintainer runs the complete test
+  suite, which is kept outside the public repository
 - Follow the existing code style (async-first, type hints, `_LOGGER` for
   logging, constants in `const.py`)
 - Never commit credentials, tokens, serial numbers or diagnostics dumps

@@ -10,11 +10,13 @@ Funktionen zu aktivieren. Bestätigte Codes für die **Elica Illusion**
 
 | Code | Funktion | Werte |
 |------|----------|-------|
-| 64 | Lüftermodus | 1=normal, 4=Boost, 16=Auto (Werte deuten auf eine Bitmaske) |
+| 64 | Lüftermodus | 1=aus/Stufen 1–3, 4=Stufe 4, 8=Stufe 5, 16=Auto |
 | 96 | Helligkeit Hauptlicht | 0–100 (%; 0=aus) |
 | 97 | Farbe Hauptlicht (Tunable White) | 0=warm – 100=kalt |
 | 100 | Helligkeit Ambientelicht | 0–100; das Ambientelicht hat keine Farbsteuerung |
-| 110 | Lüftergeschwindigkeit | 0=aus, 1–3 (wird auch im Auto-Modus gemeldet) |
+| 110 | Lüftergeschwindigkeit | 0=aus, 1–5 (wird auch im Auto-Modus gemeldet) |
+| 69 | Timer der automatischen Reduzierung | Minuten, bis die Firmware eine Intensivstufe reduziert; Stufen 1–3 ohne Grenze (0), Stufe 4 15 min, Stufe 5 5 min |
+| 72 | Cloud-Handshake | wechselt bei jedem Befehl 1/0 (kein stabiler WLAN-Status) — nicht als Entität verfügbar |
 | 112 | Luftqualität | 1=ausgezeichnet … 5=sehr schlecht |
 | 432 | Abschalt-Timer | Minuten; Schreiben von N startet einen N-minütigen Firmware-Countdown, der Wert zählt bis 0 herunter |
 
@@ -65,8 +67,8 @@ Telefon darüber leiten (die App hat kein Certificate Pinning) und
   `unavailable`, bis der erste Wert eintrifft.
 - Im Auto-Modus wird die tatsächliche Geschwindigkeit weiter in Code 110
   gemeldet: HA zeigt sowohl das `auto`-Preset als auch den aktuellen Prozentwert.
-- REST-Befehle nutzen die `device_id` (z. B. `Utya8g`), das MQTT-Topic nutzt
-  die `cuid` (z. B. `J2BDYM2XTVYC`): unterschiedliche Kennungen, beide korrekt.
+- REST-Befehle nutzen die `device_id` (z. B. `Ab12Cd`), das MQTT-Topic nutzt
+  die `cuid` (z. B. `EXAMPLECUID1`): unterschiedliche Kennungen, beide korrekt.
 - Code **5** erscheint oft in Updates als 0 zusammen mit anderen Änderungen:
   Er sieht aus wie ein Firmware-Übergangsflag und kann ignoriert werden.
 

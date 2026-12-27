@@ -11,16 +11,16 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import (
-    DOMAIN,
-    MANUFACTURER,
-    CAP_FAN_SPEED,
     CAP_FAN_MODE,
-    FAN_SPEED_TO_PCT,
+    CAP_FAN_SPEED,
+    DOMAIN,
     FAN_CMD,
-    OPTIMISTIC_TIMEOUT,
-    OPT_FAN_AUTO_VALUE,
-    PRESET_AUTO,
     FAN_SPEED_PRESETS,
+    FAN_SPEED_TO_PCT,
+    MANUFACTURER,
+    OPT_FAN_AUTO_VALUE,
+    OPTIMISTIC_TIMEOUT,
+    PRESET_AUTO,
 )
 from .coordinator import ElicaConnectCoordinator
 
@@ -39,12 +39,13 @@ async def async_setup_entry(
 class ElicaHoodFan(CoordinatorEntity, FanEntity):
     """Elica hood fan.
 
-    Speed levels:
-      0 = off          → {64:1, 110:0}
-      1 = low   (25%)  → {64:1, 110:1}
-      2 = medium (50%) → {64:1, 110:2}
-      3 = high  (75%)  → {64:1, 110:3}
-      4 = boost (100%) → {64:4}
+    Speed levels (confirmed via live MQTT discovery):
+      0 = off        → {64:1, 110:0}
+      1 = low        → {64:1, 110:1}
+      2 = medium     → {64:1, 110:2}
+      3 = high       → {64:1, 110:3}
+      4 = intensive  → {64:4, 110:4}  (firmware auto-reduces after 15 min)
+      5 = boost      → {64:8, 110:5}  (firmware auto-reduces after 5 min)
     """
 
     _attr_has_entity_name = True
@@ -77,10 +78,12 @@ class ElicaHoodFan(CoordinatorEntity, FanEntity):
         self._attr_preset_modes = presets + list(FAN_SPEED_PRESETS)
 
     def _reported_speed(self) -> int:
-        """Speed as reported by the coordinator (ignoring optimistic state)."""
+        """Speed as reported by the coordinator (ignoring optimistic state).
+
+        Cap 110 carries the speed level directly (0-5), so we trust it. Cap
+        64 (power class) is only needed when *writing* a command.
+        """
         caps = self.coordinator.data or {}
-        if caps.get(CAP_FAN_MODE) == 4:
-            return 4  # boost
         return caps.get(CAP_FAN_SPEED, 0)
 
     def _handle_coordinator_update(self) -> None:
@@ -143,7 +146,7 @@ class ElicaHoodFan(CoordinatorEntity, FanEntity):
 
     @property
     def _current_speed(self) -> int:
-        """Return current speed as 0-4 integer."""
+        """Return current speed as 0-5 integer."""
         if self._optimistic_speed is not None:
             return self._optimistic_speed
         return self._reported_speed()
@@ -158,10 +161,10 @@ class ElicaHoodFan(CoordinatorEntity, FanEntity):
 
     @property
     def speed_count(self) -> int:
-        return 4  # speeds 1–4
+        return 5  # speeds 1–5
 
     async def async_turn_on(self, percentage: int | None = None, preset_mode: str | None = None, **kwargs: Any) -> None:
-        speed = self._pct_to_speed(percentage if percentage is not None else 25)
+        speed = self._pct_to_speed(percentage if percentage is not None else 20)
         await self._send(speed)
 
     async def async_turn_off(self, **kwargs: Any) -> None:
@@ -188,10 +191,12 @@ class ElicaHoodFan(CoordinatorEntity, FanEntity):
     def _pct_to_speed(pct: int) -> int:
         if pct == 0:
             return 0
-        if pct <= 25:
+        if pct <= 20:
             return 1
-        if pct <= 50:
+        if pct <= 40:
             return 2
-        if pct <= 75:
+        if pct <= 60:
             return 3
-        return 4
+        if pct <= 80:
+            return 4
+        return 5

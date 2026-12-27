@@ -22,21 +22,24 @@ SCAN_INTERVAL = 30
 CONF_DEVICE_ID = "device_id"
 CONF_DEVICE_NAME = "device_name"
 
-# Hood capability codes (confirmed via mitmproxy on real device, dataModelIdx=8)
-CAP_FAN_SPEED = 110    # 0=off, 1=low, 2=medium, 3=high (not used for boost)
-CAP_FAN_MODE = 64      # 1=normal operation, 4=boost mode
+# Hood capability codes (confirmed via live MQTT discovery, dataModelIdx=8)
+CAP_FAN_SPEED = 110    # 0=off, 1-5 = the five fan speeds
+CAP_FAN_MODE = 64      # power class accompanying the speed (see FAN_CMD)
 CAP_LIGHT_BRIGHTNESS = 96  # light brightness 0–100 (%; 0=off)
 
-# Fan speed levels (0=off, 1-3=normal, 4=boost)
-FAN_SPEED_TO_PCT = {0: 0, 1: 25, 2: 50, 3: 75, 4: 100}
+# Five fan speeds (0=off, 1-5). Percentages spread evenly across 1-5.
+FAN_SPEED_TO_PCT = {0: 0, 1: 20, 2: 40, 3: 60, 4: 80, 5: 100}
 
-# Fan commands (capability payloads) as observed from app
+# Fan commands (capability payloads) confirmed from live MQTT discovery.
+# Code 64 tracks a "power class": 1 for off/speeds 1-3, 4 for speed 4,
+# 8 for speed 5. Code 110 carries the speed level.
 FAN_CMD = {
     0: {64: 1, 110: 0},   # off
-    1: {64: 1, 110: 1},   # low
-    2: {64: 1, 110: 2},   # medium
-    3: {64: 1, 110: 3},   # high
-    4: {64: 4},            # boost
+    1: {64: 1, 110: 1},   # speed 1 (low)
+    2: {64: 1, 110: 2},   # speed 2 (medium)
+    3: {64: 1, 110: 3},   # speed 3 (high)
+    4: {64: 4, 110: 4},   # speed 4 (intensive) — firmware caps at 15 min
+    5: {64: 8, 110: 5},   # speed 5 (boost)     — firmware caps at 5 min
 }
 
 # Light
@@ -77,13 +80,14 @@ LIGHT_COLOR_MAX_KELVIN = 6500
 
 PRESET_AUTO = "auto"
 
-# Named fan speed presets (slug → speed level 1-4); display names are
+# Named fan speed presets (slug → speed level 1-5); display names are
 # localized via translations/ (state_attributes.preset_mode)
 FAN_SPEED_PRESETS = {
     "low": 1,
     "medium": 2,
     "high": 3,
-    "boost": 4,
+    "intensive": 4,
+    "boost": 5,
 }
 
 # Named color-temperature presets (exposed as light effects), warm → cold.
@@ -139,3 +143,41 @@ OPT_MQTT_HOST = "mqtt_host"
 OPT_MQTT_PORT = "mqtt_port"
 DEFAULT_MQTT_HOST = MQTT_HOST
 DEFAULT_MQTT_PORT = MQTT_PORT
+
+# Discovery mode: when enabled, MQTT state updates are logged at INFO level
+# with a recognizable prefix, highlighting unknown capability codes and value
+# changes — to find new codes without editing configuration.yaml.
+OPT_DISCOVERY_MODE = "discovery_mode"
+
+# Capability codes already mapped by this integration. Codes outside this set
+# are flagged as "unknown" in discovery logs. Model-specific optional codes
+# (air quality, timer, ambient light, light color) are added at runtime from
+# the configured options, so they don't show up as unknown once set.
+KNOWN_CAP_CODES = {5, 64, 96, 97, 100, 110, 112, 432}
+
+# Note: code 72 was found to be a cloud-handshake flag that toggles 1/0 on
+# its own (not a stable WiFi/connectivity state), so it is intentionally not
+# exposed as an entity — it would be misleading.
+
+# High-speed auto-reduction countdown (minutes remaining before the firmware
+# lowers an intensive fan speed). Confirmed code 69 on Elica Illusion
+# (dataModelIdx 8): speeds 1-3 have no limit (69=0); speed 4 (intensive)
+# starts at 15 min; speed 5 (boost) at 5 min. Value counts down to 0;
+# 0 = no time limit active. Optional read-only sensor.
+OPT_CAP_SPEED_TIMER = "cap_speed_timer"
+
+
+# Optional text sensor showing the current fan speed as a localized word
+# (Low / Medium / High / Intensive / Boost). Always available (no code
+# needed) but off by default to avoid duplicating the fan entity.
+OPT_SPEED_TEXT_SENSOR = "speed_text_sensor"
+
+# speed level (0-5) → slug for the text sensor; names localized in translations
+FAN_SPEED_SLUGS = {
+    0: "off",
+    1: "low",
+    2: "medium",
+    3: "high",
+    4: "intensive",
+    5: "boost",
+}

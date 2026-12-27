@@ -37,7 +37,7 @@ automation:
         target:
           entity_id: fan.hood_fan
         data:
-          percentage: 50
+          percentage: 40
 ```
 
 ## Boost on heavy cooking

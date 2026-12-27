@@ -38,7 +38,7 @@
     "step": {
       "init": {
         "title": "Códigos de capability avanzados",
-        "description": "Cada función está desactivada por defecto (0) porque los códigos de capability varían según el modelo. Introduce el código descubierto en tu campana (ver DISCOVERY.md) para activar una función; vuelve a ponerlo a 0 para eliminarla.",
+        "description": "El modo de descubrimiento (arriba) es una herramienta de diagnóstico: actívalo para registrar las actualizaciones MQTT y encontrar nuevos códigos de capability de tu campana, luego desactívalo. Los campos de códigos están desactivados por defecto (0) porque varían según el modelo; introduce el código descubierto (ver DISCOVERY.md) para activar una función, o 0 para quitarla. Los ajustes avanzados de abajo (keep-alive y broker MQTT) rara vez necesitan cambiarse.",
         "data": {
           "cap_air_quality": "Código de capability del sensor de calidad del aire",
           "fan_auto_value": "Valor del modo AUTO (capability 64)",
@@ -49,7 +49,10 @@
           "aggressive_keepalive": "Keep-alive agresivo (enviar comando no-op)",
           "cap_timer": "Código de capability del temporizador de apagado",
           "mqtt_host": "Host del broker MQTT",
-          "mqtt_port": "Puerto del broker MQTT"
+          "mqtt_port": "Puerto del broker MQTT",
+          "discovery_mode": "Modo de descubrimiento (registra códigos para encontrar funciones nuevas)",
+          "cap_speed_timer": "Código de capability del temporizador de reducción de velocidad",
+          "speed_text_sensor": "Mostrar la velocidad como sensor de texto"
         },
         "data_description": {
           "cap_air_quality": "0 = sin sensor de calidad del aire. Código 112 en Elica Illusion (dataModelIdx 8).",
@@ -61,7 +64,10 @@
           "aggressive_keepalive": "En cada ciclo de keep-alive envía también un comando inocuo (eco del brillo actual de la luz) que obliga a la campana a despertarse y confirmar por MQTT. Actívalo solo si la campana sigue desconectándose del Wi-Fi pese a un intervalo de consulta corto.",
           "cap_timer": "0 = sin temporizador. Código 432 en Elica Illusion (dataModelIdx 8).",
           "mqtt_host": "Broker MQTT en la nube de Elica. Cámbialo solo si Elica lo traslada; por defecto cloudprodmqtt.elica.com.",
-          "mqtt_port": "Por defecto 8883 (TLS)."
+          "mqtt_port": "Por defecto 8883 (TLS).",
+          "discovery_mode": "Cuando está activo, las actualizaciones MQTT se registran (prefijo 🔍 DISCOVERY) resaltando los códigos cambiados y desconocidos. El nivel de registro se eleva automáticamente — sin reiniciar. Actívalo, cambia algo en la app Elica, lee el log (Ajustes → Sistema → Registros) y desactívalo. Ver DISCOVERY.md.",
+          "cap_speed_timer": "0 = desactivado. Código 69 en Elica Illusion (dataModelIdx 8): minutos antes de que el firmware reduzca una velocidad intensiva (vel. 4=15 min, vel. 5=5 min).",
+          "speed_text_sensor": "Añade un sensor que muestra la velocidad actual en palabras (Baja…Boost)."
         }
       }
     }
@@ -77,6 +83,7 @@
               "low": "Baja",
               "medium": "Media",
               "high": "Alta",
+              "intensive": "Intensiva",
               "boost": "Boost"
             }
           }
@@ -114,6 +121,20 @@
           "fair": "Regular",
           "poor": "Mala",
           "very_poor": "Muy mala"
+        }
+      },
+      "speed_timer": {
+        "name": "Temporizador de velocidad"
+      },
+      "speed_text": {
+        "name": "Velocidad",
+        "state": {
+          "off": "Apagada",
+          "low": "Baja",
+          "medium": "Media",
+          "high": "Alta",
+          "intensive": "Intensiva",
+          "boost": "Boost"
         }
       }
     },

@@ -1,0 +1,8 @@
+# Decisions
+
+| Number | Decision |
+|---|---|
+| [ADR-0001](ADR-0001-release-channels.md) | Beta and stable release channels |
+| [ADR-0002](ADR-0002-compatibility.md) | Compatibility up to the current Home Assistant release |
+| [ADR-0003](ADR-0003-known-bugs.md) | Defect register and public known bugs |
+| [ADR-0004](ADR-0004-minimum-2026-1.md) | Minimum Home Assistant 2026.1 |

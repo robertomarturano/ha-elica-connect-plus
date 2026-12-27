@@ -4,7 +4,7 @@
 
 ## Checklist
 
-- [ ] `pytest tests/` is green
-- [ ] New behaviour is covered by a test
+- [ ] The pull request targets `beta` and `ruff check custom_components` is green
+- [ ] How the change was tested is described above
 - [ ] `CHANGELOG.md` updated (Unreleased section)
 - [ ] No credentials, serials or unredacted diagnostics in the diff

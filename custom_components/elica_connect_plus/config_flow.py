@@ -6,30 +6,31 @@ from typing import Any
 
 import aiohttp
 import voluptuous as vol
-
 from homeassistant import config_entries
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
+from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-from homeassistant.core import callback
-
 from .const import (
-    DOMAIN,
     CONF_DEVICE_ID,
     CONF_DEVICE_NAME,
-    OPT_CAP_AIR_QUALITY,
-    OPT_FAN_AUTO_VALUE,
-    OPT_CAP_LIGHT_COLOR,
-    OPT_CAP_AMBIENT_BRIGHTNESS,
-    OPT_CAP_AMBIENT_COLOR,
-    OPT_KEEPALIVE_MINUTES,
     DEFAULT_KEEPALIVE_MINUTES,
-    OPT_AGGRESSIVE_KEEPALIVE,
-    OPT_CAP_TIMER,
-    OPT_MQTT_HOST,
-    OPT_MQTT_PORT,
     DEFAULT_MQTT_HOST,
     DEFAULT_MQTT_PORT,
+    DOMAIN,
+    OPT_AGGRESSIVE_KEEPALIVE,
+    OPT_CAP_AIR_QUALITY,
+    OPT_CAP_AMBIENT_BRIGHTNESS,
+    OPT_CAP_AMBIENT_COLOR,
+    OPT_CAP_LIGHT_COLOR,
+    OPT_CAP_SPEED_TIMER,
+    OPT_CAP_TIMER,
+    OPT_DISCOVERY_MODE,
+    OPT_FAN_AUTO_VALUE,
+    OPT_KEEPALIVE_MINUTES,
+    OPT_MQTT_HOST,
+    OPT_MQTT_PORT,
+    OPT_SPEED_TEXT_SENSOR,
 )
 from .coordinator import ElicaConnectAPI, InvalidAuth
 
@@ -52,7 +53,7 @@ class ElicaConnectConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     @callback
     def async_get_options_flow(
         config_entry: config_entries.ConfigEntry,
-    ) -> "ElicaConnectOptionsFlow":
+    ) -> ElicaConnectOptionsFlow:
         return ElicaConnectOptionsFlow()
 
     def __init__(self) -> None:
@@ -209,21 +210,7 @@ class ElicaConnectConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         )
 
 
-# HA >= 2025.8 provides OptionsFlowWithReload, which reloads the config
-# entry automatically after options are saved. Using it (instead of a manual
-# update listener) is required going forward: combining an update listener
-# with config-flow reloading methods is deprecated since HA 2026.6 and
-# becomes an error in 2026.12. On older HA we fall back to plain
-# OptionsFlow + the listener registered in __init__.py.
-HAS_OPTIONS_FLOW_WITH_RELOAD = hasattr(config_entries, "OptionsFlowWithReload")
-_OptionsFlowBase = (
-    config_entries.OptionsFlowWithReload
-    if HAS_OPTIONS_FLOW_WITH_RELOAD
-    else config_entries.OptionsFlow
-)
-
-
-class ElicaConnectOptionsFlow(_OptionsFlowBase):
+class ElicaConnectOptionsFlow(config_entries.OptionsFlowWithReload):
     """Advanced options: capability codes for features not yet mapped.
 
     All fields default to 0 = disabled. Enter the dataModel codes discovered
@@ -241,6 +228,10 @@ class ElicaConnectOptionsFlow(_OptionsFlowBase):
             step_id="init",
             data_schema=vol.Schema(
                 {
+                    vol.Optional(
+                        OPT_DISCOVERY_MODE,
+                        default=opts.get(OPT_DISCOVERY_MODE, False),
+                    ): bool,
                     vol.Optional(
                         OPT_CAP_AIR_QUALITY,
                         default=opts.get(OPT_CAP_AIR_QUALITY, 0),
@@ -265,6 +256,14 @@ class ElicaConnectOptionsFlow(_OptionsFlowBase):
                         OPT_CAP_TIMER,
                         default=opts.get(OPT_CAP_TIMER, 0),
                     ): vol.All(vol.Coerce(int), vol.Range(min=0, max=999)),
+                    vol.Optional(
+                        OPT_CAP_SPEED_TIMER,
+                        default=opts.get(OPT_CAP_SPEED_TIMER, 0),
+                    ): vol.All(vol.Coerce(int), vol.Range(min=0, max=999)),
+                    vol.Optional(
+                        OPT_SPEED_TEXT_SENSOR,
+                        default=opts.get(OPT_SPEED_TEXT_SENSOR, False),
+                    ): bool,
                     vol.Optional(
                         OPT_KEEPALIVE_MINUTES,
                         default=opts.get(

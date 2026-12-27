@@ -3,8 +3,6 @@
 🇮🇹 [Italiano](DISCOVERY.it.md) · 🇩🇪 [Deutsch](DISCOVERY.de.md) · 🇪🇸 [Español](DISCOVERY.es.md) · 🇫🇷 [Français](DISCOVERY.fr.md)
 
 
-🇮🇹 [Versione italiana](DISCOVERY.it.md)
-
 The Elica cloud API represents every hood function as a `code: value` pair
 in the `dataModel` field. The integration works with **every Elica Connect
 hood**; this page is the built-in *code finder* to enable model-specific
@@ -12,16 +10,35 @@ features. Confirmed codes for the **Elica Illusion** (dataModelIdx 8):
 
 | Code | Function | Values |
 |------|----------|--------|
-| 64 | Fan mode | 1=normal, 4=boost, 16=auto (values suggest a bitmask) |
+| 64 | Fan power class | 1=off/speeds 1–3, 4=speed 4, 8=speed 5, 16=auto |
 | 96 | Main light brightness | 0–100 (%; 0=off) |
 | 97 | Main light color (tunable white) | 0=warm – 100=cold |
 | 100 | Ambient light brightness | 0–100; the ambient light has no color control |
-| 110 | Fan speed | 0=off, 1–3 (also reported while in auto) |
+| 110 | Fan speed | 0=off, 1–5 (also reported while in auto) |
 | 112 | Air quality | 1=excellent … 5=very poor |
 | 432 | Auto-off timer | minutes; writing N starts an N-minute firmware countdown, value counts down to 0 |
+| 72 | Cloud handshake | toggles 1/0 on every command (not a stable WiFi state) — not exposed as an entity |
+| 69 | Speed auto-reduction timer | minutes before the firmware lowers an intensive speed; speeds 1–3 no limit (0), speed 4 (intensive) 15 min, speed 5 (boost) 5 min |
 
 Other hood models may use different codes: this integration supports them
 via the Options — you only need to identify them once.
+
+## Method 0 — Discovery mode toggle (easiest, no YAML)
+
+Turn on **Discovery mode** in the integration Options (*Settings → Devices &
+services → Elica Connect Plus → Configure*). MQTT updates are then logged at
+INFO level with a `🔍 DISCOVERY` prefix, highlighting value changes and codes
+not yet mapped. The log level is raised automatically while the option is
+on — no need to edit `configuration.yaml` and no restart.
+
+1. Enable Discovery mode in the Options.
+2. Open the log (*Settings → System → Logs*, or filter for `DISCOVERY`).
+3. Change **one** thing in the Elica app; the changed code appears, e.g.
+   `🔍 DISCOVERY | changes: 97: 50→0`.
+4. Note the code, enter it in the relevant Option, and **turn Discovery mode
+   off** when done (it is verbose).
+
+The methods below are alternatives if you prefer full control.
 
 ## Method 1 — Live MQTT log sniffing (recommended)
 
@@ -67,8 +84,8 @@ contains the exact codes and values.
   first value arrives.
 - While in auto mode, the real speed keeps being reported in code 110:
   HA shows both the `auto` preset and the current percentage.
-- REST commands use the `device_id` (e.g. `Utya8g`), the MQTT topic uses
-  the `cuid` (e.g. `J2BDYM2XTVYC`): different identifiers, both correct.
+- REST commands use the `device_id` (e.g. `Ab12Cd`), the MQTT topic uses
+  the `cuid` (e.g. `EXAMPLECUID1`): different identifiers, both correct.
 - Code **5** often appears in updates as 0 alongside other changes: it
   looks like a firmware transition flag and can be ignored.
 

@@ -38,7 +38,7 @@
     "step": {
       "init": {
         "title": "Codes de capability avancés",
-        "description": "Chaque fonction ci-dessous est désactivée par défaut (0) car les codes de capability varient selon le modèle. Saisissez le code découvert sur votre hotte (voir DISCOVERY.md) pour activer une fonction ; remettez 0 pour la retirer.",
+        "description": "Le mode découverte (en haut) est un outil de diagnostic : activez-le pour journaliser les mises à jour MQTT et trouver de nouveaux codes de capability de votre hotte, puis désactivez-le. Les champs de codes sont désactivés par défaut (0) car ils varient selon le modèle ; saisissez le code découvert (voir DISCOVERY.md) pour activer une fonction, ou 0 pour la retirer. Les paramètres avancés en bas (keep-alive et broker MQTT) nécessitent rarement d'être modifiés.",
         "data": {
           "cap_air_quality": "Code de capability du capteur de qualité de l'air",
           "fan_auto_value": "Valeur du mode AUTO (capability 64)",
@@ -49,7 +49,10 @@
           "aggressive_keepalive": "Keep-alive agressif (envoyer une commande no-op)",
           "cap_timer": "Code de capability de la minuterie d'arrêt",
           "mqtt_host": "Hôte du broker MQTT",
-          "mqtt_port": "Port du broker MQTT"
+          "mqtt_port": "Port du broker MQTT",
+          "discovery_mode": "Mode découverte (journalise les codes pour trouver de nouvelles fonctions)",
+          "cap_speed_timer": "Code de capability de la minuterie de réduction de vitesse",
+          "speed_text_sensor": "Afficher la vitesse comme capteur texte"
         },
         "data_description": {
           "cap_air_quality": "0 = pas de capteur de qualité de l'air. Code 112 sur Elica Illusion (dataModelIdx 8).",
@@ -61,7 +64,10 @@
           "aggressive_keepalive": "À chaque cycle de keep-alive, envoie aussi une commande inoffensive (écho de la luminosité actuelle de l'éclairage) qui force la hotte elle-même à se réveiller et à répondre via MQTT. À activer seulement si la hotte se déconnecte du Wi-Fi malgré un intervalle court.",
           "cap_timer": "0 = pas de minuterie. Code 432 sur Elica Illusion (dataModelIdx 8).",
           "mqtt_host": "Broker MQTT cloud d'Elica. À changer uniquement si Elica le déplace ; par défaut cloudprodmqtt.elica.com.",
-          "mqtt_port": "Par défaut 8883 (TLS)."
+          "mqtt_port": "Par défaut 8883 (TLS).",
+          "discovery_mode": "Lorsqu'il est actif, les mises à jour MQTT sont journalisées (préfixe 🔍 DISCOVERY) en mettant en évidence les codes modifiés et inconnus. Le niveau de journal est relevé automatiquement — sans redémarrage. Activez-le, modifiez quelque chose dans l'app Elica, lisez le journal (Paramètres → Système → Journaux), puis désactivez-le. Voir DISCOVERY.md.",
+          "cap_speed_timer": "0 = désactivé. Code 69 sur Elica Illusion (dataModelIdx 8) : minutes avant que le firmware réduise une vitesse intensive (vit. 4=15 min, vit. 5=5 min).",
+          "speed_text_sensor": "Ajoute un capteur affichant la vitesse actuelle en toutes lettres (Basse…Boost)."
         }
       }
     }
@@ -77,6 +83,7 @@
               "low": "Basse",
               "medium": "Moyenne",
               "high": "Haute",
+              "intensive": "Intensive",
               "boost": "Boost"
             }
           }
@@ -114,6 +121,20 @@
           "fair": "Moyenne",
           "poor": "Mauvaise",
           "very_poor": "Très mauvaise"
+        }
+      },
+      "speed_timer": {
+        "name": "Minuterie de vitesse"
+      },
+      "speed_text": {
+        "name": "Vitesse",
+        "state": {
+          "off": "Éteinte",
+          "low": "Basse",
+          "medium": "Moyenne",
+          "high": "Haute",
+          "intensive": "Intensive",
+          "boost": "Boost"
         }
       }
     },
