@@ -2,77 +2,108 @@
   "config": {
     "step": {
       "user": {
-        "title": "Account Elica Connect",
+        "title": "Accedi a Elica Connect",
+        "description": "Usa l'account dell'app Elica Connect. La cappa deve già funzionare nell'app.",
         "data": {
-          "email": "Email",
+          "email": "Indirizzo email",
           "password": "Password"
+        },
+        "data_description": {
+          "email": "L'indirizzo che usi nell'app Elica Connect.",
+          "password": "La password dello stesso account."
         }
       },
       "select_device": {
-        "title": "Seleziona la tua cappa",
+        "title": "Scegli una cappa",
+        "description": "Questo account ha più di una cappa. Le altre si aggiungono una alla volta.",
         "data": {
-          "device_id": "Dispositivo"
+          "device_id": "Cappa"
         }
       },
       "reauth_confirm": {
-        "title": "Riautentica Elica Connect",
-        "description": "Le credenziali Elica Connect non sono più valide. Inseriscile di nuovo.",
+        "title": "Accedi di nuovo",
+        "description": "Il cloud Elica non accetta più questo account. Inserisci la password attuale.",
         "data": {
-          "email": "Email",
+          "email": "Indirizzo email",
           "password": "Password"
+        },
+        "data_description": {
+          "email": "L'indirizzo che usi nell'app Elica Connect.",
+          "password": "La password dello stesso account."
+        }
+      },
+      "reconfigure": {
+        "title": "Cambia l'account",
+        "description": "Serve quando sono cambiate l'email o la password, o quando la cappa è passata a un altro account.",
+        "data": {
+          "email": "Indirizzo email",
+          "password": "Password"
+        },
+        "data_description": {
+          "email": "L'indirizzo che usi nell'app Elica Connect.",
+          "password": "La password dello stesso account."
         }
       }
     },
     "error": {
-      "invalid_auth": "Email o password non validi",
-      "cannot_connect": "Impossibile connettersi al cloud Elica",
-      "no_devices": "Nessun dispositivo trovato su questo account",
-      "unknown": "Errore imprevisto"
+      "invalid_auth": "Il cloud Elica ha rifiutato l'email o la password",
+      "cannot_connect": "Il cloud Elica non risponde. Riprova più tardi",
+      "no_devices": "Questo account non ha cappe",
+      "unknown": "È successo qualcosa di imprevisto. I dettagli sono nel log",
+      "other_account": "Questo account non possiede la cappa"
     },
     "abort": {
-      "already_configured": "Questa cappa è già configurata",
-      "reauth_successful": "Riautenticazione completata"
+      "already_configured": "Questa cappa è già stata aggiunta",
+      "reauth_successful": "L'account funziona di nuovo",
+      "reconfigure_successful": "L'account è stato cambiato"
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "Codici capability avanzati",
-        "description": "La Modalità scoperta (in alto) è uno strumento diagnostico: attivala per loggare gli update MQTT e trovare i codici capability della tua cappa, poi disattivala. I campi dei codici sono disattivati di default (0) perché variano per modello; inserisci il codice che hai scoperto (vedi DISCOVERY.md) per attivare una funzione, o 0 per rimuoverla. Le impostazioni avanzate in fondo (keep-alive e broker MQTT) raramente vanno modificate.",
+        "title": "Funzioni della cappa",
+        "description": "Le funzioni dei modelli che l'integrazione conosce si riconoscono da sole. I codici servono solo per le altre cappe: DISCOVERY.md spiega come trovarli. 0 significa non impostato.",
         "data": {
-          "cap_air_quality": "Codice capability sensore qualità aria",
-          "fan_auto_value": "Valore modalità AUTO (capability 64)",
-          "cap_light_color": "Codice capability colore luce",
-          "cap_ambient_brightness": "Codice capability luminosità luce ambiente",
-          "cap_ambient_color": "Codice capability colore luce ambiente",
-          "keepalive_minutes": "Intervallo keep-alive (minuti)",
-          "aggressive_keepalive": "Keep-alive aggressivo (invia comando no-op)",
-          "cap_timer": "Codice capability timer di spegnimento",
-          "mqtt_host": "Host broker MQTT",
-          "mqtt_port": "Porta broker MQTT",
-          "discovery_mode": "Modalità scoperta (logga i codici per trovare nuove funzioni)",
-          "cap_speed_timer": "Codice capability timer auto-riduzione velocità",
-          "speed_text_sensor": "Mostra la velocità come sensore di testo"
+          "auto_features": "Riconosci le funzioni dal modello",
+          "discovery_mode": "Discovery: scrivi i codici nel log",
+          "cap_air_quality": "Codice della qualità dell'aria",
+          "fan_auto_value": "Valore del codice 64 in automatico",
+          "cap_light_color": "Codice del colore della luce",
+          "cap_ambient_brightness": "Codice della luce ambiente",
+          "cap_ambient_color": "Codice del colore della luce ambiente",
+          "cap_timer": "Codice del timer di spegnimento",
+          "cap_speed_timer": "Codice del timer della velocità",
+          "speed_text_sensor": "Aggiungi un sensore con la velocità a parole",
+          "keepalive_minutes": "Minuti fra due letture",
+          "aggressive_keepalive": "Tieni sveglia la cappa",
+          "mqtt_host": "Server dei messaggi in tempo reale",
+          "mqtt_port": "Porta dei messaggi in tempo reale"
         },
         "data_description": {
-          "cap_air_quality": "0 = nessun sensore qualità aria. Codice 112 su Elica Illusion (dataModelIdx 8).",
-          "fan_auto_value": "0 = nessun preset Auto. Valore 16 su Elica Illusion (dataModelIdx 8).",
-          "cap_light_color": "0 = luce principale senza controllo colore. Codice 97 su Elica Illusion (dataModelIdx 8).",
-          "cap_ambient_brightness": "0 = la tua cappa non ha la luce ambiente, l'entità non viene creata. Codice 100 su Elica Illusion (dataModelIdx 8).",
-          "cap_ambient_color": "0 = luce ambiente solo dimmer (es. Elica Illusion). Impostare solo se la luce ambiente ha lo slider caldo/freddo nell'app.",
-          "keepalive_minutes": "Frequenza di interrogazione del cloud Elica mentre il push MQTT è attivo. Default 5. Abbassalo (1-2) se la cappa si scollega dal Wi-Fi per il power management; alzalo per ridurre il traffico cloud.",
-          "aggressive_keepalive": "Ad ogni ciclo di keep-alive invia anche un comando innocuo (eco della luminosità luce corrente) che obbliga la cappa stessa a svegliarsi e rispondere via MQTT. Attivare solo se la cappa si scollega dal Wi-Fi nonostante un intervallo di poll breve.",
-          "cap_timer": "0 = nessun timer. Codice 432 su Elica Illusion (dataModelIdx 8).",
-          "mqtt_host": "Broker MQTT cloud di Elica. Cambialo solo se Elica lo sposta; default cloudprodmqtt.elica.com.",
-          "mqtt_port": "Default 8883 (TLS).",
-          "discovery_mode": "Se attiva, gli update MQTT vengono loggati (prefisso 🔍 DISCOVERY) evidenziando i codici cambiati e sconosciuti. Il livello di log viene alzato automaticamente — nessun riavvio necessario. Attivala, modifica qualcosa nell'app Elica, leggi il log (Impostazioni → Sistema → Log), poi disattivala. Vedi DISCOVERY.md.",
-          "cap_speed_timer": "0 = disabilitato. Codice 69 su Elica Illusion (dataModelIdx 8): minuti prima che il firmware riduca una velocità intensiva (vel. 4=15 min, vel. 5=5 min).",
-          "speed_text_sensor": "Aggiunge un sensore che mostra la velocità corrente a parole (Bassa…Boost)."
+          "auto_features": "Usa le velocità e le funzioni del modello. Possono comparire entità nuove e le cappe a quattro velocità cambiano percentuali. Solo il modello 8 (Illusion) è stato verificato.",
+          "discovery_mode": "Ogni cambiamento viene scritto con il prefisso 🔍 DISCOVERY. Spegnilo quando hai finito: il log cresce in fretta.",
+          "cap_air_quality": "Illusion: 112.",
+          "fan_auto_value": "Aggiunge il preset auto alla ventola. Illusion: 16.",
+          "cap_light_color": "Regola il bianco della luce principale, da caldo a freddo. Illusion: 97.",
+          "cap_ambient_brightness": "Aggiunge una seconda luce. Illusion: 100.",
+          "cap_ambient_color": "Solo se la luce ambiente può cambiare bianco; Illusion non può.",
+          "cap_timer": "Illusion: 432.",
+          "cap_speed_timer": "Minuti prima che la cappa riduca da sola una velocità intensiva. Illusion: 69.",
+          "speed_text_sensor": "Utile per plance e messaggi vocali.",
+          "keepalive_minutes": "Da 1 a 60. I messaggi in tempo reale arrivano comunque: questo è solo un controllo.",
+          "aggressive_keepalive": "A ogni lettura ripete alla cappa la luminosità attuale. Solo per cappe che lasciano il Wi-Fi.",
+          "mqtt_host": "Cambialo solo se Elica lo sposta.",
+          "mqtt_port": "Di norma 8883, sempre cifrata."
         }
       }
     }
   },
   "entity": {
+    "binary_sensor": {
+      "connection": {
+        "name": "Collegamento"
+      }
+    },
     "fan": {
       "fan": {
         "name": "Ventola",
@@ -109,6 +140,11 @@
         "name": "Luce ambiente"
       }
     },
+    "number": {
+      "timer": {
+        "name": "Timer"
+      }
+    },
     "sensor": {
       "filter": {
         "name": "Filtro"
@@ -136,12 +172,27 @@
           "intensive": "Intensiva",
           "boost": "Boost"
         }
+      },
+      "charcoal_filter": {
+        "name": "Filtro carbone"
+      },
+      "fault_code": {
+        "name": "Codice di guasto"
       }
+    }
+  },
+  "exceptions": {
+    "account_refused": {
+      "message": "Il cloud Elica non accetta più questo account"
     },
-    "number": {
-      "timer": {
-        "name": "Timer"
-      }
+    "read_failed": {
+      "message": "Lettura della cappa non riuscita: {error}"
+    },
+    "command_refused": {
+      "message": "Il cloud Elica ha rifiutato il comando (HTTP {status})"
+    },
+    "command_failed": {
+      "message": "Il comando non è arrivato al cloud Elica: {error}"
     }
   }
 }

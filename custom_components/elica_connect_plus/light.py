@@ -1,14 +1,5 @@
-"""Light platform for Elica Connect Plus.
+"""Lights of the hood."""
 
-Two lights share the same implementation:
-- Main light: brightness cap 96 (fixed), optional color cap from Options
-- Ambient light: brightness + color caps entirely from Options (entity is
-  created only when the brightness cap is configured)
-"""
-from __future__ import annotations
-
-import logging
-import time
 from typing import Any
 
 from homeassistant.components.light import (
@@ -20,216 +11,94 @@ from homeassistant.components.light import (
     LightEntityFeature,
 )
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from .const import (
-    CAP_LIGHT_BRIGHTNESS,
-    DOMAIN,
-    LIGHT_BRIGHTNESS_MAX_ELICA,
-    LIGHT_BRIGHTNESS_MAX_HA,
-    LIGHT_COLOR_MAX_KELVIN,
-    LIGHT_COLOR_MIN_KELVIN,
-    LIGHT_EFFECTS,
-    MANUFACTURER,
-    OPT_CAP_AMBIENT_BRIGHTNESS,
-    OPT_CAP_AMBIENT_COLOR,
-    OPT_CAP_LIGHT_COLOR,
-    OPTIMISTIC_TIMEOUT,
-)
-from .coordinator import ElicaConnectCoordinator
+from .coordinator import ElicaConfigEntry, ElicaCoordinator
+from .elica_api import Code
+from .entity import ElicaEntity
 
-_LOGGER = logging.getLogger(__name__)
+PARALLEL_UPDATES = 0
+
+WARMEST, COLDEST = 2700, 6500
+# Named points of the colour scale of the hood, 0 warm to 100 cold.
+EFFECTS = {"very_warm": 0, "warm": 25, "neutral": 50, "cool": 75, "very_cool": 100}
 
 
 async def async_setup_entry(
-    hass: HomeAssistant,
-    entry,
-    async_add_entities: AddEntitiesCallback,
+    _hass: HomeAssistant, entry: ElicaConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback
 ) -> None:
-    coordinator: ElicaConnectCoordinator = entry.runtime_data
-
-    entities = [
-        ElicaLight(
-            coordinator,
-            entry,
-            translation_key="light",
-            brightness_cap=CAP_LIGHT_BRIGHTNESS,
-            color_cap=entry.options.get(OPT_CAP_LIGHT_COLOR, 0),
+    """Add the main light and, where present, the ambient one."""
+    coordinator, features = entry.runtime_data, entry.runtime_data.features
+    lights = [ElicaLight(coordinator, "light", Code.LIGHT, features.color)]
+    if features.ambient:
+        lights.append(
+            ElicaLight(coordinator, "ambient_light", features.ambient, features.ambient_color)
         )
-    ]
-
-    ambient_brightness = entry.options.get(OPT_CAP_AMBIENT_BRIGHTNESS, 0)
-    if ambient_brightness:
-        entities.append(
-            ElicaLight(
-                coordinator,
-                entry,
-                translation_key="ambient_light",
-                brightness_cap=ambient_brightness,
-                color_cap=entry.options.get(OPT_CAP_AMBIENT_COLOR, 0),
-            )
-        )
-
-    async_add_entities(entities)
+    async_add_entities(lights)
 
 
-class ElicaLight(CoordinatorEntity, LightEntity):
-    """A hood light: brightness 0–100, optional tunable-white color 0–100.
+class ElicaLight(ElicaEntity, LightEntity):
+    """Dimmable light, with adjustable white if a colour code is known."""
 
-    Optimistic state is kept until the device confirms the commanded value
-    (MQTT echo) or a timeout elapses, and rolled back on cloud errors.
-    """
+    _attr_min_color_temp_kelvin = WARMEST
+    _attr_max_color_temp_kelvin = COLDEST
 
-    _attr_has_entity_name = True
-
-    def __init__(
-        self,
-        coordinator: ElicaConnectCoordinator,
-        entry,
-        *,
-        translation_key: str,
-        brightness_cap: int,
-        color_cap: int,
-    ) -> None:
-        super().__init__(coordinator)
-        self._entry = entry
-        self._brightness_cap = brightness_cap
-        self._color_cap = color_cap
-        self._attr_translation_key = translation_key
-        self._attr_unique_id = f"{entry.data['device_id']}_{translation_key}"
-        self._attr_device_info = {
-            "identifiers": {(DOMAIN, entry.data["device_id"])},
-            "name": coordinator.device_name,
-            "manufacturer": MANUFACTURER,
-            "model": "Elica Connect hood (verified: Illusion)",
-            "serial_number": entry.data["device_id"],
-        }
-        self._optimistic_brightness: int | None = None
-        self._optimistic_color: int | None = None
-        self._optimistic_since: float = 0.0
-
-        if self._color_cap:
-            self._attr_color_mode = ColorMode.COLOR_TEMP
-            self._attr_supported_color_modes = {ColorMode.COLOR_TEMP}
-            self._attr_min_color_temp_kelvin = LIGHT_COLOR_MIN_KELVIN
-            self._attr_max_color_temp_kelvin = LIGHT_COLOR_MAX_KELVIN
-            # Named warm→cold presets, exposed as effects
+    def __init__(self, coordinator: ElicaCoordinator, key: str, level: int, color: int) -> None:
+        super().__init__(coordinator, key)
+        self._level_code = level
+        self._color_code = color
+        mode = ColorMode.COLOR_TEMP if color else ColorMode.BRIGHTNESS
+        self._attr_color_mode = mode
+        self._attr_supported_color_modes = {mode}
+        if color:
             self._attr_supported_features = LightEntityFeature.EFFECT
-            self._attr_effect_list = list(LIGHT_EFFECTS)
-        else:
-            self._attr_color_mode = ColorMode.BRIGHTNESS
-            self._attr_supported_color_modes = {ColorMode.BRIGHTNESS}
-
-    # ------------------------------------------------------------- state
-
-    def _reported_brightness(self) -> int:
-        return (self.coordinator.data or {}).get(self._brightness_cap, 0)
-
-    def _reported_color_pct(self) -> int:
-        return (self.coordinator.data or {}).get(self._color_cap, 0)
-
-    def _handle_coordinator_update(self) -> None:
-        """Clear optimistic state only when confirmed by the device or stale."""
-        if self._optimistic_brightness is not None and (
-            self._reported_brightness() == self._optimistic_brightness
-            or time.monotonic() - self._optimistic_since > OPTIMISTIC_TIMEOUT
-        ):
-            self._optimistic_brightness = None
-        if self._optimistic_color is not None and (
-            self._reported_color_pct() == self._optimistic_color
-            or time.monotonic() - self._optimistic_since > OPTIMISTIC_TIMEOUT
-        ):
-            self._optimistic_color = None
-        super()._handle_coordinator_update()
+            self._attr_effect_list = list(EFFECTS)
 
     @property
-    def _brightness_elica(self) -> int:
-        if self._optimistic_brightness is not None:
-            return self._optimistic_brightness
-        return self._reported_brightness()
+    def _level(self) -> int:
+        return self.code(self._level_code) or 0
 
-    def _color_pct(self) -> int:
-        if self._optimistic_color is not None:
-            return self._optimistic_color
-        return self._reported_color_pct()
+    @property
+    def _color(self) -> int | None:
+        return (self.code(self._color_code) or 0) if self._color_code else None
 
     @property
     def is_on(self) -> bool:
-        return self._brightness_elica > 0
+        """Any brightness above zero."""
+        return self._level > 0
 
     @property
-    def brightness(self) -> int | None:
-        return round(
-            self._brightness_elica * LIGHT_BRIGHTNESS_MAX_HA / LIGHT_BRIGHTNESS_MAX_ELICA
-        )
-
-    @property
-    def effect(self) -> str | None:
-        if not self._color_cap:
-            return None
-        pct = self._color_pct()
-        for name, value in LIGHT_EFFECTS.items():
-            if value == pct:
-                return name
-        return None
+    def brightness(self) -> int:
+        """Percentage of the hood on the scale of Home Assistant."""
+        return round(self._level * 255 / 100)
 
     @property
     def color_temp_kelvin(self) -> int | None:
-        if not self._color_cap:
+        """Colour on a linear scale."""
+        if self._color is None:
             return None
-        span = LIGHT_COLOR_MAX_KELVIN - LIGHT_COLOR_MIN_KELVIN
-        return round(LIGHT_COLOR_MIN_KELVIN + self._color_pct() * span / 100)
+        return round(WARMEST + self._color * (COLDEST - WARMEST) / 100)
 
-    @staticmethod
-    def _kelvin_to_pct(kelvin: int) -> int:
-        span = LIGHT_COLOR_MAX_KELVIN - LIGHT_COLOR_MIN_KELVIN
-        pct = round((kelvin - LIGHT_COLOR_MIN_KELVIN) * 100 / span)
-        return max(0, min(100, pct))
-
-    # ---------------------------------------------------------- commands
+    @property
+    def effect(self) -> str | None:
+        """Name of the colour, when it is one of the named points."""
+        return next((name for name, point in EFFECTS.items() if point == self._color), None)
 
     async def async_turn_on(self, **kwargs: Any) -> None:
-        brightness_ha = kwargs.get(ATTR_BRIGHTNESS)
-        if brightness_ha is not None:
-            elica_val = round(
-                brightness_ha * LIGHT_BRIGHTNESS_MAX_ELICA / LIGHT_BRIGHTNESS_MAX_HA
-            )
-            elica_val = max(1, min(elica_val, LIGHT_BRIGHTNESS_MAX_ELICA))
+        """Without a brightness keep the current one, or full if off."""
+        if ATTR_BRIGHTNESS in kwargs:
+            level = max(1, round(kwargs[ATTR_BRIGHTNESS] * 100 / 255))
         else:
-            current = self._brightness_elica
-            elica_val = current if current > 0 else LIGHT_BRIGHTNESS_MAX_ELICA
-
-        caps: dict[int, int] = {self._brightness_cap: elica_val}
-
-        color_pct: int | None = None
-        effect = kwargs.get(ATTR_EFFECT)
-        if effect in LIGHT_EFFECTS and self._color_cap:
-            color_pct = LIGHT_EFFECTS[effect]
-        else:
-            kelvin = kwargs.get(ATTR_COLOR_TEMP_KELVIN)
-            if kelvin is not None and self._color_cap:
-                color_pct = self._kelvin_to_pct(int(kelvin))
-
-        if color_pct is not None:
-            caps[self._color_cap] = color_pct
-            self._optimistic_color = color_pct
-
-        await self._send_caps(caps, elica_val)
+            level = self._level or 100
+        codes = {self._level_code: level}
+        if self._color_code:
+            if kwargs.get(ATTR_EFFECT) in EFFECTS:
+                codes[self._color_code] = EFFECTS[kwargs[ATTR_EFFECT]]
+            elif ATTR_COLOR_TEMP_KELVIN in kwargs:
+                share = (kwargs[ATTR_COLOR_TEMP_KELVIN] - WARMEST) / (COLDEST - WARMEST)
+                codes[self._color_code] = round(min(max(share, 0), 1) * 100)
+        await self.async_send(codes)
 
     async def async_turn_off(self, **kwargs: Any) -> None:
-        await self._send_caps({self._brightness_cap: 0}, 0)
-
-    async def _send_caps(self, caps: dict[int, int], elica_val: int) -> None:
-        self._optimistic_brightness = elica_val
-        self._optimistic_since = time.monotonic()
-        self.async_write_ha_state()
-        try:
-            await self.coordinator.api.async_send_command(
-                self.coordinator.device_id, caps
-            )
-        except Exception:
-            self._optimistic_brightness = None
-            self._optimistic_color = None
-            self.async_write_ha_state()
-            raise
+        """Brightness zero; the colour stays."""
+        await self.async_send({self._level_code: 0})

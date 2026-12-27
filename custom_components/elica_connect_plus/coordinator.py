@@ -1,450 +1,276 @@
-"""DataUpdateCoordinator for Elica Connect."""
-from __future__ import annotations
+"""State of one hood: periodic reads joined with the live messages."""
 
-import base64
-import json
 import logging
 import time
+from collections import deque
+from collections.abc import Callable, Coroutine
 from datetime import timedelta
 from typing import Any
 
-import aiohttp
-
-try:
-    import paho.mqtt.client as mqtt
-except ImportError:  # pragma: no cover
-    mqtt = None
-
-from homeassistant.core import HomeAssistant
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.core import HassJob, HomeAssistant, callback
+from homeassistant.exceptions import ConfigEntryAuthFailed
+from homeassistant.helpers.event import async_call_later
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.util import dt as dt_util
 from homeassistant.util.ssl import client_context
 
 from .const import (
-    API_COMMANDS,
-    API_DEVICE_STATE,
-    API_DEVICES,
-    API_OAUTH_TOKEN,
-    CAP_LIGHT_BRIGHTNESS,
-    COMMAND_TIMEOUT,
-    COMMAND_TYPE,
+    CONF_DEVICE_ID,
+    DEFAULT_KEEPALIVE_MINUTES,
+    DEFAULT_MQTT_HOST,
+    DEFAULT_MQTT_PORT,
     DOMAIN,
-    KNOWN_CAP_CODES,
-    MQTT_HOST,
-    MQTT_PORT,
-    MQTT_TOPIC_STATE,
-    OAUTH_APP_UUID,
-    OAUTH_CLIENT_ID,
-    OAUTH_CLIENT_SECRET,
-    SCAN_INTERVAL,
-    SCAN_INTERVAL_MQTT,
+    OPT_AGGRESSIVE_KEEPALIVE,
+    OPT_DISCOVERY_MODE,
+    OPT_KEEPALIVE_MINUTES,
+    OPT_MQTT_HOST,
+    OPT_MQTT_PORT,
 )
+from .discovery import describe
+from .elica_api import (
+    CloudClient,
+    Code,
+    ElicaAuthError,
+    ElicaError,
+    Hood,
+    PushClient,
+    Session,
+)
+from .features import Features
 
 _LOGGER = logging.getLogger(__name__)
 
-# Refresh the token this many seconds before its JWT `exp` claim.
-TOKEN_EXPIRY_MARGIN = 120
+READ_WITHOUT_PUSH = timedelta(seconds=30)
+# A short loss of the broker does not change the pace of the reads.
+PUSH_LOSS_TOLERANCE = 60
+# The cloud reports many losses of a few seconds: only a lasting one counts.
+HOOD_LOSS_TOLERANCE = 300
+# After a refusal of the broker; doubled each time, up to the longest.
+LOGIN_PAUSE = 60
+LONGEST_LOGIN_PAUSE = 3600
+KEPT_MESSAGES = 50
+
+type ElicaConfigEntry = ConfigEntry[ElicaCoordinator]
 
 
-def _decode_jwt(token: str) -> dict:
-    """Decode JWT payload (no signature verification)."""
-    payload = token.split(".")[1]
-    payload += "=" * (-len(payload) % 4)
-    return json.loads(base64.urlsafe_b64decode(payload))
+class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
+    """Capability codes of a hood, always complete."""
 
-
-def _make_mqtt_client(client_id: str):
-    """Create paho-mqtt client, compatible with paho-mqtt 1.x and 2.x."""
-    try:
-        # paho-mqtt >= 2.0
-        return mqtt.Client(
-            mqtt.CallbackAPIVersion.VERSION1,
-            client_id=client_id,
-            protocol=mqtt.MQTTv311,
-        )
-    except AttributeError:
-        # paho-mqtt < 2.0
-        return mqtt.Client(client_id=client_id, protocol=mqtt.MQTTv311)
-
-
-class InvalidAuth(Exception):
-    """Raised when credentials are rejected."""
-
-
-class ElicaConnectAPI:
-    """Low-level REST client for cloudprod.elica.com/eiot-api/v1."""
-
-    def __init__(self, session: aiohttp.ClientSession, email: str, password: str) -> None:
-        self._session = session
-        self._email = email
-        self._password = password
-        self._token: str | None = None
-        self._token_exp: float = 0.0
-
-    async def async_login(self) -> str:
-        """Authenticate via OAuth2 password grant and return the Bearer token."""
-        payload = {
-            "grant_type": "password",
-            "username": self._email,
-            "password": self._password,
-            "scope": "default",
-            "app_uuid": OAUTH_APP_UUID,
-        }
-        async with self._session.post(
-            API_OAUTH_TOKEN,
-            data=payload,
-            auth=aiohttp.BasicAuth(OAUTH_CLIENT_ID, OAUTH_CLIENT_SECRET),
-        ) as resp:
-            if resp.status in (400, 401, 403):
-                raise InvalidAuth("Invalid credentials")
-            resp.raise_for_status()
-            data = await resp.json()
-
-        token = data.get("access_token")
-        if not token:
-            raise InvalidAuth(f"Token not found in login response: {list(data.keys())}")
-
-        self._token = token
-        # Track expiry so we can refresh proactively instead of eating a 401.
-        try:
-            self._token_exp = float(_decode_jwt(token).get("exp", 0))
-        except Exception:  # noqa: BLE001 - malformed JWT: fall back to reactive 401 handling
-            self._token_exp = 0.0
-        return token
-
-    @property
-    def token(self) -> str | None:
-        return self._token
-
-    def _token_expired(self) -> bool:
-        return bool(self._token_exp) and time.time() >= self._token_exp - TOKEN_EXPIRY_MARGIN
-
-    @property
-    def _auth_headers(self) -> dict:
-        return {
-            "Authorization": f"Bearer {self._token}",
-            "Content-Type": "application/json",
-        }
-
-    async def _ensure_token(self) -> None:
-        if not self._token or self._token_expired():
-            await self.async_login()
-
-    async def _request(
-        self,
-        method: str,
-        url: str,
-        *,
-        json_payload: dict | None = None,
-        expect_json: bool = True,
-    ) -> Any:
-        """Perform an authenticated request with a single re-login retry on 401."""
-        await self._ensure_token()
-        for attempt in (0, 1):
-            async with self._session.request(
-                method, url, json=json_payload, headers=self._auth_headers
-            ) as resp:
-                if resp.status == 401 and attempt == 0:
-                    _LOGGER.debug("Got 401 on %s %s, re-authenticating", method, url)
-                    await self.async_login()
-                    continue
-                resp.raise_for_status()
-                if expect_json:
-                    return await resp.json()
-                return None
-        return None  # unreachable, keeps type checkers happy
-
-    async def async_get_devices(self) -> list[dict]:
-        """Return list of devices associated to the account."""
-        data = await self._request("GET", API_DEVICES)
-        if isinstance(data, list):
-            return data
-        return data.get("devices") or data.get("data") or []
-
-    async def async_get_device_state(self, device_id: str) -> dict:
-        """Return full device JSON (includes dataModel and filters)."""
-        return await self._request("GET", API_DEVICE_STATE.format(device_id=device_id))
-
-    async def async_send_command(self, device_id: str, capabilities: dict) -> None:
-        """Send a capability command to the device."""
-        payload = {
-            "async": True,
-            "capabilities": {str(k): v for k, v in capabilities.items()},
-            "name": "capabilities",
-            "timeout": COMMAND_TIMEOUT,
-            "type": COMMAND_TYPE,
-        }
-        _LOGGER.debug("Sending command to %s: %s", device_id, capabilities)
-        await self._request(
-            "POST",
-            API_COMMANDS.format(device_id=device_id),
-            json_payload=payload,
-            expect_json=False,
-        )
-
-
-class ElicaConnectCoordinator(DataUpdateCoordinator):
-    """Coordinator: MQTT push updates + REST fallback poll."""
+    config_entry: ElicaConfigEntry
+    hood: Hood
+    features: Features
 
     def __init__(
-        self,
-        hass: HomeAssistant,
-        entry,
-        api: ElicaConnectAPI,
-        device_id: str,
-        device_name: str,
-        keepalive_minutes: int = 0,
-        aggressive_keepalive: bool = False,
-        mqtt_host: str = MQTT_HOST,
-        mqtt_port: int = MQTT_PORT,
-        discovery_mode: bool = False,
-        known_codes: set[int] | None = None,
+        self, hass: HomeAssistant, entry: ElicaConfigEntry, session: Session, cloud: CloudClient
     ) -> None:
-        # config_entry passed explicitly: the implicit context lookup is
-        # deprecated and removed in HA 2026.8.
         super().__init__(
-            hass,
-            _LOGGER,
-            name=DOMAIN,
-            config_entry=entry,
-            update_interval=timedelta(seconds=SCAN_INTERVAL),
+            hass, _LOGGER, config_entry=entry, name=DOMAIN, update_interval=READ_WITHOUT_PUSH
         )
-        # REST poll cadence once MQTT push is active: acts as a keep-alive
-        # against the hood's Wi-Fi power management. 0 = default fallback.
-        self._mqtt_update_interval = (
-            timedelta(minutes=keepalive_minutes)
-            if keepalive_minutes > 0
-            else timedelta(seconds=SCAN_INTERVAL_MQTT)
-        )
-        self._aggressive_keepalive = aggressive_keepalive
-        self._mqtt_host = mqtt_host or MQTT_HOST
-        self._mqtt_port = mqtt_port or MQTT_PORT
-        self._discovery_mode = discovery_mode
-        # Known codes = built-in set + any model-specific codes configured in
-        # the options, so configured features aren't flagged as "unknown".
-        self._known_codes = set(KNOWN_CAP_CODES) | (known_codes or set())
-        self.api = api
-        self.device_id = device_id
-        self.device_name = device_name
-        self._device_raw: dict = {}
-        # cuid extracted from REST API response (needed for MQTT topic)
-        self._cuid: str | None = None
-        # Full merged state (REST full state + MQTT deltas)
-        self._state_cache: dict[int, int] = {}
-        # paho-mqtt client (paho manages its own network thread via loop_start)
-        self._mqtt_client = None
-        # Set when the broker rejects our (expired) credentials; the next
-        # REST poll refreshes the token and pushes new credentials to paho.
-        self._mqtt_needs_reauth = False
+        self.device_id: str = entry.data[CONF_DEVICE_ID]
+        self.cloud = cloud
+        self.hood_connected: bool | None = None
+        self.push_active = False
+        # Raw messages, in memory only: they leave through the diagnostics, hidden.
+        self.messages: deque[tuple[str, Any]] = deque(maxlen=KEPT_MESSAGES)
+        self._session = session
+        self._codes: dict[int, int] = {}
+        self._push: PushClient | None = None
+        self._closed = False
+        self._renewing = False
+        self._refused = False
+        self._pause = LOGIN_PAUSE
+        self._last_read = 0.0
+        self._timers: dict[str, Callable[[], None]] = {}
+        minutes = entry.options.get(OPT_KEEPALIVE_MINUTES) or DEFAULT_KEEPALIVE_MINUTES
+        self._read_with_push = timedelta(minutes=minutes)
 
-    @property
-    def device_raw(self) -> dict:
-        return self._device_raw
-
-    @property
-    def mqtt_active(self) -> bool:
-        """Whether the MQTT push client has been started."""
-        return self._mqtt_client is not None
-
-    async def _async_update_data(self) -> dict:
-        """Fetch device state from REST API (fallback/sanity check)."""
+    async def _async_update_data(self) -> dict[int, int]:
+        self._last_read = time.monotonic()
         try:
-            raw = await self.api.async_get_device_state(self.device_id)
-        except InvalidAuth as err:
-            raise UpdateFailed(f"Authentication failed: {err}") from err
-        except aiohttp.ClientResponseError as err:
-            raise UpdateFailed(f"API error {err.status}: {err.message}") from err
-        except aiohttp.ClientError as err:
-            raise UpdateFailed(f"Network error: {err}") from err
+            hood = await self.cloud.device(self.device_id)
+        except ElicaAuthError as err:
+            raise ConfigEntryAuthFailed(
+                translation_domain=DOMAIN, translation_key="account_refused"
+            ) from err
+        except ElicaError as err:
+            raise UpdateFailed(
+                translation_domain=DOMAIN,
+                translation_key="read_failed",
+                translation_placeholders={"error": str(err)},
+            ) from err
+        if self.data is None:
+            # The model decides which entities exist: it is read once.
+            self.features = Features.resolve(self.config_entry.options, hood.model_index)
+        self.hood = hood
+        self._codes |= hood.codes
+        self._note_hood(hood.connected)
+        if self.push_active and self.config_entry.options.get(OPT_AGGRESSIVE_KEEPALIVE):
+            self._run(self._wake_hood())
+        return dict(self._codes)
 
-        self._device_raw = raw
-
-        # Extract cuid for MQTT (available after first REST call)
-        if not self._cuid:
-            self._cuid = raw.get("cuid") or raw.get("serialNumber")
-
-        # If the broker kicked us out because the JWT expired, the login that
-        # just happened (or the still-valid token) carries fresh MQTT creds:
-        # push them into paho so its auto-reconnect can succeed.
-        if self._mqtt_needs_reauth:
-            self._refresh_mqtt_credentials()
-
-        data_model = raw.get("dataModel") or {}
-        new_state = {int(k): v for k, v in data_model.items()}
-        # Merge REST data into cache (REST is authoritative for full state)
-        self._state_cache.update(new_state)
-
-        # Aggressive keep-alive: echo the current light brightness back to
-        # the hood as a no-op command. Unlike the REST poll (cloud only),
-        # a command forces a full cloud→MQTT→device round-trip, keeping the
-        # hood's Wi-Fi awake. Fire-and-forget so the poll isn't delayed.
-        if self._aggressive_keepalive and self._mqtt_client is not None:
-            value = self._state_cache.get(CAP_LIGHT_BRIGHTNESS)
-            if value is not None:
-                self.hass.async_create_task(self._async_keepalive_ping(value))
-
-        return dict(self._state_cache)
-
-    # ------------------------------------------------------------------ MQTT
-
-    def _mqtt_credentials(self) -> tuple[str, str] | None:
-        """Extract MQTT username/password from the current OAuth JWT."""
-        token = self.api.token
-        if not token:
-            return None
+    async def _wake_hood(self) -> None:
+        """Repeat the current brightness: a command that changes nothing."""
+        if (brightness := self._codes.get(Code.LIGHT)) is None:
+            return
         try:
-            jwt = _decode_jwt(token)
-        except Exception as ex:  # noqa: BLE001
-            _LOGGER.warning("Elica MQTT: JWT decode failed: %s", ex)
-            return None
-        usr, psw = jwt.get("mqtt_usr"), jwt.get("mqtt_psw")
-        if not usr or not psw:
-            return None
-        return usr, psw
+            await self.cloud.send(self.device_id, {Code.LIGHT: brightness})
+        except ElicaError as err:
+            _LOGGER.debug("Keep-alive command failed: %s", err)
 
-    def _refresh_mqtt_credentials(self) -> None:
-        """Feed fresh credentials to the running paho client."""
-        creds = self._mqtt_credentials()
-        if not creds or not self._mqtt_client:
-            return
-        self._mqtt_client.username_pw_set(*creds)
-        self._mqtt_needs_reauth = False
-        _LOGGER.debug("Elica MQTT: credentials refreshed, reconnect will retry")
+    # --- background work
 
-    def async_start_mqtt(self) -> None:
-        """Start MQTT subscription for real-time push updates.
+    @callback
+    def _run(self, work: Coroutine[Any, Any, None]) -> None:
+        self.config_entry.async_create_background_task(self.hass, work, DOMAIN)
 
-        Called from the HA event loop after first_refresh succeeds.
-        paho-mqtt runs its own network thread (loop_start) with built-in
-        reconnect/backoff, so a broker outage at startup is recovered
-        automatically.
-        """
-        if mqtt is None:
-            _LOGGER.warning("Elica MQTT: paho-mqtt not available, push updates disabled")
-            return
-        if not self._cuid:
-            _LOGGER.warning("Elica MQTT: cuid not available, skipping MQTT setup")
+    @callback
+    def _after(self, name: str, seconds: float, action: Callable[[], None]) -> None:
+        """Run an action later; one timer for each name."""
+        if self._closed:
             return
 
-        creds = self._mqtt_credentials()
-        if not creds:
-            _LOGGER.warning("Elica MQTT: credentials not in JWT, skipping MQTT setup")
-            return
+        @callback
+        def run(_now: object) -> None:
+            del self._timers[name]
+            action()
 
-        topic = MQTT_TOPIC_STATE.format(cuid=self._cuid)
-        _LOGGER.debug("Elica MQTT: subscribing to %s", topic)
-
-        # Switch to the keep-alive REST poll now that MQTT is active
-        self.update_interval = self._mqtt_update_interval
-        _LOGGER.debug(
-            "Elica keep-alive poll every %s", self._mqtt_update_interval
+        self._cancel(name)
+        self._timers[name] = async_call_later(
+            self.hass, seconds, HassJob(run, cancel_on_shutdown=True)
         )
 
-        def on_connect(client, userdata, flags, rc):
-            rc_val = rc if isinstance(rc, int) else getattr(rc, "value", 0)
-            if rc_val == 0:
-                self._mqtt_needs_reauth = False
-                client.subscribe(topic, qos=1)
-                _LOGGER.debug("Elica MQTT: connected and subscribed to %s", topic)
-            elif rc_val in (4, 5):  # bad user/password, not authorized
-                # JWT expired: flag it and force an early REST poll, which
-                # re-logins and pushes fresh credentials (see _async_update_data).
-                self._mqtt_needs_reauth = True
-                _LOGGER.info(
-                    "Elica MQTT: auth rejected (rc=%s), refreshing token", rc_val
-                )
-                self.hass.loop.call_soon_threadsafe(
-                    lambda: self.hass.async_create_task(self.async_request_refresh())
-                )
-            else:
-                _LOGGER.warning("Elica MQTT: connection refused rc=%s", rc_val)
+    @callback
+    def _cancel(self, name: str) -> None:
+        if cancel := self._timers.pop(name, None):
+            cancel()
 
-        def on_disconnect(client, userdata, rc):
-            _LOGGER.debug("Elica MQTT: disconnected rc=%s", rc)
+    # --- link between the hood and the cloud
 
-        def on_message(client, userdata, msg):
-            try:
-                payload = json.loads(msg.payload)
-                # Payload: [{"dataModel": {"64": 1, "110": 0, ...}}]
-                data_model = payload[0]["dataModel"]
-                incoming = {int(k): v for k, v in data_model.items()}
+    @callback
+    def _note_hood(self, connected: bool | None) -> None:
+        if connected is None:
+            return
+        if connected or self.hood_connected is None:
+            self._cancel("hood")
+            self._set_hood_connected(connected)
+        elif self.hood_connected and "hood" not in self._timers:
+            self._after("hood", HOOD_LOSS_TOLERANCE, lambda: self._set_hood_connected(False))
 
-                # Discovery logging (INFO, visible without editing
-                # configuration.yaml): highlight value changes and codes not
-                # yet mapped, to spot new capabilities as they change.
-                if self._discovery_mode:
-                    self._log_discovery(incoming)
+    @callback
+    def _set_hood_connected(self, connected: bool) -> None:
+        if connected is not self.hood_connected:
+            self.hood_connected = connected
+            self.async_update_listeners()
 
-                self._state_cache.update(incoming)
-                new_data = dict(self._state_cache)
-                # Push update to HA entities from the MQTT thread
-                self.hass.loop.call_soon_threadsafe(
-                    self.async_set_updated_data, new_data
-                )
-                _LOGGER.debug("Elica MQTT: state update %s", data_model)
-            except Exception as ex:  # noqa: BLE001
-                _LOGGER.debug("Elica MQTT: message parse error: %s", ex)
+    # --- live messages
 
-        client = _make_mqtt_client(creds[0])
-        client.username_pw_set(*creds)
-        # HA's cached client context: created off-loop, avoids the blocking
-        # load_default_certs/set_default_verify_paths call in the event loop.
-        client.tls_set_context(client_context())
-        client.reconnect_delay_set(min_delay=1, max_delay=120)
-        client.on_connect = on_connect
-        client.on_disconnect = on_disconnect
-        client.on_message = on_message
-        self._mqtt_client = client
-
-        # connect_async + loop_start: non-blocking, retries forever with
-        # backoff even if the first connection attempt fails.
-        client.connect_async(self._mqtt_host, self._mqtt_port, keepalive=60)
-        client.loop_start()
-        _LOGGER.debug(
-            "Elica MQTT: network loop started for cuid=%s on %s:%s",
-            self._cuid, self._mqtt_host, self._mqtt_port,
+    @callback
+    def async_start_push(self) -> None:
+        """Open the MQTT connection; without it the reads stay frequent."""
+        credentials = self._session.mqtt_credentials
+        if credentials is None or self.hood.cuid is None:
+            _LOGGER.warning("The Elica cloud gave no access to the live messages")
+            return
+        options = self.config_entry.options
+        self._push = PushClient(
+            options.get(OPT_MQTT_HOST) or DEFAULT_MQTT_HOST,
+            options.get(OPT_MQTT_PORT) or DEFAULT_MQTT_PORT,
+            credentials,
+            self.hood.cuid,
+            client_context(),
+            self.hass.loop,
+            self,
         )
+        self._push.start()
 
-    def _log_discovery(self, incoming: dict[int, int]) -> None:
-        """Log incoming codes for capability discovery (INFO level).
+    async def async_stop_push(self) -> None:
+        """Close the MQTT connection and wait for its thread."""
+        push, self._push = self._push, None
+        self.push_active = False
+        if push is not None:
+            push.silence()
+            await self.hass.async_add_executor_job(push.stop)
 
-        Highlights value changes vs the cached state and marks codes not yet
-        mapped by the integration, so a user hunting a new capability can see
-        exactly which code moved when they press a button in the Elica app.
-        """
-        changes = []
-        for code, value in sorted(incoming.items()):
-            old = self._state_cache.get(code)
-            unknown = "" if code in self._known_codes else " [UNKNOWN]"
-            if old is None:
-                changes.append(f"{code}={value} (new){unknown}")
-            elif old != value:
-                changes.append(f"{code}: {old}→{value}{unknown}")
-        if changes:
-            _LOGGER.info("🔍 DISCOVERY | changes: %s", ", ".join(changes))
-        unknown_now = sorted(c for c in incoming if c not in self._known_codes)
-        if unknown_now:
-            _LOGGER.info(
-                "🔍 DISCOVERY | unknown codes present: %s",
-                {c: incoming[c] for c in unknown_now},
-            )
+    async def async_shutdown(self) -> None:
+        """Release everything when the entry is unloaded."""
+        self._closed = True
+        for name in list(self._timers):
+            self._cancel(name)
+        await super().async_shutdown()
+        await self.async_stop_push()
 
-    def stop_mqtt(self) -> None:
-        """Disconnect MQTT client (called on integration unload)."""
-        if self._mqtt_client:
-            try:
-                self._mqtt_client.disconnect()
-                self._mqtt_client.loop_stop()
-            except Exception:  # noqa: BLE001
-                pass
-            self._mqtt_client = None
+    @callback
+    def push_message(self, content: Any) -> None:
+        """Keep a message while the user looks for codes."""
+        if self.config_entry.options.get(OPT_DISCOVERY_MODE):
+            self.messages.append((dt_util.utcnow().isoformat(), content))
 
-    async def _async_keepalive_ping(self, light_value: int) -> None:
-        """Send a no-op command (current light brightness) to wake the hood."""
+    @callback
+    def push_state(self, codes: dict[int, int]) -> None:
+        """Receive changed codes."""
+        if self.config_entry.options.get(OPT_DISCOVERY_MODE):
+            for line in describe(self._codes, codes, self.features.codes):
+                _LOGGER.info(line)
+        self._codes |= codes
+        self.async_set_updated_data(dict(self._codes))
+        # Every message puts the next read off: do not let it wait forever.
+        interval = self.update_interval
+        if interval and time.monotonic() - self._last_read > interval.total_seconds():
+            self._run(self.async_request_refresh())
+
+    @callback
+    def push_hood_connected(self, connected: bool) -> None:
+        """Receive a notice about the hood."""
+        self._note_hood(connected)
+
+    @callback
+    def push_link_changed(self, up: bool) -> None:
+        """Slow the reads down while the live messages arrive."""
+        self.push_active = up
+        if up:
+            self._cancel("link")
+            self._pause = LOGIN_PAUSE
+            self.update_interval = self._read_with_push
+        elif "link" not in self._timers and self.update_interval != READ_WITHOUT_PUSH:
+            self._after("link", PUSH_LOSS_TOLERANCE, self._read_often)
+
+    @callback
+    def _read_often(self) -> None:
+        self.update_interval = READ_WITHOUT_PUSH
+        self._run(self.async_request_refresh())
+
+    @callback
+    def push_auth_rejected(self) -> None:
+        """Sign in again and open a new connection, less and less often."""
+        if self._closed or self._renewing:
+            return
+        self._refused = True
+        if "login" not in self._timers:
+            self._renewing = True
+            self._run(self._renew_push())
+
+    @callback
+    def _end_pause(self) -> None:
+        if self._refused:
+            self.push_auth_rejected()
+
+    async def _renew_push(self) -> None:
+        self._refused = False
+        self.push_link_changed(False)
         try:
-            await self.api.async_send_command(
-                self.device_id, {CAP_LIGHT_BRIGHTNESS: light_value}
-            )
-            _LOGGER.debug("Elica keep-alive ping sent ({%s: %s})",
-                          CAP_LIGHT_BRIGHTNESS, light_value)
-        except Exception as ex:  # noqa: BLE001 - keep-alive must never break polling
-            _LOGGER.debug("Elica keep-alive ping failed: %s", ex)
+            await self.async_stop_push()
+            await self._session.login()
+        except ElicaAuthError:
+            self.config_entry.async_start_reauth(self.hass)
+            return
+        except ElicaError as err:
+            _LOGGER.debug("Sign-in for the live messages failed: %s", err)
+            self._refused = True
+        else:
+            if not self._closed:
+                self.async_start_push()
+        finally:
+            self._renewing = False
+        self._after("login", self._pause, self._end_pause)
+        self._pause = min(self._pause * 2, LONGEST_LOGIN_PAUSE)

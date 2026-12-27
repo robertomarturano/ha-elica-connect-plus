@@ -1,77 +1,44 @@
-# Descubrir los códigos de capability de tu campana
+# Encontrar los códigos de una campana
 
 🇬🇧 [English](DISCOVERY.md) · 🇮🇹 [Italiano](DISCOVERY.it.md) · 🇩🇪 [Deutsch](DISCOVERY.de.md) · 🇫🇷 [Français](DISCOVERY.fr.md)
 
-La API cloud de Elica representa cada función de la campana como un par
-`código: valor` en el campo `dataModel`. La integración funciona con **todas
-las campanas Elica Connect**; esta página es el *buscador de códigos*
-integrado para activar las funciones específicas del modelo. Códigos
-confirmados para la **Elica Illusion** (dataModelIdx 8):
+Cada función de una campana Elica es un número, el código, con un valor. La integración conoce los modelos 2 a 10. Para otra campana, o para activar una función a mano, encuentra su código una sola vez y escríbelo en las opciones.
 
-| Código | Función | Valores |
-|--------|---------|---------|
-| 64 | Modo ventilador | 1=apagado/velocidades 1–3, 4=velocidad 4, 8=velocidad 5, 16=auto |
-| 96 | Brillo luz principal | 0–100 (%; 0=apagado) |
-| 97 | Color luz principal (blanco regulable) | 0=cálida – 100=fría |
-| 100 | Brillo luz ambiental | 0–100; la luz ambiental no tiene control de color |
-| 110 | Velocidad ventilador | 0=apagado, 1–5 (también se informa en modo auto) |
-| 69 | Temporizador de reducción automática | minutos antes de que el firmware reduzca una velocidad intensiva; velocidades 1–3 sin límite (0), velocidad 4 15 min, velocidad 5 5 min |
-| 72 | Handshake con la nube | alterna 1/0 con cada comando (no es un estado WiFi estable) — no se expone como entidad |
-| 112 | Calidad del aire | 1=excelente … 5=muy mala |
-| 432 | Temporizador de apagado | minutos; escribir N inicia una cuenta atrás de N minutos gestionada por el firmware, el valor desciende hasta 0 |
+## Códigos conocidos
 
-Otros modelos de campana pueden usar códigos distintos: la integración los
-admite mediante las Opciones — solo hay que identificarlos una vez.
+| Código | Significado | Valores |
+|---|---|---|
+| 5 | averías | 0–255 |
+| 11 | tipo de placa | 0–3 |
+| 64 | modo del ventilador | 1 manual, 4 y 8 boost, 16, 20 y 24 auto, 129 apagado retardado |
+| 69 | temporizador de velocidad | minutos: 15 a velocidad 4, 5 a velocidad 5 |
+| 72 | órdenes remotas activadas | 0/1 |
+| 96 | luz principal | 0–100 |
+| 97 | color de la luz principal | 0 cálida, 100 fría |
+| 100 | luz ambiental | 0–100 |
+| 110 | velocidad del ventilador | 0–5 |
+| 112 | calidad del aire | de 1 excelente a 5 muy mala |
+| 128, 129 | nivel de los filtros de grasa y carbón | 0–100 |
+| 131 | filtros en uso | 1 grasa, 3 también carbón |
+| 432 | temporizador de apagado | minutos restantes |
 
-## Método 1 — Lectura del log MQTT en directo (recomendado)
+Los códigos 11, 72, 128, 129 y 131 y el significado del 5 proceden de la descripción del fabricante; también los valores 20, 24 y 129 del código 64. Los demás se han verificado en una Illusion.
 
-La integración recibe **todos** los códigos del dataModel vía push MQTT,
-incluso los desconocidos. Con el registro de depuración activado, cada cambio
-aparece en el log de HA en tiempo real:
+## Buscar con el modo discovery
 
-1. Añade a `configuration.yaml` y reinicia:
-   ```yaml
-   logger:
-     default: warning
-     logs:
-       custom_components.elica_connect_plus: debug
-   ```
-2. Observa el log (`tail -f /config/home-assistant.log | grep "Elica MQTT"`).
-3. En la app Elica, cambia **una sola** cosa cada vez (activar auto, mover un
-   deslizador) y espera la línea correspondiente:
-   `Elica MQTT: state update {'97': 100}`
-4. El código que ha cambiado es el que buscas. Introdúcelo en *Ajustes →
-   Dispositivos y servicios → Elica Connect Plus → Configurar*.
-5. Para el sensor de calidad del aire, no toques nada: sopla hacia la rejilla
-   o pulveriza algo cerca y observa qué código cambia por sí solo.
+1. En *Ajustes → Dispositivos y servicios → Elica Connect Plus → Configurar* activa **Discovery**. No hace falta reiniciar.
+2. Abre *Ajustes → Sistema → Registros* muestra el registro completo (menú ⋮) y busca `DISCOVERY`.
+3. Cambia **una** sola cosa con la aplicación o el mando. El registro muestra el código que se ha movido, por ejemplo `🔍 DISCOVERY | changes: 97 (light_color): 50→0`. Un código sin significado conocido lleva la marca `[UNKNOWN]`.
+4. Repite el cambio en sentido contrario, para estar seguro.
+5. Escribe el código en las opciones y desactiva discovery: el registro crece deprisa.
 
-## Método 2 — Comparación de diagnósticos
+## Sin el registro
 
-Sin necesidad de acceder al log: descarga el diagnóstico (página del
-dispositivo → ⋮ → Descargar diagnóstico), cambia una cosa en la app, descarga
-de nuevo tras ~10 segundos y compara las secciones `state_cache`:
-`diff <(jq .state_cache antes.json) <(jq .state_cache despues.json)`
+Descarga los diagnósticos desde la página del dispositivo, cambia una cosa, descárgalos otra vez y compara las secciones `state_cache`. Los datos personales están ocultos. Con discovery activado, `last_messages` contiene también los últimos 50 mensajes de la campana: se ven nombres y números, no textos ni identificadores. Se quedan en memoria, nunca en el historial, y desaparecen al reiniciar.
 
-## Método 3 — mitmproxy
+## Conviene saber
 
-Para ver también cómo la app *escribe* los comandos: ejecuta mitmproxy, dirige
-el teléfono a través de él (la app no tiene certificate pinning) y observa
-`POST /eiot-api/v1/devices/{id}/commands` — el campo `capabilities` contiene
-los códigos y valores exactos.
+- La calidad del aire (112) solo llega mientras la campana la mide, normalmente en automático: hasta entonces el sensor no está disponible.
+- No envíes nunca códigos desconocidos para probarlos: actúan sobre un aparato real.
 
-## Notas de campo — Elica Illusion (dataModelIdx 8)
-
-- El código **112** no aparece en el volcado completo del dataModel en
-  reposo: solo se publica por MQTT mientras el sensor está activo
-  (normalmente en modo auto). Tras reiniciar HA, el sensor permanece
-  `unavailable` hasta que llega el primer valor.
-- En modo auto, la velocidad real se sigue informando en el código 110: HA
-  muestra tanto el preset `auto` como el porcentaje actual.
-- Los comandos REST usan el `device_id` (p. ej. `Ab12Cd`), el topic MQTT usa
-  el `cuid` (p. ej. `EXAMPLECUID1`): identificadores distintos, ambos correctos.
-- El código **5** aparece a menudo en las actualizaciones como 0 junto a
-  otros cambios: parece un indicador de transición del firmware y puede
-  ignorarse.
-
-¿Has encontrado códigos de otro modelo? Abre un issue **Capability report**
-para documentarlos para todos.
+¿Has encontrado un código o verificado un modelo? Abre una incidencia **Capability report**: ayuda a todos.

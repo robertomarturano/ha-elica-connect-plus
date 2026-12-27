@@ -2,77 +2,108 @@
   "config": {
     "step": {
       "user": {
-        "title": "Elica Connect Konto",
+        "title": "Bei Elica Connect anmelden",
+        "description": "Verwende das Konto der Elica-Connect-App. Die Haube muss in der App bereits funktionieren.",
         "data": {
-          "email": "E-Mail",
+          "email": "E-Mail-Adresse",
           "password": "Passwort"
+        },
+        "data_description": {
+          "email": "Die Adresse, die du in der Elica-Connect-App verwendest.",
+          "password": "Das Passwort desselben Kontos."
         }
       },
       "select_device": {
-        "title": "Dunstabzugshaube auswählen",
+        "title": "Haube auswählen",
+        "description": "Dieses Konto hat mehrere Hauben. Füge die anderen einzeln hinzu.",
         "data": {
-          "device_id": "Gerät"
+          "device_id": "Haube"
         }
       },
       "reauth_confirm": {
-        "title": "Elica Connect erneut authentifizieren",
-        "description": "Ihre Elica-Connect-Zugangsdaten sind nicht mehr gültig. Bitte erneut eingeben.",
+        "title": "Erneut anmelden",
+        "description": "Die Elica-Cloud akzeptiert dieses Konto nicht mehr. Gib das aktuelle Passwort ein.",
         "data": {
-          "email": "E-Mail",
+          "email": "E-Mail-Adresse",
           "password": "Passwort"
+        },
+        "data_description": {
+          "email": "Die Adresse, die du in der Elica-Connect-App verwendest.",
+          "password": "Das Passwort desselben Kontos."
+        }
+      },
+      "reconfigure": {
+        "title": "Konto ändern",
+        "description": "Nötig, wenn sich E-Mail oder Passwort geändert haben oder die Haube zu einem anderen Konto gehört.",
+        "data": {
+          "email": "E-Mail-Adresse",
+          "password": "Passwort"
+        },
+        "data_description": {
+          "email": "Die Adresse, die du in der Elica-Connect-App verwendest.",
+          "password": "Das Passwort desselben Kontos."
         }
       }
     },
     "error": {
-      "invalid_auth": "E-Mail oder Passwort ungültig",
-      "cannot_connect": "Verbindung zur Elica-Cloud nicht möglich",
-      "no_devices": "Keine Geräte in diesem Konto gefunden",
-      "unknown": "Unerwarteter Fehler"
+      "invalid_auth": "Die Elica-Cloud hat E-Mail oder Passwort abgelehnt",
+      "cannot_connect": "Die Elica-Cloud antwortet nicht. Versuche es später erneut",
+      "no_devices": "Dieses Konto hat keine Hauben",
+      "unknown": "Etwas Unerwartetes ist passiert. Details stehen im Protokoll",
+      "other_account": "Dieses Konto besitzt die Haube nicht"
     },
     "abort": {
-      "already_configured": "Diese Haube ist bereits konfiguriert",
-      "reauth_successful": "Erneute Authentifizierung erfolgreich"
+      "already_configured": "Diese Haube wurde bereits hinzugefügt",
+      "reauth_successful": "Das Konto funktioniert wieder",
+      "reconfigure_successful": "Das Konto wurde geändert"
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "Erweiterte Capability-Codes",
-        "description": "Der Erkennungsmodus (oben) ist ein Diagnosewerkzeug: aktiviere ihn, um MQTT-Updates zu protokollieren und neue Capability-Codes deiner Haube zu finden — danach wieder ausschalten. Die Capability-Felder sind standardmäßig deaktiviert (0), da die Codes je nach Modell variieren; gib den ermittelten Code ein (siehe DISCOVERY.md), um eine Funktion zu aktivieren, oder 0 zum Entfernen. Die erweiterten Einstellungen unten (Keep-Alive und MQTT-Broker) müssen selten geändert werden.",
+        "title": "Funktionen der Haube",
+        "description": "Die Funktionen der bekannten Modelle werden selbst erkannt. Die Codes sind nur für andere Hauben nötig: DISCOVERY.md erklärt, wie man sie findet. 0 bedeutet nicht gesetzt.",
         "data": {
-          "cap_air_quality": "Capability-Code Luftqualitätssensor",
-          "fan_auto_value": "Lüftermodus-Wert für AUTO (Capability 64)",
-          "cap_light_color": "Capability-Code Lichtfarbe",
-          "cap_ambient_brightness": "Capability-Code Helligkeit Ambientelicht",
-          "cap_ambient_color": "Capability-Code Farbe Ambientelicht",
-          "keepalive_minutes": "Keep-Alive-Intervall (Minuten)",
-          "aggressive_keepalive": "Aggressives Keep-Alive (No-Op-Befehl senden)",
-          "cap_timer": "Capability-Code Abschalt-Timer",
-          "mqtt_host": "MQTT-Broker-Host",
-          "mqtt_port": "MQTT-Broker-Port",
-          "discovery_mode": "Erkennungsmodus (Codes protokollieren, um neue Funktionen zu finden)",
-          "cap_speed_timer": "Capability-Code Timer Geschwindigkeitsreduzierung",
-          "speed_text_sensor": "Geschwindigkeit als Textsensor anzeigen"
+          "auto_features": "Funktionen am Modell erkennen",
+          "discovery_mode": "Discovery: Codes ins Protokoll schreiben",
+          "cap_air_quality": "Code der Luftqualität",
+          "fan_auto_value": "Wert von Code 64 im Automatikbetrieb",
+          "cap_light_color": "Code der Lichtfarbe",
+          "cap_ambient_brightness": "Code des Ambientelichts",
+          "cap_ambient_color": "Code der Farbe des Ambientelichts",
+          "cap_timer": "Code des Ausschalttimers",
+          "cap_speed_timer": "Code des Stufentimers",
+          "speed_text_sensor": "Sensor mit der Stufe in Worten hinzufügen",
+          "keepalive_minutes": "Minuten zwischen zwei Abfragen",
+          "aggressive_keepalive": "Haube wach halten",
+          "mqtt_host": "Server der Live-Nachrichten",
+          "mqtt_port": "Port der Live-Nachrichten"
         },
         "data_description": {
-          "cap_air_quality": "0 = kein Luftqualitätssensor. Code 112 bei Elica Illusion (dataModelIdx 8).",
-          "fan_auto_value": "0 = kein Auto-Preset. Wert 16 bei Elica Illusion (dataModelIdx 8).",
-          "cap_light_color": "0 = Hauptlicht ohne Farbsteuerung. Code 97 bei Elica Illusion (dataModelIdx 8).",
-          "cap_ambient_brightness": "0 = Ihre Haube hat kein Ambientelicht, die Entität wird nicht erstellt. Code 100 bei Elica Illusion (dataModelIdx 8).",
-          "cap_ambient_color": "0 = Ambientelicht nur dimmbar (z. B. Elica Illusion). Nur setzen, wenn das Ambientelicht in der App einen Warm/Kalt-Regler hat.",
-          "keepalive_minutes": "Wie oft die Elica-Cloud abgefragt wird, während MQTT-Push aktiv ist. Standard 5. Verringern (1-2), wenn die Haube wegen Energiesparfunktionen die WLAN-Verbindung verliert; erhöhen, um Cloud-Datenverkehr zu reduzieren.",
-          "aggressive_keepalive": "Sendet bei jedem Keep-Alive-Zyklus zusätzlich einen harmlosen Befehl (Echo der aktuellen Lichthelligkeit), der die Haube selbst zwingt, aufzuwachen und über MQTT zu bestätigen. Nur aktivieren, wenn die Haube trotz kurzem Abfrageintervall die WLAN-Verbindung verliert.",
-          "cap_timer": "0 = kein Timer. Code 432 bei Elica Illusion (dataModelIdx 8).",
-          "mqtt_host": "Elica-Cloud-MQTT-Broker. Nur ändern, wenn Elica ihn verschiebt; Standard cloudprodmqtt.elica.com.",
-          "mqtt_port": "Standard 8883 (TLS).",
-          "discovery_mode": "Wenn aktiv, werden MQTT-Updates protokolliert (Präfix 🔍 DISCOVERY) und geänderte sowie unbekannte Codes hervorgehoben. Der Log-Level wird automatisch angehoben — kein Neustart nötig. Aktivieren, in der Elica-App etwas ändern, Log lesen (Einstellungen → System → Protokolle), dann deaktivieren. Siehe DISCOVERY.md.",
-          "cap_speed_timer": "0 = deaktiviert. Code 69 bei Elica Illusion (dataModelIdx 8): Minuten, bevor die Firmware eine intensive Stufe senkt (Stufe 4=15 Min, Stufe 5=5 Min).",
-          "speed_text_sensor": "Fügt einen Sensor hinzu, der die aktuelle Stufe als Wort anzeigt (Niedrig…Boost)."
+          "auto_features": "Verwendet Stufen und Funktionen des Modells. Neue Entitäten können erscheinen, und Hauben mit vier Stufen ändern ihre Prozentwerte. Nur Modell 8 (Illusion) wurde geprüft.",
+          "discovery_mode": "Jede Änderung wird mit dem Präfix 🔍 DISCOVERY geschrieben. Danach ausschalten: Das Protokoll wächst schnell.",
+          "cap_air_quality": "Illusion: 112.",
+          "fan_auto_value": "Fügt dem Lüfter die Voreinstellung Auto hinzu. Illusion: 16.",
+          "cap_light_color": "Stellt das Weiß des Hauptlichts ein, von warm bis kalt. Illusion: 97.",
+          "cap_ambient_brightness": "Fügt ein zweites Licht hinzu. Illusion: 100.",
+          "cap_ambient_color": "Nur wenn das Ambientelicht sein Weiß ändern kann; Illusion kann es nicht.",
+          "cap_timer": "Illusion: 432.",
+          "cap_speed_timer": "Minuten, bis die Haube eine Intensivstufe selbst reduziert. Illusion: 69.",
+          "speed_text_sensor": "Nützlich für Dashboards und Ansagen.",
+          "keepalive_minutes": "Von 1 bis 60. Live-Nachrichten kommen trotzdem an: Dies ist nur eine Kontrolle.",
+          "aggressive_keepalive": "Wiederholt bei jeder Abfrage die aktuelle Helligkeit. Nur für Hauben, die das WLAN verlassen.",
+          "mqtt_host": "Nur ändern, wenn Elica ihn verlegt.",
+          "mqtt_port": "Normalerweise 8883, immer verschlüsselt."
         }
       }
     }
   },
   "entity": {
+    "binary_sensor": {
+      "connection": {
+        "name": "Verbindung"
+      }
+    },
     "fan": {
       "fan": {
         "name": "Lüfter",
@@ -109,6 +140,11 @@
         "name": "Ambientelicht"
       }
     },
+    "number": {
+      "timer": {
+        "name": "Timer"
+      }
+    },
     "sensor": {
       "filter": {
         "name": "Filter"
@@ -136,12 +172,27 @@
           "intensive": "Intensiv",
           "boost": "Boost"
         }
+      },
+      "charcoal_filter": {
+        "name": "Kohlefilter"
+      },
+      "fault_code": {
+        "name": "Fehlercode"
       }
+    }
+  },
+  "exceptions": {
+    "account_refused": {
+      "message": "Die Elica-Cloud akzeptiert dieses Konto nicht mehr"
     },
-    "number": {
-      "timer": {
-        "name": "Timer"
-      }
+    "read_failed": {
+      "message": "Die Haube konnte nicht gelesen werden: {error}"
+    },
+    "command_refused": {
+      "message": "Die Elica-Cloud hat den Befehl abgelehnt (HTTP {status})"
+    },
+    "command_failed": {
+      "message": "Der Befehl hat die Elica-Cloud nicht erreicht: {error}"
     }
   }
 }

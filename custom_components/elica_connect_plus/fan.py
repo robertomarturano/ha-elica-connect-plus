@@ -1,202 +1,92 @@
-"""Fan platform for Elica Connect (hood motor)."""
-from __future__ import annotations
+"""Motor of the hood."""
 
-import logging
-import time
+import math
 from typing import Any
 
 from homeassistant.components.fan import FanEntity, FanEntityFeature
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from .const import (
-    CAP_FAN_MODE,
-    CAP_FAN_SPEED,
-    DOMAIN,
-    FAN_CMD,
-    FAN_SPEED_PRESETS,
-    FAN_SPEED_TO_PCT,
-    MANUFACTURER,
-    OPT_FAN_AUTO_VALUE,
-    OPTIMISTIC_TIMEOUT,
-    PRESET_AUTO,
-)
-from .coordinator import ElicaConnectCoordinator
+from .coordinator import ElicaConfigEntry, ElicaCoordinator
+from .elica_api import Code, is_auto
+from .entity import ElicaEntity
 
-_LOGGER = logging.getLogger(__name__)
+PARALLEL_UPDATES = 0
+AUTO = "auto"
 
 
 async def async_setup_entry(
-    hass: HomeAssistant,
-    entry,
-    async_add_entities: AddEntitiesCallback,
+    _hass: HomeAssistant, entry: ElicaConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback
 ) -> None:
-    coordinator: ElicaConnectCoordinator = entry.runtime_data
-    async_add_entities([ElicaHoodFan(coordinator, entry)])
+    """Add the motor."""
+    async_add_entities([ElicaFan(entry.runtime_data)])
 
 
-class ElicaHoodFan(CoordinatorEntity, FanEntity):
-    """Elica hood fan.
+class ElicaFan(ElicaEntity, FanEntity):
+    """Every speed has a name and an equal share of the percentage."""
 
-    Speed levels (confirmed via live MQTT discovery):
-      0 = off        → {64:1, 110:0}
-      1 = low        → {64:1, 110:1}
-      2 = medium     → {64:1, 110:2}
-      3 = high       → {64:1, 110:3}
-      4 = intensive  → {64:4, 110:4}  (firmware auto-reduces after 15 min)
-      5 = boost      → {64:8, 110:5}  (firmware auto-reduces after 5 min)
-    """
-
-    _attr_has_entity_name = True
-    _attr_translation_key = "fan"
     _attr_supported_features = (
         FanEntityFeature.SET_SPEED
+        | FanEntityFeature.PRESET_MODE
         | FanEntityFeature.TURN_ON
         | FanEntityFeature.TURN_OFF
     )
 
-    def __init__(self, coordinator: ElicaConnectCoordinator, entry) -> None:
-        super().__init__(coordinator)
-        self._entry = entry
-        self._attr_unique_id = f"{entry.data['device_id']}_fan"
-        self._attr_device_info = {
-            "identifiers": {(DOMAIN, entry.data["device_id"])},
-            "name": coordinator.device_name,
-            "manufacturer": MANUFACTURER,
-            "model": "Elica Connect hood (verified: Illusion)",
-            "serial_number": entry.data["device_id"],
-        }
-        self._optimistic_speed: int | None = None
-        self._optimistic_since: float = 0.0
-        # cap-64 value meaning "auto" (0 = feature disabled, see Options)
-        self._auto_value: int = entry.options.get(OPT_FAN_AUTO_VALUE, 0)
-        self._optimistic_auto: bool | None = None
-        # Named speed presets are always available; Auto only if configured
-        self._attr_supported_features |= FanEntityFeature.PRESET_MODE
-        presets = [PRESET_AUTO] if self._auto_value else []
-        self._attr_preset_modes = presets + list(FAN_SPEED_PRESETS)
+    def __init__(self, coordinator: ElicaCoordinator) -> None:
+        super().__init__(coordinator, "fan")
+        self._model = coordinator.features.model
+        self._auto = coordinator.features.auto
+        self._speeds = self._model.presets
+        self._attr_speed_count = len(self._speeds)
+        self._attr_preset_modes = [*([AUTO] if self._auto else []), *self._speeds]
 
-    def _reported_speed(self) -> int:
-        """Speed as reported by the coordinator (ignoring optimistic state).
-
-        Cap 110 carries the speed level directly (0-5), so we trust it. Cap
-        64 (power class) is only needed when *writing* a command.
-        """
-        caps = self.coordinator.data or {}
-        return caps.get(CAP_FAN_SPEED, 0)
-
-    def _handle_coordinator_update(self) -> None:
-        """Drop optimistic state only once it's confirmed or stale.
-
-        A REST poll that was already in flight when the command was sent can
-        deliver *old* data right after the command; unconditionally clearing
-        the optimistic value there makes the UI bounce back. Keep it until
-        the device echoes the commanded speed (MQTT push) or a timeout passes.
-        """
-        if self._optimistic_speed is not None and (
-            self._reported_speed() == self._optimistic_speed
-            or time.monotonic() - self._optimistic_since > OPTIMISTIC_TIMEOUT
-        ):
-            self._optimistic_speed = None
-        if self._optimistic_auto is not None and (
-            self._reported_auto() == self._optimistic_auto
-            or time.monotonic() - self._optimistic_since > OPTIMISTIC_TIMEOUT
-        ):
-            self._optimistic_auto = None
-        super()._handle_coordinator_update()
-
-    def _reported_auto(self) -> bool:
-        caps = self.coordinator.data or {}
-        return bool(self._auto_value) and caps.get(CAP_FAN_MODE) == self._auto_value
+    @property
+    def _level(self) -> int:
+        return min(max(self.code(Code.FAN_SPEED) or 0, 0), len(self._speeds))
 
     @property
     def _is_auto(self) -> bool:
-        if self._optimistic_auto is not None:
-            return self._optimistic_auto
-        return self._reported_auto()
-
-    @property
-    def preset_mode(self) -> str | None:
-        if self._is_auto:
-            return PRESET_AUTO
-        speed = self._current_speed
-        for name, value in FAN_SPEED_PRESETS.items():
-            if value == speed:
-                return name
-        return None
-
-    async def async_set_preset_mode(self, preset_mode: str) -> None:
-        if preset_mode in FAN_SPEED_PRESETS:
-            await self._send(FAN_SPEED_PRESETS[preset_mode])
-            return
-        if preset_mode != PRESET_AUTO or not self._auto_value:
-            return
-        self._optimistic_auto = True
-        self._optimistic_since = time.monotonic()
-        self.async_write_ha_state()
-        try:
-            await self.coordinator.api.async_send_command(
-                self.coordinator.device_id, {CAP_FAN_MODE: self._auto_value}
-            )
-        except Exception:
-            self._optimistic_auto = None
-            self.async_write_ha_state()
-            raise
-
-    @property
-    def _current_speed(self) -> int:
-        """Return current speed as 0-5 integer."""
-        if self._optimistic_speed is not None:
-            return self._optimistic_speed
-        return self._reported_speed()
+        return is_auto(self.code(Code.FAN_MODE), self._auto)
 
     @property
     def is_on(self) -> bool:
-        return self._current_speed > 0 or self._is_auto
+        """In automatic mode the hood is on even with the motor still."""
+        return self._level > 0 or self._is_auto
 
     @property
-    def percentage(self) -> int | None:
-        return FAN_SPEED_TO_PCT.get(self._current_speed, 0)
+    def percentage(self) -> int:
+        """Current speed."""
+        return self._level * 100 // len(self._speeds)
 
     @property
-    def speed_count(self) -> int:
-        return 5  # speeds 1–5
+    def preset_mode(self) -> str | None:
+        """Automatic mode, or the name of the speed."""
+        if self._is_auto:
+            return AUTO
+        return self._speeds[self._level - 1] if self._level else None
 
-    async def async_turn_on(self, percentage: int | None = None, preset_mode: str | None = None, **kwargs: Any) -> None:
-        speed = self._pct_to_speed(percentage if percentage is not None else 20)
-        await self._send(speed)
+    async def async_turn_on(
+        self, percentage: int | None = None, preset_mode: str | None = None, **kwargs: Any
+    ) -> None:
+        """Start as asked, or at the lowest speed."""
+        if preset_mode is not None:
+            await self.async_set_preset_mode(preset_mode)
+        elif percentage is not None:
+            await self.async_set_percentage(percentage)
+        else:
+            await self.async_send(self._model.command(1))
 
     async def async_turn_off(self, **kwargs: Any) -> None:
-        await self._send(0)
+        """Stop the motor."""
+        await self.async_send(self._model.command(0))
 
     async def async_set_percentage(self, percentage: int) -> None:
-        await self._send(self._pct_to_speed(percentage))
+        """Choose the first speed that reaches the percentage."""
+        await self.async_send(self._model.command(math.ceil(percentage * len(self._speeds) / 100)))
 
-    async def _send(self, speed: int) -> None:
-        self._optimistic_speed = speed
-        self._optimistic_auto = False  # any manual speed command exits auto
-        self._optimistic_since = time.monotonic()
-        self.async_write_ha_state()
-        caps = FAN_CMD[speed]
-        try:
-            await self.coordinator.api.async_send_command(self.coordinator.device_id, caps)
-        except Exception:
-            # Command failed: revert the optimistic state instead of lying.
-            self._optimistic_speed = None
-            self.async_write_ha_state()
-            raise
-
-    @staticmethod
-    def _pct_to_speed(pct: int) -> int:
-        if pct == 0:
-            return 0
-        if pct <= 20:
-            return 1
-        if pct <= 40:
-            return 2
-        if pct <= 60:
-            return 3
-        if pct <= 80:
-            return 4
-        return 5
+    async def async_set_preset_mode(self, preset_mode: str) -> None:
+        """Choose a named speed or the automatic mode."""
+        if preset_mode == AUTO:
+            await self.async_send({Code.FAN_MODE: self._auto})
+        else:
+            await self.async_send(self._model.command(self._speeds.index(preset_mode) + 1))

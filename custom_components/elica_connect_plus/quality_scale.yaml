@@ -1,53 +1,60 @@
-# Integration Quality Scale — self assessment
-# https://developers.home-assistant.io/docs/core/integration-quality-scale/
+# Self-assessment against the Integration Quality Scale.
 rules:
   # Bronze
-  action-setup: exempt          # no custom service actions
-  appropriate-polling: done      # 30 s bootstrap, 300 s once MQTT push is up
-  brands: todo                   # requires PR to home-assistant/brands
-  common-modules: done           # coordinator.py holds API + coordinator
+  action-setup: exempt  # no actions
+  appropriate-polling: done
+  brands: done  # brand folder
+  common-modules: done
   config-flow: done
   config-flow-test-coverage: done
-  dependency-transparency: done  # paho-mqtt declared in manifest
+  dependency-transparency: done
   docs-actions: exempt
+  docs-conditions: exempt
   docs-high-level-description: done
   docs-installation-instructions: done
-  docs-removal-instructions: todo
+  docs-removal-instructions: done
+  docs-triggers: exempt
   entity-event-setup: done
   entity-unique-id: done
   has-entity-name: done
   runtime-data: done
-  test-before-configure: done    # login validated in config flow
-  test-before-setup: done        # login validated in async_setup_entry
-  unique-config-entry: done      # unique_id = device_id, duplicates aborted
-
+  test-before-configure: done
+  test-before-setup: done
+  unique-config-entry: done
   # Silver
-  action-exceptions: done        # optimistic state reverted, exception re-raised
-  config-entry-unloading: done   # MQTT loop stopped on unload
-  docs-configuration-parameters: done  # options described in README and in the form
+  action-exceptions: done
+  config-entry-unloading: done
+  docs-configuration-parameters: done
   docs-installation-parameters: done
-  entity-unavailable: done       # CoordinatorEntity + filter data check
+  entity-unavailable: done
   integration-owner: done
-  log-when-unavailable: done     # via DataUpdateCoordinator
-  parallel-updates: todo
+  log-when-unavailable: done
+  parallel-updates: done
   reauthentication-flow: done
-  test-coverage: todo            # 82%, the MQTT client is almost untested
-
+  test-coverage: done
   # Gold
   devices: done
   diagnostics: done
-  discovery: exempt              # cloud-only, no local discovery protocol
-  dynamic-devices: todo          # one hood per entry by design
-  entity-category: todo          # filter sensor could be DIAGNOSTIC
-  entity-device-class: todo
-  entity-translations: todo
-  exception-translations: todo
-  icon-translations: todo
-  reconfiguration-flow: todo
+  discovery: exempt  # cloud only
+  discovery-update-info: exempt
+  docs-data-update: done
+  docs-examples: done
+  docs-known-limitations: done
+  docs-supported-devices: done
+  docs-supported-functions: done
+  docs-troubleshooting: done
+  docs-use-cases: done
+  dynamic-devices: exempt  # one hood for each entry
+  entity-category: done
+  entity-device-class: done
+  entity-disabled-by-default: done
+  entity-translations: done
+  exception-translations: done
+  icon-translations: done
+  reconfiguration-flow: done
   repair-issues: exempt
-  stale-devices: exempt
-
+  stale-devices: exempt  # one hood for each entry
   # Platinum
-  async-dependency: todo         # paho-mqtt is sync (own network thread)
+  async-dependency: todo  # paho-mqtt has its own thread
   inject-websession: done
-  strict-typing: todo
+  strict-typing: done

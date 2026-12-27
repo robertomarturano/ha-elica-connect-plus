@@ -1,15 +1,26 @@
-"""Config flow for Elica Connect."""
-from __future__ import annotations
+"""Setup and options dialogs."""
 
 import logging
-from typing import Any
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any
 
-import aiohttp
-import voluptuous as vol
-from homeassistant import config_entries
+from homeassistant.config_entries import (
+    ConfigEntry,
+    ConfigFlow,
+    ConfigFlowResult,
+    OptionsFlowWithReload,
+)
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.selector import (
+    SelectOptionDict,
+    SelectSelector,
+    SelectSelectorConfig,
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
+)
 
 from .const import (
     CONF_DEVICE_ID,
@@ -19,6 +30,7 @@ from .const import (
     DEFAULT_MQTT_PORT,
     DOMAIN,
     OPT_AGGRESSIVE_KEEPALIVE,
+    OPT_AUTO_FEATURES,
     OPT_CAP_AIR_QUALITY,
     OPT_CAP_AMBIENT_BRIGHTNESS,
     OPT_CAP_AMBIENT_COLOR,
@@ -32,256 +44,171 @@ from .const import (
     OPT_MQTT_PORT,
     OPT_SPEED_TEXT_SENSOR,
 )
-from .coordinator import ElicaConnectAPI, InvalidAuth
+from .elica_api import CloudClient, ElicaAuthError, ElicaConnectionError, Hood, Session
+
+if TYPE_CHECKING:
+    # From 2026.10 Home Assistant serves this library under the old name.
+    import probatio as vol
+else:
+    import voluptuous as vol
 
 _LOGGER = logging.getLogger(__name__)
 
-USER_SCHEMA = vol.Schema(
-    {
-        vol.Required(CONF_EMAIL): str,
-        vol.Required(CONF_PASSWORD): str,
-    }
+
+def _number(low: int, high: int) -> Any:
+    return vol.All(vol.Coerce(int), vol.Range(min=low, max=high))
+
+
+# Option, value when missing, accepted values; in the order of the dialog.
+OPTIONS: tuple[tuple[str, Any, Any], ...] = (
+    (OPT_AUTO_FEATURES, False, bool),
+    (OPT_DISCOVERY_MODE, False, bool),
+    (OPT_CAP_AIR_QUALITY, 0, _number(0, 999)),
+    (OPT_FAN_AUTO_VALUE, 0, _number(0, 999)),
+    (OPT_CAP_LIGHT_COLOR, 0, _number(0, 999)),
+    (OPT_CAP_AMBIENT_BRIGHTNESS, 0, _number(0, 999)),
+    (OPT_CAP_AMBIENT_COLOR, 0, _number(0, 999)),
+    (OPT_CAP_TIMER, 0, _number(0, 999)),
+    (OPT_CAP_SPEED_TIMER, 0, _number(0, 999)),
+    (OPT_SPEED_TEXT_SENSOR, False, bool),
+    (OPT_KEEPALIVE_MINUTES, DEFAULT_KEEPALIVE_MINUTES, _number(1, 60)),
+    (OPT_AGGRESSIVE_KEEPALIVE, False, bool),
+    (OPT_MQTT_HOST, DEFAULT_MQTT_HOST, str),
+    (OPT_MQTT_PORT, DEFAULT_MQTT_PORT, _number(1, 65535)),
 )
 
 
-class ElicaConnectConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
-    """Handle setup from the HA UI."""
+def _account_form(email: str) -> vol.Schema:
+    return vol.Schema(
+        {
+            vol.Required(CONF_EMAIL, default=email): TextSelector(
+                TextSelectorConfig(type=TextSelectorType.EMAIL, autocomplete="username")
+            ),
+            vol.Required(CONF_PASSWORD): TextSelector(
+                TextSelectorConfig(type=TextSelectorType.PASSWORD, autocomplete="current-password")
+            ),
+        }
+    )
+
+
+class ElicaConfigFlow(ConfigFlow, domain=DOMAIN):
+    """One entry for each hood of the account."""
 
     VERSION = 1
+    MINOR_VERSION = 2
+
+    def __init__(self) -> None:
+        self._account: dict[str, str] = {}
+        self._hoods: dict[str, Hood] = {}
 
     @staticmethod
     @callback
-    def async_get_options_flow(
-        config_entry: config_entries.ConfigEntry,
-    ) -> ElicaConnectOptionsFlow:
-        return ElicaConnectOptionsFlow()
+    def async_get_options_flow(config_entry: ConfigEntry) -> "ElicaOptionsFlow":
+        """Open the options."""
+        return ElicaOptionsFlow()
 
-    def __init__(self) -> None:
-        self._email: str = ""
-        self._password: str = ""
-        self._api: ElicaConnectAPI | None = None
-        self._devices: list[dict] = []
-
-    async def _async_validate_login(self) -> dict[str, str]:
-        """Try to log in and fetch devices; return an errors dict."""
-        session = async_get_clientsession(self.hass)
-        self._api = ElicaConnectAPI(session, self._email, self._password)
+    async def _read_account(self, account: dict[str, str]) -> str | None:
+        """Read the hoods; return the name of the error, if any."""
+        session = Session(
+            async_get_clientsession(self.hass), account[CONF_EMAIL], account[CONF_PASSWORD]
+        )
         try:
-            await self._api.async_login()
-            self._devices = await self._api.async_get_devices()
-        except InvalidAuth:
-            return {"base": "invalid_auth"}
-        except aiohttp.ClientError:
-            return {"base": "cannot_connect"}
-        except Exception:  # noqa: BLE001
-            _LOGGER.exception("Unexpected error during login")
-            return {"base": "unknown"}
-        return {}
+            await session.login()
+            hoods = await CloudClient(session).devices()
+        except ElicaAuthError:
+            return "invalid_auth"
+        except ElicaConnectionError:
+            return "cannot_connect"
+        except Exception:
+            _LOGGER.exception("The Elica account could not be read")
+            return "unknown"
+        self._account = account
+        self._hoods = {hood.id: hood for hood in hoods}
+        return None
 
-    async def async_step_user(
-        self, user_input: dict[str, Any] | None = None
-    ) -> config_entries.ConfigFlowResult:
-        """Step 1: ask for email and password."""
-        errors: dict[str, str] = {}
-
+    async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """Ask for the account."""
+        errors = {}
         if user_input is not None:
-            self._email = user_input[CONF_EMAIL]
-            self._password = user_input[CONF_PASSWORD]
-            errors = await self._async_validate_login()
-
-            if not errors:
-                if len(self._devices) == 0:
-                    errors["base"] = "no_devices"
-                elif len(self._devices) == 1:
-                    return await self._async_create_entry(self._devices[0])
-                else:
+            error = await self._read_account(user_input)
+            if error is None and not self._hoods:
+                error = "no_devices"
+            if error is None:
+                if len(self._hoods) > 1:
                     return await self.async_step_select_device()
-
+                return await self._add(next(iter(self._hoods.values())))
+            errors["base"] = error
+        email = (user_input or {}).get(CONF_EMAIL, "")
         return self.async_show_form(
-            step_id="user",
-            data_schema=USER_SCHEMA,
-            errors=errors,
+            step_id="user", data_schema=_account_form(email), errors=errors
         )
 
     async def async_step_select_device(
         self, user_input: dict[str, Any] | None = None
-    ) -> config_entries.ConfigFlowResult:
-        """Step 2 (only if multiple devices): pick the hood."""
+    ) -> ConfigFlowResult:
+        """Choose among several hoods."""
         if user_input is not None:
-            device_id = user_input[CONF_DEVICE_ID]
-            device = next(
-                (d for d in self._devices if self._device_id(d) == device_id), None
-            )
-            if device:
-                return await self._async_create_entry(device)
+            return await self._add(self._hoods[user_input[CONF_DEVICE_ID]])
+        choices = [SelectOptionDict(value=h.id, label=h.name) for h in self._hoods.values()]
+        schema = vol.Schema(
+            {vol.Required(CONF_DEVICE_ID): SelectSelector(SelectSelectorConfig(options=choices))}
+        )
+        return self.async_show_form(step_id="select_device", data_schema=schema)
 
-        device_options = {
-            self._device_id(d): self._device_name(d) for d in self._devices
-        }
-
-        return self.async_show_form(
-            step_id="select_device",
-            data_schema=vol.Schema(
-                {vol.Required(CONF_DEVICE_ID): vol.In(device_options)}
-            ),
+    async def _add(self, hood: Hood) -> ConfigFlowResult:
+        await self.async_set_unique_id(hood.id)
+        self._abort_if_unique_id_configured()
+        return self.async_create_entry(
+            title=hood.name,
+            data={**self._account, CONF_DEVICE_ID: hood.id, CONF_DEVICE_NAME: hood.name},
+            options={OPT_AUTO_FEATURES: True},
         )
 
-    async def async_step_reauth(
-        self, entry_data: dict[str, Any]
-    ) -> config_entries.ConfigFlowResult:
-        """Triggered by ConfigEntryAuthFailed: ask for new credentials."""
-        self._email = entry_data.get(CONF_EMAIL, "")
+    async def async_step_reauth(self, entry_data: Mapping[str, Any]) -> ConfigFlowResult:
+        """Start when the cloud refuses the account."""
         return await self.async_step_reauth_confirm()
 
     async def async_step_reauth_confirm(
         self, user_input: dict[str, Any] | None = None
-    ) -> config_entries.ConfigFlowResult:
-        """Validate the new password and update the existing entry."""
-        errors: dict[str, str] = {}
+    ) -> ConfigFlowResult:
+        """Ask for the new password."""
+        return await self._change_account("reauth_confirm", self._get_reauth_entry(), user_input)
 
+    async def async_step_reconfigure(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Change the account of a hood when the user wants."""
+        return await self._change_account("reconfigure", self._get_reconfigure_entry(), user_input)
+
+    async def _change_account(
+        self, step_id: str, entry: ConfigEntry, user_input: dict[str, Any] | None
+    ) -> ConfigFlowResult:
+        """Accept an account only if it owns the hood of the entry."""
+        errors = {}
         if user_input is not None:
-            self._email = user_input[CONF_EMAIL]
-            self._password = user_input[CONF_PASSWORD]
-            errors = await self._async_validate_login()
-
-            if not errors:
-                entry = self._get_reauth_entry()
-                return self.async_update_reload_and_abort(
-                    entry,
-                    data={
-                        **entry.data,
-                        CONF_EMAIL: self._email,
-                        CONF_PASSWORD: self._password,
-                    },
-                )
-
+            error = await self._read_account(user_input)
+            if error is None and entry.data[CONF_DEVICE_ID] not in self._hoods:
+                error = "other_account"
+            if error is None:
+                return self.async_update_reload_and_abort(entry, data_updates=user_input)
+            errors["base"] = error
         return self.async_show_form(
-            step_id="reauth_confirm",
-            data_schema=vol.Schema(
-                {
-                    vol.Required(CONF_EMAIL, default=self._email): str,
-                    vol.Required(CONF_PASSWORD): str,
-                }
-            ),
+            step_id=step_id,
+            data_schema=_account_form(entry.data[CONF_EMAIL]),
             errors=errors,
         )
 
-    def _get_reauth_entry(self) -> config_entries.ConfigEntry:
-        entry = self.hass.config_entries.async_get_entry(self.context["entry_id"])
-        assert entry is not None
-        return entry
 
-    async def _async_create_entry(self, device: dict) -> config_entries.ConfigFlowResult:
-        device_id = self._device_id(device)
-        device_name = self._device_name(device)
+class ElicaOptionsFlow(OptionsFlowWithReload):
+    """Functions of the hood and connection."""
 
-        # One entry per hood: abort if this device is already configured.
-        await self.async_set_unique_id(device_id)
-        self._abort_if_unique_id_configured()
-
-        return self.async_create_entry(
-            title=device_name,
-            data={
-                CONF_EMAIL: self._email,
-                CONF_PASSWORD: self._password,
-                CONF_DEVICE_ID: device_id,
-                CONF_DEVICE_NAME: device_name,
-            },
-        )
-
-    @staticmethod
-    def _device_id(device: dict) -> str:
-        return str(
-            device.get("id")
-            or device.get("deviceId")
-            or device.get("serialNumber")
-            or device.get("serial")
-            or ""
-        )
-
-    @staticmethod
-    def _device_name(device: dict) -> str:
-        return str(
-            device.get("name")
-            or device.get("deviceName")
-            or device.get("alias")
-            or device.get("id")
-            or "Elica Hood"
-        )
-
-
-class ElicaConnectOptionsFlow(config_entries.OptionsFlowWithReload):
-    """Advanced options: capability codes for features not yet mapped.
-
-    All fields default to 0 = disabled. Enter the dataModel codes discovered
-    with the procedure in DISCOVERY.md to enable the corresponding feature.
-    """
-
-    async def async_step_init(
-        self, user_input: dict[str, Any] | None = None
-    ) -> config_entries.ConfigFlowResult:
+    async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """Show every option in one form."""
         if user_input is not None:
             return self.async_create_entry(data=user_input)
-
-        opts = self.config_entry.options
-        return self.async_show_form(
-            step_id="init",
-            data_schema=vol.Schema(
-                {
-                    vol.Optional(
-                        OPT_DISCOVERY_MODE,
-                        default=opts.get(OPT_DISCOVERY_MODE, False),
-                    ): bool,
-                    vol.Optional(
-                        OPT_CAP_AIR_QUALITY,
-                        default=opts.get(OPT_CAP_AIR_QUALITY, 0),
-                    ): vol.All(vol.Coerce(int), vol.Range(min=0, max=999)),
-                    vol.Optional(
-                        OPT_FAN_AUTO_VALUE,
-                        default=opts.get(OPT_FAN_AUTO_VALUE, 0),
-                    ): vol.All(vol.Coerce(int), vol.Range(min=0, max=999)),
-                    vol.Optional(
-                        OPT_CAP_LIGHT_COLOR,
-                        default=opts.get(OPT_CAP_LIGHT_COLOR, 0),
-                    ): vol.All(vol.Coerce(int), vol.Range(min=0, max=999)),
-                    vol.Optional(
-                        OPT_CAP_AMBIENT_BRIGHTNESS,
-                        default=opts.get(OPT_CAP_AMBIENT_BRIGHTNESS, 0),
-                    ): vol.All(vol.Coerce(int), vol.Range(min=0, max=999)),
-                    vol.Optional(
-                        OPT_CAP_AMBIENT_COLOR,
-                        default=opts.get(OPT_CAP_AMBIENT_COLOR, 0),
-                    ): vol.All(vol.Coerce(int), vol.Range(min=0, max=999)),
-                    vol.Optional(
-                        OPT_CAP_TIMER,
-                        default=opts.get(OPT_CAP_TIMER, 0),
-                    ): vol.All(vol.Coerce(int), vol.Range(min=0, max=999)),
-                    vol.Optional(
-                        OPT_CAP_SPEED_TIMER,
-                        default=opts.get(OPT_CAP_SPEED_TIMER, 0),
-                    ): vol.All(vol.Coerce(int), vol.Range(min=0, max=999)),
-                    vol.Optional(
-                        OPT_SPEED_TEXT_SENSOR,
-                        default=opts.get(OPT_SPEED_TEXT_SENSOR, False),
-                    ): bool,
-                    vol.Optional(
-                        OPT_KEEPALIVE_MINUTES,
-                        default=opts.get(
-                            OPT_KEEPALIVE_MINUTES, DEFAULT_KEEPALIVE_MINUTES
-                        ),
-                    ): vol.All(vol.Coerce(int), vol.Range(min=1, max=60)),
-                    vol.Optional(
-                        OPT_AGGRESSIVE_KEEPALIVE,
-                        default=opts.get(OPT_AGGRESSIVE_KEEPALIVE, False),
-                    ): bool,
-                    vol.Optional(
-                        OPT_MQTT_HOST,
-                        default=opts.get(OPT_MQTT_HOST, DEFAULT_MQTT_HOST),
-                    ): str,
-                    vol.Optional(
-                        OPT_MQTT_PORT,
-                        default=opts.get(OPT_MQTT_PORT, DEFAULT_MQTT_PORT),
-                    ): vol.All(vol.Coerce(int), vol.Range(min=1, max=65535)),
-                }
-            ),
-        )
+        current = self.config_entry.options
+        schema = {
+            vol.Optional(name, default=current.get(name, missing)): accepted
+            for name, missing, accepted in OPTIONS
+        }
+        return self.async_show_form(step_id="init", data_schema=vol.Schema(schema))

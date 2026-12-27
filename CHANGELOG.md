@@ -4,109 +4,41 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
 adheres to [Semantic Versioning](https://semver.org/).
 
-## [1.1.0-beta.1] - Unreleased
+## [2.0.0-beta.1] - Unreleased
 
 ### Added
 
-- **Five fan speeds** with the presets low, medium, high, intensive and boost.
-  The firmware limits speed 4 to 15 minutes and speed 5 to 5 minutes
-- **Discovery mode** in the options: logs value changes and unknown capability
-  codes without editing `configuration.yaml`
-- **Speed timer** — optional sensor: minutes before an intensive speed is
-  reduced (code 69)
-- **Speed (text)** — optional sensor with the current speed as a word
-- Release channels `beta` and `stable`, a compatibility page and a list of the
-  known bugs of every release
+- Own client library for the Elica cloud; every file has been written again
+- **Five fan speeds**: low, medium, high, intensive and boost
+- Recognition of the functions by model for new installations (option
+  *Recognize the functions by model* for the existing ones)
+- **Connection** sensor, and optional sensors for the charcoal filter, the
+  fault code, the speed timer and the speed in words
+- **Last messages** of the hood in the diagnostics while discovery is on, with
+  private data hidden (idea of [@aqualx](https://github.com/aqualx) in #1)
+- **Reconfigure**: change the account without removing the hood
+- **Discovery mode** in the options, with the names of the known codes
+- Release channels `beta` and `stable`, compatibility page and known bugs
 
 ### Changed
 
 - **Breaking:** Home Assistant 2026.1 or later is required
 - **Breaking:** fan percentages are now 20, 40, 60, 80 and 100 instead of 25,
-  50, 75 and 100, and the `boost` preset is speed 5 instead of speed 4. Check
-  the automations that use a percentage or `boost`
+  50, 75 and 100, and the `boost` preset is speed 5 instead of speed 4
+- A failed command raises a translated Home Assistant error
+- The reads stay frequent until the live messages really arrive
 
 ### Fixed
 
-- Repository links point to the current owner
-- The guides list speeds 0-5 for code 110, the values of code 64 for speeds 4
-  and 5, and use invented identifiers in the examples
+- `fan.turn_on` with a preset uses the preset
+- A password changed while the integration runs asks to sign in at once
+- Automatic mode is recognized also while the motor runs at a boost speed
+- An unusable answer of the cloud no longer stops the other values
+- The guides are complete in five languages
 
 ## [1.0.0] - 2026-07-11
 
-First stable release of **Elica Connect Plus**, a fork of
-[elica-connect-ha](https://github.com/benedettosiddi/elica-connect-ha) with
-hardened cloud connectivity, optional features, full test suite and
-multilingual documentation. Verified end-to-end on the **Elica Illusion**
-(dataModelIdx 8); compatible with the whole **Elica Connect** range via the
-built-in code finder.
+First public version, derived from an earlier project by Benedetto Siddi.
 
-### Entities
-
-- **Fan** — 4 speeds + boost, named speed presets (low/medium/high/boost),
-  optional `auto` preset
-- **Light** (main) — on/off + brightness; optional tunable white with five
-  named presets (very_warm → very_cool)
-- **Ambient light** — optional secondary light (dimmer)
-- **Filter** — grease filter efficiency sensor
-- **Air quality** — optional enum sensor (excellent → very_poor, matching
-  the Elica app scale)
-- **Timer** — optional `number` for the hood's native auto-off countdown
-
-### Reliability
-
-- **Resilient MQTT push**: automatic reconnect with backoff; on OAuth token
-  expiry, fresh MQTT credentials are fed to the client so real-time updates
-  never silently die (the original silently degraded to slow polling)
-- **Proactive token refresh** based on the JWT `exp` claim; single request
-  helper with a 401 retry
-- **Reauthentication flow**: a changed Elica password triggers the standard
-  HA reauth banner instead of a permanent setup error
-- **Duplicate protection**: one config entry per hood (`unique_id`)
-- **Robust optimistic state**: instant UI feedback, no bounce-back, and
-  automatic rollback when the cloud rejects a command
-- **Configurable keep-alive**: cloud poll interval (1–60 min) plus an
-  optional aggressive mode that sends a harmless no-op command, forcing the
-  hood itself to wake up — for models with aggressive Wi-Fi power management
-- **Configurable MQTT broker** host and port (default
-  cloudprodmqtt.elica.com:8883), so a future broker change needs no new
-  release
-
-### Configuration
-
-- **Options flow** for capability codes that vary by model (air quality,
-  auto mode, light color, ambient light, timer) — everything optional is
-  off by default and safely absent on hoods without it. Each field is
-  documented with the known code for dataModelIdx 8
-- **Downloadable diagnostics** with redaction of account and device
-  identifiers
-
-### Compatibility
-
-- Home Assistant 2024.11+ (verified on 2026.7). Uses `OptionsFlowWithReload`
-  on HA 2025.8+, with a fallback update listener on older versions;
-  coordinator receives its `config_entry` explicitly (HA 2025.11+)
-
-### Documentation & internationalization
-
-- **Five languages** for the interface, README and DISCOVERY guide:
-  English (default), Italian, German, Spanish, French
-- Guides: capability code discovery (DISCOVERY.md), example automations,
-  optional round-button dashboard, combined fan+timer card, and Amazon
-  Alexa optimization (voice control and spoken announcements)
-- Local **brand icon** (`brand/icon.png`, `brand/icon@2x.png`)
-- Clear **disclaimer** of non-affiliation with Elica S.p.A. in five
-  languages (DISCLAIMER.md)
-
-### Quality
-
-- 33 tests (pytest-homeassistant-custom-component)
-- GitHub Actions CI: test suite + hassfest + HACS validation
-- quality_scale.yaml self-assessment (Bronze complete)
-
-### Credits
-
-Based on the reverse-engineering work of
-[@benedettosiddi](https://github.com/benedettosiddi). Released under the MIT
-License.
-
+[2.0.0-beta.1]: https://github.com/robertomarturano/elica-connect-plus/tree/beta
 [1.0.0]: https://github.com/robertomarturano/elica-connect-plus/releases/tag/v1.0.0

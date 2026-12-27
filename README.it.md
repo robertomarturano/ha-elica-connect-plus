@@ -1,153 +1,96 @@
 # Elica Connect Plus
 
-Integrazione Home Assistant potenziata per cappe **Elica Connect**
-(ESP32-C6, app `com.replyconnect.elica`). Fork di
-[benedettosiddi/elica-connect-ha](https://github.com/benedettosiddi/elica-connect-ha)
-con connettività cloud irrobustita, funzionalità opzionali e controlli
-automatici prima di ogni versione.
+Integrazione Home Assistant per le cappe **Elica Connect**, quelle comandate con l'app Elica Connect. Funziona attraverso il cloud Elica, con una propria libreria di collegamento.
 
 🇬🇧 [English](README.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md)
 
-> Verificata su: **Elica Illusion** (dataModelIdx 8, PRF0199706) — compatibile con tutte le cappe **Elica Connect**, vedi Compatibilità — HA 2026.1+
+> Verificata su: **Elica Illusion** (modello 8, codice prodotto PRF0172645B). Home Assistant 2026.1 o successivo.
+
+## Cosa ci puoi fare
+
+- Accendere la cappa quando il piano è acceso e aumentare la velocità con la qualità dell'aria
+- Spegnerla da sola qualche minuto dopo la cottura
+- Ricevere un avviso quando il filtro grassi va lavato
+- Usare le luci della cappa come luci di cortesia la sera
 
 ## Entità
 
-| Entità | Tipo | Descrizione |
-|--------|------|-------------|
-| Fan | `fan` | Preset velocità nominati + percentuale; preset auto opzionale (nomi localizzati in italiano) |
-| Light | `light` | On/off + dimmer; tunable white opzionale con preset nominati |
-| Ambient light | `light` | Luce secondaria opzionale: dimmer + tunable white |
-| Filter | `sensor` | Efficienza filtro antigrasso % |
-| Air quality | `sensor` | Opzionale (vedi sotto) |
-| Timer | `number` | Timer di spegnimento nativo opzionale (minuti) |
-| Timer velocità | `sensor` | Countdown auto-riduzione velocità opzionale (minuti) |
-| Velocità (testo) | `sensor` | Velocità corrente a parole, opzionale |
+- **Ventola** — velocità con un nome (bassa, media, alta, intensiva, boost) e modalità automatica
+- **Luce** — luminosità, bianco regolabile e cinque toni con un nome
+- **Luce ambiente** — seconda luce, dove c'è
+- **Timer** — minuti prima che la cappa si spenga
+- **Filtro** — efficienza del filtro grassi
+- **Qualità dell'aria** — da ottima a pessima, mentre la cappa la misura
+- **Timer della velocità** — minuti prima che la cappa riduca una velocità intensiva
+- **Velocità a parole** — facoltativa, per plance e voce
+- **Collegamento** — se il cloud raggiunge la cappa; spento dopo 5 minuti di assenza
+- **Filtro carbone, codice di guasto** — diagnostica, all'inizio disattivati
 
-Stato in tempo reale via **push MQTT cloud**, con poll REST di verifica ogni
-5 minuti. I comandi sono ottimistici: la UI reagisce all'istante e torna
-indietro da sola se il cloud rifiuta il comando.
+Lo stato arriva in tempo reale. Un comando si vede subito e viene ritirato, con una spiegazione, se il cloud lo rifiuta.
 
-## Compatibilità
+## Come arrivano i dati
 
-| Cappa | Stato |
-|-------|-------|
-| **Elica Illusion** (dataModelIdx 8) | ✅ Completamente verificata: tutti i codici capability confermati su dispositivo reale (tabella sotto) |
-| Qualsiasi altra cappa **Elica Connect** (app `com.replyconnect.elica`) | ✅ Compatibile: le entità base (ventola, luce principale, filtro) funzionano subito; le funzioni specifiche del modello si attivano con il **trova codice** integrato — vedi [DISCOVERY.it.md](custom_components/elica_connect_plus/DISCOVERY.it.md) |
+I cambiamenti arrivano in un paio di secondi dal cloud Elica. Una lettura completa avviene ogni 5 minuti, oppure ogni 30 secondi quando mancano i messaggi in tempo reale.
 
-L'API cloud è la stessa per tutta la gamma Elica Connect; variano solo i
-codici capability di alcune funzioni. Il flusso Opzioni + trova codice serve
-esattamente a questo: identifichi i codici della tua cappa una volta sola,
-li inserisci, fatto. Condividi quello che trovi con un issue
-"Capability report".
+## Cappe
 
-## Miglioramenti rispetto all'integrazione originale
-
-- **Push MQTT resiliente**: riconnessione automatica con backoff; alla
-  scadenza del token OAuth le nuove credenziali MQTT vengono passate al
-  client, così il push non muore mai silenziosamente
-- **Rinnovo proattivo del token** basato sul claim `exp` del JWT
-- **Reauth flow**: password Elica cambiata → banner standard di HA invece
-  di errore permanente
-- **Anti-duplicati**: una config entry per cappa (`unique_id`)
-- **Stato ottimistico robusto**: niente rimbalzi della UI, rollback su errore
-- **Diagnostica scaricabile** con oscuramento dei dati sensibili
-- **Broker MQTT configurabile** (host/porta) nelle Opzioni, così un futuro
-  cambio del broker Elica non richiede una nuova release
-- **Options flow** per i codici capability delle funzioni non ancora mappate
+Le installazioni nuove riconoscono da sole le funzioni dei modelli da 2 a 10. Solo il modello 8 è stato verificato su una cappa vera: gli altri seguono la descrizione del produttore. Per qualsiasi altra cappa funzionano ventola, luce e filtro; il resto si attiva con i codici trovati con [DISCOVERY.it.md](custom_components/elica_connect_plus/DISCOVERY.it.md).
 
 ## Installazione
 
-### HACS (consigliato)
-
-1. HACS → ⋮ → *Repository personalizzati* → aggiungi questo repo come
-   **Integration**
+1. HACS → ⋮ → *Repository personalizzati*: aggiungi questo repository come **Integrazione**
 2. Installa **Elica Connect Plus** e riavvia Home Assistant
-3. *Impostazioni → Dispositivi e servizi → Aggiungi integrazione* →
-   **Elica Connect Plus**
-4. Inserisci le credenziali dell'app Elica Connect
+3. *Impostazioni → Dispositivi e servizi → Aggiungi integrazione*: scegli **Elica Connect Plus**
+4. Inserisci l'account dell'app Elica Connect
 
-### Manuale
+Senza HACS, copia `custom_components/elica_connect_plus` nella cartella `custom_components` e riavvia. Per rimuoverla, elimina la voce in *Dispositivi e servizi*, poi la cartella o il download di HACS.
 
-Copia `custom_components/elica_connect_plus/` nella cartella
-`custom_components/` di HA e riavvia.
+## Aggiornare dalla 1.0
 
-> **Arrivi dall'integrazione originale?** Rimuovila prima: il dominio è
-> diverso (`elica_connect_plus`), quindi gli entity_id cambieranno —
-> controlla le automazioni.
+Entità, nomi e opzioni restano uguali. Il riconoscimento dal modello è spento per le installazioni esistenti: si accende nelle opzioni. Per i cambi alle percentuali della ventola leggi le [note di versione](docs/releases/2.0.0-beta.1.md) (in inglese).
 
-## Funzionalità opzionali
+## Opzioni
 
-Qualità dell'aria, modalità AUTO e colore luce usano codici capability del
-dataModel **non ancora documentati pubblicamente**, che possono variare per
-modello. L'integrazione li supporta già, dietro le Opzioni:
+| Opzione | A cosa serve |
+|---|---|
+| Riconosci le funzioni dal modello | Usa le velocità e le funzioni del modello. Possono comparire entità nuove e le cappe a quattro velocità cambiano percentuali. Solo il modello 8 (Illusion) è stato verificato. |
+| Discovery: scrivi i codici nel log | Ogni cambiamento viene scritto con il prefisso 🔍 DISCOVERY. Spegnilo quando hai finito: il log cresce in fretta. |
+| Codice della qualità dell'aria | Illusion: 112. |
+| Valore del codice 64 in automatico | Aggiunge il preset auto alla ventola. Illusion: 16. |
+| Codice del colore della luce | Regola il bianco della luce principale, da caldo a freddo. Illusion: 97. |
+| Codice della luce ambiente | Aggiunge una seconda luce. Illusion: 100. |
+| Codice del colore della luce ambiente | Solo se la luce ambiente può cambiare bianco; Illusion non può. |
+| Codice del timer di spegnimento | Illusion: 432. |
+| Codice del timer della velocità | Minuti prima che la cappa riduca da sola una velocità intensiva. Illusion: 69. |
+| Aggiungi un sensore con la velocità a parole | Utile per plance e messaggi vocali. |
+| Minuti fra due letture | Da 1 a 60. I messaggi in tempo reale arrivano comunque: questo è solo un controllo. |
+| Tieni sveglia la cappa | A ogni lettura ripete alla cappa la luminosità attuale. Solo per cappe che lasciano il Wi-Fi. |
+| Server dei messaggi in tempo reale | Cambialo solo se Elica lo sposta. |
+| Porta dei messaggi in tempo reale | Di norma 8883, sempre cifrata. |
 
-1. Scopri i codici sulla *tua* cappa seguendo
-   [DISCOVERY.it.md](custom_components/elica_connect_plus/DISCOVERY.it.md)
-   (bastano due download della diagnostica, nessuno strumento esterno)
-2. Inseriscili in *Impostazioni → Dispositivi e servizi → Elica Connect
-   Plus → Configura*
-3. L'integrazione si ricarica da sola e compaiono le nuove entità/funzioni
+## Limiti
 
-Hai trovato i codici per il tuo modello? [Apri un issue](../../issues) così
-li documentiamo per tutti.
+La cappa non ha un controllo locale: senza internet, o senza il cloud Elica, non si può leggere né comandare. Non sono disponibili il reset dei filtri, i preset dell'app e le statistiche. L'integrazione e l'app Elica usano lo stesso utente del cloud: potrebbero scollegarsi a vicenda per un momento dai messaggi in tempo reale. Non è stato osservato.
 
-## Codici capability confermati — Elica Illusion (dataModelIdx 8)
+## Se qualcosa non funziona
 
-| Codice | Funzione | Valori |
-|--------|----------|--------|
-| 64 | Classe di potenza ventola | 1=spenta/velocità 1–3, 4=velocità 4, 8=velocità 5 |
-| 96 | Luminosità luce | 0–100 (%; 0=off) |
-| 110 | Velocità ventola | 0=off, 1–5 |
-| 97 | Colore luce (tunable white) | 0=calda – 100=fredda |
-| 64 | Modalità ventola (esteso) | 16=auto |
-| 112 | Qualità aria | 1=Ottima, 2=Buona, 3=Media, 4=Scarsa, 5=Pessima; pubblicato solo a sensore attivo (auto) |
-| 432 | Timer di spegnimento | minuti (conto alla rovescia firmware fino a 0) |
-| 100 | Luminosità luce ambiente | 0–100 (%; 0=off); solo dimmer, senza colore |
+- **Le entità non sono disponibili.** Il cloud Elica non risponde. Controlla che l'app funzioni, poi aspetta: l'integrazione riprova da sola.
+- **Home Assistant chiede di accedere di nuovo.** La password è cambiata. Inserisci quella nuova nell'avviso, oppure usa *Riconfigura*.
+- **Il sensore di collegamento è spento.** La cappa non raggiunge il cloud. Controlla il suo Wi-Fi; se non torna, togli la corrente per un minuto.
+- **Un comando torna indietro dopo poco.** Il cloud l'ha rifiutato o la cappa non l'ha confermato entro 40 secondi. Il messaggio spiega il motivo.
+- **La qualità dell'aria non è disponibile.** La cappa la pubblica solo mentre la misura, di solito in automatico.
 
-## Lingue
+## Guide
 
-Inglese (default), italiano, tedesco, spagnolo e francese, seguendo la
-lingua dell'interfaccia di Home Assistant. Le automazioni usano gli slug
-neutri (`medium`, `very_warm`, `fair`, ...).
-
-## Automazioni di esempio
-
-Vedi [docs/automations.md](docs/automations.md): accensione automatica in
-cottura, spegnimento ritardato, avviso manutenzione filtro, luce di
-cortesia notturna.
-
-Preferisci tasti rotondi ai menu a tendina dei preset? Vedi la
-[guida dashboard](docs/dashboard.md) opzionale (YAML nativo o
-`custom:button-card`).
-
-Usi Amazon Alexa? Vedi la [guida Alexa](docs/alexa.md) opzionale per comandi
-vocali e annunci parlati (alcuni esempi richiedono l'integrazione custom
-Alexa Media Player).
+- [Automazioni](docs/automations.md)
+- [Plancia](docs/dashboard.md)
+- [Alexa](docs/alexa.md)
+- [Compatibilità](docs/COMPATIBILITY.md)
+- [Difetti noti](docs/releases/KNOWN_BUGS.md)
 
 ## Sviluppo
 
-```bash
-pip install ruff
-ruff check custom_components
-```
-
-La suite di test completa viene eseguita dal manutentore prima di ogni
-pubblicazione. La CI esegue Ruff, hassfest e la validazione HACS a ogni push.
-
-## Licenza
-
-Distribuito con [Licenza MIT](LICENSE), © 2026 Roberto Marturano.
-
-Questo progetto è un fork di
-[elica-connect-ha](https://github.com/benedettosiddi/elica-connect-ha) di
-[@benedettosiddi](https://github.com/benedettosiddi) e ne amplia il lavoro —
-pieno riconoscimento al reverse engineering originale.
-
-## Crediti
-
-API cloud reverse-engineered via mitmproxy da
-[@benedettosiddi](https://github.com/benedettosiddi), sul cui lavoro questo
-fork si basa.
+Le pull request vanno su `beta`: vedi [CONTRIBUTING.md](CONTRIBUTING.md). GitHub esegue HACS, Hassfest e Ruff; il manutentore esegue i test completi prima di ogni pubblicazione. Licenza: [MIT](LICENSE).
 
 ## Disclaimer
 

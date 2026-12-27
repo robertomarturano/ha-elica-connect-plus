@@ -1,81 +1,44 @@
-# Découvrir les codes de capability de votre hotte
+# Trouver les codes d'une hotte
 
 🇬🇧 [English](DISCOVERY.md) · 🇮🇹 [Italiano](DISCOVERY.it.md) · 🇩🇪 [Deutsch](DISCOVERY.de.md) · 🇪🇸 [Español](DISCOVERY.es.md)
 
-L'API cloud d'Elica représente chaque fonction de la hotte par une paire
-`code : valeur` dans le champ `dataModel`. L'intégration fonctionne avec
-**toutes les hottes Elica Connect** ; cette page est le *chercheur de codes*
-intégré pour activer les fonctions propres au modèle. Codes confirmés pour la
-**Elica Illusion** (dataModelIdx 8) :
+Chaque fonction d'une hotte Elica est un nombre, le code, avec une valeur. L'intégration connaît les modèles 2 à 10. Pour une autre hotte, ou pour activer une fonction à la main, trouvez son code une seule fois et écrivez-le dans les options.
 
-| Code | Fonction | Valeurs |
-|------|----------|---------|
-| 64 | Mode ventilateur | 1=arrêt/vitesses 1–3, 4=vitesse 4, 8=vitesse 5, 16=auto |
-| 96 | Luminosité éclairage principal | 0–100 (%; 0=éteint) |
-| 97 | Couleur éclairage principal (blanc réglable) | 0=chaude – 100=froide |
-| 100 | Luminosité éclairage d'ambiance | 0–100 ; l'éclairage d'ambiance n'a pas de contrôle de couleur |
-| 110 | Vitesse ventilateur | 0=arrêt, 1–5 (également signalée en mode auto) |
-| 69 | Minuterie de réduction automatique | minutes avant que le firmware réduise une vitesse intensive ; vitesses 1–3 sans limite (0), vitesse 4 15 min, vitesse 5 5 min |
-| 72 | Handshake cloud | alterne 1/0 à chaque commande (pas un état WiFi stable) — non exposé comme entité |
-| 112 | Qualité de l'air | 1=excellente … 5=très mauvaise |
-| 432 | Minuterie d'arrêt | minutes ; écrire N démarre un compte à rebours de N minutes géré par le firmware, la valeur descend jusqu'à 0 |
+## Codes connus
 
-D'autres modèles de hotte peuvent utiliser des codes différents :
-l'intégration les prend en charge via les Options — il suffit de les
-identifier une seule fois.
+| Code | Signification | Valeurs |
+|---|---|---|
+| 5 | défauts | 0–255 |
+| 11 | type de plaque | 0–3 |
+| 64 | mode du ventilateur | 1 manuel, 4 et 8 boost, 16, 20 et 24 auto, 129 arrêt différé |
+| 69 | minuterie de vitesse | minutes : 15 à la vitesse 4, 5 à la vitesse 5 |
+| 72 | commandes à distance activées | 0/1 |
+| 96 | lumière principale | 0–100 |
+| 97 | couleur de la lumière principale | 0 chaude, 100 froide |
+| 100 | lumière d'ambiance | 0–100 |
+| 110 | vitesse du ventilateur | 0–5 |
+| 112 | qualité de l'air | de 1 excellente à 5 très mauvaise |
+| 128, 129 | niveau des filtres à graisse et à charbon | 0–100 |
+| 131 | filtres utilisés | 1 graisse, 3 aussi charbon |
+| 432 | minuterie d'arrêt | minutes restantes |
 
-## Méthode 1 — Lecture du log MQTT en direct (recommandée)
+Les codes 11, 72, 128, 129 et 131 et la signification du 5 viennent de la description du fabricant ; de même les valeurs 20, 24 et 129 du code 64. Les autres ont été vérifiés sur une Illusion.
 
-L'intégration reçoit **tous** les codes du dataModel via push MQTT, y compris
-les inconnus. Avec la journalisation de débogage activée, chaque changement
-apparaît dans le log de HA en temps réel :
+## Chercher avec le mode discovery
 
-1. Ajoutez à `configuration.yaml` et redémarrez :
-   ```yaml
-   logger:
-     default: warning
-     logs:
-       custom_components.elica_connect_plus: debug
-   ```
-2. Observez le log (`tail -f /config/home-assistant.log | grep "Elica MQTT"`).
-3. Dans l'application Elica, changez **une seule** chose à la fois (activer
-   auto, déplacer un curseur) et attendez la ligne correspondante :
-   `Elica MQTT: state update {'97': 100}`
-4. Le code qui a changé est celui que vous cherchez. Saisissez-le dans
-   *Paramètres → Appareils et services → Elica Connect Plus → Configurer*.
-5. Pour le capteur de qualité de l'air, ne touchez à rien : soufflez vers la
-   grille ou vaporisez quelque chose à proximité et observez quel code change
-   de lui-même.
+1. Dans *Paramètres → Appareils et services → Elica Connect Plus → Configurer*, activez **Discovery**. Aucun redémarrage n'est nécessaire.
+2. Ouvrez *Paramètres → Système → Journaux* affichez le journal complet (menu ⋮) et cherchez `DISCOVERY`.
+3. Changez **une** seule chose avec l'application ou la télécommande. Le journal montre le code qui a bougé, par exemple `🔍 DISCOVERY | changes: 97 (light_color): 50→0`. Un code sans signification connue porte la marque `[UNKNOWN]`.
+4. Refaites le changement en sens inverse, pour être sûr.
+5. Écrivez le code dans les options et désactivez discovery : le journal grossit vite.
 
-## Méthode 2 — Comparaison des diagnostics
+## Sans le journal
 
-Sans accès au log : téléchargez le diagnostic (page de l'appareil → ⋮ →
-Télécharger le diagnostic), changez une chose dans l'application,
-téléchargez à nouveau après ~10 secondes et comparez les sections
-`state_cache` :
-`diff <(jq .state_cache avant.json) <(jq .state_cache apres.json)`
+Téléchargez les diagnostics depuis la page de l'appareil, changez une chose, téléchargez-les de nouveau et comparez les sections `state_cache`. Les données personnelles sont masquées. Avec discovery activé, `last_messages` contient aussi les 50 derniers messages de la hotte : on voit les noms et les nombres, pas les textes ni les identifiants. Ils restent en mémoire, jamais dans l'historique, et disparaissent au redémarrage.
 
-## Méthode 3 — mitmproxy
+## À savoir
 
-Pour voir aussi comment l'application *écrit* les commandes : lancez
-mitmproxy, faites passer le téléphone par lui (l'application n'a pas de
-certificate pinning) et observez `POST /eiot-api/v1/devices/{id}/commands` —
-le champ `capabilities` contient les codes et valeurs exacts.
+- La qualité de l'air (112) n'arrive que pendant que la hotte la mesure, en général en automatique : d'ici là le capteur est indisponible.
+- N'envoyez jamais de codes inconnus pour les essayer : ils agissent sur un vrai appareil.
 
-## Notes de terrain — Elica Illusion (dataModelIdx 8)
-
-- Le code **112** n'apparaît pas dans le vidage complet du dataModel au
-  repos : il n'est publié via MQTT que lorsque le capteur est actif
-  (généralement en mode auto). Après un redémarrage de HA, le capteur reste
-  `unavailable` jusqu'à l'arrivée de la première valeur.
-- En mode auto, la vitesse réelle continue d'être signalée dans le code 110 :
-  HA affiche à la fois le préréglage `auto` et le pourcentage actuel.
-- Les commandes REST utilisent le `device_id` (p. ex. `Ab12Cd`), le topic
-  MQTT utilise le `cuid` (p. ex. `EXAMPLECUID1`) : identifiants différents,
-  tous deux corrects.
-- Le code **5** apparaît souvent dans les mises à jour à 0 avec d'autres
-  changements : il ressemble à un indicateur de transition du firmware et
-  peut être ignoré.
-
-Vous avez trouvé des codes pour un autre modèle ? Ouvrez une issue
-**Capability report** pour les documenter pour tout le monde.
+Vous avez trouvé un code ou vérifié un modèle ? Ouvrez un ticket **Capability report** : il aide tout le monde.

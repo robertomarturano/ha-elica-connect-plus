@@ -2,158 +2,100 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 [![Validate](https://github.com/robertomarturano/elica-connect-plus/actions/workflows/validate.yml/badge.svg)](https://github.com/robertomarturano/elica-connect-plus/actions/workflows/validate.yml)
-![Version](https://img.shields.io/badge/version-1.1.0--beta.1-blue.svg)
+![Version](https://img.shields.io/badge/version-2.0.0--beta.1-blue.svg)
 ![HA min](https://img.shields.io/badge/Home%20Assistant-2026.1%2B-41BDF5.svg)
 
-Enhanced Home Assistant integration for **Elica Connect** range hoods
-(ESP32-C6 based, app `com.replyconnect.elica`). Fork of
-[benedettosiddi/elica-connect-ha](https://github.com/benedettosiddi/elica-connect-ha)
-with hardened cloud connectivity, optional features and automatic checks before every release.
+Home Assistant integration for **Elica Connect** range hoods, the ones controlled with the Elica Connect app. It works through the Elica cloud, with its own client library.
 
 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md)
 
-> Verified on: **Elica Illusion** (dataModelIdx 8, PRF0199706) — compatible with all **Elica Connect** hoods, see [Compatibility](#compatibility) — HA 2026.1+
+> Verified on: **Elica Illusion** (model 8, product code PRF0172645B). Home Assistant 2026.1 or later.
 
-## Features
+## What you can do with it
 
-| Entity | Type | Description |
-|--------|------|-------------|
-| Fan | `fan` | Named presets low/medium/high/intensive/boost + percentage; optional auto preset |
-| Light | `light` | On/off + brightness; optional tunable white with named presets |
-| Ambient light | `light` | Optional secondary light: dimmer + tunable white |
-| Filter | `sensor` | Grease filter efficiency % |
-| Air quality | `sensor` | Optional (see [Optional features](#optional-features)) |
-| Timer | `number` | Optional native auto-off timer (minutes) |
-| Speed timer | `sensor` | Optional speed auto-reduction countdown (minutes) |
-| Speed (text) | `sensor` | Optional current speed as a word |
+- Start the hood when the hob is on, and raise the speed with the air quality
+- Switch it off by itself some minutes after cooking
+- Receive a notice when the grease filter must be washed
+- Use the lights of the hood as courtesy lights in the evening
 
-Real-time state via **cloud MQTT push** (`cloudprodmqtt.elica.com`), with a
-5-minute REST sanity poll. Commands are optimistic: the UI reacts instantly
-and reverts automatically if the cloud rejects the command.
+## Entities
 
-## Compatibility
+- **Fan** — speeds with a name (low, medium, high, intensive, boost) and automatic mode
+- **Light** — brightness, adjustable white and five named tones
+- **Ambient light** — second light, where present
+- **Timer** — minutes before the hood switches off
+- **Filter** — efficiency of the grease filter
+- **Air quality** — from excellent to very poor, while the hood measures it
+- **Speed timer** — minutes before the hood lowers an intensive speed
+- **Speed in words** — optional, for dashboards and voice
+- **Connection** — whether the cloud reaches the hood; off after 5 minutes without it
+- **Charcoal filter, fault code** — diagnostics, disabled at first
 
-| Hood | Status |
-|------|--------|
-| **Elica Illusion** (dataModelIdx 8) | ✅ Fully verified: all capability codes confirmed on a real device (see table below) |
-| Any other **Elica Connect** hood (app `com.replyconnect.elica`) | ✅ Compatible: core entities (fan, main light, filter) work out of the box; model-specific features are enabled via the built-in **code finder** — see [DISCOVERY.md](custom_components/elica_connect_plus/DISCOVERY.md) |
+The state arrives live. A command is shown at once and taken back, with an explanation, if the cloud refuses it.
 
-The cloud API is the same for the whole Elica Connect range; only the
-capability codes of some features vary by model. That is exactly what the
-Options + code finder workflow is for: identify the codes on your hood once,
-enter them, done. Please share what you find via a
-[Capability report](../../issues) issue.
+## How the data arrives
 
-## Improvements over the original integration
+Changes arrive within a couple of seconds from the Elica cloud. A complete read is made every 5 minutes, or every 30 seconds while the live messages are missing.
 
-- **Resilient MQTT push** — automatic reconnect with backoff; when the OAuth
-  token expires, fresh MQTT credentials are pushed to the client so push
-  updates never silently die
-- **Proactive token refresh** based on the JWT `exp` claim (no 401 round-trips)
-- **Reauthentication flow** — a changed Elica password triggers the standard
-  HA reauth banner instead of a permanent setup error
-- **Duplicate protection** — one config entry per hood (`unique_id`)
-- **Robust optimistic state** — no UI bounce-back after commands; rollback
-  on cloud errors
-- **Downloadable diagnostics** with sensitive-data redaction
-- **Options flow** for capability codes of not-yet-mapped features
-- **Configurable MQTT broker** (host/port) in the Options, so a future
-  Elica broker change needs no new release
+## Hoods
+
+New installations recognize the functions of models 2 to 10 by themselves. Only model 8 has been verified on a real hood: the others follow the description of the manufacturer. For any other hood the fan, the light and the filter work, and the rest is enabled with the codes found with [DISCOVERY.md](custom_components/elica_connect_plus/DISCOVERY.md).
 
 ## Installation
 
-### HACS (recommended)
-
-1. HACS → ⋮ → *Custom repositories* → add this repository as **Integration**
+1. HACS → ⋮ → *Custom repositories*: add this repository as **Integration**
 2. Install **Elica Connect Plus** and restart Home Assistant
-3. *Settings → Devices & services → Add integration* → **Elica Connect Plus**
-4. Enter your Elica Connect app credentials
+3. *Settings → Devices & services → Add integration*: choose **Elica Connect Plus**
+4. Enter the account of the Elica Connect app
 
-### Manual
+Without HACS, copy `custom_components/elica_connect_plus` into the `custom_components` folder and restart. To remove it, delete the entry in *Devices & services*, then the folder or the HACS download.
 
-Copy `custom_components/elica_connect_plus/` into your HA
-`custom_components/` folder and restart.
+## Updating from 1.0
 
-> **Migrating from the original integration?** Remove it first: the domain
-> is different (`elica_connect_plus`), so entity IDs will change — review
-> your automations.
+Entities, names and options stay the same. The recognition by model is off for existing installations: turn it on in the options. Read the [release notes](docs/releases/2.0.0-beta.1.md) for the changes to the percentages of the fan.
 
-## Optional features
+## Options
 
-Air quality, AUTO mode and light color use dataModel capability codes that
-are **not yet publicly documented** and may vary by model. The integration
-supports them out of the box, gated behind the integration Options:
+| Option | What it does |
+|---|---|
+| Recognize the functions by model | Uses the speeds and the functions of the model. New entities may appear and hoods with four speeds change their percentages. Only model 8 (Illusion) has been verified. |
+| Discovery: write the codes in the log | Every change is written with the prefix 🔍 DISCOVERY. Turn it off when you have finished: the log grows quickly. |
+| Code of the air quality | Illusion: 112. |
+| Value of code 64 in automatic mode | Adds the auto preset to the fan. Illusion: 16. |
+| Code of the light colour | Adjusts the white of the main light, warm to cold. Illusion: 97. |
+| Code of the ambient light | Adds a second light. Illusion: 100. |
+| Code of the ambient light colour | Only if the ambient light can change its white; Illusion cannot. |
+| Code of the switch-off timer | Illusion: 432. |
+| Code of the speed timer | Minutes before the hood lowers an intensive speed by itself. Illusion: 69. |
+| Add a sensor with the speed in words | Useful for dashboards and spoken messages. |
+| Minutes between two reads | From 1 to 60. Live messages arrive anyway: this is only a check. |
+| Keep the hood awake | At every read, repeats the current brightness to the hood. Only for hoods that leave the Wi-Fi. |
+| Server of the live messages | Change it only if Elica moves it. |
+| Port of the live messages | Normally 8883, always encrypted. |
 
-1. Discover the codes on *your* hood following
-   [DISCOVERY.md](custom_components/elica_connect_plus/DISCOVERY.md)
-   (two diagnostics downloads, no extra tools needed)
-2. Enter them in *Settings → Devices & services → Elica Connect Plus →
-   Configure*
-3. The integration reloads itself and the new entities/features appear
+## Limits
 
-Found the codes for your model? Please
-[open an issue](../../issues) so they can be documented for everyone.
+The hood has no local control: without internet, or without the Elica cloud, it cannot be read or commanded. Resetting the filters, the presets of the app and the statistics are not available. The integration and the Elica app use the same cloud user: they may disconnect each other from the live messages for a moment. It has not been observed.
 
-## Confirmed capability codes — Elica Illusion (dataModelIdx 8)
+## If something does not work
 
-| Code | Function | Values |
-|------|----------|--------|
-| 64 | Fan power class | 1=off/speeds 1–3, 4=speed 4, 8=speed 5 |
-| 96 | Light brightness | 0–100 (%; 0=off) |
-| 110 | Fan speed | 0=off, 1–5 |
-| 97 | Light color (tunable white) | 0=warm – 100=cold |
-| 64 | Fan mode (extended) | 16=auto |
-| 112 | Air quality | 1=ottima … 5=pessima; published only while the sensor is active (auto mode) |
-| 432 | Auto-off timer | minutes (firmware countdown to 0) |
-| 69 | Speed auto-reduction timer | minutes before an intensive speed is lowered |
-| 100 | Ambient light brightness | 0–100 (%; 0=off); dimmer only, no color |
+- **The entities are unavailable.** The Elica cloud does not answer. Check that the app works, then wait: the integration tries again by itself.
+- **Home Assistant asks to sign in again.** The password has changed. Enter the new one in the notice, or use *Reconfigure*.
+- **The connection sensor is off.** The hood is not reaching the cloud. Check its Wi-Fi; if it does not come back, disconnect it from the power for a minute.
+- **A command comes back after a moment.** The cloud refused it or the hood did not confirm it within 40 seconds. The message explains the reason.
+- **The air quality is unavailable.** The hood publishes it only while it measures it, usually in automatic mode.
 
-## Languages
+## Guides
 
-English (default), Italian, German, Spanish and French, following the
-Home Assistant UI language: entity names, options dialog, fan preset names,
-light effect names and air quality states are all localized via
-`translations/`. Automations use the language-neutral slugs (`medium`,
-`very_warm`, `fair`, ...). PRs adding languages are welcome — copy
-`translations/en.json` and translate.
-
-## Example automations
-
-See [docs/automations.md](docs/automations.md) for ready-to-use YAML:
-cooking auto-start, delayed switch-off, filter maintenance alerts,
-courtesy night light.
-
-Prefer round preset buttons over the default dropdowns? See the optional
-[dashboard guide](docs/dashboard.md) (native YAML or `custom:button-card`).
-
-Using Amazon Alexa? See the optional [Alexa guide](docs/alexa.md) for voice
-control and spoken announcements (some examples need the Alexa Media Player
-custom integration).
+- [Automations](docs/automations.md)
+- [Dashboard](docs/dashboard.md)
+- [Alexa](docs/alexa.md)
+- [Compatibility](docs/COMPATIBILITY.md)
+- [Known bugs](docs/releases/KNOWN_BUGS.md)
 
 ## Development
 
-```bash
-pip install ruff
-ruff check custom_components
-```
-
-The maintainer runs the complete test suite before every publication. CI runs Ruff, [hassfest](https://developers.home-assistant.io/docs/creating_integration_manifest/#validation)
-and [HACS validation](https://github.com/hacs/action) on every push.
-
-## License
-
-Released under the [MIT License](LICENSE), © 2026 Roberto Marturano.
-
-This project is a fork of and builds upon
-[elica-connect-ha](https://github.com/benedettosiddi/elica-connect-ha) by
-[@benedettosiddi](https://github.com/benedettosiddi) — full credit to their
-original reverse-engineering work.
-
-## Credits
-
-Cloud API reverse-engineered via mitmproxy by
-[@benedettosiddi](https://github.com/benedettosiddi), whose work this fork
-builds upon.
+Pull requests go to `beta`: see [CONTRIBUTING.md](CONTRIBUTING.md). GitHub runs HACS, Hassfest and Ruff; the maintainer runs the complete tests before every publication. License: [MIT](LICENSE).
 
 ## Disclaimer
 

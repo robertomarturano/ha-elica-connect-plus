@@ -2,77 +2,108 @@
   "config": {
     "step": {
       "user": {
-        "title": "Cuenta Elica Connect",
+        "title": "Iniciar sesión en Elica Connect",
+        "description": "Usa la cuenta de la aplicación Elica Connect. La campana ya debe funcionar en la aplicación.",
         "data": {
           "email": "Correo electrónico",
           "password": "Contraseña"
+        },
+        "data_description": {
+          "email": "La dirección que usas en la aplicación Elica Connect.",
+          "password": "La contraseña de la misma cuenta."
         }
       },
       "select_device": {
-        "title": "Selecciona tu campana",
+        "title": "Elige una campana",
+        "description": "Esta cuenta tiene más de una campana. Añade las demás una a una.",
         "data": {
-          "device_id": "Dispositivo"
+          "device_id": "Campana"
         }
       },
       "reauth_confirm": {
-        "title": "Volver a autenticar Elica Connect",
-        "description": "Tus credenciales de Elica Connect ya no son válidas. Introdúcelas de nuevo.",
+        "title": "Vuelve a iniciar sesión",
+        "description": "La nube de Elica ya no acepta esta cuenta. Introduce la contraseña actual.",
         "data": {
           "email": "Correo electrónico",
           "password": "Contraseña"
+        },
+        "data_description": {
+          "email": "La dirección que usas en la aplicación Elica Connect.",
+          "password": "La contraseña de la misma cuenta."
+        }
+      },
+      "reconfigure": {
+        "title": "Cambiar la cuenta",
+        "description": "Úsalo cuando hayan cambiado el correo o la contraseña, o cuando la campana haya pasado a otra cuenta.",
+        "data": {
+          "email": "Correo electrónico",
+          "password": "Contraseña"
+        },
+        "data_description": {
+          "email": "La dirección que usas en la aplicación Elica Connect.",
+          "password": "La contraseña de la misma cuenta."
         }
       }
     },
     "error": {
-      "invalid_auth": "Correo o contraseña no válidos",
-      "cannot_connect": "No se puede conectar con la nube de Elica",
-      "no_devices": "No se han encontrado dispositivos en esta cuenta",
-      "unknown": "Error inesperado"
+      "invalid_auth": "La nube de Elica rechazó el correo o la contraseña",
+      "cannot_connect": "La nube de Elica no responde. Inténtalo más tarde",
+      "no_devices": "Esta cuenta no tiene campanas",
+      "unknown": "Ha ocurrido algo inesperado. Los detalles están en el registro",
+      "other_account": "Esta cuenta no tiene la campana"
     },
     "abort": {
-      "already_configured": "Esta campana ya está configurada",
-      "reauth_successful": "Reautenticación completada"
+      "already_configured": "Esta campana ya se ha añadido",
+      "reauth_successful": "La cuenta vuelve a funcionar",
+      "reconfigure_successful": "La cuenta se ha cambiado"
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "Códigos de capability avanzados",
-        "description": "El modo de descubrimiento (arriba) es una herramienta de diagnóstico: actívalo para registrar las actualizaciones MQTT y encontrar nuevos códigos de capability de tu campana, luego desactívalo. Los campos de códigos están desactivados por defecto (0) porque varían según el modelo; introduce el código descubierto (ver DISCOVERY.md) para activar una función, o 0 para quitarla. Los ajustes avanzados de abajo (keep-alive y broker MQTT) rara vez necesitan cambiarse.",
+        "title": "Funciones de la campana",
+        "description": "Las funciones de los modelos conocidos se reconocen solas. Los códigos solo hacen falta para otras campanas: DISCOVERY.md explica cómo encontrarlos. 0 significa sin definir.",
         "data": {
-          "cap_air_quality": "Código de capability del sensor de calidad del aire",
-          "fan_auto_value": "Valor del modo AUTO (capability 64)",
-          "cap_light_color": "Código de capability del color de la luz",
-          "cap_ambient_brightness": "Código de capability del brillo de la luz ambiental",
-          "cap_ambient_color": "Código de capability del color de la luz ambiental",
-          "keepalive_minutes": "Intervalo de keep-alive (minutos)",
-          "aggressive_keepalive": "Keep-alive agresivo (enviar comando no-op)",
-          "cap_timer": "Código de capability del temporizador de apagado",
-          "mqtt_host": "Host del broker MQTT",
-          "mqtt_port": "Puerto del broker MQTT",
-          "discovery_mode": "Modo de descubrimiento (registra códigos para encontrar funciones nuevas)",
-          "cap_speed_timer": "Código de capability del temporizador de reducción de velocidad",
-          "speed_text_sensor": "Mostrar la velocidad como sensor de texto"
+          "auto_features": "Reconocer las funciones por el modelo",
+          "discovery_mode": "Discovery: escribir los códigos en el registro",
+          "cap_air_quality": "Código de la calidad del aire",
+          "fan_auto_value": "Valor del código 64 en automático",
+          "cap_light_color": "Código del color de la luz",
+          "cap_ambient_brightness": "Código de la luz ambiental",
+          "cap_ambient_color": "Código del color de la luz ambiental",
+          "cap_timer": "Código del temporizador de apagado",
+          "cap_speed_timer": "Código del temporizador de velocidad",
+          "speed_text_sensor": "Añadir un sensor con la velocidad en palabras",
+          "keepalive_minutes": "Minutos entre dos lecturas",
+          "aggressive_keepalive": "Mantener despierta la campana",
+          "mqtt_host": "Servidor de los mensajes en directo",
+          "mqtt_port": "Puerto de los mensajes en directo"
         },
         "data_description": {
-          "cap_air_quality": "0 = sin sensor de calidad del aire. Código 112 en Elica Illusion (dataModelIdx 8).",
-          "fan_auto_value": "0 = sin preset Auto. Valor 16 en Elica Illusion (dataModelIdx 8).",
-          "cap_light_color": "0 = luz principal sin control de color. Código 97 en Elica Illusion (dataModelIdx 8).",
-          "cap_ambient_brightness": "0 = tu campana no tiene luz ambiental, la entidad no se crea. Código 100 en Elica Illusion (dataModelIdx 8).",
-          "cap_ambient_color": "0 = luz ambiental solo regulable (p. ej. Elica Illusion). Configurar solo si la luz ambiental tiene un deslizador cálido/frío en la app.",
-          "keepalive_minutes": "Frecuencia de consulta a la nube de Elica mientras el push MQTT está activo. Por defecto 5. Redúcelo (1-2) si la campana se desconecta del Wi-Fi por el ahorro de energía; auméntalo para reducir el tráfico a la nube.",
-          "aggressive_keepalive": "En cada ciclo de keep-alive envía también un comando inocuo (eco del brillo actual de la luz) que obliga a la campana a despertarse y confirmar por MQTT. Actívalo solo si la campana sigue desconectándose del Wi-Fi pese a un intervalo de consulta corto.",
-          "cap_timer": "0 = sin temporizador. Código 432 en Elica Illusion (dataModelIdx 8).",
-          "mqtt_host": "Broker MQTT en la nube de Elica. Cámbialo solo si Elica lo traslada; por defecto cloudprodmqtt.elica.com.",
-          "mqtt_port": "Por defecto 8883 (TLS).",
-          "discovery_mode": "Cuando está activo, las actualizaciones MQTT se registran (prefijo 🔍 DISCOVERY) resaltando los códigos cambiados y desconocidos. El nivel de registro se eleva automáticamente — sin reiniciar. Actívalo, cambia algo en la app Elica, lee el log (Ajustes → Sistema → Registros) y desactívalo. Ver DISCOVERY.md.",
-          "cap_speed_timer": "0 = desactivado. Código 69 en Elica Illusion (dataModelIdx 8): minutos antes de que el firmware reduzca una velocidad intensiva (vel. 4=15 min, vel. 5=5 min).",
-          "speed_text_sensor": "Añade un sensor que muestra la velocidad actual en palabras (Baja…Boost)."
+          "auto_features": "Usa las velocidades y funciones del modelo. Pueden aparecer entidades nuevas y las campanas de cuatro velocidades cambian de porcentajes. Solo se ha verificado el modelo 8 (Illusion).",
+          "discovery_mode": "Cada cambio se escribe con el prefijo 🔍 DISCOVERY. Desactívalo al terminar: el registro crece deprisa.",
+          "cap_air_quality": "Illusion: 112.",
+          "fan_auto_value": "Añade el modo auto al ventilador. Illusion: 16.",
+          "cap_light_color": "Ajusta el blanco de la luz principal, de cálido a frío. Illusion: 97.",
+          "cap_ambient_brightness": "Añade una segunda luz. Illusion: 100.",
+          "cap_ambient_color": "Solo si la luz ambiental puede cambiar de blanco; Illusion no puede.",
+          "cap_timer": "Illusion: 432.",
+          "cap_speed_timer": "Minutos antes de que la campana reduzca sola una velocidad intensiva. Illusion: 69.",
+          "speed_text_sensor": "Útil para paneles y mensajes de voz.",
+          "keepalive_minutes": "De 1 a 60. Los mensajes en directo llegan igualmente: esto es solo un control.",
+          "aggressive_keepalive": "En cada lectura repite a la campana el brillo actual. Solo para campanas que abandonan el Wi-Fi.",
+          "mqtt_host": "Cámbialo solo si Elica lo traslada.",
+          "mqtt_port": "Normalmente 8883, siempre cifrado."
         }
       }
     }
   },
   "entity": {
+    "binary_sensor": {
+      "connection": {
+        "name": "Conexión"
+      }
+    },
     "fan": {
       "fan": {
         "name": "Ventilador",
@@ -109,6 +140,11 @@
         "name": "Luz ambiental"
       }
     },
+    "number": {
+      "timer": {
+        "name": "Temporizador"
+      }
+    },
     "sensor": {
       "filter": {
         "name": "Filtro"
@@ -136,12 +172,27 @@
           "intensive": "Intensiva",
           "boost": "Boost"
         }
+      },
+      "charcoal_filter": {
+        "name": "Filtro de carbón"
+      },
+      "fault_code": {
+        "name": "Código de avería"
       }
+    }
+  },
+  "exceptions": {
+    "account_refused": {
+      "message": "La nube de Elica ya no acepta esta cuenta"
     },
-    "number": {
-      "timer": {
-        "name": "Temporizador"
-      }
+    "read_failed": {
+      "message": "No se pudo leer la campana: {error}"
+    },
+    "command_refused": {
+      "message": "La nube de Elica rechazó la orden (HTTP {status})"
+    },
+    "command_failed": {
+      "message": "La orden no llegó a la nube de Elica: {error}"
     }
   }
 }

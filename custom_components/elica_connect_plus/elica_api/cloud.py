@@ -1,0 +1,75 @@
+"""Devices and commands over REST."""
+
+import logging
+from collections.abc import Mapping
+from typing import Any
+
+from .auth import Session, decode
+from .errors import ElicaResponseError
+from .state import Hood
+
+_LOGGER = logging.getLogger(__name__)
+
+# How long the cloud waits for the hood, in milliseconds.
+_COMMAND_TIMEOUT = 30000
+
+
+class CloudClient:
+    """REST side of the Elica cloud."""
+
+    def __init__(self, session: Session) -> None:
+        self._session = session
+
+    async def devices(self) -> list[Hood]:
+        """Hoods of the account."""
+        answer = decode(*await self._send("GET", "/devices"))
+        if isinstance(answer, Mapping):
+            answer = answer.get("devices", answer.get("data"))
+        if not isinstance(answer, list):
+            raise ElicaResponseError("The cloud did not list the devices")
+        hoods = []
+        for raw in answer:
+            try:
+                hoods.append(Hood.from_api(raw))
+            except ElicaResponseError as err:
+                _LOGGER.debug("Device skipped: %s", err)
+        return hoods
+
+    async def device(self, device_id: str) -> Hood:
+        """Current state of a hood."""
+        return Hood.from_api(decode(*await self._send("GET", f"/devices/{device_id}")))
+
+    async def send(self, device_id: str, codes: Mapping[int, int]) -> None:
+        """Send codes to a hood. Never repeated: it may have been executed."""
+        status, _ = await self._send(
+            "POST",
+            f"/devices/{device_id}/commands",
+            {
+                "async": True,
+                "capabilities": {str(int(code)): value for code, value in codes.items()},
+                "name": "capabilities",
+                "timeout": _COMMAND_TIMEOUT,
+                "type": "Hood",
+            },
+        )
+        if status >= 300:
+            raise ElicaResponseError(f"Command refused (HTTP {status})", status)
+
+    async def _send(self, method: str, path: str, body: Any = None) -> tuple[int, str]:
+        token = await self._session.token()
+        status, text = await self._request(method, path, token, body)
+        if status == 401:
+            # Refused before being executed: safe to send again with a new token.
+            token = await self._session.renew(token)
+            status, text = await self._request(method, path, token, body)
+        if status == 401:
+            # Only the password tells a refused account from a fault of the cloud.
+            await self._session.login()
+            status, text = await self._request(method, path, await self._session.token(), body)
+        return status, text
+
+    async def _request(self, method: str, path: str, token: str, body: Any) -> tuple[int, str]:
+        headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+        return await self._session.request(
+            method, path, headers=headers, json_body=body
+        )

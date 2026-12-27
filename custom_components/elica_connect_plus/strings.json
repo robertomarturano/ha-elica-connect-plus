@@ -2,77 +2,108 @@
   "config": {
     "step": {
       "user": {
-        "title": "Elica Connect account",
+        "title": "Sign in to Elica Connect",
+        "description": "Use the account of the Elica Connect app. The hood must already work in the app.",
         "data": {
-          "email": "Email",
+          "email": "Email address",
           "password": "Password"
+        },
+        "data_description": {
+          "email": "The address you use in the Elica Connect app.",
+          "password": "The password of the same account."
         }
       },
       "select_device": {
-        "title": "Select your hood",
+        "title": "Choose a hood",
+        "description": "This account has more than one hood. Add the others one at a time.",
         "data": {
-          "device_id": "Device"
+          "device_id": "Hood"
         }
       },
       "reauth_confirm": {
-        "title": "Re-authenticate Elica Connect",
-        "description": "Your Elica Connect credentials are no longer valid. Enter them again.",
+        "title": "Sign in again",
+        "description": "The Elica cloud no longer accepts this account. Enter the current password.",
         "data": {
-          "email": "Email",
+          "email": "Email address",
           "password": "Password"
+        },
+        "data_description": {
+          "email": "The address you use in the Elica Connect app.",
+          "password": "The password of the same account."
+        }
+      },
+      "reconfigure": {
+        "title": "Change the account",
+        "description": "Use it when the email or the password has changed, or when the hood has moved to another account.",
+        "data": {
+          "email": "Email address",
+          "password": "Password"
+        },
+        "data_description": {
+          "email": "The address you use in the Elica Connect app.",
+          "password": "The password of the same account."
         }
       }
     },
     "error": {
-      "invalid_auth": "Invalid email or password",
-      "cannot_connect": "Cannot connect to Elica cloud",
-      "no_devices": "No devices found on this account",
-      "unknown": "Unexpected error"
+      "invalid_auth": "The Elica cloud refused the email or the password",
+      "cannot_connect": "The Elica cloud does not answer. Try again later",
+      "no_devices": "This account has no hoods",
+      "unknown": "Something unexpected happened. The log has the details",
+      "other_account": "This account does not own the hood"
     },
     "abort": {
-      "already_configured": "This hood is already configured",
-      "reauth_successful": "Re-authentication was successful"
+      "already_configured": "This hood has already been added",
+      "reauth_successful": "The account works again",
+      "reconfigure_successful": "The account has been changed"
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "Advanced capability codes",
-        "description": "Discovery mode (top) is a diagnostic tool: enable it to log MQTT updates and find new capability codes for your hood — turn it off when done. The capability fields are disabled by default (0) because codes vary by model; enter the code you discovered (see DISCOVERY.md) to enable a feature, or set 0 to remove it. The advanced settings at the bottom (keep-alive and MQTT broker) rarely need changing.",
+        "title": "Functions of the hood",
+        "description": "The functions of the models the integration knows are recognized by themselves. The codes are needed only for other hoods: DISCOVERY.md explains how to find them. 0 means not set.",
         "data": {
-          "cap_air_quality": "Air quality sensor capability code",
-          "fan_auto_value": "Fan mode value for AUTO (capability 64)",
-          "cap_light_color": "Light color capability code",
-          "cap_ambient_brightness": "Ambient light brightness capability code",
-          "cap_ambient_color": "Ambient light color capability code",
-          "keepalive_minutes": "Keep-alive poll interval (minutes)",
-          "aggressive_keepalive": "Aggressive keep-alive (send no-op command)",
-          "cap_timer": "Auto-off timer capability code",
-          "mqtt_host": "MQTT broker host",
-          "mqtt_port": "MQTT broker port",
-          "discovery_mode": "Discovery mode (log codes for finding new features)",
-          "cap_speed_timer": "Speed auto-reduction timer capability code",
-          "speed_text_sensor": "Show fan speed as a text sensor"
+          "auto_features": "Recognize the functions by model",
+          "discovery_mode": "Discovery: write the codes in the log",
+          "cap_air_quality": "Code of the air quality",
+          "fan_auto_value": "Value of code 64 in automatic mode",
+          "cap_light_color": "Code of the light colour",
+          "cap_ambient_brightness": "Code of the ambient light",
+          "cap_ambient_color": "Code of the ambient light colour",
+          "cap_timer": "Code of the switch-off timer",
+          "cap_speed_timer": "Code of the speed timer",
+          "speed_text_sensor": "Add a sensor with the speed in words",
+          "keepalive_minutes": "Minutes between two reads",
+          "aggressive_keepalive": "Keep the hood awake",
+          "mqtt_host": "Server of the live messages",
+          "mqtt_port": "Port of the live messages"
         },
         "data_description": {
-          "cap_air_quality": "0 = no air quality sensor. Code 112 on Elica Illusion (dataModelIdx 8).",
-          "fan_auto_value": "0 = no Auto preset. Value 16 on Elica Illusion (dataModelIdx 8).",
-          "cap_light_color": "0 = main light without color control. Code 97 on Elica Illusion (dataModelIdx 8).",
-          "cap_ambient_brightness": "0 = your hood has no ambient light, the entity is not created. Code 100 on Elica Illusion (dataModelIdx 8).",
-          "cap_ambient_color": "0 = ambient light dimmer-only (e.g. Elica Illusion). Set only if your ambient light has a warm/cold slider in the app.",
-          "keepalive_minutes": "How often to poll the Elica cloud while MQTT push is active. Default 5. Lower it (1-2) if your hood drops off Wi-Fi due to power management; raise it to reduce cloud traffic.",
-          "aggressive_keepalive": "On every keep-alive cycle, also send a harmless command (echo of the current light brightness) that forces the hood itself to wake up and acknowledge over MQTT. Enable only if the hood still drops off Wi-Fi with a short poll interval.",
-          "cap_timer": "0 = no timer. Code 432 on Elica Illusion (dataModelIdx 8).",
-          "mqtt_host": "Elica cloud MQTT broker. Change only if Elica moves it; default cloudprodmqtt.elica.com.",
-          "mqtt_port": "Default 8883 (TLS).",
-          "discovery_mode": "When on, MQTT updates are logged (prefix 🔍 DISCOVERY) highlighting changed and unknown codes. The log level is raised automatically — no restart needed. Turn on, change something in the Elica app, read the log (Settings → System → Logs), then turn off. See DISCOVERY.md.",
-          "cap_speed_timer": "0 = disabled. Code 69 on Elica Illusion (dataModelIdx 8): minutes before the firmware lowers an intensive speed (speed 4=15 min, speed 5=5 min).",
-          "speed_text_sensor": "Adds a sensor showing the current speed as a word (Low…Boost)."
+          "auto_features": "Uses the speeds and the functions of the model. New entities may appear and hoods with four speeds change their percentages. Only model 8 (Illusion) has been verified.",
+          "discovery_mode": "Every change is written with the prefix 🔍 DISCOVERY. Turn it off when you have finished: the log grows quickly.",
+          "cap_air_quality": "Illusion: 112.",
+          "fan_auto_value": "Adds the auto preset to the fan. Illusion: 16.",
+          "cap_light_color": "Adjusts the white of the main light, warm to cold. Illusion: 97.",
+          "cap_ambient_brightness": "Adds a second light. Illusion: 100.",
+          "cap_ambient_color": "Only if the ambient light can change its white; Illusion cannot.",
+          "cap_timer": "Illusion: 432.",
+          "cap_speed_timer": "Minutes before the hood lowers an intensive speed by itself. Illusion: 69.",
+          "speed_text_sensor": "Useful for dashboards and spoken messages.",
+          "keepalive_minutes": "From 1 to 60. Live messages arrive anyway: this is only a check.",
+          "aggressive_keepalive": "At every read, repeats the current brightness to the hood. Only for hoods that leave the Wi-Fi.",
+          "mqtt_host": "Change it only if Elica moves it.",
+          "mqtt_port": "Normally 8883, always encrypted."
         }
       }
     }
   },
   "entity": {
+    "binary_sensor": {
+      "connection": {
+        "name": "Connection"
+      }
+    },
     "fan": {
       "fan": {
         "name": "Fan",
@@ -109,6 +140,11 @@
         "name": "Ambient light"
       }
     },
+    "number": {
+      "timer": {
+        "name": "Timer"
+      }
+    },
     "sensor": {
       "filter": {
         "name": "Filter"
@@ -136,12 +172,27 @@
           "intensive": "Intensive",
           "boost": "Boost"
         }
+      },
+      "charcoal_filter": {
+        "name": "Charcoal filter"
+      },
+      "fault_code": {
+        "name": "Fault code"
       }
+    }
+  },
+  "exceptions": {
+    "account_refused": {
+      "message": "The Elica cloud no longer accepts this account"
     },
-    "number": {
-      "timer": {
-        "name": "Timer"
-      }
+    "read_failed": {
+      "message": "The hood could not be read: {error}"
+    },
+    "command_refused": {
+      "message": "The Elica cloud refused the command (HTTP {status})"
+    },
+    "command_failed": {
+      "message": "The command did not reach the Elica cloud: {error}"
     }
   }
 }

@@ -1,130 +1,96 @@
 # Elica Connect Plus
 
-Erweiterte Home-Assistant-Integration für **Elica Connect** Dunstabzugshauben
-(ESP32-C6, App `com.replyconnect.elica`). Fork von
-[benedettosiddi/elica-connect-ha](https://github.com/benedettosiddi/elica-connect-ha)
-mit robuster Cloud-Anbindung, optionalen Funktionen und automatischen
-Prüfungen vor jeder Version.
+Home-Assistant-Integration für **Elica-Connect**-Dunstabzugshauben, die mit der Elica-Connect-App gesteuert werden. Sie arbeitet über die Elica-Cloud und mit einer eigenen Client-Bibliothek.
 
 🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md)
 
-> Verifiziert mit: **Elica Illusion** (dataModelIdx 8, PRF0199706) —
-> kompatibel mit allen **Elica Connect** Hauben, siehe Kompatibilität — HA 2026.1+
+> Geprüft mit: **Elica Illusion** (Modell 8, Produktcode PRF0172645B). Home Assistant 2026.1 oder neuer.
+
+## Was du damit machen kannst
+
+- Die Haube starten, wenn das Kochfeld an ist, und die Stufe nach der Luftqualität erhöhen
+- Sie einige Minuten nach dem Kochen selbst ausschalten lassen
+- Einen Hinweis erhalten, wenn der Fettfilter gewaschen werden muss
+- Die Lichter der Haube abends als Orientierungslicht verwenden
 
 ## Entitäten
 
-| Entität | Typ | Beschreibung |
-|---------|-----|--------------|
-| Lüfter | `fan` | Benannte Presets + Prozent; optionales Auto-Preset |
-| Licht | `light` | Ein/Aus + Helligkeit; optional Farbtemperatur mit Presets |
-| Ambientelicht | `light` | Optionales Zweitlicht: dimmbar |
-| Filter | `sensor` | Fettfilter-Effizienz % |
-| Luftqualität | `sensor` | Optional |
+- **Lüfter** — benannte Stufen (niedrig, mittel, hoch, intensiv, Boost) und Automatik
+- **Licht** — Helligkeit, einstellbares Weiß und fünf benannte Töne
+- **Ambientelicht** — zweites Licht, falls vorhanden
+- **Timer** — Minuten bis zum Ausschalten der Haube
+- **Filter** — Wirkungsgrad des Fettfilters
+- **Luftqualität** — von ausgezeichnet bis sehr schlecht, solange die Haube misst
+- **Stufentimer** — Minuten, bis die Haube eine Intensivstufe reduziert
+- **Stufe in Worten** — optional, für Dashboards und Sprache
+- **Verbindung** — ob die Cloud die Haube erreicht; aus nach 5 Minuten ohne sie
+- **Kohlefilter, Fehlercode** — Diagnose, anfangs deaktiviert
 
-Echtzeitstatus über **Cloud-MQTT-Push**, mit konfigurierbarem Keep-Alive-Poll.
+Der Zustand kommt live an. Ein Befehl ist sofort sichtbar und wird mit einer Erklärung zurückgenommen, wenn die Cloud ihn ablehnt.
 
-## Kompatibilität
+## Wie die Daten ankommen
 
-| Haube | Status |
-|-------|--------|
-| **Elica Illusion** (dataModelIdx 8) | ✅ Vollständig verifiziert: alle Capability-Codes an einem echten Gerät bestätigt |
-| Jede andere **Elica Connect** Haube (App `com.replyconnect.elica`) | ✅ Kompatibel: Basis-Entitäten (Lüfter, Hauptlicht, Filter) funktionieren sofort; modellspezifische Funktionen werden über den integrierten **Code-Finder** aktiviert — siehe [DISCOVERY.de.md](custom_components/elica_connect_plus/DISCOVERY.de.md) |
+Änderungen kommen innerhalb weniger Sekunden aus der Elica-Cloud. Eine vollständige Abfrage erfolgt alle 5 Minuten, oder alle 30 Sekunden, solange die Live-Nachrichten fehlen.
 
-Die Cloud-API ist für die gesamte Elica-Connect-Reihe gleich; nur die
-Capability-Codes einiger Funktionen variieren je nach Modell. Genau dafür ist
-der Ablauf Optionen + Code-Finder gedacht.
+## Hauben
 
-## Verbesserungen gegenüber der Originalintegration
-
-- **Robuster MQTT-Push**: automatische Wiederverbindung mit Backoff; bei
-  Ablauf des OAuth-Tokens werden neue MQTT-Zugangsdaten an den Client
-  übergeben, sodass Echtzeit-Updates nie stillschweigend ausfallen
-- **Proaktive Token-Erneuerung** anhand des JWT-`exp`-Claims
-- **Erneute Authentifizierung**: ein geändertes Passwort löst den Standard-
-  Reauth-Dialog aus statt eines dauerhaften Fehlers
-- **Duplikatschutz**: ein Konfigurationseintrag pro Haube (`unique_id`)
-- **Robuster optimistischer Zustand** mit Rollback bei Fehlern
-- **Herunterladbare Diagnose** mit Schwärzung sensibler Daten
-- **Optionen** für Capability-Codes noch nicht zugeordneter Funktionen
+Neue Installationen erkennen die Funktionen der Modelle 2 bis 10 selbst. Nur Modell 8 wurde an einer echten Haube geprüft: Die anderen folgen der Beschreibung des Herstellers. Bei jeder anderen Haube funktionieren Lüfter, Licht und Filter; der Rest wird mit den Codes aktiviert, die man mit [DISCOVERY.de.md](custom_components/elica_connect_plus/DISCOVERY.de.md) findet.
 
 ## Installation
 
-### HACS (empfohlen)
-
-1. HACS → ⋮ → *Benutzerdefinierte Repositories* → dieses Repository als
-   **Integration** hinzufügen
+1. HACS → ⋮ → *Benutzerdefinierte Repositories*: dieses Repository als **Integration** hinzufügen
 2. **Elica Connect Plus** installieren und Home Assistant neu starten
-3. *Einstellungen → Geräte & Dienste → Integration hinzufügen* →
-   **Elica Connect Plus**
-4. Zugangsdaten der Elica-Connect-App eingeben
+3. *Einstellungen → Geräte & Dienste → Integration hinzufügen*: **Elica Connect Plus** wählen
+4. Das Konto der Elica-Connect-App eingeben
 
-### Manuell
+Ohne HACS `custom_components/elica_connect_plus` in den Ordner `custom_components` kopieren und neu starten. Zum Entfernen den Eintrag in *Geräte & Dienste* löschen, danach den Ordner oder den HACS-Download.
 
-Kopiere `custom_components/elica_connect_plus/` in deinen HA-Ordner
-`custom_components/` und starte neu.
+## Aktualisieren von 1.0
 
-## Optionale Funktionen
+Entitäten, Namen und Optionen bleiben gleich. Die Erkennung am Modell ist bei bestehenden Installationen aus und lässt sich in den Optionen einschalten. Die Änderungen an den Prozentwerten des Lüfters stehen in den [Versionshinweisen](docs/releases/2.0.0-beta.1.md) (auf Englisch).
 
-Luftqualität, AUTO-Modus, Lichtfarbe und Ambientelicht verwenden
-Capability-Codes, die je nach Modell variieren. Ermittle die Codes deiner
-Haube mit [DISCOVERY.de.md](custom_components/elica_connect_plus/DISCOVERY.de.md)
-und trage sie unter *Einstellungen → Geräte & Dienste → Elica Connect Plus →
-Konfigurieren* ein.
+## Optionen
 
-## Bestätigte Capability-Codes — Elica Illusion (dataModelIdx 8)
+| Option | Wirkung |
+|---|---|
+| Funktionen am Modell erkennen | Verwendet Stufen und Funktionen des Modells. Neue Entitäten können erscheinen, und Hauben mit vier Stufen ändern ihre Prozentwerte. Nur Modell 8 (Illusion) wurde geprüft. |
+| Discovery: Codes ins Protokoll schreiben | Jede Änderung wird mit dem Präfix 🔍 DISCOVERY geschrieben. Danach ausschalten: Das Protokoll wächst schnell. |
+| Code der Luftqualität | Illusion: 112. |
+| Wert von Code 64 im Automatikbetrieb | Fügt dem Lüfter die Voreinstellung Auto hinzu. Illusion: 16. |
+| Code der Lichtfarbe | Stellt das Weiß des Hauptlichts ein, von warm bis kalt. Illusion: 97. |
+| Code des Ambientelichts | Fügt ein zweites Licht hinzu. Illusion: 100. |
+| Code der Farbe des Ambientelichts | Nur wenn das Ambientelicht sein Weiß ändern kann; Illusion kann es nicht. |
+| Code des Ausschalttimers | Illusion: 432. |
+| Code des Stufentimers | Minuten, bis die Haube eine Intensivstufe selbst reduziert. Illusion: 69. |
+| Sensor mit der Stufe in Worten hinzufügen | Nützlich für Dashboards und Ansagen. |
+| Minuten zwischen zwei Abfragen | Von 1 bis 60. Live-Nachrichten kommen trotzdem an: Dies ist nur eine Kontrolle. |
+| Haube wach halten | Wiederholt bei jeder Abfrage die aktuelle Helligkeit. Nur für Hauben, die das WLAN verlassen. |
+| Server der Live-Nachrichten | Nur ändern, wenn Elica ihn verlegt. |
+| Port der Live-Nachrichten | Normalerweise 8883, immer verschlüsselt. |
 
-| Code | Funktion | Werte |
-|------|----------|-------|
-| 64 | Lüftermodus | 1=aus/Stufen 1–3, 4=Stufe 4, 8=Stufe 5, 16=Auto |
-| 96 | Helligkeit Hauptlicht | 0–100 |
-| 97 | Farbe Hauptlicht | 0=warm – 100=kalt |
-| 100 | Helligkeit Ambientelicht | 0–100 (nur dimmbar) |
-| 110 | Lüftergeschwindigkeit | 0=aus, 1–5 |
-| 112 | Luftqualität | 1=ausgezeichnet … 5=sehr schlecht |
+## Grenzen
 
-## Sprachen
+Die Haube hat keine lokale Steuerung: Ohne Internet oder ohne die Elica-Cloud kann sie weder gelesen noch gesteuert werden. Das Zurücksetzen der Filter, die Voreinstellungen der App und die Statistiken sind nicht verfügbar. Die Integration und die Elica-App verwenden denselben Cloud-Benutzer: Sie könnten sich kurz gegenseitig von den Live-Nachrichten trennen. Beobachtet wurde das nicht.
 
-Englisch (Standard), Italienisch, Deutsch, Spanisch und Französisch,
-entsprechend der HA-Oberflächensprache.
+## Wenn etwas nicht funktioniert
 
-## Beispiel-Automatisierungen
+- **Die Entitäten sind nicht verfügbar.** Die Elica-Cloud antwortet nicht. Prüfe, ob die App funktioniert, und warte dann: Die Integration versucht es selbst erneut.
+- **Home Assistant verlangt eine neue Anmeldung.** Das Passwort hat sich geändert. Gib das neue im Hinweis ein oder verwende *Neu konfigurieren*.
+- **Der Verbindungssensor ist aus.** Die Haube erreicht die Cloud nicht. Prüfe ihr WLAN; kommt sie nicht zurück, trenne sie eine Minute vom Strom.
+- **Ein Befehl springt nach kurzer Zeit zurück.** Die Cloud hat ihn abgelehnt oder die Haube hat ihn nicht innerhalb von 40 Sekunden bestätigt. Die Meldung nennt den Grund.
+- **Die Luftqualität ist nicht verfügbar.** Die Haube veröffentlicht sie nur, solange sie misst, meist im Automatikbetrieb.
 
-Siehe [docs/automations.md](docs/automations.md) für gebrauchsfertiges YAML:
-automatischer Start beim Kochen, verzögertes Abschalten, Hinweise zur
-Filterwartung, Orientierungslicht bei Nacht.
+## Anleitungen
 
-Runde Preset-Tasten statt der Standard-Dropdowns? Siehe die optionale
-[Dashboard-Anleitung](docs/dashboard.md) (natives YAML oder
-`custom:button-card`).
-
-Nutzt du Amazon Alexa? Siehe die optionale [Alexa-Anleitung](docs/alexa.md)
-für Sprachsteuerung und gesprochene Ansagen (einige Beispiele benötigen die
-Alexa-Media-Player-Integration).
+- [Automatisierungen](docs/automations.md)
+- [Dashboard](docs/dashboard.md)
+- [Alexa](docs/alexa.md)
+- [Kompatibilität](docs/COMPATIBILITY.md)
+- [Bekannte Fehler](docs/releases/KNOWN_BUGS.md)
 
 ## Entwicklung
 
-```bash
-pip install ruff
-ruff check custom_components
-```
-
-Der Maintainer führt vor jeder Veröffentlichung die vollständige Testsuite aus.
-Die CI führt bei jedem Push Ruff sowie die hassfest- und HACS-Validierung aus.
-
-## Lizenz
-
-Veröffentlicht unter der [MIT-Lizenz](LICENSE), © 2026 Roberto Marturano.
-
-Dieses Projekt ist ein Fork von
-[elica-connect-ha](https://github.com/benedettosiddi/elica-connect-ha) von
-[@benedettosiddi](https://github.com/benedettosiddi) und erweitert dessen
-Arbeit — voller Dank für das ursprüngliche Reverse Engineering.
-
-## Danksagung
-
-Cloud-API per mitmproxy von
-[@benedettosiddi](https://github.com/benedettosiddi) analysiert, auf dessen
-Arbeit dieser Fork aufbaut.
+Pull Requests gehen an `beta`: siehe [CONTRIBUTING.md](CONTRIBUTING.md). GitHub führt HACS, Hassfest und Ruff aus; der Maintainer führt vor jeder Veröffentlichung die vollständigen Tests aus. Lizenz: [MIT](LICENSE).
 
 ## Haftungsausschluss
 

@@ -1,76 +1,44 @@
-# Capability-Codes deiner Dunstabzugshaube ermitteln
+# Die Codes einer Haube finden
 
 🇬🇧 [English](DISCOVERY.md) · 🇮🇹 [Italiano](DISCOVERY.it.md) · 🇪🇸 [Español](DISCOVERY.es.md) · 🇫🇷 [Français](DISCOVERY.fr.md)
 
-Die Elica-Cloud-API stellt jede Funktion der Haube als Paar `Code: Wert` im
-Feld `dataModel` dar. Die Integration funktioniert mit **allen Elica-Connect-
-Hauben**; diese Seite ist der integrierte *Code-Finder*, um modellspezifische
-Funktionen zu aktivieren. Bestätigte Codes für die **Elica Illusion**
-(dataModelIdx 8):
+Jede Funktion einer Elica-Haube ist eine Zahl, der Code, mit einem Wert. Die Integration kennt die Modelle 2 bis 10. Für eine andere Haube, oder um eine Funktion von Hand zu aktivieren, muss der Code nur einmal gefunden und in die Optionen eingetragen werden.
 
-| Code | Funktion | Werte |
-|------|----------|-------|
-| 64 | Lüftermodus | 1=aus/Stufen 1–3, 4=Stufe 4, 8=Stufe 5, 16=Auto |
-| 96 | Helligkeit Hauptlicht | 0–100 (%; 0=aus) |
-| 97 | Farbe Hauptlicht (Tunable White) | 0=warm – 100=kalt |
-| 100 | Helligkeit Ambientelicht | 0–100; das Ambientelicht hat keine Farbsteuerung |
-| 110 | Lüftergeschwindigkeit | 0=aus, 1–5 (wird auch im Auto-Modus gemeldet) |
-| 69 | Timer der automatischen Reduzierung | Minuten, bis die Firmware eine Intensivstufe reduziert; Stufen 1–3 ohne Grenze (0), Stufe 4 15 min, Stufe 5 5 min |
-| 72 | Cloud-Handshake | wechselt bei jedem Befehl 1/0 (kein stabiler WLAN-Status) — nicht als Entität verfügbar |
-| 112 | Luftqualität | 1=ausgezeichnet … 5=sehr schlecht |
-| 432 | Abschalt-Timer | Minuten; Schreiben von N startet einen N-minütigen Firmware-Countdown, der Wert zählt bis 0 herunter |
+## Bekannte Codes
 
-Andere Haubenmodelle können andere Codes verwenden: Die Integration
-unterstützt sie über die Optionen — du musst sie nur einmal ermitteln.
+| Code | Bedeutung | Werte |
+|---|---|---|
+| 5 | Störungen | 0–255 |
+| 11 | Kochfeldtyp | 0–3 |
+| 64 | Lüftermodus | 1 manuell, 4 und 8 Boost, 16, 20 und 24 Auto, 129 verzögertes Ausschalten |
+| 69 | Stufentimer | Minuten: 15 bei Stufe 4, 5 bei Stufe 5 |
+| 72 | Fernbefehle aktiviert | 0/1 |
+| 96 | Hauptlicht | 0–100 |
+| 97 | Farbe des Hauptlichts | 0 warm, 100 kalt |
+| 100 | Ambientelicht | 0–100 |
+| 110 | Lüfterstufe | 0–5 |
+| 112 | Luftqualität | 1 ausgezeichnet bis 5 sehr schlecht |
+| 128, 129 | Stand von Fett- und Kohlefilter | 0–100 |
+| 131 | verwendete Filter | 1 Fett, 3 auch Kohle |
+| 432 | Ausschalttimer | verbleibende Minuten |
 
-## Methode 1 — Live-MQTT-Log mitlesen (empfohlen)
+Die Codes 11, 72, 128, 129 und 131 und die Bedeutung von 5 stammen aus der Beschreibung des Herstellers; ebenso die Werte 20, 24 und 129 von Code 64. Die anderen wurden an einer Illusion geprüft.
 
-Die Integration empfängt **alle** dataModel-Codes per MQTT-Push, auch
-unbekannte. Mit aktiviertem Debug-Logging erscheint jede Änderung in Echtzeit
-im HA-Log:
+## Suche mit dem Discovery-Modus
 
-1. In `configuration.yaml` eintragen und neu starten:
-   ```yaml
-   logger:
-     default: warning
-     logs:
-       custom_components.elica_connect_plus: debug
-   ```
-2. Das Log beobachten (`tail -f /config/home-assistant.log | grep "Elica MQTT"`).
-3. In der Elica-App **eine** Sache nach der anderen ändern (Auto umschalten,
-   einen Regler bewegen) und auf die passende Zeile warten:
-   `Elica MQTT: state update {'97': 100}`
-4. Der Code, der sich geändert hat, ist der gesuchte. Trage ihn unter
-   *Einstellungen → Geräte & Dienste → Elica Connect Plus → Konfigurieren* ein.
-5. Für den Luftqualitätssensor nichts anfassen: Blase in Richtung Gitter oder
-   sprühe etwas in der Nähe und beobachte, welcher Code sich von selbst ändert.
+1. In *Einstellungen → Geräte & Dienste → Elica Connect Plus → Konfigurieren* **Discovery** einschalten. Ein Neustart ist nicht nötig.
+2. *Einstellungen → System → Protokolle* öffnen, das vollständige Protokoll anzeigen (Menü ⋮) und nach `DISCOVERY` suchen.
+3. **Eine** Sache mit der App oder der Fernbedienung ändern. Das Protokoll zeigt den Code, der sich bewegt hat, zum Beispiel `🔍 DISCOVERY | changes: 97 (light_color): 50→0`. Ein Code ohne bekannte Bedeutung trägt die Markierung `[UNKNOWN]`.
+4. Die Änderung zur Sicherheit in der Gegenrichtung wiederholen.
+5. Den Code in die Optionen eintragen und Discovery ausschalten: Das Protokoll wächst schnell.
 
-## Methode 2 — Diagnose-Vergleich
+## Ohne Protokoll
 
-Kein Log-Zugriff nötig: Lade die Diagnose herunter (Geräteseite → ⋮ →
-Diagnose herunterladen), ändere eine Sache in der App, lade nach ~10 Sekunden
-erneut herunter und vergleiche die `state_cache`-Abschnitte:
-`diff <(jq .state_cache vorher.json) <(jq .state_cache nachher.json)`
+Die Diagnosedaten auf der Geräteseite herunterladen, eine Sache ändern, erneut herunterladen und die Abschnitte `state_cache` vergleichen. Persönliche Daten sind verborgen. Bei eingeschaltetem Discovery enthält `last_messages` auch die letzten 50 Nachrichten der Haube: Namen und Zahlen sind sichtbar, Texte und Kennungen nicht. Sie bleiben im Speicher, nie im Verlauf, und verschwinden beim Neustart.
 
-## Methode 3 — mitmproxy
+## Gut zu wissen
 
-Um auch zu sehen, wie die App Befehle *schreibt*: mitmproxy ausführen, das
-Telefon darüber leiten (die App hat kein Certificate Pinning) und
-`POST /eiot-api/v1/devices/{id}/commands` beobachten — das Feld
-`capabilities` enthält die genauen Codes und Werte.
+- Die Luftqualität (112) kommt nur an, solange die Haube misst, meist im Automatikbetrieb: Bis dahin ist der Sensor nicht verfügbar.
+- Niemals unbekannte Codes zum Ausprobieren senden: Sie wirken auf ein echtes Gerät.
 
-## Feldnotizen — Elica Illusion (dataModelIdx 8)
-
-- Code **112** erscheint im vollständigen dataModel-Dump im Ruhezustand
-  nicht: Er wird nur per MQTT veröffentlicht, während der Sensor aktiv ist
-  (typischerweise im Auto-Modus). Nach einem HA-Neustart bleibt der Sensor
-  `unavailable`, bis der erste Wert eintrifft.
-- Im Auto-Modus wird die tatsächliche Geschwindigkeit weiter in Code 110
-  gemeldet: HA zeigt sowohl das `auto`-Preset als auch den aktuellen Prozentwert.
-- REST-Befehle nutzen die `device_id` (z. B. `Ab12Cd`), das MQTT-Topic nutzt
-  die `cuid` (z. B. `EXAMPLECUID1`): unterschiedliche Kennungen, beide korrekt.
-- Code **5** erscheint oft in Updates als 0 zusammen mit anderen Änderungen:
-  Er sieht aus wie ein Firmware-Übergangsflag und kann ignoriert werden.
-
-Codes für ein anderes Modell gefunden? Bitte einen **Capability report**
--Issue öffnen, damit sie für alle dokumentiert werden.
+Einen Code gefunden oder ein Modell geprüft? Öffne ein Issue **Capability report**: Es hilft allen.

@@ -1,131 +1,96 @@
 # Elica Connect Plus
 
-Integración mejorada de Home Assistant para campanas extractoras
-**Elica Connect** (ESP32-C6, app `com.replyconnect.elica`). Fork de
-[benedettosiddi/elica-connect-ha](https://github.com/benedettosiddi/elica-connect-ha)
-con conectividad cloud reforzada, funciones opcionales y
-comprobaciones automáticas antes de cada versión.
+Integración de Home Assistant para las campanas **Elica Connect**, las que se controlan con la aplicación Elica Connect. Funciona a través de la nube de Elica, con su propia biblioteca de conexión.
 
 🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇫🇷 [Français](README.fr.md)
 
-> Verificada en: **Elica Illusion** (dataModelIdx 8, PRF0199706) —
-> compatible con todas las campanas **Elica Connect**, ver Compatibilidad — HA 2026.1+
+> Verificada en: **Elica Illusion** (modelo 8, código de producto PRF0172645B). Home Assistant 2026.1 o posterior.
+
+## Qué puedes hacer
+
+- Encender la campana cuando la placa está encendida y subir la velocidad según la calidad del aire
+- Apagarla sola unos minutos después de cocinar
+- Recibir un aviso cuando haya que lavar el filtro de grasa
+- Usar las luces de la campana como luces de cortesía por la noche
 
 ## Entidades
 
-| Entidad | Tipo | Descripción |
-|---------|------|-------------|
-| Ventilador | `fan` | Presets con nombre + porcentaje; preset auto opcional |
-| Luz | `light` | On/off + brillo; temperatura de color con presets (opcional) |
-| Luz ambiental | `light` | Luz secundaria opcional: regulable |
-| Filtro | `sensor` | Eficiencia del filtro antigrasa % |
-| Calidad del aire | `sensor` | Opcional |
+- **Ventilador** — velocidades con nombre (baja, media, alta, intensiva, boost) y modo automático
+- **Luz** — brillo, blanco regulable y cinco tonos con nombre
+- **Luz ambiental** — segunda luz, si existe
+- **Temporizador** — minutos antes de que la campana se apague
+- **Filtro** — eficiencia del filtro de grasa
+- **Calidad del aire** — de excelente a muy mala, mientras la campana la mide
+- **Temporizador de velocidad** — minutos antes de que la campana reduzca una velocidad intensiva
+- **Velocidad en palabras** — opcional, para paneles y voz
+- **Conexión** — si la nube alcanza la campana; apagada tras 5 minutos de ausencia
+- **Filtro de carbón, código de avería** — diagnóstico, desactivados al principio
 
-Estado en tiempo real vía **push MQTT en la nube**, con sondeo keep-alive
-configurable.
+El estado llega en directo. Una orden se ve enseguida y se retira, con una explicación, si la nube la rechaza.
 
-## Compatibilidad
+## Cómo llegan los datos
 
-| Campana | Estado |
-|---------|--------|
-| **Elica Illusion** (dataModelIdx 8) | ✅ Totalmente verificada: todos los códigos de capability confirmados en un dispositivo real |
-| Cualquier otra campana **Elica Connect** (app `com.replyconnect.elica`) | ✅ Compatible: las entidades base (ventilador, luz principal, filtro) funcionan de inmediato; las funciones específicas del modelo se activan con el **buscador de códigos** integrado — ver [DISCOVERY.es.md](custom_components/elica_connect_plus/DISCOVERY.es.md) |
+Los cambios llegan en un par de segundos desde la nube de Elica. Se hace una lectura completa cada 5 minutos, o cada 30 segundos mientras faltan los mensajes en directo.
 
-La API cloud es la misma para toda la gama Elica Connect; solo varían los
-códigos de capability de algunas funciones. Para eso sirve el flujo
-Opciones + buscador de códigos.
+## Campanas
 
-## Mejoras respecto a la integración original
-
-- **Push MQTT resiliente**: reconexión automática con backoff; cuando el
-  token OAuth caduca, se pasan nuevas credenciales MQTT al cliente para que
-  las actualizaciones en tiempo real nunca fallen en silencio
-- **Renovación proactiva del token** según el claim `exp` del JWT
-- **Flujo de reautenticación**: una contraseña cambiada activa el diálogo
-  estándar en lugar de un error permanente
-- **Protección de duplicados**: una entrada por campana (`unique_id`)
-- **Estado optimista robusto** con reversión ante errores
-- **Diagnóstico descargable** con ocultación de datos sensibles
-- **Opciones** para códigos de capability aún no mapeados
+Las instalaciones nuevas reconocen solas las funciones de los modelos 2 a 10. Solo el modelo 8 se ha verificado en una campana real: los demás siguen la descripción del fabricante. En cualquier otra campana funcionan el ventilador, la luz y el filtro; el resto se activa con los códigos encontrados con [DISCOVERY.es.md](custom_components/elica_connect_plus/DISCOVERY.es.md).
 
 ## Instalación
 
-### HACS (recomendado)
-
-1. HACS → ⋮ → *Repositorios personalizados* → añade este repositorio como
-   **Integration**
+1. HACS → ⋮ → *Repositorios personalizados*: añade este repositorio como **Integración**
 2. Instala **Elica Connect Plus** y reinicia Home Assistant
-3. *Ajustes → Dispositivos y servicios → Añadir integración* →
-   **Elica Connect Plus**
-4. Introduce las credenciales de la app Elica Connect
+3. *Ajustes → Dispositivos y servicios → Añadir integración*: elige **Elica Connect Plus**
+4. Introduce la cuenta de la aplicación Elica Connect
 
-### Manual
+Sin HACS, copia `custom_components/elica_connect_plus` en la carpeta `custom_components` y reinicia. Para quitarla, elimina la entrada en *Dispositivos y servicios* y después la carpeta o la descarga de HACS.
 
-Copia `custom_components/elica_connect_plus/` en tu carpeta
-`custom_components/` de HA y reinicia.
+## Actualizar desde la 1.0
 
-## Funciones opcionales
+Entidades, nombres y opciones no cambian. El reconocimiento por modelo está desactivado en las instalaciones existentes: se activa en las opciones. Los cambios en los porcentajes del ventilador están en las [notas de la versión](docs/releases/2.0.0-beta.1.md) (en inglés).
 
-Calidad del aire, modo AUTO, color de la luz y luz ambiental usan códigos de
-capability que varían según el modelo. Descúbrelos con
-[DISCOVERY.es.md](custom_components/elica_connect_plus/DISCOVERY.es.md) e
-introdúcelos en *Ajustes → Dispositivos y servicios → Elica Connect Plus →
-Configurar*.
+## Opciones
 
-## Códigos de capability confirmados — Elica Illusion (dataModelIdx 8)
+| Opción | Para qué sirve |
+|---|---|
+| Reconocer las funciones por el modelo | Usa las velocidades y funciones del modelo. Pueden aparecer entidades nuevas y las campanas de cuatro velocidades cambian de porcentajes. Solo se ha verificado el modelo 8 (Illusion). |
+| Discovery: escribir los códigos en el registro | Cada cambio se escribe con el prefijo 🔍 DISCOVERY. Desactívalo al terminar: el registro crece deprisa. |
+| Código de la calidad del aire | Illusion: 112. |
+| Valor del código 64 en automático | Añade el modo auto al ventilador. Illusion: 16. |
+| Código del color de la luz | Ajusta el blanco de la luz principal, de cálido a frío. Illusion: 97. |
+| Código de la luz ambiental | Añade una segunda luz. Illusion: 100. |
+| Código del color de la luz ambiental | Solo si la luz ambiental puede cambiar de blanco; Illusion no puede. |
+| Código del temporizador de apagado | Illusion: 432. |
+| Código del temporizador de velocidad | Minutos antes de que la campana reduzca sola una velocidad intensiva. Illusion: 69. |
+| Añadir un sensor con la velocidad en palabras | Útil para paneles y mensajes de voz. |
+| Minutos entre dos lecturas | De 1 a 60. Los mensajes en directo llegan igualmente: esto es solo un control. |
+| Mantener despierta la campana | En cada lectura repite a la campana el brillo actual. Solo para campanas que abandonan el Wi-Fi. |
+| Servidor de los mensajes en directo | Cámbialo solo si Elica lo traslada. |
+| Puerto de los mensajes en directo | Normalmente 8883, siempre cifrado. |
 
-| Código | Función | Valores |
-|--------|---------|---------|
-| 64 | Modo ventilador | 1=apagado/velocidades 1–3, 4=velocidad 4, 8=velocidad 5, 16=auto |
-| 96 | Brillo luz principal | 0–100 |
-| 97 | Color luz principal | 0=cálida – 100=fría |
-| 100 | Brillo luz ambiental | 0–100 (solo regulable) |
-| 110 | Velocidad ventilador | 0=apagado, 1–5 |
-| 112 | Calidad del aire | 1=excelente … 5=muy mala |
+## Límites
 
-## Idiomas
+La campana no tiene control local: sin internet, o sin la nube de Elica, no se puede leer ni controlar. No están disponibles el restablecimiento de los filtros, los ajustes de la aplicación ni las estadísticas. La integración y la aplicación Elica usan el mismo usuario de la nube: podrían desconectarse mutuamente de los mensajes en directo por un momento. No se ha observado.
 
-Inglés (predeterminado), italiano, alemán, español y francés, según el
-idioma de la interfaz de HA.
+## Si algo no funciona
 
-## Automatizaciones de ejemplo
+- **Las entidades no están disponibles.** La nube de Elica no responde. Comprueba que la aplicación funciona y espera: la integración lo intenta de nuevo sola.
+- **Home Assistant pide iniciar sesión otra vez.** La contraseña ha cambiado. Introduce la nueva en el aviso o usa *Reconfigurar*.
+- **El sensor de conexión está apagado.** La campana no llega a la nube. Comprueba su Wi-Fi; si no vuelve, desconéctala de la corriente un minuto.
+- **Una orden vuelve atrás al poco tiempo.** La nube la rechazó o la campana no la confirmó en 40 segundos. El mensaje explica el motivo.
+- **La calidad del aire no está disponible.** La campana solo la publica mientras la mide, normalmente en automático.
 
-Consulta [docs/automations.md](docs/automations.md) para YAML listo para
-usar: arranque automático al cocinar, apagado retardado, avisos de
-mantenimiento del filtro, luz de cortesía nocturna.
+## Guías
 
-¿Prefieres botones redondos en lugar de los menús desplegables? Consulta la
-[guía de dashboard](docs/dashboard.md) opcional (YAML nativo o
-`custom:button-card`).
-
-¿Usas Amazon Alexa? Consulta la [guía de Alexa](docs/alexa.md) opcional para
-control por voz y anuncios hablados (algunos ejemplos requieren la
-integración Alexa Media Player).
+- [Automatizaciones](docs/automations.md)
+- [Panel](docs/dashboard.md)
+- [Alexa](docs/alexa.md)
+- [Compatibilidad](docs/COMPATIBILITY.md)
+- [Errores conocidos](docs/releases/KNOWN_BUGS.md)
 
 ## Desarrollo
 
-```bash
-pip install ruff
-ruff check custom_components
-```
-
-El responsable ejecuta la suite de pruebas completa antes de cada publicación.
-La CI ejecuta Ruff y las validaciones hassfest y HACS en cada push.
-
-## Licencia
-
-Publicado bajo la [Licencia MIT](LICENSE), © 2026 Roberto Marturano.
-
-Este proyecto es un fork de
-[elica-connect-ha](https://github.com/benedettosiddi/elica-connect-ha) de
-[@benedettosiddi](https://github.com/benedettosiddi) y amplía su trabajo —
-pleno reconocimiento al reverse engineering original.
-
-## Créditos
-
-API cloud analizada mediante mitmproxy por
-[@benedettosiddi](https://github.com/benedettosiddi), sobre cuyo trabajo se
-basa este fork.
+Las pull requests van a `beta`: consulta [CONTRIBUTING.md](CONTRIBUTING.md). GitHub ejecuta HACS, Hassfest y Ruff; el responsable ejecuta las pruebas completas antes de cada publicación. Licencia: [MIT](LICENSE).
 
 ## Aviso legal
 

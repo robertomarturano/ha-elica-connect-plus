@@ -1,141 +1,54 @@
-"""Elica Connect integration for Home Assistant.
+"""Elica Connect Plus: Elica hoods in Home Assistant, through the Elica cloud."""
 
-Protocol analysis:
-  - Device: ESP32-C6, hostname ELC-HOOD-ESP32C6-<MAC>
-  - Cloud MQTT broker: cloudprodmqtt.elica.com:8883 (TLS)
-  - Backend: AWS ELB eu-central-1 (Reply S.p.A. eiot platform)
-  - REST API: https://cloudprod.elica.com/eiot-api/v1/
-  - No local API available
-"""
-from __future__ import annotations
-
-import logging
-
-from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import CONF_EMAIL, CONF_PASSWORD, Platform
-from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import ConfigEntryAuthFailed
+from homeassistant.const import CONF_EMAIL, CONF_PASSWORD, EVENT_HOMEASSISTANT_STOP, Platform
+from homeassistant.core import Event, HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-from .const import (
-    CONF_DEVICE_ID,
-    CONF_DEVICE_NAME,
-    DEFAULT_MQTT_HOST,
-    DEFAULT_MQTT_PORT,
-    OPT_AGGRESSIVE_KEEPALIVE,
-    OPT_CAP_AIR_QUALITY,
-    OPT_CAP_AMBIENT_BRIGHTNESS,
-    OPT_CAP_AMBIENT_COLOR,
-    OPT_CAP_LIGHT_COLOR,
-    OPT_CAP_SPEED_TIMER,
-    OPT_CAP_TIMER,
-    OPT_DISCOVERY_MODE,
-    OPT_KEEPALIVE_MINUTES,
-    OPT_MQTT_HOST,
-    OPT_MQTT_PORT,
-)
-from .coordinator import ElicaConnectAPI, ElicaConnectCoordinator, InvalidAuth
-
-_LOGGER = logging.getLogger(__name__)
+from .const import OPT_AUTO_FEATURES, OPT_DISCOVERY_MODE
+from .coordinator import ElicaConfigEntry, ElicaCoordinator
+from .discovery import async_set_log_level
+from .elica_api import CloudClient, Session
 
 PLATFORMS = [
+    Platform.BINARY_SENSOR,
     Platform.FAN,
     Platform.LIGHT,
     Platform.NUMBER,
     Platform.SENSOR,
 ]
 
-type ElicaConfigEntry = ConfigEntry[ElicaConnectCoordinator]
-
 
 async def async_setup_entry(hass: HomeAssistant, entry: ElicaConfigEntry) -> bool:
-    """Set up Elica Connect from a config entry."""
-    session = async_get_clientsession(hass)
-    api = ElicaConnectAPI(
-        session,
-        entry.data[CONF_EMAIL],
-        entry.data[CONF_PASSWORD],
+    """Read the hood, create its entities, then listen to the live messages."""
+    session = Session(
+        async_get_clientsession(hass), entry.data[CONF_EMAIL], entry.data[CONF_PASSWORD]
     )
-
-    # Validate credentials up-front so a wrong password triggers the
-    # reauth flow instead of an endless setup-retry loop.
-    try:
-        await api.async_login()
-    except InvalidAuth as err:
-        raise ConfigEntryAuthFailed("Elica credentials rejected") from err
-
-    coordinator = ElicaConnectCoordinator(
-        hass,
-        entry,
-        api,
-        device_id=entry.data[CONF_DEVICE_ID],
-        device_name=entry.data[CONF_DEVICE_NAME],
-        keepalive_minutes=entry.options.get(OPT_KEEPALIVE_MINUTES, 0),
-        aggressive_keepalive=entry.options.get(OPT_AGGRESSIVE_KEEPALIVE, False),
-        mqtt_host=entry.options.get(OPT_MQTT_HOST, DEFAULT_MQTT_HOST),
-        mqtt_port=entry.options.get(OPT_MQTT_PORT, DEFAULT_MQTT_PORT),
-        discovery_mode=entry.options.get(OPT_DISCOVERY_MODE, False),
-        # Configured optional codes count as "known" so they aren't flagged
-        known_codes={
-            entry.options.get(k, 0)
-            for k in (
-                OPT_CAP_AIR_QUALITY,
-                OPT_CAP_LIGHT_COLOR,
-                OPT_CAP_AMBIENT_BRIGHTNESS,
-                OPT_CAP_AMBIENT_COLOR,
-                OPT_CAP_TIMER,
-                OPT_CAP_SPEED_TIMER,
-            )
-            if entry.options.get(k, 0)
-        },
-    )
-
+    coordinator = ElicaCoordinator(hass, entry, session, CloudClient(session))
     await coordinator.async_config_entry_first_refresh()
-
-    # Start MQTT push updates (cuid is now available from first REST poll)
-    coordinator.async_start_mqtt()
-
     entry.runtime_data = coordinator
 
-    # Discovery mode: raise this integration's log level to INFO at runtime
-    # via the official logger.set_level service (no configuration.yaml edit,
-    # no restart). Reverted to the default when discovery is turned off.
-    await _async_apply_discovery_log_level(
-        hass, entry.options.get(OPT_DISCOVERY_MODE, False)
-    )
-
+    await async_set_log_level(hass, entry.options.get(OPT_DISCOVERY_MODE, False))
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+
+    async def stop(_event: Event) -> None:
+        await coordinator.async_shutdown()
+
+    entry.async_on_unload(hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STOP, stop))
+    coordinator.async_start_push()
     return True
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ElicaConfigEntry) -> bool:
-    """Unload a config entry."""
-    if unloaded := await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
-        entry.runtime_data.stop_mqtt()
-    return unloaded
+    """Remove the entities; the coordinator closes its connections by itself."""
+    return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
 
 
-async def _async_apply_discovery_log_level(hass: HomeAssistant, enabled: bool) -> None:
-    """Set this integration's log level via the logger service.
-
-    Uses the built-in `logger.set_level` service so discovery logs become
-    visible immediately when the option is on, and quiet again when off —
-    without editing configuration.yaml or restarting. If the logger
-    integration isn't loaded, this is a no-op (logs still go to the file).
-    """
-    if not hass.services.has_service("logger", "set_level"):
-        _LOGGER.debug(
-            "logger.set_level unavailable; discovery logs still written at INFO"
+async def async_migrate_entry(hass: HomeAssistant, entry: ElicaConfigEntry) -> bool:
+    """Keep the behaviour of the entries created before the known models."""
+    if entry.version > 1:
+        return False
+    if entry.minor_version < 2:
+        hass.config_entries.async_update_entry(
+            entry, options={OPT_AUTO_FEATURES: False, **entry.options}, minor_version=2
         )
-        return
-    level = "info" if enabled else "warning"
-    try:
-        await hass.services.async_call(
-            "logger",
-            "set_level",
-            {"custom_components.elica_connect_plus": level},
-            blocking=True,
-        )
-        _LOGGER.debug("Discovery log level set to %s", level)
-    except Exception as ex:  # noqa: BLE001 - never block setup over logging
-        _LOGGER.debug("Could not set discovery log level: %s", ex)
+    return True

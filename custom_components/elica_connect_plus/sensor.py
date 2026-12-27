@@ -1,198 +1,156 @@
-"""Sensor platform for Elica Connect (filter efficiency)."""
-from __future__ import annotations
+"""Readings of the hood."""
+
+from collections.abc import Callable
+from dataclasses import dataclass
+from typing import Any
 
 from homeassistant.components.sensor import (
     SensorDeviceClass,
     SensorEntity,
+    SensorEntityDescription,
     SensorStateClass,
 )
-from homeassistant.const import PERCENTAGE
+from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfTime
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from .const import (
-    AIR_QUALITY_LEVELS,
-    CAP_FAN_SPEED,
-    DOMAIN,
-    FAN_SPEED_SLUGS,
-    MANUFACTURER,
-    OPT_CAP_AIR_QUALITY,
-    OPT_CAP_SPEED_TIMER,
-    OPT_SPEED_TEXT_SENSOR,
+from .const import OPT_SPEED_TEXT_SENSOR
+from .coordinator import ElicaConfigEntry, ElicaCoordinator
+from .elica_api import FILTERS_WITH_CHARCOAL, Code
+from .entity import ElicaEntity
+
+PARALLEL_UPDATES = 0
+
+AIR_QUALITY = ("excellent", "good", "fair", "poor", "very_poor")
+
+
+@dataclass(frozen=True, kw_only=True)
+class CodeSensorDescription(SensorEntityDescription):
+    """Sensor that shows the number of a code."""
+
+    find: Callable[[ElicaCoordinator], int]
+    present: Callable[[ElicaCoordinator], bool] = lambda _: True
+
+
+CODE_SENSORS = (
+    CodeSensorDescription(
+        key="speed_timer",
+        native_unit_of_measurement=UnitOfTime.MINUTES,
+        state_class=SensorStateClass.MEASUREMENT,
+        find=lambda hood: hood.features.speed_timer,
+        present=lambda hood: bool(hood.features.speed_timer),
+    ),
+    CodeSensorDescription(
+        key="charcoal_filter",
+        native_unit_of_measurement=PERCENTAGE,
+        state_class=SensorStateClass.MEASUREMENT,
+        entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+        find=lambda _: Code.CHARCOAL_FILTER,
+        present=lambda hood: hood.data.get(Code.ENABLED_FILTERS) == FILTERS_WITH_CHARCOAL,
+    ),
+    CodeSensorDescription(
+        key="fault_code",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+        find=lambda _: Code.FAULT,
+    ),
 )
-from .coordinator import ElicaConnectCoordinator
 
 
 async def async_setup_entry(
-    hass: HomeAssistant,
-    entry,
-    async_add_entities: AddEntitiesCallback,
+    _hass: HomeAssistant, entry: ElicaConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback
 ) -> None:
-    coordinator: ElicaConnectCoordinator = entry.runtime_data
-    entities: list[SensorEntity] = [ElicaFilterSensor(coordinator, entry)]
-    if entry.options.get(OPT_CAP_AIR_QUALITY, 0):
-        entities.append(ElicaAirQualitySensor(coordinator, entry))
-    if entry.options.get(OPT_CAP_SPEED_TIMER, 0):
-        entities.append(ElicaSpeedTimerSensor(coordinator, entry))
-    if entry.options.get(OPT_SPEED_TEXT_SENSOR, False):
-        entities.append(ElicaSpeedTextSensor(coordinator, entry))
+    """Add the readings this hood offers."""
+    coordinator = entry.runtime_data
+    entities: list[ElicaEntity] = [GreaseFilterSensor(coordinator, "filter")]
+    if coordinator.features.air_quality:
+        entities.append(AirQualitySensor(coordinator, "air_quality"))
+    if entry.options.get(OPT_SPEED_TEXT_SENSOR):
+        entities.append(SpeedNameSensor(coordinator, "speed_text"))
+    entities += [CodeSensor(coordinator, d) for d in CODE_SENSORS if d.present(coordinator)]
     async_add_entities(entities)
 
 
-class ElicaFilterSensor(CoordinatorEntity, SensorEntity):
-    """Filter efficiency sensor — 100% = clean, lower = needs cleaning.
+class CodeSensor(ElicaEntity, SensorEntity):
+    """Plain number."""
 
-    Data comes from device JSON filters[0].efficiency (not a dataModel capability).
-    """
+    entity_description: CodeSensorDescription
 
-    _attr_has_entity_name = True
-    _attr_translation_key = "filter"
+    def __init__(self, coordinator: ElicaCoordinator, description: CodeSensorDescription) -> None:
+        super().__init__(coordinator, description.key)
+        self.entity_description = description
+
+    @property
+    def native_value(self) -> int | None:
+        """Value of the code."""
+        return self.code(self.entity_description.find(self.coordinator))
+
+
+class GreaseFilterSensor(ElicaEntity, SensorEntity):
+    """Efficiency computed by the cloud: 100 is a clean filter."""
+
     _attr_native_unit_of_measurement = PERCENTAGE
     _attr_state_class = SensorStateClass.MEASUREMENT
-    _attr_icon = "mdi:air-filter"
-
-    def __init__(self, coordinator: ElicaConnectCoordinator, entry) -> None:
-        super().__init__(coordinator)
-        self._attr_unique_id = f"{entry.data['device_id']}_filter"
-        self._attr_device_info = {
-            "identifiers": {(DOMAIN, entry.data["device_id"])},
-            "name": coordinator.device_name,
-            "manufacturer": MANUFACTURER,
-            "model": "Elica Connect hood (verified: Illusion)",
-            "serial_number": entry.data["device_id"],
-        }
-
-    def _filter(self) -> dict | None:
-        filters = self.coordinator.device_raw.get("filters") or []
-        return filters[0] if filters else None
-
-    @property
-    def native_value(self) -> int | None:
-        f = self._filter()
-        return f.get("efficiency") if f else None
 
     @property
     def available(self) -> bool:
-        # Keep CoordinatorEntity's cloud-reachability check AND require data.
-        f = self._filter()
-        return super().available and bool(f and f.get("efficiency") is not None)
-
-    @property
-    def extra_state_attributes(self) -> dict:
-        f = self._filter()
-        if not f:
-            return {}
-        return {
-            "status": f.get("status"),
-            "filter_type": f.get("type"),
-            "last_reset": f.get("lastReset"),
-        }
-
-
-class ElicaAirQualitySensor(CoordinatorEntity, SensorEntity):
-    """Air quality level reported by the hood's onboard sensor.
-
-    Enabled only when the dataModel capability code is configured in the
-    integration Options. Capability 112 (dataModelIdx 8) uses a 1–5 scale
-    matching the Elica app labels Ottima/Buona/Media/Scarsa/Pessima; the
-    raw number is kept in the `level` attribute for numeric automations.
-    """
-
-    _attr_has_entity_name = True
-    _attr_translation_key = "air_quality"
-    _attr_device_class = SensorDeviceClass.ENUM
-    _attr_options = list(AIR_QUALITY_LEVELS.values())
-    _attr_icon = "mdi:weather-windy"
-
-    def __init__(self, coordinator: ElicaConnectCoordinator, entry) -> None:
-        super().__init__(coordinator)
-        self._cap: int = entry.options[OPT_CAP_AIR_QUALITY]
-        self._attr_unique_id = f"{entry.data['device_id']}_air_quality"
-        self._attr_device_info = {
-            "identifiers": {(DOMAIN, entry.data["device_id"])},
-            "name": coordinator.device_name,
-            "manufacturer": MANUFACTURER,
-            "model": "Elica Connect hood (verified: Illusion)",
-            "serial_number": entry.data["device_id"],
-        }
-
-    @property
-    def _raw(self) -> int | None:
-        return (self.coordinator.data or {}).get(self._cap)
-
-    @property
-    def native_value(self) -> str | None:
-        return AIR_QUALITY_LEVELS.get(self._raw)
-
-    @property
-    def extra_state_attributes(self) -> dict:
-        return {"level": self._raw}
-
-    @property
-    def available(self) -> bool:
-        # Cap 112 is published only while the sensor is active (auto mode):
-        # stay unavailable after a restart until the first value arrives,
-        # and if the cloud reports an out-of-scale value.
-        return super().available and AIR_QUALITY_LEVELS.get(self._raw) is not None
-
-
-class ElicaSpeedTimerSensor(CoordinatorEntity, SensorEntity):
-    """Minutes remaining before the firmware auto-reduces an intensive speed.
-
-    Confirmed code 69 on Elica Illusion (dataModelIdx 8): 0 for speeds 1-3
-    (no limit), 15 for speed 4 (intensive), 5 for speed 5 (boost); counts
-    down to 0. Enabled only when the capability code is configured in Options.
-    """
-
-    _attr_has_entity_name = True
-    _attr_translation_key = "speed_timer"
-    _attr_native_unit_of_measurement = "min"
-    _attr_state_class = SensorStateClass.MEASUREMENT
-    _attr_icon = "mdi:fan-clock"
-
-    def __init__(self, coordinator: ElicaConnectCoordinator, entry) -> None:
-        super().__init__(coordinator)
-        self._cap = entry.options[OPT_CAP_SPEED_TIMER]
-        self._attr_unique_id = f"{entry.data['device_id']}_speed_timer"
-        self._attr_device_info = {
-            "identifiers": {(DOMAIN, entry.data["device_id"])},
-            "name": coordinator.device_name,
-            "manufacturer": MANUFACTURER,
-            "model": "Elica Connect hood (verified: Illusion)",
-            "serial_number": entry.data["device_id"],
-        }
+        """Only while the cloud gives a value."""
+        return super().available and self.native_value is not None
 
     @property
     def native_value(self) -> int | None:
-        return (self.coordinator.data or {}).get(self._cap)
+        """Efficiency of the grease filter."""
+        info = self.coordinator.hood.grease_filter
+        return info.efficiency if info else None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        """Details of the filter."""
+        if (info := self.coordinator.hood.grease_filter) is None:
+            return None
+        return {"status": info.status, "filter_type": info.kind, "last_reset": info.last_reset}
 
 
-class ElicaSpeedTextSensor(CoordinatorEntity, SensorEntity):
-    """Current fan speed as a localized word (Low…Boost).
+class AirQualitySensor(ElicaEntity, SensorEntity):
+    """Air quality in words; the hood measures it only at times."""
 
-    Enum sensor mirroring the fan's speed for dashboards and voice
-    announcements. Off by default to avoid duplicating the fan entity.
-    """
-
-    _attr_has_entity_name = True
-    _attr_translation_key = "speed_text"
     _attr_device_class = SensorDeviceClass.ENUM
-    _attr_options = ["off", "low", "medium", "high", "intensive", "boost"]
-    _attr_icon = "mdi:fan"
+    _attr_options = list(AIR_QUALITY)
 
-    def __init__(self, coordinator: ElicaConnectCoordinator, entry) -> None:
-        super().__init__(coordinator)
-        self._attr_unique_id = f"{entry.data['device_id']}_speed_text"
-        self._attr_device_info = {
-            "identifiers": {(DOMAIN, entry.data["device_id"])},
-            "name": coordinator.device_name,
-            "manufacturer": MANUFACTURER,
-            "model": "Elica Connect hood (verified: Illusion)",
-            "serial_number": entry.data["device_id"],
-        }
+    @property
+    def _level(self) -> int | None:
+        level = self.code(self.coordinator.features.air_quality)
+        return level if level in range(1, len(AIR_QUALITY) + 1) else None
+
+    @property
+    def available(self) -> bool:
+        """Only after a measure on the scale."""
+        return super().available and self._level is not None
 
     @property
     def native_value(self) -> str | None:
-        speed = (self.coordinator.data or {}).get(CAP_FAN_SPEED, 0)
-        return FAN_SPEED_SLUGS.get(speed)
+        """Name of the level."""
+        return AIR_QUALITY[self._level - 1] if self._level else None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """Number of the level, for automations."""
+        return {"level": self._level}
+
+
+class SpeedNameSensor(ElicaEntity, SensorEntity):
+    """Speed in words, with the names of the fan presets."""
+
+    _attr_device_class = SensorDeviceClass.ENUM
+
+    def __init__(self, coordinator: ElicaCoordinator, key: str) -> None:
+        super().__init__(coordinator, key)
+        self._names = ["off", *coordinator.features.model.presets]
+        self._attr_options = self._names
+
+    @property
+    def native_value(self) -> str | None:
+        """Name of the speed."""
+        level = self.code(Code.FAN_SPEED) or 0
+        return self._names[level] if level in range(len(self._names)) else None

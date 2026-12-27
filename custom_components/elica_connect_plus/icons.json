@@ -1,0 +1,45 @@
+{
+  "entity": {
+    "fan": {
+      "fan": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "mdi:fan-auto",
+              "low": "mdi:fan-speed-1",
+              "medium": "mdi:fan-speed-2",
+              "high": "mdi:fan-speed-3",
+              "intensive": "mdi:fan-plus",
+              "boost": "mdi:weather-windy"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "timer": {
+        "default": "mdi:timer-outline"
+      }
+    },
+    "sensor": {
+      "filter": {
+        "default": "mdi:air-filter"
+      },
+      "charcoal_filter": {
+        "default": "mdi:air-filter"
+      },
+      "air_quality": {
+        "default": "mdi:weather-windy"
+      },
+      "speed_timer": {
+        "default": "mdi:fan-clock"
+      },
+      "speed_text": {
+        "default": "mdi:fan"
+      },
+      "fault_code": {
+        "default": "mdi:alert-circle-outline"
+      }
+    }
+  }
+}

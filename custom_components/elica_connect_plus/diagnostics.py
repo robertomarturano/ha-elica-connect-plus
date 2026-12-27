@@ -1,48 +1,55 @@
-"""Diagnostics support for Elica Connect."""
-from __future__ import annotations
+"""Report to attach to an issue, without personal data."""
 
+from collections.abc import Mapping
 from typing import Any
 
-from homeassistant.components.diagnostics import async_redact_data
-from homeassistant.config_entries import ConfigEntry
+from homeassistant.components.diagnostics import REDACTED, async_redact_data
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
 from homeassistant.core import HomeAssistant
 
-from .const import CONF_DEVICE_ID
+from .const import CONF_DEVICE_ID, CONF_DEVICE_NAME
+from .coordinator import ElicaConfigEntry
 
-# Anything that identifies the account or the physical device.
-TO_REDACT = {
-    CONF_EMAIL,
-    CONF_PASSWORD,
-    CONF_DEVICE_ID,
-    "id",
-    "deviceId",
-    "serialNumber",
-    "serial",
-    "cuid",
-    "macAddress",
-    "mac",
-    "hostname",
-    "owner",
-    "ownerEmail",
-    "latitude",
-    "longitude",
+# Fields of the entry and of the cloud that identify a person, a home or a device.
+PRIVATE = {
+    CONF_EMAIL, CONF_PASSWORD, CONF_DEVICE_ID, CONF_DEVICE_NAME,
+    "id", "deviceId", "cuid", "serial", "serialNumber", "mac", "macAddress", "hostname", "ssid",
+    "name", "owner", "ownerEmail", "shares", "groups", "media", "timeZone", "purchaseDate",
+    "latitude", "longitude",
 }
 
 
+def _hide_text(content: Any) -> Any:
+    """Keep names and numbers: free text may be personal under any name."""
+    if isinstance(content, Mapping):
+        return {name: _hide_text(value) for name, value in content.items()}
+    if isinstance(content, list):
+        return [_hide_text(value) for value in content]
+    return "**TEXT**" if isinstance(content, str) and content != REDACTED else content
+
+
 async def async_get_config_entry_diagnostics(
-    hass: HomeAssistant, entry: ConfigEntry
+    _hass: HomeAssistant, entry: ElicaConfigEntry
 ) -> dict[str, Any]:
-    """Return diagnostics for a config entry."""
+    """Collect the report."""
     coordinator = entry.runtime_data
+    interval = coordinator.update_interval
     return {
-        "entry_data": async_redact_data(dict(entry.data), TO_REDACT),
-        "device_raw": async_redact_data(coordinator.device_raw, TO_REDACT),
-        # dataModel capability cache: {capability_code: value}
-        "state_cache": {str(k): v for k, v in (coordinator.data or {}).items()},
-        "mqtt_active": coordinator.mqtt_active,
-        "update_interval_seconds": coordinator.update_interval.total_seconds()
-        if coordinator.update_interval
-        else None,
+        "entry_data": async_redact_data(dict(entry.data), PRIVATE),
+        "options": dict(entry.options),
+        "model": {
+            "index": coordinator.hood.model_index,
+            "recognized": coordinator.features.recognized,
+            "verified": coordinator.features.model.verified,
+        },
+        "hood_connected": coordinator.hood_connected,
+        "mqtt_active": coordinator.push_active,
+        "update_interval_seconds": interval.total_seconds() if interval else None,
         "last_update_success": coordinator.last_update_success,
+        "state_cache": {str(code): value for code, value in sorted(coordinator.data.items())},
+        "last_messages": [
+            {"time": when, "content": _hide_text(async_redact_data(content, PRIVATE))}
+            for when, content in coordinator.messages
+        ],
+        "device_raw": async_redact_data(dict(coordinator.hood.raw), PRIVATE),
     }
