@@ -28,6 +28,7 @@ A Alexa utiliza um só nome para cada entidade. O ventilador tem o nome do exaus
 ```yaml
 alexa:
   smart_home:
+    locale: pt-BR
     filter:
       include_entities:
         - fan.exaustor
@@ -39,7 +40,7 @@ alexa:
         name: Exaustor
 ```
 
-Se o ficheiro contiver este filtro, as escolhas feitas na interface deixam de ser tidas em conta.
+`locale` é o idioma do seu Echo: sem esta linha, o Home Assistant utiliza `en-US`, ou seja, o inglês dos Estados Unidos. Para o português, só aceita `pt-BR`. Se o ficheiro contiver este filtro, as escolhas feitas na interface deixam de ser tidas em conta.
 
 ## O que pode dizer
 
@@ -49,7 +50,7 @@ Na documentação do Home Assistant sobre a Alexa, a única variante do portugu�
 |---|---|
 | «Alexa, liga o exaustor» | liga-o na velocidade mais baixa |
 | «Alexa, desliga o exaustor» | desliga o motor; a luz fica como está |
-| «Alexa, põe o exaustor a 60 por cento» | seleciona a terceira de cinco velocidades |
+| «Alexa, põe o exaustor a 60 por cento» | seleciona a terceira velocidade |
 | «Alexa, acende a luz do exaustor» | acende-a com o último brilho utilizado ou com o máximo |
 | «Alexa, põe a luz do exaustor a 30 por cento» | regula o brilho |
 | «Alexa, põe a luz do exaustor em branco quente» | muda o tom, nos exaustores com branco regulável |
@@ -155,5 +156,5 @@ actions:
 | «O dispositivo não está a responder» | o exaustor está sem ligação ou a nuvem da Elica não responde: consulte `binary_sensor.exaustor_ligacao` |
 | A Alexa aciona outro dispositivo | há dois nomes parecidos: mude o do exaustor |
 | O nome antigo ainda funciona, mas o novo não | volte a procurar os dispositivos e elimine o antigo na aplicação Alexa |
-| A percentagem não é a que disse | o exaustor tem cinco velocidades: é selecionada a imediatamente superior à percentagem pedida |
+| A percentagem não é a que disse | o exaustor passa para a velocidade imediatamente superior: há uma a cada 20 por cento, ou a cada 25 nos modelos de quatro velocidades |
 | O Echo não fala | execute apenas a ação do anúncio no editor de automações; verifique o volume e se o modo «Não incomodar» está desativado |

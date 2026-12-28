@@ -55,6 +55,7 @@ adheres to [Semantic Versioning](https://semver.org/).
 - A light effect that does not exist raises an error instead of being ignored
 - The device page shows the real serial number
 - An unusable answer of the cloud no longer stops the other values
+- The Alexa example for the skill set up by hand says the language of the Echo
 - The guides are complete in every language of the interface
 
 ## [1.0.0] - 2026-07-11

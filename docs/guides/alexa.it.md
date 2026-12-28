@@ -28,6 +28,7 @@ Alexa usa un solo nome per ogni entità. La ventola ha il nome della cappa. Se A
 ```yaml
 alexa:
   smart_home:
+    locale: it-IT
     filter:
       include_entities:
         - fan.cappa
@@ -39,7 +40,7 @@ alexa:
         name: Cappa
 ```
 
-Se nel file c'è questo filtro, le scelte fatte nell'interfaccia non hanno più effetto.
+`locale` è la lingua impostata sul tuo Echo: se manca, Home Assistant usa `en-US`, cioè l'inglese americano. Se nel file c'è questo filtro, le scelte fatte nell'interfaccia non hanno più effetto.
 
 ## Cosa puoi dire
 
@@ -47,7 +48,7 @@ Se nel file c'è questo filtro, le scelte fatte nell'interfaccia non hanno più 
 |---|---|
 | «Alexa, accendi la cappa» | si accende alla velocità più bassa |
 | «Alexa, spegni la cappa» | il motore si spegne, la luce resta com'è |
-| «Alexa, imposta la cappa al 60 per cento» | passa alla terza velocità su cinque |
+| «Alexa, imposta la cappa al 60 per cento» | passa alla terza velocità |
 | «Alexa, accendi la luce della cappa» | la luce si accende con l'ultima luminosità usata, oppure al massimo |
 | «Alexa, imposta la luce della cappa al 30 per cento» | cambia la luminosità |
 | «Alexa, imposta la luce della cappa su bianco caldo» | cambia la tonalità, sulle cappe con il bianco regolabile |
@@ -153,5 +154,5 @@ actions:
 | «Il dispositivo non risponde» | la cappa è fuori rete o il cloud Elica non risponde: controlla `binary_sensor.cappa_collegamento` |
 | Alexa comanda un altro dispositivo | i due nomi sono troppo simili: cambia quello della cappa |
 | Funziona ancora il vecchio nome, ma non quello nuovo | avvia di nuovo la ricerca dei dispositivi ed elimina il vecchio dispositivo nell'app |
-| La percentuale è diversa da quella richiesta | la cappa ha cinque velocità e passa a quella immediatamente superiore |
+| La percentuale è diversa da quella richiesta | la cappa passa alla velocità immediatamente superiore: ce n'è una ogni 20 per cento, oppure ogni 25 sui modelli a quattro velocità |
 | L'Echo non parla | esegui solo quell'azione dall'editor dell'automazione; controlla il volume e che la modalità Non disturbare non sia attiva |

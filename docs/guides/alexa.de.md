@@ -28,6 +28,7 @@ Alexa verwendet für jede Entität einen Namen. Der Lüfter trägt den Namen der
 ```yaml
 alexa:
   smart_home:
+    locale: de-DE
     filter:
       include_entities:
         - fan.haube
@@ -39,7 +40,7 @@ alexa:
         name: Haube
 ```
 
-Sobald dieser Filter in der Datei steht, gilt die Auswahl in der Benutzeroberfläche nicht mehr.
+`locale` ist die Sprache deines Echo. Fehlt die Angabe, verwendet Home Assistant `en-US`, also amerikanisches Englisch. Sobald dieser Filter in der Datei steht, gilt die Auswahl in der Benutzeroberfläche nicht mehr.
 
 ## Was du sagen kannst
 
@@ -47,7 +48,7 @@ Sobald dieser Filter in der Datei steht, gilt die Auswahl in der Benutzeroberfl�
 |---|---|
 | „Alexa, schalte die Haube ein“ | Haube läuft auf der niedrigsten Stufe |
 | „Alexa, schalte die Haube aus“ | Motor schaltet sich aus, das Licht bleibt unverändert |
-| „Alexa, stelle die Haube auf 60 Prozent“ | Haube läuft auf der dritten von fünf Stufen |
+| „Alexa, stelle die Haube auf 60 Prozent“ | Haube läuft auf der dritten Stufe |
 | „Alexa, schalte das Haubenlicht ein“ | Licht leuchtet mit der letzten oder mit voller Helligkeit |
 | „Alexa, stelle das Haubenlicht auf 30 Prozent“ | Helligkeit ändert sich auf 30 Prozent |
 | „Alexa, stelle das Haubenlicht auf Warmweiß“ | Weißton ändert sich, sofern er bei deiner Haube einstellbar ist |
@@ -153,5 +154,5 @@ actions:
 | „Das Gerät reagiert nicht“ | Die Haube oder die Elica-Cloud ist offline. Sieh dir `binary_sensor.haube_verbindung` an |
 | Alexa steuert ein anderes Gerät | Zwei Namen sind sich zu ähnlich. Ändere den der Haube |
 | Der alte Name funktioniert noch, der neue nicht | Starte die Gerätesuche erneut und lösche das alte Gerät in der App |
-| Der Prozentwert weicht vom gesagten ab | Das ist normal. Die Haube hat fünf Stufen und wählt die nächsthöhere |
+| Der Prozentwert weicht vom gesagten ab | Das ist normal. Die Haube wählt die nächsthöhere Stufe. Die Stufen liegen 20 Prozent auseinander, bei Modellen mit vier Stufen 25 Prozent |
 | Der Echo spricht nicht | Führe nur diese Aktion im Automationseditor aus. Prüfe die Lautstärke und „Bitte nicht stören“ |

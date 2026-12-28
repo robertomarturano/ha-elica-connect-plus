@@ -28,6 +28,7 @@ Alexa utilise un seul nom par entité. Le ventilateur porte le nom de la hotte 
 ```yaml
 alexa:
   smart_home:
+    locale: fr-FR
     filter:
       include_entities:
         - fan.hotte
@@ -39,7 +40,7 @@ alexa:
         name: Hotte
 ```
 
-Avec ce filtre dans le fichier, les choix faits dans l'interface ne sont plus pris en compte.
+`locale` correspond à la langue de votre Echo : sans cette ligne, Home Assistant utilise `en-US`, c'est-à-dire l'anglais américain. Avec ce filtre dans le fichier, les choix faits dans l'interface ne sont plus pris en compte.
 
 ## Ce que vous pouvez dire
 
@@ -47,7 +48,7 @@ Avec ce filtre dans le fichier, les choix faits dans l'interface ne sont plus pr
 |---|---|
 | « Alexa, allume la hotte » | vitesse la plus faible |
 | « Alexa, éteins la hotte » | le moteur s'arrête, l'éclairage ne change pas |
-| « Alexa, règle la hotte à 60 pour cent » | troisième vitesse sur cinq |
+| « Alexa, règle la hotte à 60 pour cent » | troisième vitesse |
 | « Alexa, allume l'éclairage de la hotte » | dernière luminosité utilisée ou luminosité maximale |
 | « Alexa, règle l'éclairage de la hotte à 30 pour cent » | luminosité |
 | « Alexa, règle l'éclairage de la hotte sur blanc chaud » | teinte, sur les hottes à blanc réglable |
@@ -153,5 +154,5 @@ actions:
 | « L'appareil ne répond pas » | la hotte ou le cloud Elica est hors ligne : consultez `binary_sensor.hotte_connexion` |
 | Alexa répond avec un autre appareil | deux noms se ressemblent : changez celui de la hotte |
 | L'ancien nom fonctionne encore, mais pas le nouveau | relancez la recherche et supprimez l'ancien appareil dans l'application Alexa |
-| Le pourcentage n'est pas celui demandé | la hotte a cinq vitesses : la valeur est arrondie à la vitesse supérieure |
+| Le pourcentage n'est pas celui demandé | la hotte passe à la vitesse immédiatement supérieure : il y en a une tous les 20 pour cent, ou tous les 25 pour cent sur les modèles à quatre vitesses |
 | L'Echo ne parle pas | exécutez uniquement cette action depuis l'éditeur d'automatisation ; vérifiez le volume et assurez-vous que le mode « Ne pas déranger » est désactivé |

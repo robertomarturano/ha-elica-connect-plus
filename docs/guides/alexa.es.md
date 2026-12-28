@@ -28,6 +28,7 @@ Alexa usa un solo nombre para cada entidad. El ventilador lleva el nombre de la 
 ```yaml
 alexa:
   smart_home:
+    locale: es-ES
     filter:
       include_entities:
         - fan.campana
@@ -39,7 +40,7 @@ alexa:
         name: Campana
 ```
 
-Si el archivo contiene este filtro, lo que elijas en la interfaz no se tiene en cuenta.
+`locale` es el idioma de tu Echo: si no lo indicas, Home Assistant usa `en-US`, es decir, inglés estadounidense. Si el archivo contiene este filtro, lo que elijas en la interfaz no se tiene en cuenta.
 
 ## Qué puedes decir
 
@@ -47,7 +48,7 @@ Si el archivo contiene este filtro, lo que elijas en la interfaz no se tiene en 
 |---|---|
 | «Alexa, enciende la campana» | la enciende a la velocidad más baja |
 | «Alexa, apaga la campana» | apaga el motor; la luz se queda como está |
-| «Alexa, pon la campana al 60 por ciento» | selecciona la tercera de las cinco velocidades |
+| «Alexa, pon la campana al 60 por ciento» | selecciona la tercera velocidad |
 | «Alexa, enciende la luz de la campana» | la enciende con el último brillo usado o con el máximo |
 | «Alexa, pon la luz de la campana al 30 por ciento» | ajusta el brillo |
 | «Alexa, pon la luz de la campana en blanco cálido» | cambia el tono en las campanas con blanco regulable |
@@ -153,5 +154,5 @@ actions:
 | «El dispositivo no responde» | la campana está desconectada o la nube de Elica no responde: consulta `binary_sensor.campana_conexion` |
 | Alexa responde con otro dispositivo | hay dos nombres parecidos: cambia el de la campana |
 | Alexa reconoce el nombre antiguo, pero no el nuevo | vuelve a buscar los dispositivos y elimina el antiguo en la aplicación |
-| El porcentaje no es el que dijiste | la campana tiene cinco velocidades y selecciona la inmediatamente superior |
+| El porcentaje no es el que dijiste | la campana selecciona la velocidad inmediatamente superior: hay una cada 20 por ciento, o cada 25 en los modelos de cuatro velocidades |
 | El Echo no habla | ejecuta solo esa acción desde el editor de automatizaciones; comprueba el volumen y que no esté activado el modo No molestar |

@@ -28,6 +28,7 @@ Alexa gebruikt één naam per entiteit. De ventilator heeft de naam van de afzui
 ```yaml
 alexa:
   smart_home:
+    locale: nl-NL
     filter:
       include_entities:
         - fan.afzuigkap
@@ -39,7 +40,7 @@ alexa:
         name: Afzuigkap
 ```
 
-Zodra dit filter in het bestand staat, tellen de keuzes in de gebruikersinterface niet meer mee.
+`locale` is de taal van je Echo. Ontbreekt deze regel, dan gebruikt Home Assistant `en-US`, oftewel Amerikaans Engels. Zodra dit filter in het bestand staat, tellen de keuzes in de gebruikersinterface niet meer mee.
 
 ## Wat je kunt zeggen
 
@@ -47,7 +48,7 @@ Zodra dit filter in het bestand staat, tellen de keuzes in de gebruikersinterfac
 |---|---|
 | “Alexa, zet de afzuigkap aan” | de afzuigkap draait op de laagste snelheid |
 | “Alexa, zet de afzuigkap uit” | de motor stopt, het licht blijft zoals het is |
-| “Alexa, zet de afzuigkap op 60 procent” | de afzuigkap draait op de derde van vijf snelheden |
+| “Alexa, zet de afzuigkap op 60 procent” | de afzuigkap draait op de derde snelheid |
 | “Alexa, zet het afzuigkaplicht aan” | het licht gaat aan met de laatst gebruikte helderheid, of anders op volle sterkte |
 | “Alexa, zet het afzuigkaplicht op 30 procent” | de helderheid verandert |
 | “Alexa, zet het afzuigkaplicht op warm wit” | de wittint verandert, bij afzuigkappen met instelbare wittint |
@@ -153,5 +154,5 @@ actions:
 | Alexa zegt dat het apparaat niet reageert | De afzuigkap of de Elica-cloud is offline. Kijk bij `binary_sensor.afzuigkap_verbinding` |
 | Alexa bedient een ander apparaat | Twee namen lijken te veel op elkaar. Geef de afzuigkap een andere naam |
 | De oude naam werkt nog, de nieuwe niet | Laat Alexa opnieuw naar apparaten zoeken en verwijder het oude apparaat in de app |
-| Het percentage is anders dan je hebt gevraagd | Dat is normaal: de afzuigkap heeft vijf snelheden en kiest de eerstvolgende hogere |
+| Het percentage is anders dan je hebt gevraagd | Dat is normaal: de afzuigkap kiest de eerstvolgende hogere snelheid. Er is er een per 20 procent, of per 25 procent bij modellen met vier snelheden |
 | De Echo zegt niets | Voer alleen die actie uit in de automatiseringseditor. Controleer ook het volume en of Niet storen aanstaat |

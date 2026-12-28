@@ -18,3 +18,4 @@ No known bugs.
 - **E-010** (medium, open): The switch-off timer may return to 0 after a few minutes at most, without switching the hood off.
 - **E-012** (low, open): A light effect that does not exist is ignored without an error: the light turns on with the old colour.
 - **E-013** (low, open): The device page shows the cloud identifier as the serial number of the hood.
+- **E-014** (low, open): The Alexa example for the skill set up by hand does not say the language: Home Assistant then uses American English.

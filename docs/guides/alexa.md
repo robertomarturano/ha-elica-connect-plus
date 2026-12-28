@@ -28,6 +28,7 @@ Alexa uses one name for each entity. The fan has the name of the hood: if Alexa 
 ```yaml
 alexa:
   smart_home:
+    locale: en-US
     filter:
       include_entities:
         - fan.hood
@@ -39,7 +40,7 @@ alexa:
         name: Hood
 ```
 
-With this filter in the file, the choices made in the interface no longer count.
+`locale` is the language of your Echo, for example `en-GB`: without it, Home Assistant uses `en-US`. With this filter in the file, the choices made in the interface no longer count.
 
 ## What you can say
 
@@ -47,7 +48,7 @@ With this filter in the file, the choices made in the interface no longer count.
 |---|---|
 | "Alexa, turn on the hood" | lowest speed |
 | "Alexa, turn off the hood" | motor off, the light stays as it is |
-| "Alexa, set the hood to 60 percent" | third of five speeds |
+| "Alexa, set the hood to 60 percent" | third speed |
 | "Alexa, turn on the hood light" | last brightness, or full |
 | "Alexa, set the hood light to 30 percent" | brightness |
 | "Alexa, set the hood light to warm white" | tone, on hoods with adjustable white |
@@ -153,5 +154,5 @@ actions:
 | "The device is not responding" | the hood or the Elica cloud is offline: see `binary_sensor.hood_connection` |
 | Alexa answers with another device | two similar names: change the one of the hood |
 | The old name still works, the new one does not | discover the devices again and delete the old one in the app |
-| The percentage is not the one you said | the hood has five speeds: it goes up to the next one |
+| The percentage is not the one you said | the hood goes up to its next speed: there is one every 20 percent, or every 25 on models with four speeds |
 | The Echo does not speak | run only that action from the automation editor; check volume and Do Not Disturb |
