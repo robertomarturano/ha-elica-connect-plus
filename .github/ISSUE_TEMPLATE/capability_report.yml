@@ -5,18 +5,19 @@ body:
   - type: input
     id: hood-model
     attributes:
-      label: Hood model and dataModelIdx
-      placeholder: "Elica XYZ / dataModelIdx 8"
+      label: Hood and model index
+      description: The index is under `model` in the diagnostics.
+      placeholder: "Illusion, index 7"
     validations:
       required: true
   - type: textarea
     id: codes
     attributes:
-      label: Discovered codes
+      label: What works, and the codes you found
       placeholder: |
-        Air quality: code 111, values 1-5 (1=good)
-        AUTO: cap 64 = 2
-        Light color: code 97, 0-100 (0=warm)
+        Air quality: code 112, from 1 (excellent) to 5 (very poor)
+        Automatic mode: code 64 = 16
+        Light colour: code 97, from 0 (warm) to 100 (cold)
     validations:
       required: true
   - type: dropdown
@@ -24,8 +25,8 @@ body:
     attributes:
       label: How did you verify them?
       options:
-        - Diagnostics diff (DISCOVERY.md method 1)
-        - mitmproxy capture (DISCOVERY.md method 2)
+        - Discovery mode, in the log
+        - Diagnostics compared before and after
         - Both
     validations:
       required: true

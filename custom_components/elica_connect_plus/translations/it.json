@@ -15,9 +15,12 @@
       },
       "select_device": {
         "title": "Scegli una cappa",
-        "description": "Questo account ha più di una cappa. Le altre si aggiungono una alla volta.",
+        "description": "A questo account sono associate più cappe. Potrai aggiungere le altre in seguito, una alla volta.",
         "data": {
           "device_id": "Cappa"
+        },
+        "data_description": {
+          "device_id": "La cappa da aggiungere adesso, con il nome che ha nell'app."
         }
       },
       "reauth_confirm": {
@@ -33,8 +36,8 @@
         }
       },
       "reconfigure": {
-        "title": "Cambia l'account",
-        "description": "Serve quando sono cambiate l'email o la password, o quando la cappa è passata a un altro account.",
+        "title": "Modifica l'account",
+        "description": "Usa questa procedura se sono cambiate l'email o la password, oppure se la cappa è stata associata a un altro account.",
         "data": {
           "email": "Indirizzo email",
           "password": "Password"
@@ -48,52 +51,51 @@
     "error": {
       "invalid_auth": "Il cloud Elica ha rifiutato l'email o la password",
       "cannot_connect": "Il cloud Elica non risponde. Riprova più tardi",
-      "no_devices": "Questo account non ha cappe",
-      "unknown": "È successo qualcosa di imprevisto. I dettagli sono nel log",
-      "other_account": "Questo account non possiede la cappa"
+      "no_devices": "A questo account non è associata nessuna cappa",
+      "unknown": "Si è verificato un errore imprevisto. I dettagli sono nel registro",
+      "other_account": "La cappa non è associata a questo account"
     },
     "abort": {
       "already_configured": "Questa cappa è già stata aggiunta",
-      "reauth_successful": "L'account funziona di nuovo",
-      "reconfigure_successful": "L'account è stato cambiato"
+      "already_in_progress": "La configurazione di una cappa è già in corso",
+      "reauth_successful": "Accesso ripristinato",
+      "reconfigure_successful": "L'account è stato modificato"
     }
   },
   "options": {
     "step": {
       "init": {
         "title": "Funzioni della cappa",
-        "description": "Le funzioni dei modelli che l'integrazione conosce si riconoscono da sole. I codici servono solo per le altre cappe: DISCOVERY.md spiega come trovarli. 0 significa non impostato.",
+        "description": "Per i modelli noti all'integrazione le funzioni vengono riconosciute automaticamente. I codici servono solo per le altre cappe: DISCOVERY.it.md spiega come trovarli. Il valore 0 significa «non impostato».",
         "data": {
-          "auto_features": "Riconosci le funzioni dal modello",
-          "discovery_mode": "Discovery: scrivi i codici nel log",
+          "auto_features": "Riconosci le funzioni in base al modello",
+          "discovery_mode": "Ricerca dei codici: scrivili nel registro",
           "cap_air_quality": "Codice della qualità dell'aria",
-          "fan_auto_value": "Valore del codice 64 in automatico",
-          "cap_light_color": "Codice del colore della luce",
+          "fan_auto_value": "Valore del codice 64 per la modalità automatica",
+          "cap_light_color": "Codice della tonalità della luce principale",
           "cap_ambient_brightness": "Codice della luce ambiente",
-          "cap_ambient_color": "Codice del colore della luce ambiente",
+          "cap_ambient_color": "Codice della tonalità della luce ambiente",
           "cap_timer": "Codice del timer di spegnimento",
           "cap_speed_timer": "Codice del timer della velocità",
-          "speed_text_sensor": "Aggiungi un sensore con la velocità a parole",
-          "keepalive_minutes": "Minuti fra due letture",
-          "aggressive_keepalive": "Tieni sveglia la cappa",
-          "mqtt_host": "Server dei messaggi in tempo reale",
-          "mqtt_port": "Porta dei messaggi in tempo reale"
+          "speed_text_sensor": "Aggiungi un sensore con il nome della velocità",
+          "aggressive_keepalive": "Mantieni attiva la connessione della cappa",
+          "mqtt_host": "Server degli aggiornamenti in tempo reale",
+          "mqtt_port": "Porta degli aggiornamenti in tempo reale"
         },
         "data_description": {
-          "auto_features": "Usa le velocità e le funzioni del modello. Possono comparire entità nuove e le cappe a quattro velocità cambiano percentuali. Solo il modello 8 (Illusion) è stato verificato.",
-          "discovery_mode": "Ogni cambiamento viene scritto con il prefisso 🔍 DISCOVERY. Spegnilo quando hai finito: il log cresce in fretta.",
+          "auto_features": "Usa le velocità e le funzioni previste per il modello. Possono comparire nuove entità e, sulle cappe a quattro velocità, cambiano le percentuali. Solo il modello 7 (Illusion) è stato verificato.",
+          "discovery_mode": "Ogni cambiamento viene scritto nel registro con il prefisso 🔍 DISCOVERY. Disattiva l'opzione quando hai finito, perché il registro cresce in fretta.",
           "cap_air_quality": "Illusion: 112.",
-          "fan_auto_value": "Aggiunge il preset auto alla ventola. Illusion: 16.",
-          "cap_light_color": "Regola il bianco della luce principale, da caldo a freddo. Illusion: 97.",
+          "fan_auto_value": "Aggiunge la modalità automatica alla ventola. Illusion: 16.",
+          "cap_light_color": "Permette di regolare la luce principale dal bianco caldo al bianco freddo. Illusion: 97.",
           "cap_ambient_brightness": "Aggiunge una seconda luce. Illusion: 100.",
-          "cap_ambient_color": "Solo se la luce ambiente può cambiare bianco; Illusion non può.",
+          "cap_ambient_color": "Serve solo se la tonalità della luce ambiente è regolabile; su Illusion non lo è.",
           "cap_timer": "Illusion: 432.",
-          "cap_speed_timer": "Minuti prima che la cappa riduca da sola una velocità intensiva. Illusion: 69.",
-          "speed_text_sensor": "Utile per plance e messaggi vocali.",
-          "keepalive_minutes": "Da 1 a 60. I messaggi in tempo reale arrivano comunque: questo è solo un controllo.",
-          "aggressive_keepalive": "A ogni lettura ripete alla cappa la luminosità attuale. Solo per cappe che lasciano il Wi-Fi.",
-          "mqtt_host": "Cambialo solo se Elica lo sposta.",
-          "mqtt_port": "Di norma 8883, sempre cifrata."
+          "cap_speed_timer": "Indica i minuti che mancano prima che la cappa riduca automaticamente una velocità intensiva. Illusion: 69.",
+          "speed_text_sensor": "È utile per le plance e gli annunci vocali.",
+          "aggressive_keepalive": "A ogni lettura periodica invia di nuovo alla cappa la luminosità attuale. Serve solo per le cappe che si scollegano dal Wi-Fi.",
+          "mqtt_host": "Modificalo solo se Elica cambia server.",
+          "mqtt_port": "Di norma è la 8883. La connessione è sempre cifrata."
         }
       }
     }
@@ -106,7 +108,6 @@
     },
     "fan": {
       "fan": {
-        "name": "Ventola",
         "state_attributes": {
           "preset_mode": {
             "state": {
@@ -137,7 +138,18 @@
         }
       },
       "ambient_light": {
-        "name": "Luce ambiente"
+        "name": "Luce ambiente",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "very_warm": "Molto calda",
+              "warm": "Calda",
+              "neutral": "Neutra",
+              "cool": "Fredda",
+              "very_cool": "Molto fredda"
+            }
+          }
+        }
       }
     },
     "number": {
@@ -150,7 +162,7 @@
         "name": "Filtro"
       },
       "air_quality": {
-        "name": "Qualità aria",
+        "name": "Qualità dell'aria",
         "state": {
           "excellent": "Ottima",
           "good": "Buona",
@@ -160,7 +172,7 @@
         }
       },
       "speed_timer": {
-        "name": "Timer velocità"
+        "name": "Timer della velocità"
       },
       "speed_text": {
         "name": "Velocità",
@@ -174,7 +186,7 @@
         }
       },
       "charcoal_filter": {
-        "name": "Filtro carbone"
+        "name": "Filtro al carbone"
       },
       "fault_code": {
         "name": "Codice di guasto"
@@ -186,13 +198,16 @@
       "message": "Il cloud Elica non accetta più questo account"
     },
     "read_failed": {
-      "message": "Lettura della cappa non riuscita: {error}"
+      "message": "Impossibile leggere lo stato della cappa: {error}"
     },
     "command_refused": {
       "message": "Il cloud Elica ha rifiutato il comando (HTTP {status})"
     },
     "command_failed": {
       "message": "Il comando non è arrivato al cloud Elica: {error}"
+    },
+    "unknown_effect": {
+      "message": "Tonalità non disponibile per questa luce: {effect}"
     }
   }
 }

@@ -11,6 +11,7 @@ from .coordinator import ElicaConfigEntry, ElicaCoordinator
 from .elica_api import Code, is_auto
 from .entity import ElicaEntity
 
+# The coordinator queues the commands of all the platforms.
 PARALLEL_UPDATES = 0
 AUTO = "auto"
 
@@ -25,6 +26,8 @@ async def async_setup_entry(
 class ElicaFan(ElicaEntity, FanEntity):
     """Every speed has a name and an equal share of the percentage."""
 
+    # The main function has the name of the hood.
+    _attr_name = None
     _attr_supported_features = (
         FanEntityFeature.SET_SPEED
         | FanEntityFeature.PRESET_MODE

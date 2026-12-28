@@ -50,6 +50,7 @@ class Hood:
     model_index: int | None
     product_code: str | None
     firmware: str | None
+    serial_number: str | None
     connected: bool | None
     filters: tuple[FilterInfo, ...]
     codes: dict[int, int]
@@ -72,6 +73,7 @@ class Hood:
             model_index=index if isinstance(index, int) else None,
             product_code=_first(raw, "prf"),
             firmware=_first(configuration, "revisionInfo") if isinstance(configuration, Mapping) else None,
+            serial_number=_first(raw, "serialNumber", "serial"),
             connected=_flag(raw.get("connected")),
             filters=tuple(
                 FilterInfo(f.get("type"), f.get("efficiency"), f.get("status"), f.get("lastReset"))

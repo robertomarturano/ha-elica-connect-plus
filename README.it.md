@@ -1,112 +1,127 @@
 # Elica Connect Plus
 
-Integrazione Home Assistant per le cappe **Elica Connect**, quelle comandate con l'app Elica Connect. Funziona attraverso il cloud Elica, con una propria libreria di collegamento.
+Integrazione di Home Assistant per le cappe **Elica Connect** di [Elica](https://www.elica.com), cioè quelle che si comandano con l'app Elica Connect. Funziona tramite il cloud Elica e usa una libreria sviluppata appositamente per questo progetto.
 
 🇬🇧 [English](README.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md)
 
-> Verificata su: **Elica Illusion** (modello 8, codice prodotto PRF0172645B). Home Assistant 2026.1 o successivo.
+> Provata su: **Elica Illusion** (modello 7, codice prodotto PRF0172645B). La pagina [Compatibilità](docs/guides/compatibility.it.md) dice che cosa è stato verificato con questa versione e che cosa no. Home Assistant 2026.1 o successivo.
 
 ## Cosa ci puoi fare
 
-- Accendere la cappa quando il piano è acceso e aumentare la velocità con la qualità dell'aria
-- Spegnerla da sola qualche minuto dopo la cottura
-- Ricevere un avviso quando il filtro grassi va lavato
+- Accendere la cappa quando il piano cottura è in funzione e aumentare la velocità in base alla qualità dell'aria
+- Spegnerla automaticamente qualche minuto dopo la fine della cottura
+- Ricevere una notifica quando è ora di lavare il filtro antigrasso
 - Usare le luci della cappa come luci di cortesia la sera
 
 ## Entità
 
-- **Ventola** — velocità con un nome (bassa, media, alta, intensiva, boost) e modalità automatica
-- **Luce** — luminosità, bianco regolabile e cinque toni con un nome
-- **Luce ambiente** — seconda luce, dove c'è
-- **Timer** — minuti prima che la cappa si spenga
-- **Filtro** — efficienza del filtro grassi
+- **Ventola**, che prende il nome della cappa — velocità predefinite (bassa, media, alta, intensiva, boost) e modalità automatica
+- **Luce** — luminosità, bianco regolabile e cinque tonalità predefinite
+- **Luce ambiente** — la seconda luce, sulle cappe che ce l'hanno
+- **Timer** — i minuti che mancano allo spegnimento della cappa
+- **Filtro** — l'efficienza del filtro antigrasso
 - **Qualità dell'aria** — da ottima a pessima, mentre la cappa la misura
-- **Timer della velocità** — minuti prima che la cappa riduca una velocità intensiva
-- **Velocità a parole** — facoltativa, per plance e voce
-- **Collegamento** — se il cloud raggiunge la cappa; spento dopo 5 minuti di assenza
-- **Filtro carbone, codice di guasto** — diagnostica, all'inizio disattivati
+- **Timer della velocità** — i minuti che mancano prima che la cappa riduca una velocità intensiva
+- **Velocità** — il nome della velocità; è un sensore facoltativo, utile per le plance e gli annunci vocali
+- **Collegamento** — indica se la cappa è connessa al cloud; dopo 5 minuti senza contatto passa a *Disconnesso* e le altre entità diventano non disponibili
+- **Codice di guasto** e **Filtro al carbone** — entità di diagnostica, disabilitate per impostazione predefinita
 
-Lo stato arriva in tempo reale. Un comando si vede subito e viene ritirato, con una spiegazione, se il cloud lo rifiuta.
+Lo stato si aggiorna in tempo reale. L'effetto di un comando si vede subito; se il cloud lo rifiuta, Home Assistant ripristina lo stato precedente e un messaggio spiega il motivo.
 
 ## Come arrivano i dati
 
-I cambiamenti arrivano in un paio di secondi dal cloud Elica. Una lettura completa avviene ogni 5 minuti, oppure ogni 30 secondi quando mancano i messaggi in tempo reale.
+I cambiamenti arrivano dal cloud Elica in un paio di secondi. L'integrazione legge inoltre lo stato completo ogni 5 minuti, oppure ogni 30 secondi quando gli aggiornamenti in tempo reale non sono disponibili.
 
 ## Cappe
 
-Le installazioni nuove riconoscono da sole le funzioni dei modelli da 2 a 10. Solo il modello 8 è stato verificato su una cappa vera: gli altri seguono la descrizione del produttore. Per qualsiasi altra cappa funzionano ventola, luce e filtro; il resto si attiva con i codici trovati con [DISCOVERY.it.md](custom_components/elica_connect_plus/DISCOVERY.it.md).
+Le nuove installazioni riconoscono automaticamente le funzioni dei modelli da 1 a 9. Solo il modello 7 è stato verificato su una cappa vera; per gli altri ci si basa sulle specifiche del produttore. Con qualsiasi altra cappa funzionano la ventola, la luce e il filtro. Le altre funzioni si attivano inserendo i codici, che puoi trovare seguendo la guida [DISCOVERY.it.md](custom_components/elica_connect_plus/DISCOVERY.it.md).
+
+L'integrazione non supporta le cappe che non funzionano con l'app Elica Connect né il purificatore d'aria Snap, che usa codici diversi.
 
 ## Installazione
+
+Prima di iniziare installa l'app Elica Connect, crea un account e aggiungi la cappa, che deve già funzionare nell'app.
+
+Home Assistant può rilevare automaticamente la cappa nella rete domestica e proporla in *Impostazioni → Dispositivi e servizi*. In questo caso devi inserire solo i dati dell'account. Il rilevamento funziona per la prima cappa, se il suo nome di rete inizia con `elccore`, come quello della Illusion.
 
 1. HACS → ⋮ → *Repository personalizzati*: aggiungi questo repository come **Integrazione**
 2. Installa **Elica Connect Plus** e riavvia Home Assistant
 3. *Impostazioni → Dispositivi e servizi → Aggiungi integrazione*: scegli **Elica Connect Plus**
-4. Inserisci l'account dell'app Elica Connect
+4. **Indirizzo email**: quello che usi nell'app Elica Connect
+5. **Password**: la password dello stesso account
+6. **Cappa**: ti viene chiesta solo se all'account sono associate più cappe; le altre si aggiungono in seguito, una alla volta
 
-Senza HACS, copia `custom_components/elica_connect_plus` nella cartella `custom_components` e riavvia. Per rimuoverla, elimina la voce in *Dispositivi e servizi*, poi la cartella o il download di HACS.
+[![Aggiungi l'integrazione](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=elica_connect_plus)
+
+Senza HACS, copia `custom_components/elica_connect_plus` nella cartella `custom_components` e riavvia Home Assistant.
+
+## Rimozione
+
+Elimina la voce dell'integrazione in *Impostazioni → Dispositivi e servizi*, poi rimuovi l'integrazione da HACS, oppure la sua cartella se l'hai copiata a mano, e riavvia Home Assistant. Nell'app e sulla cappa non resta nulla da rimuovere.
 
 ## Aggiornare dalla 1.0
 
-Entità, nomi e opzioni restano uguali. Il riconoscimento dal modello è spento per le installazioni esistenti: si accende nelle opzioni. Per i cambi alle percentuali della ventola leggi le [note di versione](docs/releases/2.0.0-beta.1.md) (in inglese).
+Le entità e i loro ID non cambiano; la ventola ora prende il nome della cappa. Nelle installazioni esistenti il riconoscimento in base al modello è disattivato e si può attivare nelle opzioni. Per sapere come cambiano le percentuali della ventola leggi le [note di versione](docs/releases/2.0.0-beta.1.md) (in inglese).
 
 ## Opzioni
 
 | Opzione | A cosa serve |
 |---|---|
-| Riconosci le funzioni dal modello | Usa le velocità e le funzioni del modello. Possono comparire entità nuove e le cappe a quattro velocità cambiano percentuali. Solo il modello 8 (Illusion) è stato verificato. |
-| Discovery: scrivi i codici nel log | Ogni cambiamento viene scritto con il prefisso 🔍 DISCOVERY. Spegnilo quando hai finito: il log cresce in fretta. |
+| Riconosci le funzioni in base al modello | Usa le velocità e le funzioni previste per il modello. Possono comparire nuove entità e, sulle cappe a quattro velocità, cambiano le percentuali. Solo il modello 7 (Illusion) è stato verificato. |
+| Ricerca dei codici: scrivili nel registro | Ogni cambiamento viene scritto nel registro con il prefisso 🔍 DISCOVERY. Disattiva l'opzione quando hai finito, perché il registro cresce in fretta. |
 | Codice della qualità dell'aria | Illusion: 112. |
-| Valore del codice 64 in automatico | Aggiunge il preset auto alla ventola. Illusion: 16. |
-| Codice del colore della luce | Regola il bianco della luce principale, da caldo a freddo. Illusion: 97. |
+| Valore del codice 64 per la modalità automatica | Aggiunge la modalità automatica alla ventola. Illusion: 16. |
+| Codice della tonalità della luce principale | Permette di regolare la luce principale dal bianco caldo al bianco freddo. Illusion: 97. |
 | Codice della luce ambiente | Aggiunge una seconda luce. Illusion: 100. |
-| Codice del colore della luce ambiente | Solo se la luce ambiente può cambiare bianco; Illusion non può. |
+| Codice della tonalità della luce ambiente | Serve solo se la tonalità della luce ambiente è regolabile; su Illusion non lo è. |
 | Codice del timer di spegnimento | Illusion: 432. |
-| Codice del timer della velocità | Minuti prima che la cappa riduca da sola una velocità intensiva. Illusion: 69. |
-| Aggiungi un sensore con la velocità a parole | Utile per plance e messaggi vocali. |
-| Minuti fra due letture | Da 1 a 60. I messaggi in tempo reale arrivano comunque: questo è solo un controllo. |
-| Tieni sveglia la cappa | A ogni lettura ripete alla cappa la luminosità attuale. Solo per cappe che lasciano il Wi-Fi. |
-| Server dei messaggi in tempo reale | Cambialo solo se Elica lo sposta. |
-| Porta dei messaggi in tempo reale | Di norma 8883, sempre cifrata. |
+| Codice del timer della velocità | Indica i minuti che mancano prima che la cappa riduca automaticamente una velocità intensiva. Illusion: 69. |
+| Aggiungi un sensore con il nome della velocità | È utile per le plance e gli annunci vocali. |
+| Mantieni attiva la connessione della cappa | A ogni lettura periodica invia di nuovo alla cappa la luminosità attuale. Serve solo per le cappe che si scollegano dal Wi-Fi. |
+| Server degli aggiornamenti in tempo reale | Modificalo solo se Elica cambia server. |
+| Porta degli aggiornamenti in tempo reale | Di norma è la 8883. La connessione è sempre cifrata. |
 
 ## Limiti
 
-La cappa non ha un controllo locale: senza internet, o senza il cloud Elica, non si può leggere né comandare. Non sono disponibili il reset dei filtri, i preset dell'app e le statistiche. L'integrazione e l'app Elica usano lo stesso utente del cloud: potrebbero scollegarsi a vicenda per un momento dai messaggi in tempo reale. Non è stato osservato.
+La cappa non ha un controllo locale: senza internet, o se il cloud Elica non funziona, non è possibile leggerne lo stato né comandarla. L'integrazione non permette di azzerare i filtri e non offre i programmi predefiniti dell'app né le statistiche. L'integrazione e l'app Elica usano lo stesso utente del cloud, perciò ciascuna potrebbe interrompere per un momento gli aggiornamenti in tempo reale dell'altra; finora non lo abbiamo mai osservato.
 
 ## Se qualcosa non funziona
 
-- **Le entità non sono disponibili.** Il cloud Elica non risponde. Controlla che l'app funzioni, poi aspetta: l'integrazione riprova da sola.
-- **Home Assistant chiede di accedere di nuovo.** La password è cambiata. Inserisci quella nuova nell'avviso, oppure usa *Riconfigura*.
-- **Il sensore di collegamento è spento.** La cappa non raggiunge il cloud. Controlla il suo Wi-Fi; se non torna, togli la corrente per un minuto.
-- **Un comando torna indietro dopo poco.** Il cloud l'ha rifiutato o la cappa non l'ha confermato entro 40 secondi. Il messaggio spiega il motivo.
-- **La qualità dell'aria non è disponibile.** La cappa la pubblica solo mentre la misura, di solito in automatico.
+- **Le entità non sono disponibili.** Il cloud Elica non risponde, oppure la cappa non è connessa al cloud da almeno 5 minuti: controlla il sensore di collegamento. Verifica che l'app funzioni, poi attendi: l'integrazione riprova automaticamente.
+- **Home Assistant chiede di accedere di nuovo.** La password è cambiata. Inserisci quella nuova quando Home Assistant te la chiede, oppure usa *Riconfigura*.
+- **Il sensore di collegamento indica *Disconnesso*.** La cappa non è connessa al cloud. Controlla la connessione Wi-Fi della cappa; se non si ripristina, togli corrente alla cappa per un minuto.
+- **Dopo un comando la cappa torna allo stato precedente.** Il cloud ha rifiutato il comando, oppure la cappa non lo ha confermato entro 40 secondi. Il messaggio spiega il motivo.
+- **Il sensore della qualità dell'aria indica *Sconosciuto*.** La cappa comunica questo valore solo mentre lo misura, di solito in modalità automatica.
 
 ## Guide
 
-- [Automazioni](docs/automations.md)
-- [Plancia](docs/dashboard.md)
-- [Alexa](docs/alexa.md)
-- [Compatibilità](docs/COMPATIBILITY.md)
-- [Difetti noti](docs/releases/KNOWN_BUGS.md)
+- [Tutti i documenti](docs/README.it.md)
+- [Automazioni](docs/guides/automations.it.md)
+- [Plancia](docs/guides/dashboard.it.md)
+- [Alexa](docs/guides/alexa.it.md)
+- [Compatibilità](docs/guides/compatibility.it.md)
+- [Difetti noti](docs/releases/known-bugs.md)
 
 ## Sviluppo
 
-Le pull request vanno su `beta`: vedi [CONTRIBUTING.md](CONTRIBUTING.md). GitHub esegue HACS, Hassfest e Ruff; il manutentore esegue i test completi prima di ogni pubblicazione. Licenza: [MIT](LICENSE).
+Le pull request vanno aperte sul ramo `beta`, come spiega [CONTRIBUTING.md](CONTRIBUTING.md). GitHub esegue HACS, Hassfest e Ruff; il manutentore esegue i test completi prima di ogni pubblicazione. Licenza: [MIT](LICENSE).
 
 ## Disclaimer
 
 **Elica Connect Plus è un progetto indipendente e non ufficiale. Non è
-affiliato, autorizzato né approvato da Elica S.p.A.**, fornitrice del sistema
-Elica Connect e del relativo ecosistema. "Elica", "Elica Connect" e tutti i
+autorizzato né approvato da Elica S.p.A., e non è affiliato a essa.** Elica
+S.p.A. è la fornitrice del sistema
+Elica Connect e del relativo ecosistema. «Elica», «Elica Connect» e tutti i
 nomi, marchi e loghi correlati sono marchi di Elica S.p.A. o dei rispettivi
 proprietari, qui utilizzati a soli fini identificativi. Questa integrazione
 si basa su un'interfaccia ricavata per reverse engineering e non documentata,
 che può cambiare o smettere di funzionare in qualsiasi momento.
 
-Il software è fornito "così com'è", senza garanzie di alcun tipo. Gli autori
+Il software è fornito «così com'è», senza garanzie di alcun tipo. Gli autori
 e i contributori non si assumono **alcuna responsabilità** per danni ad
 apparecchiature o cose, malfunzionamenti, perdita di dati, interruzioni del
 servizio o problemi con l'account derivanti dal suo utilizzo. **L'uso è
-interamente a proprio rischio.**
+interamente a tuo rischio.**
 
-Vedi [DISCLAIMER.md](DISCLAIMER.md) per il testo completo (disponibile in
-English, Italiano, Deutsch, Español e Français).
+Il testo completo è in [DISCLAIMER.md](DISCLAIMER.md), disponibile in inglese,
+italiano, tedesco, spagnolo e francese.

@@ -2,43 +2,43 @@
 
 🇬🇧 [English](DISCOVERY.md) · 🇮🇹 [Italiano](DISCOVERY.it.md) · 🇩🇪 [Deutsch](DISCOVERY.de.md) · 🇫🇷 [Français](DISCOVERY.fr.md)
 
-Cada función de una campana Elica es un número, el código, con un valor. La integración conoce los modelos 2 a 10. Para otra campana, o para activar una función a mano, encuentra su código una sola vez y escríbelo en las opciones.
+Cada función de una campana Elica se identifica con un número, el código, que tiene un valor. La integración ya conoce los modelos 1 a 9. Si tienes otra campana o quieres activar una función a mano, solo tienes que encontrar el código una vez y escribirlo en las opciones.
 
 ## Códigos conocidos
 
 | Código | Significado | Valores |
 |---|---|---|
 | 5 | averías | 0–255 |
-| 11 | tipo de placa | 0–3 |
-| 64 | modo del ventilador | 1 manual, 4 y 8 boost, 16, 20 y 24 auto, 129 apagado retardado |
-| 69 | temporizador de velocidad | minutos: 15 a velocidad 4, 5 a velocidad 5 |
-| 72 | órdenes remotas activadas | 0/1 |
+| 11 | tipo de placa de cocina | 0–3 |
+| 64 | modo del ventilador | 1 manual, 4 y 8 boost, 16, 20 y 24 automático, 129 apagado retardado |
+| 69 | temporizador de velocidad | minutos: 15 a la velocidad 4, 5 a la velocidad 5 |
+| 72 | control remoto habilitado | 0/1 |
 | 96 | luz principal | 0–100 |
-| 97 | color de la luz principal | 0 cálida, 100 fría |
+| 97 | color de la luz principal | 0 cálido, 100 frío |
 | 100 | luz ambiental | 0–100 |
 | 110 | velocidad del ventilador | 0–5 |
 | 112 | calidad del aire | de 1 excelente a 5 muy mala |
 | 128, 129 | nivel de los filtros de grasa y carbón | 0–100 |
-| 131 | filtros en uso | 1 grasa, 3 también carbón |
-| 432 | temporizador de apagado | minutos restantes |
+| 131 | filtros en uso | 1 solo grasa, 3 grasa y carbón |
+| 432 | temporizador de apagado | minutos que quedan |
 
-Los códigos 11, 72, 128, 129 y 131 y el significado del 5 proceden de la descripción del fabricante; también los valores 20, 24 y 129 del código 64. Los demás se han verificado en una Illusion.
+Los códigos 11, 72, 128, 129 y 131, el significado del código 5 y los valores 20, 24 y 129 del código 64 proceden de la descripción del fabricante. Los demás se han verificado en una Illusion.
 
-## Buscar con el modo discovery
+## Buscar los códigos en el registro
 
-1. En *Ajustes → Dispositivos y servicios → Elica Connect Plus → Configurar* activa **Discovery**. No hace falta reiniciar.
-2. Abre *Ajustes → Sistema → Registros* muestra el registro completo (menú ⋮) y busca `DISCOVERY`.
-3. Cambia **una** sola cosa con la aplicación o el mando. El registro muestra el código que se ha movido, por ejemplo `🔍 DISCOVERY | changes: 97 (light_color): 50→0`. Un código sin significado conocido lleva la marca `[UNKNOWN]`.
-4. Repite el cambio en sentido contrario, para estar seguro.
-5. Escribe el código en las opciones y desactiva discovery: el registro crece deprisa.
+1. En *Configuración → Dispositivos y servicios → Elica Connect Plus → Configurar* activa **Búsqueda de códigos: anotar los cambios en el registro**. No hace falta reiniciar.
+2. Abre *Configuración → Sistema → Registros*, elige *Mostrar registros sin procesar* en el menú ⋮ y busca `DISCOVERY`.
+3. Cambia **una** sola cosa con la aplicación o con el mando a distancia. El registro muestra el código que ha cambiado, por ejemplo `🔍 DISCOVERY | changes: 97 (light_color): 50→0`. Los códigos de significado desconocido llevan la marca `[UNKNOWN]`.
+4. Haz el cambio contrario para confirmarlo.
+5. Escribe el código en las opciones y desactiva la búsqueda de códigos, porque el registro crece muy deprisa.
 
-## Sin el registro
+## Buscar los códigos sin el registro
 
-Descarga los diagnósticos desde la página del dispositivo, cambia una cosa, descárgalos otra vez y compara las secciones `state_cache`. Los datos personales están ocultos. Con discovery activado, `last_messages` contiene también los últimos 50 mensajes de la campana: se ven nombres y números, no textos ni identificadores. Se quedan en memoria, nunca en el historial, y desaparecen al reiniciar.
+Descarga los diagnósticos desde la página del dispositivo, cambia una cosa, vuelve a descargarlos y compara las secciones `state_cache`. Los datos personales están ocultos. Si la búsqueda de códigos está activada, `last_messages` contiene además los últimos 50 mensajes de la campana, en los que se ven los nombres y los números, pero no los textos ni los identificadores. Estos mensajes solo se guardan en la memoria, nunca en el historial, y se borran al reiniciar.
 
-## Conviene saber
+## Ten en cuenta
 
-- La calidad del aire (112) solo llega mientras la campana la mide, normalmente en automático: hasta entonces el sensor no está disponible.
-- No envíes nunca códigos desconocidos para probarlos: actúan sobre un aparato real.
+- La campana solo comunica la calidad del aire (112) mientras la mide, normalmente en modo automático. Hasta entonces, el sensor aparece como *Desconocido*.
+- No envíes nunca códigos desconocidos para ver qué hacen: actúan sobre un aparato real.
 
-¿Has encontrado un código o verificado un modelo? Abre una incidencia **Capability report**: ayuda a todos.
+¿Has encontrado un código o verificado un modelo? Abre una incidencia de tipo **Capability report**: será útil para todos.

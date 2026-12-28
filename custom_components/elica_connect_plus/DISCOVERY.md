@@ -2,14 +2,14 @@
 
 🇮🇹 [Italiano](DISCOVERY.it.md) · 🇩🇪 [Deutsch](DISCOVERY.de.md) · 🇪🇸 [Español](DISCOVERY.es.md) · 🇫🇷 [Français](DISCOVERY.fr.md)
 
-Every function of an Elica hood is a number, the code, with a value. The integration knows the models 2 to 10. For another hood, or to enable a function by hand, find its code once and write it in the options.
+Every function of an Elica hood is a number, the code, with a value. The integration knows the models 1 to 9. For another hood, or to enable a function by hand, find its code once and write it in the options.
 
 ## Known codes
 
 | Code | Meaning | Values |
 |---|---|---|
 | 5 | faults | 0–255 |
-| 11 | cooktop type | 0–3 |
+| 11 | type of hob | 0–3 |
 | 64 | fan mode | 1 manual, 4 and 8 boost, 16, 20 and 24 auto, 129 delayed off |
 | 69 | speed timer | minutes: 15 at speed 4, 5 at speed 5 |
 | 72 | remote commands enabled | 0/1 |
@@ -26,8 +26,8 @@ Codes 11, 72, 128, 129 and 131 and the meaning of 5 come from the description of
 
 ## Search with discovery mode
 
-1. In *Settings → Devices & services → Elica Connect Plus → Configure* turn on **Discovery**. No restart is needed.
-2. Open *Settings → System → Logs* show the full log (menu ⋮) and search for `DISCOVERY`.
+1. In *Settings → Devices & services → Elica Connect Plus → Configure* turn on **Discovery: write the codes in the log**. No restart is needed.
+2. Open *Settings → System → Logs*, choose *Show full logs* (menu ⋮) and search for `DISCOVERY`.
 3. Change **one** thing with the app or the remote control. The log shows the code that moved, for example `🔍 DISCOVERY | changes: 97 (light_color): 50→0`. A code without a known meaning has the mark `[UNKNOWN]`.
 4. Repeat the change in the other direction, to be sure.
 5. Write the code in the options and turn discovery off: the log grows quickly.
@@ -38,7 +38,7 @@ Download the diagnostics from the device page, change one thing, download them a
 
 ## Good to know
 
-- Air quality (112) arrives only while the hood measures it, usually in automatic mode: until then the sensor is unavailable.
+- Air quality (112) arrives only while the hood measures it, usually in automatic mode: until then the sensor is unknown.
 - Never send unknown codes to try them: they act on a real appliance.
 
 Found a code or verified a model? Open a **Capability report** issue: it helps everybody.

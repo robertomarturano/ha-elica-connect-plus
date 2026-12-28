@@ -5,33 +5,33 @@
 ![Version](https://img.shields.io/badge/version-2.0.0--beta.1-blue.svg)
 ![HA min](https://img.shields.io/badge/Home%20Assistant-2026.1%2B-41BDF5.svg)
 
-Home Assistant integration for **Elica Connect** range hoods, the ones controlled with the Elica Connect app. It works through the Elica cloud, with its own client library.
+Home Assistant integration for **Elica Connect** range hoods made by [Elica](https://www.elica.com), the ones controlled with the Elica Connect app. It works through the Elica cloud, with its own client library.
 
 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md)
 
-> Verified on: **Elica Illusion** (model 8, product code PRF0172645B). Home Assistant 2026.1 or later.
+> Tried on: **Elica Illusion** (model 7, product code PRF0172645B). [Compatibility](docs/guides/compatibility.md) says what has been verified with this version and what has not. Home Assistant 2026.1 or later.
 
 ## What you can do with it
 
-- Start the hood when the hob is on, and raise the speed with the air quality
+- Start the hood when the hob is on, and raise the speed when the air gets worse
 - Switch it off by itself some minutes after cooking
 - Receive a notice when the grease filter must be washed
 - Use the lights of the hood as courtesy lights in the evening
 
 ## Entities
 
-- **Fan** — speeds with a name (low, medium, high, intensive, boost) and automatic mode
+- **Fan**, with the name of the hood — speeds with a name (low, medium, high, intensive, boost) and automatic mode
 - **Light** — brightness, adjustable white and five named tones
 - **Ambient light** — second light, where present
 - **Timer** — minutes before the hood switches off
 - **Filter** — efficiency of the grease filter
 - **Air quality** — from excellent to very poor, while the hood measures it
 - **Speed timer** — minutes before the hood lowers an intensive speed
-- **Speed in words** — optional, for dashboards and voice
-- **Connection** — whether the cloud reaches the hood; off after 5 minutes without it
+- **Speed** — in words, optional, for dashboards and voice
+- **Connection** — whether the cloud reaches the hood. After 5 minutes without contact it shows *Disconnected*, and the other entities become unavailable
 - **Charcoal filter, fault code** — diagnostics, disabled at first
 
-The state arrives live. A command is shown at once and taken back, with an explanation, if the cloud refuses it.
+The state arrives live. A command is shown at once; if the cloud refuses it, the previous state returns and a message explains why.
 
 ## How the data arrives
 
@@ -39,26 +39,40 @@ Changes arrive within a couple of seconds from the Elica cloud. A complete read 
 
 ## Hoods
 
-New installations recognize the functions of models 2 to 10 by themselves. Only model 8 has been verified on a real hood: the others follow the description of the manufacturer. For any other hood the fan, the light and the filter work, and the rest is enabled with the codes found with [DISCOVERY.md](custom_components/elica_connect_plus/DISCOVERY.md).
+New installations recognize the functions of models 1 to 9 automatically. Only model 7 has been verified on a real hood: the others follow the description of the manufacturer. For any other hood the fan, the light and the filter work, and the rest is enabled with the codes found with [DISCOVERY.md](custom_components/elica_connect_plus/DISCOVERY.md).
+
+Not supported: hoods that do not work with the Elica Connect app, and the Snap air purifier, which uses other codes.
 
 ## Installation
+
+Before you start, install the Elica Connect app, create an account and add the hood there: it must already work in the app.
+
+Home Assistant may find the hood in the home network by itself and propose it under *Settings → Devices & services*: then only the account is needed. This works for the first hood, if its network name begins with `elccore`, as on the Illusion.
 
 1. HACS → ⋮ → *Custom repositories*: add this repository as **Integration**
 2. Install **Elica Connect Plus** and restart Home Assistant
 3. *Settings → Devices & services → Add integration*: choose **Elica Connect Plus**
-4. Enter the account of the Elica Connect app
+4. **Email address**: the one you use in the Elica Connect app
+5. **Password**: the one of the same account
+6. **Hood**: asked only if the account has more than one; add the others one at a time
 
-Without HACS, copy `custom_components/elica_connect_plus` into the `custom_components` folder and restart. To remove it, delete the entry in *Devices & services*, then the folder or the HACS download.
+[![Add the integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=elica_connect_plus)
+
+Without HACS, copy `custom_components/elica_connect_plus` into the `custom_components` folder and restart.
+
+## Removal
+
+Delete the entry in *Settings → Devices & services*. Then remove the download in HACS, or delete the folder if you copied it by hand, and restart. Nothing remains to clean up in the app or on the hood.
 
 ## Updating from 1.0
 
-Entities, names and options stay the same. The recognition by model is off for existing installations: turn it on in the options. Read the [release notes](docs/releases/2.0.0-beta.1.md) for the changes to the percentages of the fan.
+The entities and their IDs stay the same; the fan now has the name of the hood. The recognition by model is off for existing installations: turn it on in the options. Read the [release notes](docs/releases/2.0.0-beta.1.md) for the changes to the percentages of the fan.
 
 ## Options
 
 | Option | What it does |
 |---|---|
-| Recognize the functions by model | Uses the speeds and the functions of the model. New entities may appear and hoods with four speeds change their percentages. Only model 8 (Illusion) has been verified. |
+| Recognize the functions by model | Uses the speeds and the functions of the model. New entities may appear and hoods with four speeds change their percentages. Only model 7 (Illusion) has been verified. |
 | Discovery: write the codes in the log | Every change is written with the prefix 🔍 DISCOVERY. Turn it off when you have finished: the log grows quickly. |
 | Code of the air quality | Illusion: 112. |
 | Value of code 64 in automatic mode | Adds the auto preset to the fan. Illusion: 16. |
@@ -68,30 +82,30 @@ Entities, names and options stay the same. The recognition by model is off for e
 | Code of the switch-off timer | Illusion: 432. |
 | Code of the speed timer | Minutes before the hood lowers an intensive speed by itself. Illusion: 69. |
 | Add a sensor with the speed in words | Useful for dashboards and spoken messages. |
-| Minutes between two reads | From 1 to 60. Live messages arrive anyway: this is only a check. |
 | Keep the hood awake | At every read, repeats the current brightness to the hood. Only for hoods that leave the Wi-Fi. |
 | Server of the live messages | Change it only if Elica moves it. |
 | Port of the live messages | Normally 8883, always encrypted. |
 
 ## Limits
 
-The hood has no local control: without internet, or without the Elica cloud, it cannot be read or commanded. Resetting the filters, the presets of the app and the statistics are not available. The integration and the Elica app use the same cloud user: they may disconnect each other from the live messages for a moment. It has not been observed.
+The hood has no local control: without internet, or without the Elica cloud, it cannot be read or commanded. Resetting the filters, the ready-made programs of the app and its statistics are not available. The integration and the Elica app use the same cloud user: each could interrupt the live messages of the other for a moment, although this has not been observed.
 
 ## If something does not work
 
-- **The entities are unavailable.** The Elica cloud does not answer. Check that the app works, then wait: the integration tries again by itself.
-- **Home Assistant asks to sign in again.** The password has changed. Enter the new one in the notice, or use *Reconfigure*.
-- **The connection sensor is off.** The hood is not reaching the cloud. Check its Wi-Fi; if it does not come back, disconnect it from the power for a minute.
-- **A command comes back after a moment.** The cloud refused it or the hood did not confirm it within 40 seconds. The message explains the reason.
-- **The air quality is unavailable.** The hood publishes it only while it measures it, usually in automatic mode.
+- **The entities are unavailable.** The Elica cloud does not answer, or it has not reached the hood for 5 minutes: look at the connection sensor. Check that the app works, then wait: the integration tries again by itself.
+- **Home Assistant asks to sign in again.** The password has changed. Enter the new one in the request to sign in again, or use *Reconfigure*.
+- **The connection sensor shows *Disconnected*.** The hood is not reaching the cloud. Check its Wi-Fi; if it does not come back, disconnect it from the power for a minute.
+- **After a command the hood returns to its previous state.** The cloud refused it or the hood did not confirm it within 40 seconds. The message explains the reason.
+- **The air quality is unknown.** The hood publishes it only while it measures it, usually in automatic mode.
 
 ## Guides
 
-- [Automations](docs/automations.md)
-- [Dashboard](docs/dashboard.md)
-- [Alexa](docs/alexa.md)
-- [Compatibility](docs/COMPATIBILITY.md)
-- [Known bugs](docs/releases/KNOWN_BUGS.md)
+- [All the documents](docs/README.md)
+- [Automations](docs/guides/automations.md)
+- [Dashboard](docs/guides/dashboard.md)
+- [Alexa](docs/guides/alexa.md)
+- [Compatibility](docs/guides/compatibility.md)
+- [Known bugs](docs/releases/known-bugs.md)
 
 ## Development
 

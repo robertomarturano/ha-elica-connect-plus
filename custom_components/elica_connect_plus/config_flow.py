@@ -5,15 +5,19 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any
 
 from homeassistant.config_entries import (
-    ConfigEntry,
     ConfigFlow,
     ConfigFlowResult,
+    OptionsFlow,
     OptionsFlowWithReload,
 )
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
+    BooleanSelector,
+    NumberSelector,
+    NumberSelectorConfig,
+    NumberSelectorMode,
     SelectOptionDict,
     SelectSelector,
     SelectSelectorConfig,
@@ -25,7 +29,6 @@ from homeassistant.helpers.selector import (
 from .const import (
     CONF_DEVICE_ID,
     CONF_DEVICE_NAME,
-    DEFAULT_KEEPALIVE_MINUTES,
     DEFAULT_MQTT_HOST,
     DEFAULT_MQTT_PORT,
     DOMAIN,
@@ -39,11 +42,11 @@ from .const import (
     OPT_CAP_TIMER,
     OPT_DISCOVERY_MODE,
     OPT_FAN_AUTO_VALUE,
-    OPT_KEEPALIVE_MINUTES,
     OPT_MQTT_HOST,
     OPT_MQTT_PORT,
     OPT_SPEED_TEXT_SENSOR,
 )
+from .coordinator import ElicaConfigEntry
 from .elica_api import CloudClient, ElicaAuthError, ElicaConnectionError, Hood, Session
 
 if TYPE_CHECKING:
@@ -56,13 +59,14 @@ _LOGGER = logging.getLogger(__name__)
 
 
 def _number(low: int, high: int) -> Any:
-    return vol.All(vol.Coerce(int), vol.Range(min=low, max=high))
+    field = NumberSelectorConfig(min=low, max=high, step=1, mode=NumberSelectorMode.BOX)
+    return vol.All(NumberSelector(field), vol.Coerce(int))
 
 
-# Option, value when missing, accepted values; in the order of the dialog.
+# Option, value when missing, field; in the order of the dialog.
 OPTIONS: tuple[tuple[str, Any, Any], ...] = (
-    (OPT_AUTO_FEATURES, False, bool),
-    (OPT_DISCOVERY_MODE, False, bool),
+    (OPT_AUTO_FEATURES, False, BooleanSelector()),
+    (OPT_DISCOVERY_MODE, False, BooleanSelector()),
     (OPT_CAP_AIR_QUALITY, 0, _number(0, 999)),
     (OPT_FAN_AUTO_VALUE, 0, _number(0, 999)),
     (OPT_CAP_LIGHT_COLOR, 0, _number(0, 999)),
@@ -70,10 +74,9 @@ OPTIONS: tuple[tuple[str, Any, Any], ...] = (
     (OPT_CAP_AMBIENT_COLOR, 0, _number(0, 999)),
     (OPT_CAP_TIMER, 0, _number(0, 999)),
     (OPT_CAP_SPEED_TIMER, 0, _number(0, 999)),
-    (OPT_SPEED_TEXT_SENSOR, False, bool),
-    (OPT_KEEPALIVE_MINUTES, DEFAULT_KEEPALIVE_MINUTES, _number(1, 60)),
-    (OPT_AGGRESSIVE_KEEPALIVE, False, bool),
-    (OPT_MQTT_HOST, DEFAULT_MQTT_HOST, str),
+    (OPT_SPEED_TEXT_SENSOR, False, BooleanSelector()),
+    (OPT_AGGRESSIVE_KEEPALIVE, False, BooleanSelector()),
+    (OPT_MQTT_HOST, DEFAULT_MQTT_HOST, TextSelector()),
     (OPT_MQTT_PORT, DEFAULT_MQTT_PORT, _number(1, 65535)),
 )
 
@@ -92,7 +95,12 @@ def _account_form(email: str) -> vol.Schema:
 
 
 class ElicaConfigFlow(ConfigFlow, domain=DOMAIN):
-    """One entry for each hood of the account."""
+    """One entry for each hood of the account.
+
+    A hood seen in the home network starts the user step, only while no hood is
+    set up: the cloud does not tell the network address, so it could be the same.
+    Home Assistant does this by itself for the rule in the manifest.
+    """
 
     VERSION = 1
     MINOR_VERSION = 2
@@ -103,7 +111,7 @@ class ElicaConfigFlow(ConfigFlow, domain=DOMAIN):
 
     @staticmethod
     @callback
-    def async_get_options_flow(config_entry: ConfigEntry) -> "ElicaOptionsFlow":
+    def async_get_options_flow(config_entry: ElicaConfigEntry) -> OptionsFlow:
         """Open the options."""
         return ElicaOptionsFlow()
 
@@ -181,7 +189,7 @@ class ElicaConfigFlow(ConfigFlow, domain=DOMAIN):
         return await self._change_account("reconfigure", self._get_reconfigure_entry(), user_input)
 
     async def _change_account(
-        self, step_id: str, entry: ConfigEntry, user_input: dict[str, Any] | None
+        self, step_id: str, entry: ElicaConfigEntry, user_input: dict[str, Any] | None
     ) -> ConfigFlowResult:
         """Accept an account only if it owns the hood of the entry."""
         errors = {}
@@ -208,7 +216,7 @@ class ElicaOptionsFlow(OptionsFlowWithReload):
             return self.async_create_entry(data=user_input)
         current = self.config_entry.options
         schema = {
-            vol.Optional(name, default=current.get(name, missing)): accepted
-            for name, missing, accepted in OPTIONS
+            vol.Optional(option, default=current.get(option, missing)): field
+            for option, missing, field in OPTIONS
         }
         return self.async_show_form(step_id="init", data_schema=vol.Schema(schema))

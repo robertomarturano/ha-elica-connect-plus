@@ -1,96 +1,110 @@
 # Elica Connect Plus
 
-Integración de Home Assistant para las campanas **Elica Connect**, las que se controlan con la aplicación Elica Connect. Funciona a través de la nube de Elica, con su propia biblioteca de conexión.
+Integración de Home Assistant para las campanas extractoras **Elica Connect** de [Elica](https://www.elica.com), es decir, las que se controlan con la aplicación Elica Connect. Funciona a través de la nube de Elica y usa una biblioteca de conexión propia.
 
 🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇫🇷 [Français](README.fr.md)
 
-> Verificada en: **Elica Illusion** (modelo 8, código de producto PRF0172645B). Home Assistant 2026.1 o posterior.
+> Probada en: **Elica Illusion** (modelo 7, código de producto PRF0172645B). En [Compatibilidad](docs/guides/compatibility.es.md) se indica qué se ha verificado con esta versión y qué no. Home Assistant 2026.1 o posterior.
 
 ## Qué puedes hacer
 
-- Encender la campana cuando la placa está encendida y subir la velocidad según la calidad del aire
-- Apagarla sola unos minutos después de cocinar
-- Recibir un aviso cuando haya que lavar el filtro de grasa
+- Encender la campana cuando la placa de cocina está en marcha y aumentar la velocidad según la calidad del aire
+- Apagarla automáticamente unos minutos después de cocinar
+- Recibir una notificación cuando haya que lavar el filtro de grasa
 - Usar las luces de la campana como luces de cortesía por la noche
 
 ## Entidades
 
-- **Ventilador** — velocidades con nombre (baja, media, alta, intensiva, boost) y modo automático
-- **Luz** — brillo, blanco regulable y cinco tonos con nombre
-- **Luz ambiental** — segunda luz, si existe
-- **Temporizador** — minutos antes de que la campana se apague
-- **Filtro** — eficiencia del filtro de grasa
+- **Ventilador**, con el nombre de la campana — velocidades predefinidas (baja, media, alta, intensiva y boost) y modo automático
+- **Luz** — brillo, blanco regulable y cinco tonos predefinidos
+- **Luz ambiental** — segunda luz, si la campana la tiene
+- **Temporizador** — minutos que faltan para que la campana se apague
+- **Filtro** — eficiencia del filtro de grasa, en porcentaje
 - **Calidad del aire** — de excelente a muy mala, mientras la campana la mide
-- **Temporizador de velocidad** — minutos antes de que la campana reduzca una velocidad intensiva
-- **Velocidad en palabras** — opcional, para paneles y voz
-- **Conexión** — si la nube alcanza la campana; apagada tras 5 minutos de ausencia
-- **Filtro de carbón, código de avería** — diagnóstico, desactivados al principio
+- **Temporizador de velocidad** — minutos que faltan para que la campana baje de una velocidad intensiva
+- **Velocidad** — nombre de la velocidad; es opcional y sirve para paneles de control y mensajes de voz
+- **Conexión** — indica si la campana está conectada a la nube; tras 5 minutos sin conexión pasa a *Desconectado* y las demás entidades dejan de estar disponibles
+- **Filtro de carbón, código de avería** — entidades de diagnóstico, deshabilitadas de forma predeterminada
 
-El estado llega en directo. Una orden se ve enseguida y se retira, con una explicación, si la nube la rechaza.
+El estado se actualiza en tiempo real. Cuando envías una orden, el cambio se muestra enseguida; si la nube la rechaza, se deshace y un mensaje explica el motivo.
 
 ## Cómo llegan los datos
 
-Los cambios llegan en un par de segundos desde la nube de Elica. Se hace una lectura completa cada 5 minutos, o cada 30 segundos mientras faltan los mensajes en directo.
+Los cambios llegan desde la nube de Elica en un par de segundos. Además, se hace una lectura completa cada 5 minutos, o cada 30 segundos si no llegan las actualizaciones en tiempo real.
 
 ## Campanas
 
-Las instalaciones nuevas reconocen solas las funciones de los modelos 2 a 10. Solo el modelo 8 se ha verificado en una campana real: los demás siguen la descripción del fabricante. En cualquier otra campana funcionan el ventilador, la luz y el filtro; el resto se activa con los códigos encontrados con [DISCOVERY.es.md](custom_components/elica_connect_plus/DISCOVERY.es.md).
+Las instalaciones nuevas detectan automáticamente las funciones de los modelos 1 a 9. Solo el modelo 7 se ha verificado en una campana real; para los demás se ha seguido la descripción del fabricante. En cualquier otra campana funcionan el ventilador, la luz y el filtro; el resto de las funciones se activa con los códigos que encontrarás siguiendo la guía [DISCOVERY.es.md](custom_components/elica_connect_plus/DISCOVERY.es.md).
+
+No son compatibles las campanas que no funcionan con la aplicación Elica Connect ni el purificador de aire Snap, que usa otros códigos.
 
 ## Instalación
 
+Antes de empezar, instala la aplicación Elica Connect, crea una cuenta y añade la campana. Comprueba que funciona en la aplicación antes de continuar.
+
+Es posible que Home Assistant detecte automáticamente la campana en la red doméstica y la muestre en *Configuración → Dispositivos y servicios*. En ese caso, solo tendrás que introducir los datos de la cuenta. Esto funciona con la primera campana y siempre que su nombre de red empiece por `elccore`, como el de la Illusion.
+
 1. HACS → ⋮ → *Repositorios personalizados*: añade este repositorio como **Integración**
 2. Instala **Elica Connect Plus** y reinicia Home Assistant
-3. *Ajustes → Dispositivos y servicios → Añadir integración*: elige **Elica Connect Plus**
-4. Introduce la cuenta de la aplicación Elica Connect
+3. *Configuración → Dispositivos y servicios → Añadir integración*: elige **Elica Connect Plus**
+4. **Correo electrónico**: el que usas en la aplicación Elica Connect
+5. **Contraseña**: la de la misma cuenta
+6. **Campana**: solo se pide si la cuenta tiene más de una; añade las demás una a una
 
-Sin HACS, copia `custom_components/elica_connect_plus` en la carpeta `custom_components` y reinicia. Para quitarla, elimina la entrada en *Dispositivos y servicios* y después la carpeta o la descarga de HACS.
+[![Añadir la integración](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=elica_connect_plus)
+
+Sin HACS, copia `custom_components/elica_connect_plus` en la carpeta `custom_components` y reinicia Home Assistant.
+
+## Eliminación
+
+Elimina la integración en *Configuración → Dispositivos y servicios*, elimina después la descarga en HACS o, si copiaste la carpeta a mano, bórrala, y reinicia Home Assistant. No tienes que hacer nada más en la aplicación ni en la campana.
 
 ## Actualizar desde la 1.0
 
-Entidades, nombres y opciones no cambian. El reconocimiento por modelo está desactivado en las instalaciones existentes: se activa en las opciones. Los cambios en los porcentajes del ventilador están en las [notas de la versión](docs/releases/2.0.0-beta.1.md) (en inglés).
+Las entidades y sus ID no cambian, pero el ventilador lleva ahora el nombre de la campana. En las instalaciones existentes la detección según el modelo está desactivada; puedes activarla en las opciones. Los cambios en los porcentajes del ventilador se explican en las [notas de la versión](docs/releases/2.0.0-beta.1.md) (en inglés).
 
 ## Opciones
 
 | Opción | Para qué sirve |
 |---|---|
-| Reconocer las funciones por el modelo | Usa las velocidades y funciones del modelo. Pueden aparecer entidades nuevas y las campanas de cuatro velocidades cambian de porcentajes. Solo se ha verificado el modelo 8 (Illusion). |
-| Discovery: escribir los códigos en el registro | Cada cambio se escribe con el prefijo 🔍 DISCOVERY. Desactívalo al terminar: el registro crece deprisa. |
+| Detectar las funciones según el modelo | Usa las velocidades y las funciones propias del modelo. Pueden aparecer entidades nuevas y, en las campanas de cuatro velocidades, cambian los porcentajes. Solo se ha verificado el modelo 7 (Illusion). |
+| Búsqueda de códigos: anotar los cambios en el registro | Cada cambio se anota con el prefijo 🔍 DISCOVERY. Desactiva la opción cuando termines, porque el registro crece muy deprisa. |
 | Código de la calidad del aire | Illusion: 112. |
-| Valor del código 64 en automático | Añade el modo auto al ventilador. Illusion: 16. |
-| Código del color de la luz | Ajusta el blanco de la luz principal, de cálido a frío. Illusion: 97. |
+| Valor del código 64 para el modo automático | Añade el modo automático al ventilador. Illusion: 16. |
+| Código del color de la luz | Permite regular el blanco de la luz principal, de cálido a frío. Illusion: 97. |
 | Código de la luz ambiental | Añade una segunda luz. Illusion: 100. |
-| Código del color de la luz ambiental | Solo si la luz ambiental puede cambiar de blanco; Illusion no puede. |
+| Código del color de la luz ambiental | Solo si se puede regular el tono de blanco de la luz ambiental; en la Illusion no es posible. |
 | Código del temporizador de apagado | Illusion: 432. |
-| Código del temporizador de velocidad | Minutos antes de que la campana reduzca sola una velocidad intensiva. Illusion: 69. |
-| Añadir un sensor con la velocidad en palabras | Útil para paneles y mensajes de voz. |
-| Minutos entre dos lecturas | De 1 a 60. Los mensajes en directo llegan igualmente: esto es solo un control. |
-| Mantener despierta la campana | En cada lectura repite a la campana el brillo actual. Solo para campanas que abandonan el Wi-Fi. |
-| Servidor de los mensajes en directo | Cámbialo solo si Elica lo traslada. |
-| Puerto de los mensajes en directo | Normalmente 8883, siempre cifrado. |
+| Código del temporizador de velocidad | Minutos que faltan para que la campana baje automáticamente de una velocidad intensiva. Illusion: 69. |
+| Añadir un sensor con el nombre de la velocidad | Útil para paneles de control y mensajes de voz. |
+| Mantener activa la conexión de la campana | En cada lectura periódica vuelve a enviar a la campana el brillo actual. Solo para campanas que se desconectan del Wi-Fi. |
+| Servidor de las actualizaciones en tiempo real | Cámbialo solo si Elica cambia de servidor. |
+| Puerto de las actualizaciones en tiempo real | Normalmente es el 8883; la conexión siempre está cifrada. |
 
-## Límites
+## Limitaciones
 
-La campana no tiene control local: sin internet, o sin la nube de Elica, no se puede leer ni controlar. No están disponibles el restablecimiento de los filtros, los ajustes de la aplicación ni las estadísticas. La integración y la aplicación Elica usan el mismo usuario de la nube: podrían desconectarse mutuamente de los mensajes en directo por un momento. No se ha observado.
+La campana no se puede controlar de forma local: sin internet o sin la nube de Elica, no es posible conocer su estado ni enviarle órdenes. Tampoco se pueden restablecer los filtros, usar los programas predefinidos de la aplicación ni consultar las estadísticas. La integración y la aplicación Elica Connect comparten el mismo usuario de la nube, por lo que una podría interrumpir por un momento las actualizaciones en tiempo real de la otra, aunque no se ha observado.
 
 ## Si algo no funciona
 
-- **Las entidades no están disponibles.** La nube de Elica no responde. Comprueba que la aplicación funciona y espera: la integración lo intenta de nuevo sola.
-- **Home Assistant pide iniciar sesión otra vez.** La contraseña ha cambiado. Introduce la nueva en el aviso o usa *Reconfigurar*.
-- **El sensor de conexión está apagado.** La campana no llega a la nube. Comprueba su Wi-Fi; si no vuelve, desconéctala de la corriente un minuto.
-- **Una orden vuelve atrás al poco tiempo.** La nube la rechazó o la campana no la confirmó en 40 segundos. El mensaje explica el motivo.
-- **La calidad del aire no está disponible.** La campana solo la publica mientras la mide, normalmente en automático.
+- **Las entidades no están disponibles.** La nube de Elica no responde o la campana lleva al menos 5 minutos sin conexión: consulta el sensor de conexión. Comprueba que la aplicación funciona y espera; la integración volverá a intentarlo automáticamente.
+- **Home Assistant te pide que vuelvas a iniciar sesión.** La contraseña ha cambiado. Introduce la nueva cuando se te pida o usa *Reconfigurar*.
+- **El sensor de conexión indica *Desconectado*.** La campana no está conectada a la nube. Comprueba su conexión Wi-Fi; si no se recupera, corta la corriente de la campana durante un minuto.
+- **Un cambio se deshace al poco tiempo.** La nube ha rechazado la orden o la campana no la ha confirmado en 40 segundos. El mensaje explica el motivo.
+- **La calidad del aire aparece como *Desconocido*.** La campana solo comunica este dato mientras lo mide, normalmente en modo automático.
 
 ## Guías
 
-- [Automatizaciones](docs/automations.md)
-- [Panel](docs/dashboard.md)
-- [Alexa](docs/alexa.md)
-- [Compatibilidad](docs/COMPATIBILITY.md)
-- [Errores conocidos](docs/releases/KNOWN_BUGS.md)
+- [Todos los documentos](docs/README.es.md)
+- [Automatizaciones](docs/guides/automations.es.md)
+- [Panel de control](docs/guides/dashboard.es.md)
+- [Alexa](docs/guides/alexa.es.md)
+- [Compatibilidad](docs/guides/compatibility.es.md)
+- [Errores conocidos](docs/releases/known-bugs.md)
 
 ## Desarrollo
 
-Las pull requests van a `beta`: consulta [CONTRIBUTING.md](CONTRIBUTING.md). GitHub ejecuta HACS, Hassfest y Ruff; el responsable ejecuta las pruebas completas antes de cada publicación. Licencia: [MIT](LICENSE).
+Las pull requests se envían a la rama `beta`: consulta [CONTRIBUTING.md](CONTRIBUTING.md). GitHub ejecuta HACS, Hassfest y Ruff; el responsable ejecuta las pruebas completas antes de cada publicación. Licencia: [MIT](LICENSE).
 
 ## Aviso legal
 
@@ -106,7 +120,7 @@ El software se proporciona «tal cual», sin garantía de ningún tipo. Los
 autores y colaboradores no asumen **ninguna responsabilidad** por daños a
 electrodomésticos o bienes, fallos de funcionamiento, pérdida de datos,
 interrupciones del servicio o problemas con la cuenta derivados de su uso.
-**El uso es enteramente bajo tu propia responsabilidad.**
+**Lo usas bajo tu exclusiva responsabilidad.**
 
-Consulta [DISCLAIMER.md](DISCLAIMER.md) para el texto completo (disponible en
-English, Italiano, Deutsch, Español y Français).
+El texto completo está en [DISCLAIMER.md](DISCLAIMER.md) (disponible en inglés,
+italiano, alemán, español y francés).

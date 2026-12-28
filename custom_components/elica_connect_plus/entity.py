@@ -21,6 +21,8 @@ class ElicaEntity(CoordinatorEntity[ElicaCoordinator]):
     """Entity of a hood, identified by a suffix that never changes."""
 
     _attr_has_entity_name = True
+    # False for what the cloud knows also without the hood.
+    _needs_hood = True
 
     def __init__(self, coordinator: ElicaCoordinator, key: str) -> None:
         super().__init__(coordinator)
@@ -34,11 +36,17 @@ class ElicaEntity(CoordinatorEntity[ElicaCoordinator]):
             model="Elica Connect hood",
             model_id=hood.product_code,
             sw_version=hood.firmware,
-            serial_number=coordinator.device_id,
+            serial_number=hood.serial_number,
         )
         # Values sent and not confirmed yet: code -> (value, end of the wait).
         self._expected: dict[int, tuple[int, float]] = {}
         self._cancel_wait: Callable[[], None] | None = None
+
+    @property
+    def available(self) -> bool:
+        """The cloud answers and, where needed, reaches the hood."""
+        lost = self._needs_hood and self.coordinator.hood_connected is False
+        return super().available and not lost
 
     def code(self, code: int) -> int | None:
         """Value of a code, as sent if it is still waiting for confirmation."""
@@ -59,7 +67,8 @@ class ElicaEntity(CoordinatorEntity[ElicaCoordinator]):
         self._wait()
         self.async_write_ha_state()
         try:
-            await (request or self.coordinator.cloud.send(self.coordinator.device_id, codes))
+            async with self.coordinator.sending:
+                await (request or self.coordinator.cloud.send(self.coordinator.device_id, codes))
         except ElicaError as err:
             # A newer command may have replaced some of these values.
             self._forget(lambda code, wait: sent.get(code) is wait)

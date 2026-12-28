@@ -1,21 +1,35 @@
-# Self-assessment against the Integration Quality Scale.
+# Self-assessment against the Integration Quality Scale, read again on 27 December 2026.
 rules:
   # Bronze
-  action-setup: exempt  # no actions
+  action-setup:
+    status: exempt
+    comment: The integration has no actions of its own.
   appropriate-polling: done
-  brands: done  # brand folder
+  brands:
+    status: done
+    comment: The icon is in the brand folder, as custom integrations do.
   common-modules: done
   config-flow: done
   config-flow-test-coverage: done
-  dependency-transparency: done
-  docs-actions: exempt
-  docs-conditions: exempt
+  dependency-transparency:
+    status: done
+    comment: paho-mqtt has a minimum and not an exact version, because Home Assistant already fixes it for its own MQTT integration.
+  docs-actions:
+    status: exempt
+    comment: The integration has no actions of its own.
+  docs-conditions:
+    status: exempt
+    comment: The integration has no conditions.
   docs-high-level-description: done
   docs-installation-instructions: done
   docs-removal-instructions: done
-  docs-triggers: exempt
+  docs-triggers:
+    status: exempt
+    comment: The integration has no triggers.
   entity-event-setup: done
-  entity-unique-id: done
+  entity-unique-id:
+    status: done
+    comment: Stable. Two of them end with the name of their platform; a change would need a migration.
   has-entity-name: done
   runtime-data: done
   test-before-configure: done
@@ -35,8 +49,10 @@ rules:
   # Gold
   devices: done
   diagnostics: done
-  discovery: exempt  # cloud only
-  discovery-update-info: exempt
+  discovery: done
+  discovery-update-info:
+    status: exempt
+    comment: The entry stores no address of the hood, only its cloud account, so there is nothing to update.
   docs-data-update: done
   docs-examples: done
   docs-known-limitations: done
@@ -44,7 +60,9 @@ rules:
   docs-supported-functions: done
   docs-troubleshooting: done
   docs-use-cases: done
-  dynamic-devices: exempt  # one hood for each entry
+  dynamic-devices:
+    status: exempt
+    comment: Every entry is one hood, fixed.
   entity-category: done
   entity-device-class: done
   entity-disabled-by-default: done
@@ -52,9 +70,15 @@ rules:
   exception-translations: done
   icon-translations: done
   reconfiguration-flow: done
-  repair-issues: exempt
-  stale-devices: exempt  # one hood for each entry
+  repair-issues:
+    status: exempt
+    comment: No problem needs an action other than signing in again, which has its own flow.
+  stale-devices:
+    status: exempt
+    comment: Every entry is one hood, fixed.
   # Platinum
-  async-dependency: todo  # paho-mqtt has its own thread
+  async-dependency:
+    status: todo
+    comment: paho-mqtt works in a thread of its own.
   inject-websession: done
   strict-typing: done

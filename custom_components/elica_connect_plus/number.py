@@ -1,6 +1,6 @@
 """Switch-off timer of the hood."""
 
-from homeassistant.components.number import NumberEntity, NumberMode
+from homeassistant.components.number import NumberDeviceClass, NumberEntity, NumberMode
 from homeassistant.const import UnitOfTime
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
@@ -9,6 +9,7 @@ from .coordinator import ElicaConfigEntry
 from .elica_api import Code
 from .entity import ElicaEntity
 
+# The coordinator queues the commands of all the platforms.
 PARALLEL_UPDATES = 0
 
 
@@ -23,6 +24,7 @@ async def async_setup_entry(
 class ElicaTimer(ElicaEntity, NumberEntity):
     """Minutes left: the hood counts them down by itself; 0 is no timer."""
 
+    _attr_device_class = NumberDeviceClass.DURATION
     _attr_mode = NumberMode.BOX
     _attr_native_min_value = 0
     _attr_native_max_value = 240

@@ -8,6 +8,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from .coordinator import ElicaConfigEntry
 from .entity import ElicaEntity
 
+# The coordinator reads the data.
 PARALLEL_UPDATES = 0
 
 
@@ -23,6 +24,7 @@ class ElicaConnection(ElicaEntity, BinarySensorEntity):
 
     _attr_device_class = BinarySensorDeviceClass.CONNECTIVITY
     _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _needs_hood = False
 
     @property
     def is_on(self) -> bool | None:

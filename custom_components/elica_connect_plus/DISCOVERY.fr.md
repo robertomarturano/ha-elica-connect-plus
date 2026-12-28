@@ -2,43 +2,43 @@
 
 🇬🇧 [English](DISCOVERY.md) · 🇮🇹 [Italiano](DISCOVERY.it.md) · 🇩🇪 [Deutsch](DISCOVERY.de.md) · 🇪🇸 [Español](DISCOVERY.es.md)
 
-Chaque fonction d'une hotte Elica est un nombre, le code, avec une valeur. L'intégration connaît les modèles 2 à 10. Pour une autre hotte, ou pour activer une fonction à la main, trouvez son code une seule fois et écrivez-le dans les options.
+Chaque fonction d'une hotte Elica est identifiée par un numéro, le code, auquel correspond une valeur. L'intégration connaît les modèles 1 à 9. Pour une autre hotte, ou pour activer une fonction manuellement, il suffit de trouver son code une fois et de le saisir dans les options.
 
 ## Codes connus
 
 | Code | Signification | Valeurs |
 |---|---|---|
 | 5 | défauts | 0–255 |
-| 11 | type de plaque | 0–3 |
-| 64 | mode du ventilateur | 1 manuel, 4 et 8 boost, 16, 20 et 24 auto, 129 arrêt différé |
-| 69 | minuterie de vitesse | minutes : 15 à la vitesse 4, 5 à la vitesse 5 |
+| 11 | type de plaque de cuisson | 0–3 |
+| 64 | mode du ventilateur | 1 manuel, 4 et 8 boost, 16, 20 et 24 automatique, 129 arrêt différé |
+| 69 | durée de la vitesse intensive | durée en minutes : 15 à la vitesse 4, 5 à la vitesse 5 |
 | 72 | commandes à distance activées | 0/1 |
-| 96 | lumière principale | 0–100 |
-| 97 | couleur de la lumière principale | 0 chaude, 100 froide |
-| 100 | lumière d'ambiance | 0–100 |
+| 96 | éclairage principal | 0–100 |
+| 97 | teinte de l'éclairage principal | 0 chaude, 100 froide |
+| 100 | éclairage d'ambiance | 0–100 |
 | 110 | vitesse du ventilateur | 0–5 |
 | 112 | qualité de l'air | de 1 excellente à 5 très mauvaise |
-| 128, 129 | niveau des filtres à graisse et à charbon | 0–100 |
-| 131 | filtres utilisés | 1 graisse, 3 aussi charbon |
+| 128, 129 | état du filtre à graisse et du filtre à charbon | 0–100 |
+| 131 | filtres installés | 1 filtre à graisse, 3 filtre à graisse et filtre à charbon |
 | 432 | minuterie d'arrêt | minutes restantes |
 
-Les codes 11, 72, 128, 129 et 131 et la signification du 5 viennent de la description du fabricant ; de même les valeurs 20, 24 et 129 du code 64. Les autres ont été vérifiés sur une Illusion.
+Les codes 11, 72, 128, 129 et 131, la signification du code 5 et les valeurs 20, 24 et 129 du code 64 proviennent de la description du fabricant. Les autres ont été vérifiés sur une Illusion.
 
-## Chercher avec le mode discovery
+## Avec la recherche des codes
 
-1. Dans *Paramètres → Appareils et services → Elica Connect Plus → Configurer*, activez **Discovery**. Aucun redémarrage n'est nécessaire.
-2. Ouvrez *Paramètres → Système → Journaux* affichez le journal complet (menu ⋮) et cherchez `DISCOVERY`.
-3. Changez **une** seule chose avec l'application ou la télécommande. Le journal montre le code qui a bougé, par exemple `🔍 DISCOVERY | changes: 97 (light_color): 50→0`. Un code sans signification connue porte la marque `[UNKNOWN]`.
-4. Refaites le changement en sens inverse, pour être sûr.
-5. Écrivez le code dans les options et désactivez discovery : le journal grossit vite.
+1. Dans *Paramètres → Appareils et services → Elica Connect Plus → Configurer*, activez l'option **Recherche des codes : les inscrire dans le journal**. Il n'est pas nécessaire de redémarrer.
+2. Ouvrez *Paramètres → Système → Journaux*, choisissez *Afficher les journaux bruts* dans le menu ⋮ et cherchez `DISCOVERY`.
+3. Modifiez **un seul** réglage avec l'application ou la télécommande. Le journal indique le code qui a changé, par exemple `🔍 DISCOVERY | changes: 97 (light_color): 50→0`. Un code dont la signification est inconnue porte la mention `[UNKNOWN]`.
+4. Faites le changement inverse, pour en être sûr.
+5. Saisissez le code dans les options et désactivez la recherche des codes, car le journal grossit vite.
 
 ## Sans le journal
 
-Téléchargez les diagnostics depuis la page de l'appareil, changez une chose, téléchargez-les de nouveau et comparez les sections `state_cache`. Les données personnelles sont masquées. Avec discovery activé, `last_messages` contient aussi les 50 derniers messages de la hotte : on voit les noms et les nombres, pas les textes ni les identifiants. Ils restent en mémoire, jamais dans l'historique, et disparaissent au redémarrage.
+Téléchargez les diagnostics depuis la page de l'appareil, modifiez un réglage, téléchargez-les de nouveau et comparez les sections `state_cache`. Les données personnelles sont masquées. Lorsque la recherche des codes est activée, `last_messages` contient aussi les 50 derniers messages de la hotte. Les noms et les nombres y sont visibles, mais pas les textes ni les identifiants. Ces messages sont conservés uniquement en mémoire, jamais dans l'historique, et disparaissent au redémarrage.
 
 ## À savoir
 
-- La qualité de l'air (112) n'arrive que pendant que la hotte la mesure, en général en automatique : d'ici là le capteur est indisponible.
-- N'envoyez jamais de codes inconnus pour les essayer : ils agissent sur un vrai appareil.
+- La qualité de l'air (112) n'est transmise que pendant que la hotte la mesure, en général en mode automatique. Le reste du temps, le capteur indique *Inconnu*.
+- N'envoyez jamais de codes inconnus à titre d'essai : ils agissent sur un appareil bien réel.
 
-Vous avez trouvé un code ou vérifié un modèle ? Ouvrez un ticket **Capability report** : il aide tout le monde.
+Vous avez trouvé un code ou vérifié un modèle ? Ouvrez un ticket **Capability report** : tout le monde en profitera.

@@ -1,0 +1,69 @@
+# Compatibilité
+
+🇬🇧 [English](compatibility.md) · 🇮🇹 [Italiano](compatibility.it.md) · 🇩🇪 [Deutsch](compatibility.de.md) · 🇪🇸 [Español](compatibility.es.md)
+
+Cette page indique avec quoi l'intégration fonctionne et comment cela a été vérifié.
+
+## Home Assistant
+
+L'intégration fonctionne de la version 2026.1 à la version stable actuelle. La version minimale n'est relevée que par une [décision documentée](../decisions/ADR-0004-minimum-2026-1.md) (en anglais).
+
+| Home Assistant | Vérification |
+|---|---|
+| 2026.1 | Tous les tests et importation de chaque module |
+| De 2026.2 à 2026.9 | Importation de chaque module |
+| 2026.10 | Tous les tests et importation de chaque module |
+| 2026.11 | Importation de chaque module |
+| 2026.12 | Tous les tests, vérification stricte des types, importation de chaque module et essai sur une vraie hotte |
+
+Versions vérifiées : 2026.1, 2026.2, 2026.3, 2026.4, 2026.5, 2026.6, 2026.7, 2026.8, 2026.9, 2026.10, 2026.11, 2026.12.
+
+Pour Home Assistant de 2024.11 à 2025.12, la version 1.0.0 reste disponible, mais elle ne reçoit plus de corrections.
+
+## Ce qui a été essayé sur une vraie hotte
+
+Les essais se font sur une Elica Illusion avec Home Assistant 2026.12.3, depuis le 27 décembre 2026.
+
+| Fonction | État |
+|---|---|
+| Connexion au compte, lectures périodiques et mises à jour en temps réel | vérifiées |
+| Commandes avec la version 2.0.0-beta.1 | pas encore essayées |
+| Minuterie d'arrêt avec la nouvelle requête | pas encore essayée |
+| Détection sur le réseau domestique | pas essayée : la hotte était déjà configurée |
+
+## Hottes
+
+Le numéro du modèle figure dans les diagnostics, dans le champ `index` de `model`. Seul le modèle 7 a été vérifié ; pour les autres, l'intégration s'appuie sur la description du fabricant.
+
+| Modèle | Vitesses | Blanc réglable | Éclairage d'ambiance | Qualité de l'air | Mode automatique | Minuterie |
+|---|---|---|---|---|---|---|
+| 1 | 4 | oui | non | non | non | non |
+| 2 | 5 | non | non | non | non | non |
+| 3 | 5 | non | non | non | non | non |
+| 4 | 5 | oui | oui | non | non | non |
+| 5 | 5 | oui | oui | non | non | non |
+| 6 | 5 | oui | non | non | non | non |
+| **7**, Illusion | 5 | oui | oui | oui | oui | oui |
+| 8 | 4 | non | non | non | non | non |
+| 9 | 4 | non | non | non | non | non |
+
+« Non » signifie que l'intégration n'active pas la fonction automatiquement. Si votre hotte en dispose, trouvez le code avec le [guide de recherche des codes](../../custom_components/elica_connect_plus/DISCOVERY.fr.md), saisissez-le dans les options et signalez-le-nous.
+
+Le purificateur d'air Snap et les hottes qui ne fonctionnent pas avec l'application Elica Connect ne sont pas pris en charge.
+
+## Utilisation avec d'autres appareils et applications
+
+| Élément | Remarques |
+|---|---|
+| Application Elica Connect | fonctionne en même temps que l'intégration. Les deux se connectent au cloud avec le même utilisateur : chacune pourrait interrompre un instant les mises à jour en temps réel de l'autre, mais cela n'a pas été observé |
+| Télécommande et touches de la hotte | fonctionnent toujours, et les changements effectués apparaissent dans Home Assistant |
+| Plusieurs hottes | il faut une entrée par hotte ; la deuxième s'ajoute manuellement |
+| Alexa, tableaux de bord, automatisations | voir les [guides](../README.fr.md) |
+
+## Réseau
+
+La hotte a besoin du Wi-Fi et d'internet, car elle ne peut pas être commandée localement. Home Assistant doit pouvoir joindre `cloudprod.elica.com` sur le port 443 et `cloudprodmqtt.elica.com` sur le port 8883. Si le second est bloqué, tout fonctionne, mais les changements peuvent mettre jusqu'à 30 secondes à apparaître au lieu d'être immédiats.
+
+## Langues
+
+L'interface, le README et les guides sont en anglais, italien, allemand, espagnol et français. L'allemand, l'espagnol et le français n'ont pas été relus par un locuteur natif : les corrections sont bienvenues.

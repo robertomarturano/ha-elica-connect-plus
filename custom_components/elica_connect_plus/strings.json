@@ -18,6 +18,9 @@
         "description": "This account has more than one hood. Add the others one at a time.",
         "data": {
           "device_id": "Hood"
+        },
+        "data_description": {
+          "device_id": "The hood to add now, with the name it has in the app."
         }
       },
       "reauth_confirm": {
@@ -50,10 +53,11 @@
       "cannot_connect": "The Elica cloud does not answer. Try again later",
       "no_devices": "This account has no hoods",
       "unknown": "Something unexpected happened. The log has the details",
-      "other_account": "This account does not own the hood"
+      "other_account": "The hood is not linked to this account"
     },
     "abort": {
       "already_configured": "This hood has already been added",
+      "already_in_progress": "The setup of a hood is already open",
       "reauth_successful": "The account works again",
       "reconfigure_successful": "The account has been changed"
     }
@@ -62,7 +66,7 @@
     "step": {
       "init": {
         "title": "Functions of the hood",
-        "description": "The functions of the models the integration knows are recognized by themselves. The codes are needed only for other hoods: DISCOVERY.md explains how to find them. 0 means not set.",
+        "description": "The functions of the known models are recognized automatically. The codes are needed only for other hoods: DISCOVERY.md explains how to find them. 0 means not set.",
         "data": {
           "auto_features": "Recognize the functions by model",
           "discovery_mode": "Discovery: write the codes in the log",
@@ -74,13 +78,12 @@
           "cap_timer": "Code of the switch-off timer",
           "cap_speed_timer": "Code of the speed timer",
           "speed_text_sensor": "Add a sensor with the speed in words",
-          "keepalive_minutes": "Minutes between two reads",
           "aggressive_keepalive": "Keep the hood awake",
           "mqtt_host": "Server of the live messages",
           "mqtt_port": "Port of the live messages"
         },
         "data_description": {
-          "auto_features": "Uses the speeds and the functions of the model. New entities may appear and hoods with four speeds change their percentages. Only model 8 (Illusion) has been verified.",
+          "auto_features": "Uses the speeds and the functions of the model. New entities may appear and hoods with four speeds change their percentages. Only model 7 (Illusion) has been verified.",
           "discovery_mode": "Every change is written with the prefix 🔍 DISCOVERY. Turn it off when you have finished: the log grows quickly.",
           "cap_air_quality": "Illusion: 112.",
           "fan_auto_value": "Adds the auto preset to the fan. Illusion: 16.",
@@ -90,7 +93,6 @@
           "cap_timer": "Illusion: 432.",
           "cap_speed_timer": "Minutes before the hood lowers an intensive speed by itself. Illusion: 69.",
           "speed_text_sensor": "Useful for dashboards and spoken messages.",
-          "keepalive_minutes": "From 1 to 60. Live messages arrive anyway: this is only a check.",
           "aggressive_keepalive": "At every read, repeats the current brightness to the hood. Only for hoods that leave the Wi-Fi.",
           "mqtt_host": "Change it only if Elica moves it.",
           "mqtt_port": "Normally 8883, always encrypted."
@@ -106,7 +108,6 @@
     },
     "fan": {
       "fan": {
-        "name": "Fan",
         "state_attributes": {
           "preset_mode": {
             "state": {
@@ -137,7 +138,18 @@
         }
       },
       "ambient_light": {
-        "name": "Ambient light"
+        "name": "Ambient light",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "very_warm": "Very warm",
+              "warm": "Warm",
+              "neutral": "Neutral",
+              "cool": "Cool",
+              "very_cool": "Very cool"
+            }
+          }
+        }
       }
     },
     "number": {
@@ -193,6 +205,9 @@
     },
     "command_failed": {
       "message": "The command did not reach the Elica cloud: {error}"
+    },
+    "unknown_effect": {
+      "message": "The light has no tone called {effect}"
     }
   }
 }

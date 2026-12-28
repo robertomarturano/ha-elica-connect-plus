@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Iniciar sesión en Elica Connect",
-        "description": "Usa la cuenta de la aplicación Elica Connect. La campana ya debe funcionar en la aplicación.",
+        "description": "Usa la cuenta de la aplicación Elica Connect. La campana ya debe funcionar en ella.",
         "data": {
           "email": "Correo electrónico",
           "password": "Contraseña"
@@ -18,6 +18,9 @@
         "description": "Esta cuenta tiene más de una campana. Añade las demás una a una.",
         "data": {
           "device_id": "Campana"
+        },
+        "data_description": {
+          "device_id": "La campana que quieres añadir ahora, con el nombre que tiene en la aplicación."
         }
       },
       "reauth_confirm": {
@@ -34,7 +37,7 @@
       },
       "reconfigure": {
         "title": "Cambiar la cuenta",
-        "description": "Úsalo cuando hayan cambiado el correo o la contraseña, o cuando la campana haya pasado a otra cuenta.",
+        "description": "Usa esta opción si has cambiado el correo electrónico o la contraseña, o si la campana ha pasado a otra cuenta.",
         "data": {
           "email": "Correo electrónico",
           "password": "Contraseña"
@@ -46,54 +49,53 @@
       }
     },
     "error": {
-      "invalid_auth": "La nube de Elica rechazó el correo o la contraseña",
+      "invalid_auth": "La nube de Elica ha rechazado el correo electrónico o la contraseña",
       "cannot_connect": "La nube de Elica no responde. Inténtalo más tarde",
-      "no_devices": "Esta cuenta no tiene campanas",
-      "unknown": "Ha ocurrido algo inesperado. Los detalles están en el registro",
-      "other_account": "Esta cuenta no tiene la campana"
+      "no_devices": "No hay ninguna campana en esta cuenta",
+      "unknown": "Se ha producido un error inesperado. Consulta los detalles en el registro",
+      "other_account": "Esta campana no está asociada a la cuenta indicada"
     },
     "abort": {
       "already_configured": "Esta campana ya se ha añadido",
-      "reauth_successful": "La cuenta vuelve a funcionar",
-      "reconfigure_successful": "La cuenta se ha cambiado"
+      "already_in_progress": "Ya hay una configuración de campana en curso",
+      "reauth_successful": "Has vuelto a iniciar sesión correctamente",
+      "reconfigure_successful": "La cuenta se ha actualizado"
     }
   },
   "options": {
     "step": {
       "init": {
         "title": "Funciones de la campana",
-        "description": "Las funciones de los modelos conocidos se reconocen solas. Los códigos solo hacen falta para otras campanas: DISCOVERY.md explica cómo encontrarlos. 0 significa sin definir.",
+        "description": "Las funciones de los modelos conocidos se detectan automáticamente. Los códigos solo hacen falta para otras campanas; en DISCOVERY.es.md se explica cómo encontrarlos. El valor 0 significa que el código no está definido.",
         "data": {
-          "auto_features": "Reconocer las funciones por el modelo",
-          "discovery_mode": "Discovery: escribir los códigos en el registro",
+          "auto_features": "Detectar las funciones según el modelo",
+          "discovery_mode": "Búsqueda de códigos: anotar los cambios en el registro",
           "cap_air_quality": "Código de la calidad del aire",
-          "fan_auto_value": "Valor del código 64 en automático",
+          "fan_auto_value": "Valor del código 64 para el modo automático",
           "cap_light_color": "Código del color de la luz",
           "cap_ambient_brightness": "Código de la luz ambiental",
           "cap_ambient_color": "Código del color de la luz ambiental",
           "cap_timer": "Código del temporizador de apagado",
           "cap_speed_timer": "Código del temporizador de velocidad",
-          "speed_text_sensor": "Añadir un sensor con la velocidad en palabras",
-          "keepalive_minutes": "Minutos entre dos lecturas",
-          "aggressive_keepalive": "Mantener despierta la campana",
-          "mqtt_host": "Servidor de los mensajes en directo",
-          "mqtt_port": "Puerto de los mensajes en directo"
+          "speed_text_sensor": "Añadir un sensor con el nombre de la velocidad",
+          "aggressive_keepalive": "Mantener activa la conexión de la campana",
+          "mqtt_host": "Servidor de las actualizaciones en tiempo real",
+          "mqtt_port": "Puerto de las actualizaciones en tiempo real"
         },
         "data_description": {
-          "auto_features": "Usa las velocidades y funciones del modelo. Pueden aparecer entidades nuevas y las campanas de cuatro velocidades cambian de porcentajes. Solo se ha verificado el modelo 8 (Illusion).",
-          "discovery_mode": "Cada cambio se escribe con el prefijo 🔍 DISCOVERY. Desactívalo al terminar: el registro crece deprisa.",
+          "auto_features": "Usa las velocidades y las funciones propias del modelo. Pueden aparecer entidades nuevas y, en las campanas de cuatro velocidades, cambian los porcentajes. Solo se ha verificado el modelo 7 (Illusion).",
+          "discovery_mode": "Cada cambio se anota con el prefijo 🔍 DISCOVERY. Desactiva la opción cuando termines, porque el registro crece muy deprisa.",
           "cap_air_quality": "Illusion: 112.",
-          "fan_auto_value": "Añade el modo auto al ventilador. Illusion: 16.",
-          "cap_light_color": "Ajusta el blanco de la luz principal, de cálido a frío. Illusion: 97.",
+          "fan_auto_value": "Añade el modo automático al ventilador. Illusion: 16.",
+          "cap_light_color": "Permite regular el blanco de la luz principal, de cálido a frío. Illusion: 97.",
           "cap_ambient_brightness": "Añade una segunda luz. Illusion: 100.",
-          "cap_ambient_color": "Solo si la luz ambiental puede cambiar de blanco; Illusion no puede.",
+          "cap_ambient_color": "Solo si se puede regular el tono de blanco de la luz ambiental; en la Illusion no es posible.",
           "cap_timer": "Illusion: 432.",
-          "cap_speed_timer": "Minutos antes de que la campana reduzca sola una velocidad intensiva. Illusion: 69.",
-          "speed_text_sensor": "Útil para paneles y mensajes de voz.",
-          "keepalive_minutes": "De 1 a 60. Los mensajes en directo llegan igualmente: esto es solo un control.",
-          "aggressive_keepalive": "En cada lectura repite a la campana el brillo actual. Solo para campanas que abandonan el Wi-Fi.",
-          "mqtt_host": "Cámbialo solo si Elica lo traslada.",
-          "mqtt_port": "Normalmente 8883, siempre cifrado."
+          "cap_speed_timer": "Minutos que faltan para que la campana baje automáticamente de una velocidad intensiva. Illusion: 69.",
+          "speed_text_sensor": "Útil para paneles de control y mensajes de voz.",
+          "aggressive_keepalive": "En cada lectura periódica vuelve a enviar a la campana el brillo actual. Solo para campanas que se desconectan del Wi-Fi.",
+          "mqtt_host": "Cámbialo solo si Elica cambia de servidor.",
+          "mqtt_port": "Normalmente es el 8883; la conexión siempre está cifrada."
         }
       }
     }
@@ -106,11 +108,10 @@
     },
     "fan": {
       "fan": {
-        "name": "Ventilador",
         "state_attributes": {
           "preset_mode": {
             "state": {
-              "auto": "Auto",
+              "auto": "Automático",
               "low": "Baja",
               "medium": "Media",
               "high": "Alta",
@@ -137,7 +138,18 @@
         }
       },
       "ambient_light": {
-        "name": "Luz ambiental"
+        "name": "Luz ambiental",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "very_warm": "Muy cálida",
+              "warm": "Cálida",
+              "neutral": "Neutra",
+              "cool": "Fría",
+              "very_cool": "Muy fría"
+            }
+          }
+        }
       }
     },
     "number": {
@@ -186,13 +198,16 @@
       "message": "La nube de Elica ya no acepta esta cuenta"
     },
     "read_failed": {
-      "message": "No se pudo leer la campana: {error}"
+      "message": "No se ha podido obtener el estado de la campana: {error}"
     },
     "command_refused": {
-      "message": "La nube de Elica rechazó la orden (HTTP {status})"
+      "message": "La nube de Elica ha rechazado la orden (HTTP {status})"
     },
     "command_failed": {
-      "message": "La orden no llegó a la nube de Elica: {error}"
+      "message": "La orden no ha llegado a la nube de Elica: {error}"
+    },
+    "unknown_effect": {
+      "message": "La luz no tiene ningún tono llamado {effect}"
     }
   }
 }

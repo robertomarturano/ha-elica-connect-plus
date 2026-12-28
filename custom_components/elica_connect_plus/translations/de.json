@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Bei Elica Connect anmelden",
-        "description": "Verwende das Konto der Elica-Connect-App. Die Haube muss in der App bereits funktionieren.",
+        "description": "Melde dich mit dem Konto der Elica-Connect-App an. Die Haube muss in der App bereits funktionieren.",
         "data": {
           "email": "E-Mail-Adresse",
           "password": "Passwort"
@@ -15,9 +15,12 @@
       },
       "select_device": {
         "title": "Haube auswählen",
-        "description": "Dieses Konto hat mehrere Hauben. Füge die anderen einzeln hinzu.",
+        "description": "Mit diesem Konto sind mehrere Hauben verknüpft. Füge die übrigen später einzeln hinzu.",
         "data": {
           "device_id": "Haube"
+        },
+        "data_description": {
+          "device_id": "Die Haube, die jetzt hinzugefügt werden soll. Sie heißt hier wie in der App."
         }
       },
       "reauth_confirm": {
@@ -34,7 +37,7 @@
       },
       "reconfigure": {
         "title": "Konto ändern",
-        "description": "Nötig, wenn sich E-Mail oder Passwort geändert haben oder die Haube zu einem anderen Konto gehört.",
+        "description": "Nötig, wenn sich die E-Mail-Adresse oder das Passwort geändert hat oder die Haube jetzt mit einem anderen Konto verknüpft ist.",
         "data": {
           "email": "E-Mail-Adresse",
           "password": "Passwort"
@@ -46,14 +49,15 @@
       }
     },
     "error": {
-      "invalid_auth": "Die Elica-Cloud hat E-Mail oder Passwort abgelehnt",
+      "invalid_auth": "Die Elica-Cloud hat die E-Mail-Adresse oder das Passwort abgelehnt",
       "cannot_connect": "Die Elica-Cloud antwortet nicht. Versuche es später erneut",
-      "no_devices": "Dieses Konto hat keine Hauben",
-      "unknown": "Etwas Unerwartetes ist passiert. Details stehen im Protokoll",
-      "other_account": "Dieses Konto besitzt die Haube nicht"
+      "no_devices": "Mit diesem Konto ist keine Haube verknüpft",
+      "unknown": "Ein unerwarteter Fehler ist aufgetreten. Einzelheiten stehen im Protokoll",
+      "other_account": "Die Haube ist nicht mit diesem Konto verknüpft"
     },
     "abort": {
       "already_configured": "Diese Haube wurde bereits hinzugefügt",
+      "already_in_progress": "Die Einrichtung einer Haube läuft bereits",
       "reauth_successful": "Das Konto funktioniert wieder",
       "reconfigure_successful": "Das Konto wurde geändert"
     }
@@ -62,37 +66,35 @@
     "step": {
       "init": {
         "title": "Funktionen der Haube",
-        "description": "Die Funktionen der bekannten Modelle werden selbst erkannt. Die Codes sind nur für andere Hauben nötig: DISCOVERY.md erklärt, wie man sie findet. 0 bedeutet nicht gesetzt.",
+        "description": "Die Funktionen der bekannten Modelle werden automatisch erkannt. Die Codes brauchst du nur für andere Hauben. Wie du sie findest, steht in DISCOVERY.de.md. Bei 0 wird der Code nicht verwendet.",
         "data": {
-          "auto_features": "Funktionen am Modell erkennen",
-          "discovery_mode": "Discovery: Codes ins Protokoll schreiben",
-          "cap_air_quality": "Code der Luftqualität",
+          "auto_features": "Funktionen anhand des Modells erkennen",
+          "discovery_mode": "Codesuche: Codes ins Protokoll schreiben",
+          "cap_air_quality": "Code für die Luftqualität",
           "fan_auto_value": "Wert von Code 64 im Automatikbetrieb",
-          "cap_light_color": "Code der Lichtfarbe",
-          "cap_ambient_brightness": "Code des Ambientelichts",
-          "cap_ambient_color": "Code der Farbe des Ambientelichts",
-          "cap_timer": "Code des Ausschalttimers",
-          "cap_speed_timer": "Code des Stufentimers",
-          "speed_text_sensor": "Sensor mit der Stufe in Worten hinzufügen",
-          "keepalive_minutes": "Minuten zwischen zwei Abfragen",
-          "aggressive_keepalive": "Haube wach halten",
-          "mqtt_host": "Server der Live-Nachrichten",
-          "mqtt_port": "Port der Live-Nachrichten"
+          "cap_light_color": "Code für den Weißton des Hauptlichts",
+          "cap_ambient_brightness": "Code für das Ambientelicht",
+          "cap_ambient_color": "Code für den Weißton des Ambientelichts",
+          "cap_timer": "Code für den Ausschalttimer",
+          "cap_speed_timer": "Code für den Stufentimer",
+          "speed_text_sensor": "Sensor mit dem Namen der Stufe hinzufügen",
+          "aggressive_keepalive": "WLAN-Verbindung der Haube aktiv halten",
+          "mqtt_host": "Server für Live-Aktualisierungen",
+          "mqtt_port": "Port für Live-Aktualisierungen"
         },
         "data_description": {
-          "auto_features": "Verwendet Stufen und Funktionen des Modells. Neue Entitäten können erscheinen, und Hauben mit vier Stufen ändern ihre Prozentwerte. Nur Modell 8 (Illusion) wurde geprüft.",
-          "discovery_mode": "Jede Änderung wird mit dem Präfix 🔍 DISCOVERY geschrieben. Danach ausschalten: Das Protokoll wächst schnell.",
+          "auto_features": "Verwendet die Stufen und Funktionen des Modells. Dadurch können neue Entitäten hinzukommen, und bei Hauben mit vier Stufen ändern sich die Prozentwerte. Geprüft wurde nur Modell 7 (Illusion).",
+          "discovery_mode": "Jede Änderung wird mit dem Präfix 🔍 DISCOVERY ins Protokoll geschrieben. Deaktiviere die Option nach der Suche wieder, denn das Protokoll wächst schnell.",
           "cap_air_quality": "Illusion: 112.",
           "fan_auto_value": "Fügt dem Lüfter die Voreinstellung Auto hinzu. Illusion: 16.",
-          "cap_light_color": "Stellt das Weiß des Hauptlichts ein, von warm bis kalt. Illusion: 97.",
+          "cap_light_color": "Damit lässt sich das Weiß des Hauptlichts von warm bis kalt einstellen. Illusion: 97.",
           "cap_ambient_brightness": "Fügt ein zweites Licht hinzu. Illusion: 100.",
-          "cap_ambient_color": "Nur wenn das Ambientelicht sein Weiß ändern kann; Illusion kann es nicht.",
+          "cap_ambient_color": "Nur nötig, wenn sich der Weißton des Ambientelichts einstellen lässt. Bei der Illusion ist das nicht möglich.",
           "cap_timer": "Illusion: 432.",
-          "cap_speed_timer": "Minuten, bis die Haube eine Intensivstufe selbst reduziert. Illusion: 69.",
+          "cap_speed_timer": "Minuten, bis die Haube automatisch von einer Intensivstufe zurückschaltet. Illusion: 69.",
           "speed_text_sensor": "Nützlich für Dashboards und Ansagen.",
-          "keepalive_minutes": "Von 1 bis 60. Live-Nachrichten kommen trotzdem an: Dies ist nur eine Kontrolle.",
-          "aggressive_keepalive": "Wiederholt bei jeder Abfrage die aktuelle Helligkeit. Nur für Hauben, die das WLAN verlassen.",
-          "mqtt_host": "Nur ändern, wenn Elica ihn verlegt.",
+          "aggressive_keepalive": "Sendet der Haube bei jeder Abfrage erneut die aktuelle Helligkeit. Nur für Hauben, die die WLAN-Verbindung verlieren.",
+          "mqtt_host": "Nur ändern, wenn Elica die Serveradresse ändert.",
           "mqtt_port": "Normalerweise 8883, immer verschlüsselt."
         }
       }
@@ -106,7 +108,6 @@
     },
     "fan": {
       "fan": {
-        "name": "Lüfter",
         "state_attributes": {
           "preset_mode": {
             "state": {
@@ -137,7 +138,18 @@
         }
       },
       "ambient_light": {
-        "name": "Ambientelicht"
+        "name": "Ambientelicht",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "very_warm": "Sehr warm",
+              "warm": "Warm",
+              "neutral": "Neutral",
+              "cool": "Kalt",
+              "very_cool": "Sehr kalt"
+            }
+          }
+        }
       }
     },
     "number": {
@@ -160,10 +172,10 @@
         }
       },
       "speed_timer": {
-        "name": "Geschwindigkeits-Timer"
+        "name": "Stufentimer"
       },
       "speed_text": {
-        "name": "Geschwindigkeit",
+        "name": "Lüfterstufe",
         "state": {
           "off": "Aus",
           "low": "Niedrig",
@@ -186,13 +198,16 @@
       "message": "Die Elica-Cloud akzeptiert dieses Konto nicht mehr"
     },
     "read_failed": {
-      "message": "Die Haube konnte nicht gelesen werden: {error}"
+      "message": "Der Zustand der Haube konnte nicht abgerufen werden: {error}"
     },
     "command_refused": {
       "message": "Die Elica-Cloud hat den Befehl abgelehnt (HTTP {status})"
     },
     "command_failed": {
       "message": "Der Befehl hat die Elica-Cloud nicht erreicht: {error}"
+    },
+    "unknown_effect": {
+      "message": "Den Weißton „{effect}“ gibt es bei diesem Licht nicht"
     }
   }
 }

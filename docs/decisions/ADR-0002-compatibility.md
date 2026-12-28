@@ -7,7 +7,7 @@ Accepted — 27 December 2026.
 - Support extends from the minimum in `hacs.json` to the current stable Home Assistant release, including future years.
 - Validation tools are not pinned: every run uses the latest stable version.
 - The minimum does not rise without a decision recorded here.
-- [Compatibility](../COMPATIBILITY.md) states only the level of evidence obtained.
+- [Compatibility](../guides/compatibility.md) states only the level of evidence obtained.
 
 ## Consequences
 A new Home Assistant or tool release can make validation fail without a change in the repository. The finding is corrected, not suppressed.

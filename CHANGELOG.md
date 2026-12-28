@@ -12,6 +12,7 @@ adheres to [Semantic Versioning](https://semver.org/).
 - **Five fan speeds**: low, medium, high, intensive and boost
 - Recognition of the functions by model for new installations (option
   *Recognize the functions by model* for the existing ones)
+- **Discovery** of the first hood in the home network, by its DHCP name
 - **Connection** sensor, and optional sensors for the charcoal filter, the
   fault code, the speed timer and the speed in words
 - **Last messages** of the hood in the diagnostics while discovery is on, with
@@ -27,6 +28,17 @@ adheres to [Semantic Versioning](https://semver.org/).
   50, 75 and 100, and the `boost` preset is speed 5 instead of speed 4
 - A failed command raises a translated Home Assistant error
 - The reads stay frequent until the live messages really arrive
+- Air quality and filter are *unknown*, not *unavailable*, while only their
+  value is missing
+- **Breaking:** the entities are unavailable while the hood is offline, except
+  the connection sensor and the filter
+- **Breaking:** the fan has the name of the hood; the entity IDs stay
+- Commands to the fan, to the lights and to the timer are sent in order
+- From Home Assistant 2026.12 a cloud out of reach is logged as information
+
+### Removed
+
+- Option *Minutes between two reads*: the complete read is every 5 minutes
 
 ### Fixed
 
@@ -35,6 +47,8 @@ adheres to [Semantic Versioning](https://semver.org/).
 - `fan.turn_on` with a preset uses the preset
 - A password changed while the integration runs asks to sign in at once
 - Automatic mode is recognized also while the motor runs at a boost speed
+- A light effect that does not exist raises an error instead of being ignored
+- The device page shows the real serial number
 - An unusable answer of the cloud no longer stops the other values
 - The guides are complete in five languages
 

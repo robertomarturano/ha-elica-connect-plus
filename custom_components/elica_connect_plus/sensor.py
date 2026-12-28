@@ -19,6 +19,7 @@ from .coordinator import ElicaConfigEntry, ElicaCoordinator
 from .elica_api import FILTERS_WITH_CHARCOAL, Code
 from .entity import ElicaEntity
 
+# The coordinator reads the data.
 PARALLEL_UPDATES = 0
 
 AIR_QUALITY = ("excellent", "good", "fair", "poor", "very_poor")
@@ -35,6 +36,7 @@ class CodeSensorDescription(SensorEntityDescription):
 CODE_SENSORS = (
     CodeSensorDescription(
         key="speed_timer",
+        device_class=SensorDeviceClass.DURATION,
         native_unit_of_measurement=UnitOfTime.MINUTES,
         state_class=SensorStateClass.MEASUREMENT,
         find=lambda hood: hood.features.speed_timer,
@@ -90,13 +92,9 @@ class CodeSensor(ElicaEntity, SensorEntity):
 class GreaseFilterSensor(ElicaEntity, SensorEntity):
     """Efficiency computed by the cloud: 100 is a clean filter."""
 
+    _needs_hood = False
     _attr_native_unit_of_measurement = PERCENTAGE
     _attr_state_class = SensorStateClass.MEASUREMENT
-
-    @property
-    def available(self) -> bool:
-        """Only while the cloud gives a value."""
-        return super().available and self.native_value is not None
 
     @property
     def native_value(self) -> int | None:
@@ -124,13 +122,8 @@ class AirQualitySensor(ElicaEntity, SensorEntity):
         return level if level in range(1, len(AIR_QUALITY) + 1) else None
 
     @property
-    def available(self) -> bool:
-        """Only after a measure on the scale."""
-        return super().available and self._level is not None
-
-    @property
     def native_value(self) -> str | None:
-        """Name of the level."""
+        """Name of the level; unknown until the hood measures it."""
         return AIR_QUALITY[self._level - 1] if self._level else None
 
     @property

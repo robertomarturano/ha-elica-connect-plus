@@ -11,12 +11,15 @@ from homeassistant.components.light import (
     LightEntityFeature,
 )
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
+from .const import DOMAIN
 from .coordinator import ElicaConfigEntry, ElicaCoordinator
 from .elica_api import Code
 from .entity import ElicaEntity
 
+# The coordinator queues the commands of all the platforms.
 PARALLEL_UPDATES = 0
 
 WARMEST, COLDEST = 2700, 6500
@@ -92,8 +95,14 @@ class ElicaLight(ElicaEntity, LightEntity):
             level = self._level or 100
         codes = {self._level_code: level}
         if self._color_code:
-            if kwargs.get(ATTR_EFFECT) in EFFECTS:
-                codes[self._color_code] = EFFECTS[kwargs[ATTR_EFFECT]]
+            if (effect := kwargs.get(ATTR_EFFECT)) is not None:
+                if effect not in EFFECTS:
+                    raise ServiceValidationError(
+                        translation_domain=DOMAIN,
+                        translation_key="unknown_effect",
+                        translation_placeholders={"effect": effect},
+                    )
+                codes[self._color_code] = EFFECTS[effect]
             elif ATTR_COLOR_TEMP_KELVIN in kwargs:
                 share = (kwargs[ATTR_COLOR_TEMP_KELVIN] - WARMEST) / (COLDEST - WARMEST)
                 codes[self._color_code] = round(min(max(share, 0), 1) * 100)

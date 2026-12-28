@@ -1,0 +1,31 @@
+# Documentazione
+
+🇬🇧 [English](README.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md)
+
+Comincia dal [README](../README.it.md), che spiega l'installazione, le opzioni, i limiti e la soluzione dei problemi.
+
+## Usare la cappa
+
+| Pagina | A cosa serve |
+|---|---|
+| [Automazioni](guides/automations.it.md) | Tredici esempi pronti da incollare |
+| [Plancia](guides/dashboard.it.md) | Schede per velocità, luce, timer, filtro e qualità dell'aria |
+| [Alexa](guides/alexa.it.md) | Comandi e annunci vocali |
+| [Trovare i codici di una cappa](../custom_components/elica_connect_plus/DISCOVERY.it.md) | Attivare una funzione su una cappa non riconosciuta |
+| [Compatibilità](guides/compatibility.it.md) | Versioni di Home Assistant e modelli di cappa supportati, e come sono stati verificati |
+
+## Versioni (in inglese)
+
+| Pagina | A cosa serve |
+|---|---|
+| [Note di versione](releases/README.md) | Cosa sapere prima di aggiornare |
+| [Difetti noti](releases/known-bugs.md) | I difetti di ogni versione |
+| [Changelog](../CHANGELOG.md) | Tutte le modifiche |
+
+## Contribuire
+
+| Pagina | A cosa serve |
+|---|---|
+| [Contribuire](../CONTRIBUTING.md) (in inglese) | Come inviare segnalazioni, codici e pull request |
+| [Decisioni](decisions/README.md) (in inglese) | Perché il progetto funziona così |
+| [Disclaimer](../DISCLAIMER.md) | Indipendenza dal produttore e responsabilità |

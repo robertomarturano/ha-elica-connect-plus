@@ -77,15 +77,16 @@ _THREE_AND_TWO_BOOSTS = (1, 1, 1, 4, 8)
 # Used when the model is unknown.
 GENERIC = HoodModel(_THREE_AND_TWO_BOOSTS)
 
-# By `dataModelIdx`. Only model 8 has been verified on a real hood.
+# By `dataModelIdx`; the names of the vendor are one higher (7 is DM8).
+# Only model 7 has been verified on a real hood.
 MODELS = {
-    2: HoodModel(_THREE_AND_BOOST, color=Code.LIGHT_COLOR),
+    1: HoodModel(_THREE_AND_BOOST, color=Code.LIGHT_COLOR),
+    2: HoodModel(_THREE_AND_TWO_BOOSTS),
     3: HoodModel(_THREE_AND_TWO_BOOSTS),
-    4: HoodModel(_THREE_AND_TWO_BOOSTS),
+    4: HoodModel(_THREE_AND_TWO_BOOSTS, color=Code.LIGHT_COLOR, ambient=Code.AMBIENT_LIGHT),
     5: HoodModel(_THREE_AND_TWO_BOOSTS, color=Code.LIGHT_COLOR, ambient=Code.AMBIENT_LIGHT),
-    6: HoodModel(_THREE_AND_TWO_BOOSTS, color=Code.LIGHT_COLOR, ambient=Code.AMBIENT_LIGHT),
-    7: HoodModel((1, 1, 1, 1, 4), color=Code.LIGHT_COLOR),
-    8: HoodModel(
+    6: HoodModel((1, 1, 1, 1, 4), color=Code.LIGHT_COLOR),
+    7: HoodModel(
         _THREE_AND_TWO_BOOSTS,
         color=Code.LIGHT_COLOR,
         ambient=Code.AMBIENT_LIGHT,
@@ -95,8 +96,8 @@ MODELS = {
         speed_timer=Code.FAN_TIMEOUT_2,
         verified=True,
     ),
-    9: HoodModel(_THREE_AND_BOOST),
-    10: HoodModel((1, 1, 1, 5)),
+    8: HoodModel(_THREE_AND_BOOST),
+    9: HoodModel((1, 1, 1, 5)),
 }
 
 

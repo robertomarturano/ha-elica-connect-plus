@@ -19,11 +19,9 @@ OPT_CAP_TIMER: Final = "cap_timer"
 OPT_FAN_AUTO_VALUE: Final = "fan_auto_value"
 OPT_SPEED_TEXT_SENSOR: Final = "speed_text_sensor"
 OPT_DISCOVERY_MODE: Final = "discovery_mode"
-OPT_KEEPALIVE_MINUTES: Final = "keepalive_minutes"
 OPT_AGGRESSIVE_KEEPALIVE: Final = "aggressive_keepalive"
 OPT_MQTT_HOST: Final = "mqtt_host"
 OPT_MQTT_PORT: Final = "mqtt_port"
 
-DEFAULT_KEEPALIVE_MINUTES: Final = 5
 DEFAULT_MQTT_HOST: Final = "cloudprodmqtt.elica.com"
 DEFAULT_MQTT_PORT: Final = 8883

@@ -1,49 +1,26 @@
 # Contributing to Elica Connect Plus
 
-Thanks for your interest! Contributions of any size are welcome.
+Thanks for your interest: contributions of any size are welcome.
 
-## The most valuable contribution: capability codes
+## Tell us about your hood
 
-The Elica cloud API is undocumented. If you own a hood with a different
-`dataModelIdx`, or you discover the codes for air quality / AUTO / light
-color, please open an issue with:
+Only one model has been verified on a real hood. The most useful contribution is a report on another one:
 
-- Hood model and `dataModelIdx` (visible in the diagnostics download)
-- The capability codes you identified and their observed values
-- How you verified them (diagnostics diff or mitmproxy capture)
+1. Find the model: download the diagnostics (*Settings → Devices & services → Elica Connect Plus → ⋮ → Download diagnostics*) and read `index` under `model`.
+2. Say which functions work, and find the missing codes with the [discovery guide](custom_components/elica_connect_plus/DISCOVERY.md).
+3. Open an issue with the **Capability report** form.
 
-Use the **Capability report** issue template.
+## Report a bug
 
-## Development setup
-
-```bash
-git clone https://github.com/robertomarturano/elica-connect-plus
-cd elica-connect-plus
-python -m venv .venv && source .venv/bin/activate
-pip install ruff
-ruff check custom_components
-```
+Look at the [known bugs](docs/releases/known-bugs.md) first, then open an issue with the **Bug report** form. Attach the diagnostics: they hide the account, the identifiers and every free text. For more detail in the log use *Enable debug logging* on the page of the integration.
 
 ## Pull requests
 
-- Start from `beta` and open the pull request against `beta`; `stable` receives
-  only stable releases
-- One topic per PR (a fix, a feature, a refactor — not all three)
-- Describe how you tested the change; the maintainer runs the complete test
-  suite, which is kept outside the public repository
-- Follow the existing code style (async-first, type hints, `_LOGGER` for
-  logging, constants in `const.py`)
-- Never commit credentials, tokens, serial numbers or diagnostics dumps
-  that haven't been redacted
-- Update `CHANGELOG.md` under an *Unreleased* heading
+- Start from `beta` and target `beta`: `stable` receives only stable releases ([why](docs/decisions/ADR-0001-release-channels.md)).
+- One topic for each pull request, with how you tested it. The complete tests are outside the public repository: the maintainer runs them.
+- Before you open it: `pip install ruff`, then `ruff check custom_components`.
+- A new text goes in `strings.json` and in the five `translations`. A new code goes in the five discovery guides too.
+- Add a line to the first section of the [changelog](CHANGELOG.md).
+- Never include credentials, serial numbers or diagnostics that are not redacted.
 
-## Reporting bugs
-
-Attach the redacted diagnostics download (Settings → Devices & services →
-Elica Connect Plus → ⋮ → Download diagnostics) and relevant log lines
-(`custom_components.elica_connect_plus` logger, debug level can be enabled
-via `logger:` in `configuration.yaml`).
-
-## Code of conduct
-
-Be kind. This is a hobby project maintained in spare time.
+The [documentation index](docs/README.md) lists every page. Be kind: this is a hobby project, kept in spare time.

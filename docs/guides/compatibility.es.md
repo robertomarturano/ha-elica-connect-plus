@@ -1,0 +1,69 @@
+# Compatibilidad
+
+🇬🇧 [English](compatibility.md) · 🇮🇹 [Italiano](compatibility.it.md) · 🇩🇪 [Deutsch](compatibility.de.md) · 🇫🇷 [Français](compatibility.fr.md)
+
+Con qué versiones y modelos funciona la integración, y cómo se ha comprobado.
+
+## Home Assistant
+
+La integración funciona desde la versión 2026.1 hasta la versión estable actual. La versión mínima solo se aumenta mediante una [decisión documentada](../decisions/ADR-0004-minimum-2026-1.md) (en inglés).
+
+| Home Assistant | Comprobación |
+|---|---|
+| 2026.1 | Todas las pruebas e importación de cada módulo |
+| De 2026.2 a 2026.9 | Importación de cada módulo |
+| 2026.10 | Todas las pruebas e importación de cada módulo |
+| 2026.11 | Importación de cada módulo |
+| 2026.12 | Todas las pruebas, comprobación estricta de tipos, importación de cada módulo y uso con una campana real |
+
+Versiones comprobadas: 2026.1, 2026.2, 2026.3, 2026.4, 2026.5, 2026.6, 2026.7, 2026.8, 2026.9, 2026.10, 2026.11, 2026.12.
+
+Para las versiones de Home Assistant de la 2024.11 a la 2025.12 sigue disponible la versión 1.0.0 de la integración, que ya no recibe correcciones.
+
+## Qué se ha probado en una campana real
+
+Las pruebas se hacen desde el 27 de diciembre de 2026 con una Elica Illusion y Home Assistant 2026.12.3.
+
+| Función | Estado |
+|---|---|
+| Inicio de sesión, lecturas periódicas y actualizaciones en tiempo real | verificados |
+| Órdenes con la versión 2.0.0-beta.1 | aún no se han probado |
+| Temporizador de apagado con la nueva petición a la nube | aún no se ha probado |
+| Detección en la red doméstica | no se ha probado, porque la campana ya estaba configurada |
+
+## Campanas
+
+El número del modelo es el valor `index` que aparece en `model` en los diagnósticos. Solo se ha verificado el modelo 7; para los demás se ha seguido la descripción del fabricante.
+
+| Modelo | Velocidades | Blanco regulable | Luz ambiental | Calidad del aire | Modo automático | Temporizador |
+|---|---|---|---|---|---|---|
+| 1 | 4 | sí | no | no | no | no |
+| 2 | 5 | no | no | no | no | no |
+| 3 | 5 | no | no | no | no | no |
+| 4 | 5 | sí | sí | no | no | no |
+| 5 | 5 | sí | sí | no | no | no |
+| 6 | 5 | sí | no | no | no | no |
+| **7**, Illusion | 5 | sí | sí | sí | sí | sí |
+| 8 | 4 | no | no | no | no | no |
+| 9 | 4 | no | no | no | no | no |
+
+«No» significa que la integración no activa esa función automáticamente. Si tu campana la tiene, busca el código con la [guía para encontrar los códigos](../../custom_components/elica_connect_plus/DISCOVERY.es.md), escríbelo en las opciones y cuéntanoslo.
+
+No son compatibles las campanas que no funcionan con la aplicación Elica Connect ni el purificador de aire Snap.
+
+## Uso con otros controles y servicios
+
+| Elemento | Notas |
+|---|---|
+| Aplicación Elica Connect | se puede usar a la vez que la integración. Las dos comparten el mismo usuario de la nube, por lo que una podría interrumpir por un momento las actualizaciones en tiempo real de la otra, aunque no se ha observado |
+| Mando a distancia y botones de la campana | funcionan siempre, y sus cambios aparecen en Home Assistant |
+| Más de una campana | cada una se configura por separado; la segunda se añade a mano |
+| Alexa, paneles de control y automatizaciones | consulta las [guías](../README.es.md) |
+
+## Red
+
+La campana necesita Wi-Fi e internet, ya que no se puede controlar de forma local. Home Assistant debe poder conectarse a `cloudprod.elica.com` por el puerto 443 y a `cloudprodmqtt.elica.com` por el puerto 8883. Si la segunda conexión está bloqueada, todo sigue funcionando, pero los cambios pueden tardar hasta 30 segundos en lugar de llegar al momento.
+
+## Idiomas
+
+La interfaz, el README y las guías están en inglés, italiano, alemán, español y francés. Ningún hablante nativo ha revisado los textos en alemán, español y francés; las correcciones son bienvenidas.

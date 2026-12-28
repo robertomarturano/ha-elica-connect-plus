@@ -1,113 +1,127 @@
 # Elica Connect Plus
 
-Home-Assistant-Integration für **Elica-Connect**-Dunstabzugshauben, die mit der Elica-Connect-App gesteuert werden. Sie arbeitet über die Elica-Cloud und mit einer eigenen Client-Bibliothek.
+Home-Assistant-Integration für **Elica-Connect**-Dunstabzugshauben von [Elica](https://www.elica.com), also für alle Hauben, die sich mit der Elica-Connect-App steuern lassen. Die Integration nutzt die Elica-Cloud und eine eigene Client-Bibliothek.
 
 🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md)
 
-> Geprüft mit: **Elica Illusion** (Modell 8, Produktcode PRF0172645B). Home Assistant 2026.1 oder neuer.
+> Getestet mit der **Elica Illusion** (Modell 7, Produktcode PRF0172645B). Was mit dieser Version bereits geprüft wurde und was nicht, steht unter [Kompatibilität](docs/guides/compatibility.de.md). Erforderlich ist Home Assistant 2026.1 oder neuer.
 
 ## Was du damit machen kannst
 
-- Die Haube starten, wenn das Kochfeld an ist, und die Stufe nach der Luftqualität erhöhen
-- Sie einige Minuten nach dem Kochen selbst ausschalten lassen
-- Einen Hinweis erhalten, wenn der Fettfilter gewaschen werden muss
-- Die Lichter der Haube abends als Orientierungslicht verwenden
+- Die Haube einschalten, sobald das Kochfeld in Betrieb ist, und die Stufe erhöhen, wenn die Luft schlechter wird
+- Die Haube einige Minuten nach dem Kochen automatisch ausschalten
+- Eine Benachrichtigung erhalten, wenn der Fettfilter gereinigt werden muss
+- Die Beleuchtung der Haube abends als Orientierungslicht nutzen
 
 ## Entitäten
 
-- **Lüfter** — benannte Stufen (niedrig, mittel, hoch, intensiv, Boost) und Automatik
-- **Licht** — Helligkeit, einstellbares Weiß und fünf benannte Töne
+- **Lüfter** (trägt den Namen der Haube) — feste Stufen (niedrig, mittel, hoch, intensiv, Boost) und Automatikbetrieb
+- **Licht** — Helligkeit, einstellbarer Weißton und fünf feste Weißtöne
 - **Ambientelicht** — zweites Licht, falls vorhanden
-- **Timer** — Minuten bis zum Ausschalten der Haube
-- **Filter** — Wirkungsgrad des Fettfilters
-- **Luftqualität** — von ausgezeichnet bis sehr schlecht, solange die Haube misst
-- **Stufentimer** — Minuten, bis die Haube eine Intensivstufe reduziert
-- **Stufe in Worten** — optional, für Dashboards und Sprache
-- **Verbindung** — ob die Cloud die Haube erreicht; aus nach 5 Minuten ohne sie
-- **Kohlefilter, Fehlercode** — Diagnose, anfangs deaktiviert
+- **Timer** — Minuten, bis sich die Haube ausschaltet
+- **Filter** — Zustand des Fettfilters in Prozent
+- **Luftqualität** — von ausgezeichnet bis sehr schlecht, solange die Haube sie misst
+- **Stufentimer** — Minuten, bis die Haube von einer Intensivstufe zurückschaltet
+- **Lüfterstufe** — Name der aktuellen Stufe, optional, für Dashboards und Ansagen
+- **Verbindung** — zeigt, ob die Haube mit der Cloud verbunden ist; nach 5 Minuten ohne Verbindung wechselt der Sensor auf *Getrennt*, und die anderen Entitäten sind nicht verfügbar
+- **Kohlefilter, Fehlercode** — Diagnose, standardmäßig deaktiviert
 
-Der Zustand kommt live an. Ein Befehl ist sofort sichtbar und wird mit einer Erklärung zurückgenommen, wenn die Cloud ihn ablehnt.
+Zustandsänderungen erscheinen in Echtzeit. Nach einem Befehl wird der neue Zustand sofort angezeigt. Lehnt die Cloud ihn ab, erscheint wieder der vorherige Zustand, und eine Meldung nennt den Grund.
 
-## Wie die Daten ankommen
+## So kommen die Daten an
 
-Änderungen kommen innerhalb weniger Sekunden aus der Elica-Cloud. Eine vollständige Abfrage erfolgt alle 5 Minuten, oder alle 30 Sekunden, solange die Live-Nachrichten fehlen.
+Änderungen treffen innerhalb weniger Sekunden aus der Elica-Cloud ein. Zusätzlich fragt die Integration alle 5 Minuten den vollständigen Zustand ab, bei fehlenden Live-Aktualisierungen alle 30 Sekunden.
 
 ## Hauben
 
-Neue Installationen erkennen die Funktionen der Modelle 2 bis 10 selbst. Nur Modell 8 wurde an einer echten Haube geprüft: Die anderen folgen der Beschreibung des Herstellers. Bei jeder anderen Haube funktionieren Lüfter, Licht und Filter; der Rest wird mit den Codes aktiviert, die man mit [DISCOVERY.de.md](custom_components/elica_connect_plus/DISCOVERY.de.md) findet.
+Bei neuen Installationen werden die Funktionen der Modelle 1 bis 9 automatisch erkannt. An einer echten Haube wurde nur Modell 7 geprüft, die Angaben zu den anderen Modellen stammen aus der Beschreibung des Herstellers. Bei allen übrigen Hauben funktionieren Lüfter, Licht und Filter. Weitere Funktionen aktivierst du mit den passenden Codes. Wie du sie findest, steht in [DISCOVERY.de.md](custom_components/elica_connect_plus/DISCOVERY.de.md).
+
+Nicht unterstützt werden Hauben, die nicht mit der Elica-Connect-App funktionieren, und der Luftreiniger Snap, der andere Codes verwendet.
 
 ## Installation
 
-1. HACS → ⋮ → *Benutzerdefinierte Repositories*: dieses Repository als **Integration** hinzufügen
-2. **Elica Connect Plus** installieren und Home Assistant neu starten
-3. *Einstellungen → Geräte & Dienste → Integration hinzufügen*: **Elica Connect Plus** wählen
-4. Das Konto der Elica-Connect-App eingeben
+Installiere zuerst die Elica-Connect-App, lege ein Konto an und füge die Haube dort hinzu. Sie muss in der App bereits funktionieren.
 
-Ohne HACS `custom_components/elica_connect_plus` in den Ordner `custom_components` kopieren und neu starten. Zum Entfernen den Eintrag in *Geräte & Dienste* löschen, danach den Ordner oder den HACS-Download.
+Unter Umständen findet Home Assistant die Haube automatisch im Heimnetz und schlägt sie unter *Einstellungen → Geräte & Dienste* vor. Dann musst du nur noch die Kontodaten eingeben. Das klappt bei der ersten Haube, sofern ihr Netzwerkname wie bei der Illusion mit `elccore` beginnt.
+
+1. HACS → ⋮ → *Benutzerdefinierte Repositories*: Füge dieses Repository als **Integration** hinzu
+2. Installiere **Elica Connect Plus** und starte Home Assistant neu
+3. *Einstellungen → Geräte & Dienste → Integration hinzufügen*: Wähle **Elica Connect Plus**
+4. **E-Mail-Adresse**: Gib die Adresse ein, die du in der Elica-Connect-App verwendest
+5. **Passwort**: Gib das Passwort desselben Kontos ein
+6. **Haube**: Wähle eine Haube aus, falls mehrere mit dem Konto verknüpft sind; die übrigen fügst du später einzeln hinzu
+
+[![Integration hinzufügen](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=elica_connect_plus)
+
+Ohne HACS kopierst du `custom_components/elica_connect_plus` in den Ordner `custom_components` und startest Home Assistant neu.
+
+## Entfernen
+
+Lösche den Eintrag unter *Einstellungen → Geräte & Dienste*. Entferne danach den Download in HACS oder, falls du die Dateien von Hand kopiert hast, den Ordner und starte Home Assistant neu. In der App und an der Haube bleibt nichts zurück.
 
 ## Aktualisieren von 1.0
 
-Entitäten, Namen und Optionen bleiben gleich. Die Erkennung am Modell ist bei bestehenden Installationen aus und lässt sich in den Optionen einschalten. Die Änderungen an den Prozentwerten des Lüfters stehen in den [Versionshinweisen](docs/releases/2.0.0-beta.1.md) (auf Englisch).
+Die Entitäten und ihre IDs bleiben gleich, nur der Lüfter trägt jetzt den Namen der Haube. Bei bestehenden Installationen ist die Erkennung anhand des Modells deaktiviert. Du kannst sie in den Optionen aktivieren. Was sich an den Prozentwerten des Lüfters ändert, steht in den [Versionshinweisen](docs/releases/2.0.0-beta.1.md) (auf Englisch).
 
 ## Optionen
 
 | Option | Wirkung |
 |---|---|
-| Funktionen am Modell erkennen | Verwendet Stufen und Funktionen des Modells. Neue Entitäten können erscheinen, und Hauben mit vier Stufen ändern ihre Prozentwerte. Nur Modell 8 (Illusion) wurde geprüft. |
-| Discovery: Codes ins Protokoll schreiben | Jede Änderung wird mit dem Präfix 🔍 DISCOVERY geschrieben. Danach ausschalten: Das Protokoll wächst schnell. |
-| Code der Luftqualität | Illusion: 112. |
+| Funktionen anhand des Modells erkennen | Verwendet die Stufen und Funktionen des Modells. Dadurch können neue Entitäten hinzukommen, und bei Hauben mit vier Stufen ändern sich die Prozentwerte. Geprüft wurde nur Modell 7 (Illusion). |
+| Codesuche: Codes ins Protokoll schreiben | Jede Änderung wird mit dem Präfix 🔍 DISCOVERY ins Protokoll geschrieben. Deaktiviere die Option nach der Suche wieder, denn das Protokoll wächst schnell. |
+| Code für die Luftqualität | Illusion: 112. |
 | Wert von Code 64 im Automatikbetrieb | Fügt dem Lüfter die Voreinstellung Auto hinzu. Illusion: 16. |
-| Code der Lichtfarbe | Stellt das Weiß des Hauptlichts ein, von warm bis kalt. Illusion: 97. |
-| Code des Ambientelichts | Fügt ein zweites Licht hinzu. Illusion: 100. |
-| Code der Farbe des Ambientelichts | Nur wenn das Ambientelicht sein Weiß ändern kann; Illusion kann es nicht. |
-| Code des Ausschalttimers | Illusion: 432. |
-| Code des Stufentimers | Minuten, bis die Haube eine Intensivstufe selbst reduziert. Illusion: 69. |
-| Sensor mit der Stufe in Worten hinzufügen | Nützlich für Dashboards und Ansagen. |
-| Minuten zwischen zwei Abfragen | Von 1 bis 60. Live-Nachrichten kommen trotzdem an: Dies ist nur eine Kontrolle. |
-| Haube wach halten | Wiederholt bei jeder Abfrage die aktuelle Helligkeit. Nur für Hauben, die das WLAN verlassen. |
-| Server der Live-Nachrichten | Nur ändern, wenn Elica ihn verlegt. |
-| Port der Live-Nachrichten | Normalerweise 8883, immer verschlüsselt. |
+| Code für den Weißton des Hauptlichts | Damit lässt sich das Weiß des Hauptlichts von warm bis kalt einstellen. Illusion: 97. |
+| Code für das Ambientelicht | Fügt ein zweites Licht hinzu. Illusion: 100. |
+| Code für den Weißton des Ambientelichts | Nur nötig, wenn sich der Weißton des Ambientelichts einstellen lässt. Bei der Illusion ist das nicht möglich. |
+| Code für den Ausschalttimer | Illusion: 432. |
+| Code für den Stufentimer | Minuten, bis die Haube automatisch von einer Intensivstufe zurückschaltet. Illusion: 69. |
+| Sensor mit dem Namen der Stufe hinzufügen | Nützlich für Dashboards und Ansagen. |
+| WLAN-Verbindung der Haube aktiv halten | Sendet der Haube bei jeder Abfrage erneut die aktuelle Helligkeit. Nur für Hauben, die die WLAN-Verbindung verlieren. |
+| Server für Live-Aktualisierungen | Nur ändern, wenn Elica die Serveradresse ändert. |
+| Port für Live-Aktualisierungen | Normalerweise 8883, immer verschlüsselt. |
 
-## Grenzen
+## Einschränkungen
 
-Die Haube hat keine lokale Steuerung: Ohne Internet oder ohne die Elica-Cloud kann sie weder gelesen noch gesteuert werden. Das Zurücksetzen der Filter, die Voreinstellungen der App und die Statistiken sind nicht verfügbar. Die Integration und die Elica-App verwenden denselben Cloud-Benutzer: Sie könnten sich kurz gegenseitig von den Live-Nachrichten trennen. Beobachtet wurde das nicht.
+Die Haube lässt sich nicht lokal steuern. Ohne Internet oder ohne die Elica-Cloud kann die Integration weder ihren Zustand abrufen noch Befehle senden. Das Zurücksetzen der Filter, die fertigen Programme der App und ihre Statistiken stehen nicht zur Verfügung. Da die Integration und die Elica-App denselben Cloud-Benutzer verwenden, könnten sie sich gegenseitig kurz die Live-Aktualisierungen unterbrechen. Beobachtet wurde das bisher nicht.
 
 ## Wenn etwas nicht funktioniert
 
-- **Die Entitäten sind nicht verfügbar.** Die Elica-Cloud antwortet nicht. Prüfe, ob die App funktioniert, und warte dann: Die Integration versucht es selbst erneut.
-- **Home Assistant verlangt eine neue Anmeldung.** Das Passwort hat sich geändert. Gib das neue im Hinweis ein oder verwende *Neu konfigurieren*.
-- **Der Verbindungssensor ist aus.** Die Haube erreicht die Cloud nicht. Prüfe ihr WLAN; kommt sie nicht zurück, trenne sie eine Minute vom Strom.
-- **Ein Befehl springt nach kurzer Zeit zurück.** Die Cloud hat ihn abgelehnt oder die Haube hat ihn nicht innerhalb von 40 Sekunden bestätigt. Die Meldung nennt den Grund.
-- **Die Luftqualität ist nicht verfügbar.** Die Haube veröffentlicht sie nur, solange sie misst, meist im Automatikbetrieb.
+- **Die Entitäten sind nicht verfügbar.** Entweder antwortet die Elica-Cloud nicht, oder die Haube ist seit 5 Minuten nicht mit ihr verbunden. Welcher Fall vorliegt, siehst du am Verbindungssensor. Prüfe, ob die App funktioniert, und warte dann ab. Die Integration versucht es automatisch erneut.
+- **Home Assistant verlangt eine neue Anmeldung.** Das Passwort hat sich geändert. Gib das neue in der Aufforderung zur erneuten Anmeldung ein oder wähle *Neu konfigurieren*.
+- **Der Verbindungssensor zeigt *Getrennt*.** Die Haube ist nicht mit der Cloud verbunden. Prüfe ihre WLAN-Verbindung. Hilft das nicht, trenne die Haube eine Minute lang vom Strom.
+- **Nach einem Befehl kehrt die Haube in den vorherigen Zustand zurück.** Die Cloud hat den Befehl abgelehnt, oder die Haube hat ihn nicht innerhalb von 40 Sekunden bestätigt. Die Meldung nennt den Grund.
+- **Die Luftqualität ist unbekannt.** Die Haube übermittelt sie nur, während sie misst, also meist im Automatikbetrieb.
 
 ## Anleitungen
 
-- [Automatisierungen](docs/automations.md)
-- [Dashboard](docs/dashboard.md)
-- [Alexa](docs/alexa.md)
-- [Kompatibilität](docs/COMPATIBILITY.md)
-- [Bekannte Fehler](docs/releases/KNOWN_BUGS.md)
+- [Alle Dokumente](docs/README.de.md)
+- [Automationen](docs/guides/automations.de.md)
+- [Dashboard](docs/guides/dashboard.de.md)
+- [Alexa](docs/guides/alexa.de.md)
+- [Kompatibilität](docs/guides/compatibility.de.md)
+- [Bekannte Fehler](docs/releases/known-bugs.md)
 
 ## Entwicklung
 
-Pull Requests gehen an `beta`: siehe [CONTRIBUTING.md](CONTRIBUTING.md). GitHub führt HACS, Hassfest und Ruff aus; der Maintainer führt vor jeder Veröffentlichung die vollständigen Tests aus. Lizenz: [MIT](LICENSE).
+Pull Requests stellst du gegen den Branch `beta`, Näheres steht in [CONTRIBUTING.md](CONTRIBUTING.md) (auf Englisch). GitHub führt HACS, Hassfest und Ruff aus, der Maintainer vor jeder Veröffentlichung die vollständigen Tests. Lizenz: [MIT](LICENSE).
 
 ## Haftungsausschluss
 
-**Elica Connect Plus ist ein unabhängiges, inoffizielles Projekt. Es ist
-nicht mit Elica S.p.A. verbunden, von dieser autorisiert oder unterstützt**,
-dem Anbieter des Elica-Connect-Systems und seines Ökosystems. „Elica",
-„Elica Connect" und alle zugehörigen Namen, Marken und Logos sind Marken von
-Elica S.p.A. bzw. ihrer jeweiligen Eigentümer und werden hier nur zu
-Identifikationszwecken verwendet. Diese Integration beruht auf einer per
-Reverse Engineering ermittelten, nicht dokumentierten Schnittstelle, die sich
-jederzeit ändern oder den Betrieb einstellen kann.
+**Elica Connect Plus ist ein unabhängiges, inoffizielles Projekt. Es steht in
+keiner Verbindung zu Elica S.p.A.**, dem Anbieter des Elica-Connect-Systems und
+des zugehörigen Ökosystems, **und wird von diesem Unternehmen weder autorisiert
+noch unterstützt.** „Elica“, „Elica Connect“ und alle zugehörigen Namen, Marken
+und Logos sind Marken von Elica S.p.A. bzw. ihrer jeweiligen Eigentümer und
+werden hier nur zu Identifikationszwecken verwendet. Diese Integration nutzt
+eine nicht dokumentierte, per Reverse Engineering ermittelte Schnittstelle, die
+sich jederzeit ändern oder ausfallen kann.
 
-Die Software wird „wie besehen" ohne jegliche Gewährleistung bereitgestellt.
+Die Software wird „wie besehen“ und ohne jegliche Gewährleistung bereitgestellt.
 Die Autoren und Mitwirkenden übernehmen **keine Haftung** für Schäden an
 Geräten oder Eigentum, Fehlfunktionen, Datenverlust, Dienstunterbrechungen
 oder Kontoprobleme, die aus der Nutzung entstehen. **Die Nutzung erfolgt
 vollständig auf eigenes Risiko.**
 
-Siehe [DISCLAIMER.md](DISCLAIMER.md) für den vollständigen Text (verfügbar in
-English, Italiano, Deutsch, Español und Français).
+Den vollständigen Text findest du in [DISCLAIMER.md](DISCLAIMER.md) (auf
+Englisch, Italienisch, Deutsch, Spanisch und Französisch).

@@ -1,5 +1,6 @@
 """State of one hood: periodic reads joined with the live messages."""
 
+import asyncio
 import logging
 import time
 from collections import deque
@@ -10,6 +11,7 @@ from typing import Any
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HassJob, HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryAuthFailed
+from homeassistant.helpers import update_coordinator
 from homeassistant.helpers.event import async_call_later
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
@@ -17,13 +19,11 @@ from homeassistant.util.ssl import client_context
 
 from .const import (
     CONF_DEVICE_ID,
-    DEFAULT_KEEPALIVE_MINUTES,
     DEFAULT_MQTT_HOST,
     DEFAULT_MQTT_PORT,
     DOMAIN,
     OPT_AGGRESSIVE_KEEPALIVE,
     OPT_DISCOVERY_MODE,
-    OPT_KEEPALIVE_MINUTES,
     OPT_MQTT_HOST,
     OPT_MQTT_PORT,
 )
@@ -32,6 +32,7 @@ from .elica_api import (
     CloudClient,
     Code,
     ElicaAuthError,
+    ElicaConnectionError,
     ElicaError,
     Hood,
     PushClient,
@@ -41,7 +42,14 @@ from .features import Features
 
 _LOGGER = logging.getLogger(__name__)
 
+# From 2026.12: the loss is logged as information, not as an error.
+CloudUnreachable: type[UpdateFailed] = getattr(
+    update_coordinator, "UpdateFailedUnreachable", UpdateFailed
+)
+
 READ_WITHOUT_PUSH = timedelta(seconds=30)
+# The live messages bring the changes: this read is only a check.
+READ_WITH_PUSH = timedelta(minutes=5)
 # A short loss of the broker does not change the pace of the reads.
 PUSH_LOSS_TOLERANCE = 60
 # The cloud reports many losses of a few seconds: only a lasting one counts.
@@ -71,6 +79,8 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         self.cloud = cloud
         self.hood_connected: bool | None = None
         self.push_active = False
+        # One command at a time, in order: fan, lights and timer are the same hood.
+        self.sending = asyncio.Lock()
         # Raw messages, in memory only: they leave through the diagnostics, hidden.
         self.messages: deque[tuple[str, Any]] = deque(maxlen=KEPT_MESSAGES)
         self._session = session
@@ -82,8 +92,6 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         self._pause = LOGIN_PAUSE
         self._last_read = 0.0
         self._timers: dict[str, Callable[[], None]] = {}
-        minutes = entry.options.get(OPT_KEEPALIVE_MINUTES) or DEFAULT_KEEPALIVE_MINUTES
-        self._read_with_push = timedelta(minutes=minutes)
 
     async def _async_update_data(self) -> dict[int, int]:
         self._last_read = time.monotonic()
@@ -94,7 +102,8 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
                 translation_domain=DOMAIN, translation_key="account_refused"
             ) from err
         except ElicaError as err:
-            raise UpdateFailed(
+            failure = CloudUnreachable if isinstance(err, ElicaConnectionError) else UpdateFailed
+            raise failure(
                 translation_domain=DOMAIN,
                 translation_key="read_failed",
                 translation_placeholders={"error": str(err)},
@@ -116,7 +125,8 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         if (brightness := self._codes.get(Code.LIGHT)) is None:
             return
         try:
-            await self.cloud.send(self.device_id, {Code.LIGHT: brightness})
+            async with self.sending:
+                await self.cloud.send(self.device_id, {Code.LIGHT: brightness})
         except ElicaError as err:
             _LOGGER.debug("Keep-alive command failed: %s", err)
 
@@ -158,7 +168,7 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
             self._after("hood", HOOD_LOSS_TOLERANCE, lambda: self._set_hood_connected(False))
 
     @callback
-    def _set_hood_connected(self, connected: bool) -> None:
+    def _set_hood_connected(self, connected: bool | None) -> None:
         if connected is not self.hood_connected:
             self.hood_connected = connected
             self.async_update_listeners()
@@ -232,12 +242,16 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         if up:
             self._cancel("link")
             self._pause = LOGIN_PAUSE
-            self.update_interval = self._read_with_push
+            self.update_interval = READ_WITH_PUSH
         elif "link" not in self._timers and self.update_interval != READ_WITHOUT_PUSH:
             self._after("link", PUSH_LOSS_TOLERANCE, self._read_often)
 
     @callback
     def _read_often(self) -> None:
+        # Only a live message can end a loss of the hood: without them it is not known.
+        self._cancel("hood")
+        if self.hood_connected is False:
+            self._set_hood_connected(None)
         self.update_interval = READ_WITHOUT_PUSH
         self._run(self.async_request_refresh())
 

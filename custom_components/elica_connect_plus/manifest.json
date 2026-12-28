@@ -6,6 +6,11 @@
   ],
   "config_flow": true,
   "dependencies": [],
+  "dhcp": [
+    {
+      "hostname": "elccore*"
+    }
+  ],
   "documentation": "https://github.com/robertomarturano/elica-connect-plus",
   "integration_type": "device",
   "iot_class": "cloud_push",

@@ -15,9 +15,12 @@
       },
       "select_device": {
         "title": "Choisir une hotte",
-        "description": "Ce compte a plusieurs hottes. Ajoutez les autres une par une.",
+        "description": "Plusieurs hottes sont associées à ce compte. Ajoutez les autres une par une.",
         "data": {
           "device_id": "Hotte"
+        },
+        "data_description": {
+          "device_id": "La hotte à ajouter maintenant, sous le nom qu'elle porte dans l'application."
         }
       },
       "reauth_confirm": {
@@ -33,8 +36,8 @@
         }
       },
       "reconfigure": {
-        "title": "Changer de compte",
-        "description": "À utiliser quand l'e-mail ou le mot de passe a changé, ou quand la hotte est passée à un autre compte.",
+        "title": "Modifier le compte",
+        "description": "À utiliser si l'adresse e-mail ou le mot de passe a changé, ou si la hotte est désormais associée à un autre compte.",
         "data": {
           "email": "Adresse e-mail",
           "password": "Mot de passe"
@@ -46,53 +49,52 @@
       }
     },
     "error": {
-      "invalid_auth": "Le cloud Elica a refusé l'e-mail ou le mot de passe",
+      "invalid_auth": "Le cloud Elica a refusé l'adresse e-mail ou le mot de passe",
       "cannot_connect": "Le cloud Elica ne répond pas. Réessayez plus tard",
-      "no_devices": "Ce compte n'a aucune hotte",
-      "unknown": "Un imprévu est survenu. Les détails sont dans le journal",
-      "other_account": "Ce compte ne possède pas la hotte"
+      "no_devices": "Aucune hotte n'est associée à ce compte",
+      "unknown": "Une erreur inattendue s'est produite. Les détails figurent dans le journal",
+      "other_account": "Cette hotte n'est pas associée à ce compte"
     },
     "abort": {
       "already_configured": "Cette hotte a déjà été ajoutée",
+      "already_in_progress": "La configuration d'une hotte est déjà en cours",
       "reauth_successful": "Le compte fonctionne à nouveau",
-      "reconfigure_successful": "Le compte a été changé"
+      "reconfigure_successful": "Le compte a été modifié"
     }
   },
   "options": {
     "step": {
       "init": {
         "title": "Fonctions de la hotte",
-        "description": "Les fonctions des modèles connus sont reconnues toutes seules. Les codes ne servent que pour les autres hottes : DISCOVERY.md explique comment les trouver. 0 signifie non défini.",
+        "description": "Les fonctions des modèles connus sont reconnues automatiquement. Les codes ne sont nécessaires que pour les autres hottes : le fichier DISCOVERY.fr.md explique comment les trouver. La valeur 0 signifie « non défini ».",
         "data": {
-          "auto_features": "Reconnaître les fonctions selon le modèle",
-          "discovery_mode": "Discovery : écrire les codes dans le journal",
+          "auto_features": "Reconnaître les fonctions d'après le modèle",
+          "discovery_mode": "Recherche des codes : les inscrire dans le journal",
           "cap_air_quality": "Code de la qualité de l'air",
-          "fan_auto_value": "Valeur du code 64 en automatique",
-          "cap_light_color": "Code de la couleur de la lumière",
-          "cap_ambient_brightness": "Code de la lumière d'ambiance",
-          "cap_ambient_color": "Code de la couleur de la lumière d'ambiance",
+          "fan_auto_value": "Valeur du code 64 en mode automatique",
+          "cap_light_color": "Code de la teinte de l'éclairage",
+          "cap_ambient_brightness": "Code de l'éclairage d'ambiance",
+          "cap_ambient_color": "Code de la teinte de l'éclairage d'ambiance",
           "cap_timer": "Code de la minuterie d'arrêt",
-          "cap_speed_timer": "Code de la minuterie de vitesse",
-          "speed_text_sensor": "Ajouter un capteur avec la vitesse en toutes lettres",
-          "keepalive_minutes": "Minutes entre deux lectures",
-          "aggressive_keepalive": "Garder la hotte éveillée",
-          "mqtt_host": "Serveur des messages en direct",
-          "mqtt_port": "Port des messages en direct"
+          "cap_speed_timer": "Code de la durée de la vitesse intensive",
+          "speed_text_sensor": "Ajouter un capteur indiquant le nom de la vitesse",
+          "aggressive_keepalive": "Maintenir la hotte connectée",
+          "mqtt_host": "Serveur des mises à jour en temps réel",
+          "mqtt_port": "Port des mises à jour en temps réel"
         },
         "data_description": {
-          "auto_features": "Utilise les vitesses et les fonctions du modèle. De nouvelles entités peuvent apparaître et les hottes à quatre vitesses changent de pourcentages. Seul le modèle 8 (Illusion) a été vérifié.",
-          "discovery_mode": "Chaque changement est écrit avec le préfixe 🔍 DISCOVERY. Désactivez-le une fois terminé : le journal grossit vite.",
-          "cap_air_quality": "Illusion : 112.",
-          "fan_auto_value": "Ajoute le préréglage auto au ventilateur. Illusion : 16.",
-          "cap_light_color": "Règle le blanc de la lumière principale, du chaud au froid. Illusion : 97.",
-          "cap_ambient_brightness": "Ajoute une seconde lumière. Illusion : 100.",
-          "cap_ambient_color": "Seulement si la lumière d'ambiance peut changer de blanc ; Illusion ne le peut pas.",
-          "cap_timer": "Illusion : 432.",
-          "cap_speed_timer": "Minutes avant que la hotte réduise d'elle-même une vitesse intensive. Illusion : 69.",
-          "speed_text_sensor": "Utile pour les tableaux de bord et les messages vocaux.",
-          "keepalive_minutes": "De 1 à 60. Les messages en direct arrivent de toute façon : ce n'est qu'un contrôle.",
-          "aggressive_keepalive": "À chaque lecture, répète la luminosité actuelle à la hotte. Seulement pour les hottes qui quittent le Wi-Fi.",
-          "mqtt_host": "À changer seulement si Elica le déplace.",
+          "auto_features": "Utilise les vitesses et les fonctions prévues pour le modèle. De nouvelles entités peuvent apparaître et, sur les hottes à quatre vitesses, les pourcentages changent. Seul le modèle 7 (Illusion) a été vérifié.",
+          "discovery_mode": "Chaque changement est inscrit dans le journal avec le préfixe 🔍 DISCOVERY. Désactivez cette option dès que vous avez terminé, car le journal grossit vite.",
+          "cap_air_quality": "Illusion : 112.",
+          "fan_auto_value": "Ajoute le préréglage « Auto » au ventilateur. Illusion : 16.",
+          "cap_light_color": "Permet de régler le blanc de l'éclairage principal, du plus chaud au plus froid. Illusion : 97.",
+          "cap_ambient_brightness": "Ajoute un second éclairage. Illusion : 100.",
+          "cap_ambient_color": "Uniquement si le blanc de l'éclairage d'ambiance est réglable, ce qui n'est pas le cas sur l'Illusion.",
+          "cap_timer": "Illusion : 432.",
+          "cap_speed_timer": "Nombre de minutes au bout desquelles la hotte repasse automatiquement d'une vitesse intensive à une vitesse inférieure. Illusion : 69.",
+          "speed_text_sensor": "Utile pour les tableaux de bord et les annonces vocales.",
+          "aggressive_keepalive": "À chaque lecture périodique, renvoie à la hotte sa luminosité actuelle. À réserver aux hottes qui perdent la connexion Wi-Fi.",
+          "mqtt_host": "À modifier uniquement si Elica change de serveur.",
           "mqtt_port": "Normalement 8883, toujours chiffré."
         }
       }
@@ -106,14 +108,13 @@
     },
     "fan": {
       "fan": {
-        "name": "Ventilateur",
         "state_attributes": {
           "preset_mode": {
             "state": {
               "auto": "Auto",
-              "low": "Basse",
+              "low": "Faible",
               "medium": "Moyenne",
-              "high": "Haute",
+              "high": "Élevée",
               "intensive": "Intensive",
               "boost": "Boost"
             }
@@ -137,7 +138,18 @@
         }
       },
       "ambient_light": {
-        "name": "Éclairage d'ambiance"
+        "name": "Éclairage d'ambiance",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "very_warm": "Très chaude",
+              "warm": "Chaude",
+              "neutral": "Neutre",
+              "cool": "Froide",
+              "very_cool": "Très froide"
+            }
+          }
+        }
       }
     },
     "number": {
@@ -160,15 +172,15 @@
         }
       },
       "speed_timer": {
-        "name": "Minuterie de vitesse"
+        "name": "Durée de la vitesse intensive"
       },
       "speed_text": {
         "name": "Vitesse",
         "state": {
           "off": "Éteinte",
-          "low": "Basse",
+          "low": "Faible",
           "medium": "Moyenne",
-          "high": "Haute",
+          "high": "Élevée",
           "intensive": "Intensive",
           "boost": "Boost"
         }
@@ -186,13 +198,16 @@
       "message": "Le cloud Elica n'accepte plus ce compte"
     },
     "read_failed": {
-      "message": "La hotte n'a pas pu être lue : {error}"
+      "message": "Impossible d'obtenir l'état de la hotte : {error}"
     },
     "command_refused": {
       "message": "Le cloud Elica a refusé la commande (HTTP {status})"
     },
     "command_failed": {
-      "message": "La commande n'a pas atteint le cloud Elica : {error}"
+      "message": "La commande n'a pas atteint le cloud Elica : {error}"
+    },
+    "unknown_effect": {
+      "message": "L'éclairage n'a pas de teinte nommée {effect}"
     }
   }
 }
