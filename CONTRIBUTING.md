@@ -14,12 +14,16 @@ Only one model has been verified on a real hood. The most useful contribution is
 
 Look at the [known bugs](docs/releases/known-bugs.md) first, then open an issue with the **Bug report** form. Attach the diagnostics: they hide the account, the identifiers and every free text. For more detail in the log use *Enable debug logging* on the page of the integration.
 
+## Report a security problem
+
+Not in a public issue: see the [security policy](SECURITY.md).
+
 ## Pull requests
 
 - Start from `beta` and target `beta`: `stable` receives only stable releases ([why](docs/decisions/ADR-0001-release-channels.md)).
 - One topic for each pull request, with how you tested it. The complete tests are outside the public repository: the maintainer runs them.
 - Before you open it: `pip install ruff`, then `ruff check custom_components`.
-- A new text goes in `strings.json` and in the five `translations`. A new code goes in the five discovery guides too.
+- A new text goes in `strings.json` and in every file of `translations`. A new code goes in the discovery guide of every language too.
 - Add a line to the first section of the [changelog](CHANGELOG.md).
 - Never include credentials, serial numbers or diagnostics that are not redacted.
 
