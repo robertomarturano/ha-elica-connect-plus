@@ -10,7 +10,7 @@ Cada función de una campana Elica se identifica con un número, el código, que
 |---|---|---|
 | 5 | averías | 0–255 |
 | 11 | tipo de placa de cocina | 0–3 |
-| 64 | modo del ventilador | 1 manual, 4 y 8 boost, 16, 20 y 24 automático, 129 apagado retardado |
+| 64 | modo del ventilador | 1 manual, 4, 5 y 8 boost, 16, 20 y 24 automático, 129 apagado retardado |
 | 69 | temporizador de velocidad | minutos: 15 a la velocidad 4, 5 a la velocidad 5 |
 | 72 | control remoto habilitado | 0/1 |
 | 96 | luz principal | 0–100 |

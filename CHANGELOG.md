@@ -24,6 +24,9 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- New icon, original and without text
+- Clearer names for some sensors in Italian, German and French; the IDs of
+  existing installations stay
 - **Breaking:** Home Assistant 2026.1 or later is required
 - **Breaking:** fan percentages are now 20, 40, 60, 80 and 100 instead of 25,
   50, 75 and 100, and the `boost` preset is speed 5 instead of speed 4

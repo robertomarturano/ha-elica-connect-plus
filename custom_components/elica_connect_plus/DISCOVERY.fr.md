@@ -10,7 +10,7 @@ Chaque fonction d'une hotte Elica est identifiée par un numéro, le code, auque
 |---|---|---|
 | 5 | défauts | 0–255 |
 | 11 | type de plaque de cuisson | 0–3 |
-| 64 | mode du ventilateur | 1 manuel, 4 et 8 boost, 16, 20 et 24 automatique, 129 arrêt différé |
+| 64 | mode du ventilateur | 1 manuel, 4, 5 et 8 boost, 16, 20 et 24 automatique, 129 arrêt différé |
 | 69 | durée de la vitesse intensive | durée en minutes : 15 à la vitesse 4, 5 à la vitesse 5 |
 | 72 | commandes à distance activées | 0/1 |
 | 96 | éclairage principal | 0–100 |

@@ -10,7 +10,7 @@ Ogni funzione di una cappa Elica è identificata da un numero, il codice, a cui 
 |---|---|---|
 | 5 | guasti | 0–255 |
 | 11 | tipo di piano cottura | 0–3 |
-| 64 | modalità della ventola | 1 manuale; 4 e 8 boost; 16, 20 e 24 automatica; 129 spegnimento ritardato |
+| 64 | modalità della ventola | 1 manuale; 4, 5 e 8 boost; 16, 20 e 24 automatica; 129 spegnimento ritardato |
 | 69 | timer della velocità | minuti: 15 alla velocità 4, 5 alla velocità 5 |
 | 72 | comandi a distanza abilitati | 0/1 |
 | 96 | luce principale | 0–100 |

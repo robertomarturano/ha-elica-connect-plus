@@ -10,7 +10,7 @@ Every function of an Elica hood is a number, the code, with a value. The integra
 |---|---|---|
 | 5 | faults | 0–255 |
 | 11 | type of hob | 0–3 |
-| 64 | fan mode | 1 manual, 4 and 8 boost, 16, 20 and 24 auto, 129 delayed off |
+| 64 | fan mode | 1 manual, 4, 5 and 8 boost, 16, 20 and 24 auto, 129 delayed off |
 | 69 | speed timer | minutes: 15 at speed 4, 5 at speed 5 |
 | 72 | remote commands enabled | 0/1 |
 | 96 | main light | 0–100 |

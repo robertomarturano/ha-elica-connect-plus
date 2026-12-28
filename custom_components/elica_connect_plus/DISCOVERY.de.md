@@ -10,7 +10,7 @@ Jede Funktion einer Elica-Haube hat eine Nummer, den Code, und einen Wert. Die I
 |---|---|---|
 | 5 | Störung | 0–255 |
 | 11 | Kochfeldtyp | 0–3 |
-| 64 | Lüftermodus | 1 manuell, 4 und 8 Boost, 16, 20 und 24 Automatikbetrieb, 129 verzögertes Ausschalten |
+| 64 | Lüftermodus | 1 manuell, 4, 5 und 8 Boost, 16, 20 und 24 Automatikbetrieb, 129 verzögertes Ausschalten |
 | 69 | Stufentimer | Minuten: 15 bei Stufe 4, 5 bei Stufe 5 |
 | 72 | Fernsteuerung aktiviert | 0/1 |
 | 96 | Hauptlicht | 0–100 |
