@@ -18,10 +18,10 @@
       "hostname": "elccore*"
     }
   ],
-  "documentation": "https://github.com/robertomarturano/elica-connect-plus",
+  "documentation": "https://github.com/robertomarturano/ha-elica-connect-plus",
   "integration_type": "device",
   "iot_class": "cloud_push",
-  "issue_tracker": "https://github.com/robertomarturano/elica-connect-plus/issues",
+  "issue_tracker": "https://github.com/robertomarturano/ha-elica-connect-plus/issues",
   "requirements": [
     "paho-mqtt>=2.1.0"
   ],

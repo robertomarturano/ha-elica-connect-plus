@@ -25,6 +25,7 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- The repository is now `ha-elica-connect-plus`; the old address still works
 - New icon, original and without text
 - Clearer names for some sensors in Italian, German and French; the IDs of
   existing installations stay
@@ -62,5 +63,5 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 First public version, derived from an earlier project by Benedetto Siddi.
 
-[2.0.0-beta.1]: https://github.com/robertomarturano/elica-connect-plus/tree/beta
-[1.0.0]: https://github.com/robertomarturano/elica-connect-plus/releases/tag/v1.0.0
+[2.0.0-beta.1]: https://github.com/robertomarturano/ha-elica-connect-plus/tree/beta
+[1.0.0]: https://github.com/robertomarturano/ha-elica-connect-plus/releases/tag/v1.0.0

@@ -1,7 +1,7 @@
 # Elica Connect Plus
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
-[![Validate](https://github.com/robertomarturano/elica-connect-plus/actions/workflows/validate.yml/badge.svg)](https://github.com/robertomarturano/elica-connect-plus/actions/workflows/validate.yml)
+[![Validate](https://github.com/robertomarturano/ha-elica-connect-plus/actions/workflows/validate.yml/badge.svg)](https://github.com/robertomarturano/ha-elica-connect-plus/actions/workflows/validate.yml)
 ![Version](https://img.shields.io/badge/version-2.0.0--beta.1-blue.svg)
 ![HA min](https://img.shields.io/badge/Home%20Assistant-2026.1%2B-41BDF5.svg)
 
