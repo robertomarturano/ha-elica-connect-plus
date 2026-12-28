@@ -7,3 +7,4 @@
 | [ADR-0003](ADR-0003-known-bugs.md) | Defect register and public known bugs |
 | [ADR-0004](ADR-0004-minimum-2026-1.md) | Minimum Home Assistant 2026.1 |
 | [ADR-0005](ADR-0005-own-library.md) | Own client library |
+| [ADR-0006](ADR-0006-noncommercial-license.md) | Noncommercial licence |

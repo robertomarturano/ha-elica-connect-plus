@@ -44,7 +44,7 @@ Antes de empezar, instala la aplicación Elica Connect, crea una cuenta y añade
 
 Es posible que Home Assistant detecte automáticamente la campana en la red doméstica y la muestre en *Configuración → Dispositivos y servicios*. En ese caso, solo tendrás que introducir los datos de la cuenta. Esto funciona con la primera campana y siempre que su nombre de red empiece por `elccore`, como el de la Illusion.
 
-1. HACS → ⋮ → *Repositorios personalizados*: añade este repositorio como **Integración**
+1. Desde Home Assistant 2026.11: abre *Configuración → Marketplace → Añadir desde enlace* e introduce `https://github.com/robertomarturano/ha-elica-connect-plus`. Antes de 2026.11: abre HACS → ⋮ → *Repositorios personalizados* y añade la misma dirección como **Integración**
 2. Instala **Elica Connect Plus** y reinicia Home Assistant
 3. *Configuración → Dispositivos y servicios → Añadir integración*: elige **Elica Connect Plus**
 4. **Correo electrónico**: el que usas en la aplicación Elica Connect
@@ -53,13 +53,17 @@ Es posible que Home Assistant detecte automáticamente la campana en la red dom�
 
 [![Añadir la integración](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=elica_connect_plus)
 
-Sin HACS, copia `custom_components/elica_connect_plus` en la carpeta `custom_components` y reinicia Home Assistant.
+Sin el Marketplace ni HACS, copia `custom_components/elica_connect_plus` en la carpeta `custom_components` y reinicia Home Assistant.
+
+**Por qué una cuenta de GitHub:** esta integración se añade desde su dirección, así que Home Assistant pregunta a GitHub si hay una versión nueva. Conectas tu cuenta gratuita una sola vez y Home Assistant solo lee información pública. Si la desconectas, la integración sigue funcionando, pero dejas de recibir los avisos de actualización. Si copias los archivos a mano no hay avisos: consulta de vez en cuando las [versiones publicadas](https://github.com/robertomarturano/ha-elica-connect-plus/releases).
 
 ## Eliminación
 
-Elimina la integración en *Configuración → Dispositivos y servicios*, elimina después la descarga en HACS o, si copiaste la carpeta a mano, bórrala, y reinicia Home Assistant. No tienes que hacer nada más en la aplicación ni en la campana.
+Elimina la integración en *Configuración → Dispositivos y servicios*, elimínala después en el Marketplace o en HACS o, si copiaste la carpeta a mano, bórrala, y reinicia Home Assistant. No tienes que hacer nada más en la aplicación ni en la campana.
 
 ## Actualizar desde la 1.0
+
+**La versión 1.0.0 se retirará cuando se publique la 2.0.0.** Ya no se podrá descargar. Donde ya esté instalada seguirá funcionando, pero no recibirá correcciones: actualiza en cuanto salga la 2.0.0.
 
 Las entidades y sus ID no cambian, pero el ventilador lleva ahora el nombre de la campana. En las instalaciones existentes la detección según el modelo está desactivada; puedes activarla en las opciones. Los cambios en los porcentajes del ventilador se explican en las [notas de la versión](docs/releases/2.0.0-beta.1.md) (en inglés).
 
@@ -104,23 +108,20 @@ La campana no se puede controlar de forma local: sin internet o sin la nube de E
 
 ## Desarrollo
 
-Las pull requests se envían a la rama `beta`: consulta [CONTRIBUTING.md](CONTRIBUTING.md). GitHub ejecuta HACS, Hassfest y Ruff; el responsable ejecuta las pruebas completas antes de cada publicación. Licencia: [MIT](LICENSE).
+Las pull requests se envían a la rama `beta`: consulta [CONTRIBUTING.md](CONTRIBUTING.md). GitHub ejecuta HACS, Hassfest y Ruff; el responsable ejecuta las pruebas completas antes de cada publicación.
+
+## Licencia
+
+Uso gratuito con fines no comerciales, también para modificarla y compartirla, según la [PolyForm Noncommercial License 1.0.0](LICENSE). Para el uso comercial hace falta el permiso por escrito del autor, Roberto Marturano.
+
+## Agradecimientos
+
+A los autores de [paho-mqtt](https://github.com/eclipse-paho/paho.mqtt.python) (licencia EPL 2.0 o BSD de 3 cláusulas), la biblioteca con la que esta integración recibe las actualizaciones en tiempo real. Es un proyecto aparte: los problemas de esta integración se comunican aquí, no allí.
 
 ## Aviso legal
 
-**Elica Connect Plus es un proyecto independiente y no oficial. No está
-afiliado, autorizado ni respaldado por Elica S.p.A.**, proveedora del sistema
-Elica Connect y su ecosistema. «Elica», «Elica Connect» y todos los nombres,
-marcas y logotipos relacionados son marcas de Elica S.p.A. o de sus
-respectivos propietarios, utilizados aquí solo con fines identificativos.
-Esta integración se basa en una interfaz obtenida por ingeniería inversa y no
-documentada, que puede cambiar o dejar de funcionar en cualquier momento.
+**Elica Connect Plus es un proyecto personal y no oficial. No está afiliado a Elica S.p.A. ni cuenta con su autorización o respaldo**; tampoco con los de Home Assistant. Los nombres y logotipos citados pertenecen a sus respectivos propietarios. La integración usa una interfaz que Elica no documenta públicamente: puede cambiar o dejar de funcionar en cualquier momento.
 
-El software se proporciona «tal cual», sin garantía de ningún tipo. Los
-autores y colaboradores no asumen **ninguna responsabilidad** por daños a
-electrodomésticos o bienes, fallos de funcionamiento, pérdida de datos,
-interrupciones del servicio o problemas con la cuenta derivados de su uso.
-**Lo usas bajo tu exclusiva responsabilidad.**
+El software se proporciona «tal cual», sin garantías. En la máxima medida permitida por la ley, el autor y los colaboradores no responden de los daños derivados de su uso.
 
-El texto completo está en [DISCLAIMER.md](DISCLAIMER.md) (disponible en inglés,
-italiano, alemán, español, francés, neerlandés y portugués).
+El texto completo está en [DISCLAIMER.md](DISCLAIMER.md), en siete idiomas.

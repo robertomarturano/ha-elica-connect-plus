@@ -1,0 +1,10 @@
+# Required Notice: Copyright © 2026 Roberto Marturano, robertomarturano.it
+# Free for noncommercial use under the PolyForm Noncommercial License 1.0.0: see LICENSE.
+# Commercial use requires the written permission of the author.
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/robertomarturano/ha-elica-connect-plus/security/advisories/new
+    about: Report it privately, not in an issue.

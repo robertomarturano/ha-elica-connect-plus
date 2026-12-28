@@ -44,7 +44,7 @@ Prima di iniziare installa l'app Elica Connect, crea un account e aggiungi la ca
 
 Home Assistant può rilevare automaticamente la cappa nella rete domestica e proporla in *Impostazioni → Dispositivi e servizi*. In questo caso devi inserire solo i dati dell'account. Il rilevamento funziona per la prima cappa, se il suo nome di rete inizia con `elccore`, come quello della Illusion.
 
-1. HACS → ⋮ → *Repository personalizzati*: aggiungi questo repository come **Integrazione**
+1. Da Home Assistant 2026.11: *Impostazioni → Marketplace → Aggiungi dal collegamento*, poi inserisci `https://github.com/robertomarturano/ha-elica-connect-plus`. Prima della 2026.11: HACS → ⋮ → *Repository personalizzati*, aggiungi lo stesso indirizzo come **Integrazione**
 2. Installa **Elica Connect Plus** e riavvia Home Assistant
 3. *Impostazioni → Dispositivi e servizi → Aggiungi integrazione*: scegli **Elica Connect Plus**
 4. **Indirizzo email**: quello che usi nell'app Elica Connect
@@ -53,13 +53,17 @@ Home Assistant può rilevare automaticamente la cappa nella rete domestica e pro
 
 [![Aggiungi l'integrazione](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=elica_connect_plus)
 
-Senza HACS, copia `custom_components/elica_connect_plus` nella cartella `custom_components` e riavvia Home Assistant.
+Senza Marketplace né HACS, copia `custom_components/elica_connect_plus` nella cartella `custom_components` e riavvia Home Assistant.
+
+**Perché un account GitHub:** questa integrazione si aggiunge dal suo indirizzo, quindi Home Assistant chiede a GitHub se c'è una versione nuova. Colleghi il tuo account gratuito una volta sola, e Home Assistant legge solo informazioni pubbliche. Se lo scolleghi, l'integrazione continua a funzionare, ma non ricevi più gli avvisi di aggiornamento. Se copi i file a mano gli avvisi non ci sono: guarda ogni tanto le [versioni pubblicate](https://github.com/robertomarturano/ha-elica-connect-plus/releases).
 
 ## Rimozione
 
-Elimina la voce dell'integrazione in *Impostazioni → Dispositivi e servizi*, poi rimuovi l'integrazione da HACS, oppure la sua cartella se l'hai copiata a mano, e riavvia Home Assistant. Nell'app e sulla cappa non resta nulla da rimuovere.
+Elimina la voce dell'integrazione in *Impostazioni → Dispositivi e servizi*, poi rimuovi l'integrazione dal Marketplace o da HACS, oppure la sua cartella se l'hai copiata a mano, e riavvia Home Assistant. Nell'app e sulla cappa non resta nulla da rimuovere.
 
 ## Aggiornare dalla 1.0
+
+**La versione 1.0.0 sarà rimossa alla pubblicazione della 2.0.0.** Non sarà più possibile scaricarla. Dove è già installata continua a funzionare, ma non riceverà correzioni: aggiorna appena esce la 2.0.0.
 
 Le entità e i loro ID non cambiano; la ventola ora prende il nome della cappa. Nelle installazioni esistenti il riconoscimento in base al modello è disattivato e si può attivare nelle opzioni. Per sapere come cambiano le percentuali della ventola leggi le [note di versione](docs/releases/2.0.0-beta.1.md) (in inglese).
 
@@ -104,24 +108,20 @@ La cappa non ha un controllo locale: senza internet, o se il cloud Elica non fun
 
 ## Sviluppo
 
-Le pull request vanno aperte sul ramo `beta`, come spiega [CONTRIBUTING.md](CONTRIBUTING.md). GitHub esegue HACS, Hassfest e Ruff; il manutentore esegue i test completi prima di ogni pubblicazione. Licenza: [MIT](LICENSE).
+Le pull request vanno aperte sul ramo `beta`, come spiega [CONTRIBUTING.md](CONTRIBUTING.md). GitHub esegue HACS, Hassfest e Ruff; il manutentore esegue i test completi prima di ogni pubblicazione.
+
+## Licenza
+
+Uso gratuito per scopi non commerciali, anche per modificarla e condividerla, secondo la [PolyForm Noncommercial License 1.0.0](LICENSE). Per l'uso commerciale serve il permesso scritto dell'autore, Roberto Marturano.
+
+## Ringraziamenti
+
+Agli autori di [paho-mqtt](https://github.com/eclipse-paho/paho.mqtt.python) (licenza EPL 2.0 o BSD a 3 clausole), la libreria con cui questa integrazione riceve gli aggiornamenti in tempo reale. È un progetto separato: i problemi di questa integrazione si segnalano qui, non lì.
 
 ## Disclaimer
 
-**Elica Connect Plus è un progetto indipendente e non ufficiale. Non è
-autorizzato né approvato da Elica S.p.A., e non è affiliato a essa.** Elica
-S.p.A. è la fornitrice del sistema
-Elica Connect e del relativo ecosistema. «Elica», «Elica Connect» e tutti i
-nomi, marchi e loghi correlati sono marchi di Elica S.p.A. o dei rispettivi
-proprietari, qui utilizzati a soli fini identificativi. Questa integrazione
-si basa su un'interfaccia ricavata per reverse engineering e non documentata,
-che può cambiare o smettere di funzionare in qualsiasi momento.
+**Elica Connect Plus è un progetto personale e non ufficiale. Non è affiliato, autorizzato né approvato da Elica S.p.A.**, e nemmeno da Home Assistant. I nomi e i loghi citati appartengono ai rispettivi proprietari. L'integrazione usa un'interfaccia che Elica non documenta pubblicamente: può cambiare o smettere di funzionare in qualsiasi momento.
 
-Il software è fornito «così com'è», senza garanzie di alcun tipo. Gli autori
-e i contributori non si assumono **alcuna responsabilità** per danni ad
-apparecchiature o cose, malfunzionamenti, perdita di dati, interruzioni del
-servizio o problemi con l'account derivanti dal suo utilizzo. **L'uso è
-interamente a tuo rischio.**
+Il software è fornito «così com'è», senza garanzie. Nella misura massima consentita dalla legge, l'autore e chi contribuisce non rispondono dei danni derivanti dall'uso.
 
-Il testo completo è in [DISCLAIMER.md](DISCLAIMER.md), disponibile in inglese,
-italiano, tedesco, spagnolo, francese, olandese e portoghese.
+Il testo completo è in [DISCLAIMER.md](DISCLAIMER.md), in sette lingue.

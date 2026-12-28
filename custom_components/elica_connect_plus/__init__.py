@@ -1,3 +1,8 @@
+# Required Notice: Copyright © 2026 Roberto Marturano, robertomarturano.it
+# Free for noncommercial use under the PolyForm Noncommercial License 1.0.0: see LICENSE.
+# Commercial use requires the written permission of the author.
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
 """Elica Connect Plus: Elica hoods in Home Assistant, through the Elica cloud."""
 
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD, EVENT_HOMEASSISTANT_STOP, Platform

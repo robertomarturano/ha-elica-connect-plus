@@ -49,7 +49,7 @@ Before you start, install the Elica Connect app, create an account and add the h
 
 Home Assistant may find the hood in the home network by itself and propose it under *Settings → Devices & services*: then only the account is needed. This works for the first hood, if its network name begins with `elccore`, as on the Illusion.
 
-1. HACS → ⋮ → *Custom repositories*: add this repository as **Integration**
+1. From Home Assistant 2026.11: *Settings → Marketplace → Add from link*, then enter `https://github.com/robertomarturano/ha-elica-connect-plus`. Before 2026.11: HACS → ⋮ → *Custom repositories*, add the same address as **Integration**
 2. Install **Elica Connect Plus** and restart Home Assistant
 3. *Settings → Devices & services → Add integration*: choose **Elica Connect Plus**
 4. **Email address**: the one you use in the Elica Connect app
@@ -58,13 +58,17 @@ Home Assistant may find the hood in the home network by itself and propose it un
 
 [![Add the integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=elica_connect_plus)
 
-Without HACS, copy `custom_components/elica_connect_plus` into the `custom_components` folder and restart.
+Without the Marketplace or HACS, copy `custom_components/elica_connect_plus` into the `custom_components` folder and restart.
+
+**Why a GitHub account:** this integration is added from its address, so Home Assistant asks GitHub whether there is a new version. You connect your own free account only once, and Home Assistant reads only public information. If you disconnect it, the integration keeps working but you no longer get update notices. If you copy the files by hand there are no notices: look at the [published versions](https://github.com/robertomarturano/ha-elica-connect-plus/releases) from time to time.
 
 ## Removal
 
-Delete the entry in *Settings → Devices & services*. Then remove the download in HACS, or delete the folder if you copied it by hand, and restart. Nothing remains to clean up in the app or on the hood.
+Delete the entry in *Settings → Devices & services*. Then remove it in the Marketplace or in HACS, or delete the folder if you copied it by hand, and restart. Nothing remains to clean up in the app or on the hood.
 
 ## Updating from 1.0
+
+**Version 1.0.0 will be removed when 2.0.0 is published.** It will no longer be possible to download it. Where it is already installed it keeps working, but it will not receive corrections: update as soon as 2.0.0 is out.
 
 The entities and their IDs stay the same; the fan now has the name of the hood. The recognition by model is off for existing installations: turn it on in the options. Read the [release notes](docs/releases/2.0.0-beta.1.md) for the changes to the percentages of the fan.
 
@@ -109,22 +113,20 @@ The hood has no local control: without internet, or without the Elica cloud, it 
 
 ## Development
 
-Pull requests go to `beta`: see [CONTRIBUTING.md](CONTRIBUTING.md). GitHub runs HACS, Hassfest and Ruff; the maintainer runs the complete tests before every publication. License: [MIT](LICENSE).
+Pull requests go to `beta`: see [CONTRIBUTING.md](CONTRIBUTING.md). GitHub runs HACS, Hassfest and Ruff; the maintainer runs the complete tests before every publication.
+
+## Licence
+
+Free for noncommercial purposes, also to change and share, under the [PolyForm Noncommercial License 1.0.0](LICENSE). Commercial use needs the written permission of the author, Roberto Marturano.
+
+## Thanks
+
+To the authors of [paho-mqtt](https://github.com/eclipse-paho/paho.mqtt.python) (EPL 2.0 or 3-clause BSD licence), the library this integration uses to receive live updates. It is a separate project: problems of this integration are reported here, not there.
 
 ## Disclaimer
 
-**Elica Connect Plus is an independent, unofficial project. It is not
-affiliated with, authorized by, or endorsed by Elica S.p.A.**, provider of
-the Elica Connect system and its ecosystem. "Elica", "Elica Connect" and all
-related names, marks and logos are trademarks of Elica S.p.A. or their
-respective owners, used here for identification purposes only. This
-integration relies on a reverse-engineered, undocumented interface that may
-change or stop working at any time.
+**Elica Connect Plus is a personal, unofficial project. It is not affiliated with, authorized or endorsed by Elica S.p.A.**, nor by Home Assistant. The names and logos mentioned belong to their respective owners. The integration uses an interface that Elica does not document publicly: it may change or stop working at any time.
 
-The software is provided "as is", without warranty of any kind. The authors
-and contributors accept **no liability** for any damage to appliances or
-property, malfunction, data loss, service disruption or account issues
-arising from its use. **You use it entirely at your own risk.**
+The software is provided "as is", without warranty. To the maximum extent permitted by law, the author and the contributors are not liable for damages arising from its use.
 
-See [DISCLAIMER.md](DISCLAIMER.md) for the full text (available in English,
-Italiano, Deutsch, Español, Français, Nederlands and Português).
+The full text is in [DISCLAIMER.md](DISCLAIMER.md), in seven languages.

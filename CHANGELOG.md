@@ -25,6 +25,9 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- **Licence:** free for noncommercial purposes, [PolyForm Noncommercial 1.0.0](LICENSE); commercial use needs the
+  written permission of the author. Version 1.0.0 stays under MIT
+- Disclaimer written again, clearer, with data, safety and the MQTT library
 - The repository is now `ha-elica-connect-plus`; the old address still works
 - New icon, original and without text
 - Clearer names for some sensors in Italian, German and French; the IDs of
@@ -44,6 +47,8 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ### Removed
 
+- Version 1.0.0 will be removed from the releases when 2.0.0 is published;
+  existing installations keep working, without corrections
 - Option *Minutes between two reads*: the complete read is every 5 minutes
 
 ### Fixed
@@ -57,6 +62,8 @@ adheres to [Semantic Versioning](https://semver.org/).
 - The device page shows the real serial number
 - An unusable answer of the cloud no longer stops the other values
 - The Alexa example for the skill set up by hand says the language of the Echo
+- The README explains the installation from the Marketplace of Home Assistant
+  2026.11, and why it asks for a GitHub account
 - The guides are complete in every language of the interface
 
 ## [1.0.0] - 2026-07-11

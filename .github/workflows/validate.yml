@@ -1,3 +1,8 @@
+# Required Notice: Copyright © 2026 Roberto Marturano, robertomarturano.it
+# Free for noncommercial use under the PolyForm Noncommercial License 1.0.0: see LICENSE.
+# Commercial use requires the written permission of the author.
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
 name: Validate
 
 on:
@@ -23,6 +28,8 @@ jobs:
         uses: hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa # main, 2026-12-28
         with:
           category: integration
+          # The licence is noncommercial by choice (ADR-0006): only this check of the catalog is left out.
+          ignore: license
   hassfest:
     name: Hassfest
     runs-on: ubuntu-latest

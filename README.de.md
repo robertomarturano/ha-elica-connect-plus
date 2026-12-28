@@ -44,7 +44,7 @@ Installiere zuerst die Elica-Connect-App, lege ein Konto an und füge die Haube 
 
 Unter Umständen findet Home Assistant die Haube automatisch im Heimnetz und schlägt sie unter *Einstellungen → Geräte & Dienste* vor. Dann musst du nur noch die Kontodaten eingeben. Das klappt bei der ersten Haube, sofern ihr Netzwerkname wie bei der Illusion mit `elccore` beginnt.
 
-1. HACS → ⋮ → *Benutzerdefinierte Repositories*: Füge dieses Repository als **Integration** hinzu
+1. Ab Home Assistant 2026.11: Öffne *Einstellungen → Marketplace → Über Link hinzufügen* und gib `https://github.com/robertomarturano/ha-elica-connect-plus` ein. Vor 2026.11: Öffne HACS → ⋮ → *Benutzerdefinierte Repositories* und füge dieselbe Adresse als **Integration** hinzu
 2. Installiere **Elica Connect Plus** und starte Home Assistant neu
 3. *Einstellungen → Geräte & Dienste → Integration hinzufügen*: Wähle **Elica Connect Plus**
 4. **E-Mail-Adresse**: Gib die Adresse ein, die du in der Elica-Connect-App verwendest
@@ -53,13 +53,17 @@ Unter Umständen findet Home Assistant die Haube automatisch im Heimnetz und sch
 
 [![Integration hinzufügen](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=elica_connect_plus)
 
-Ohne HACS kopierst du `custom_components/elica_connect_plus` in den Ordner `custom_components` und startest Home Assistant neu.
+Ohne Marketplace und HACS kopierst du `custom_components/elica_connect_plus` in den Ordner `custom_components` und startest Home Assistant neu.
+
+**Warum ein GitHub-Konto:** Diese Integration wird über ihre Adresse hinzugefügt, deshalb fragt Home Assistant bei GitHub nach, ob es eine neue Version gibt. Du verbindest dein kostenloses Konto nur einmal, und Home Assistant liest nur öffentliche Informationen. Wenn du die Verbindung trennst, funktioniert die Integration weiter, aber du erhältst keine Hinweise auf Updates mehr. Kopierst du die Dateien von Hand, gibt es keine Hinweise: Sieh ab und zu bei den [veröffentlichten Versionen](https://github.com/robertomarturano/ha-elica-connect-plus/releases) nach.
 
 ## Entfernen
 
-Lösche den Eintrag unter *Einstellungen → Geräte & Dienste*. Entferne danach den Download in HACS oder, falls du die Dateien von Hand kopiert hast, den Ordner und starte Home Assistant neu. In der App und an der Haube bleibt nichts zurück.
+Lösche den Eintrag unter *Einstellungen → Geräte & Dienste*. Entferne die Integration danach im Marketplace oder in HACS oder lösche, falls du die Dateien von Hand kopiert hast, den Ordner und starte Home Assistant neu. In der App und an der Haube bleibt nichts zurück.
 
 ## Aktualisieren von 1.0
+
+**Die Version 1.0.0 wird mit der Veröffentlichung von 2.0.0 entfernt.** Sie lässt sich dann nicht mehr herunterladen. Wo sie bereits installiert ist, funktioniert sie weiter, erhält aber keine Korrekturen mehr: Aktualisiere, sobald 2.0.0 erscheint.
 
 Die Entitäten und ihre IDs bleiben gleich, nur der Lüfter trägt jetzt den Namen der Haube. Bei bestehenden Installationen ist die Erkennung anhand des Modells deaktiviert. Du kannst sie in den Optionen aktivieren. Was sich an den Prozentwerten des Lüfters ändert, steht in den [Versionshinweisen](docs/releases/2.0.0-beta.1.md) (auf Englisch).
 
@@ -104,25 +108,20 @@ Die Haube lässt sich nicht lokal steuern. Ohne Internet oder ohne die Elica-Clo
 
 ## Entwicklung
 
-Pull Requests stellst du gegen den Branch `beta`, Näheres steht in [CONTRIBUTING.md](CONTRIBUTING.md) (auf Englisch). GitHub führt HACS, Hassfest und Ruff aus, der Maintainer vor jeder Veröffentlichung die vollständigen Tests. Lizenz: [MIT](LICENSE).
+Pull Requests stellst du gegen den Branch `beta`, Näheres steht in [CONTRIBUTING.md](CONTRIBUTING.md) (auf Englisch). GitHub führt HACS, Hassfest und Ruff aus, der Maintainer vor jeder Veröffentlichung die vollständigen Tests.
+
+## Lizenz
+
+Kostenlose Nutzung für nicht kommerzielle Zwecke, auch zum Ändern und Weitergeben, gemäß der [PolyForm Noncommercial License 1.0.0](LICENSE). Für die kommerzielle Nutzung ist die schriftliche Genehmigung des Autors, Roberto Marturano, erforderlich.
+
+## Danksagung
+
+An die Autoren von [paho-mqtt](https://github.com/eclipse-paho/paho.mqtt.python) (EPL 2.0 oder 3-Klausel-BSD-Lizenz), der Bibliothek, über die diese Integration die Live-Aktualisierungen empfängt. Es ist ein eigenes Projekt: Probleme dieser Integration werden hier gemeldet, nicht dort.
 
 ## Haftungsausschluss
 
-**Elica Connect Plus ist ein unabhängiges, inoffizielles Projekt. Es steht in
-keiner Verbindung zu Elica S.p.A.**, dem Anbieter des Elica-Connect-Systems und
-des zugehörigen Ökosystems, **und wird von diesem Unternehmen weder autorisiert
-noch unterstützt.** „Elica“, „Elica Connect“ und alle zugehörigen Namen, Marken
-und Logos sind Marken von Elica S.p.A. bzw. ihrer jeweiligen Eigentümer und
-werden hier nur zu Identifikationszwecken verwendet. Diese Integration nutzt
-eine nicht dokumentierte, per Reverse Engineering ermittelte Schnittstelle, die
-sich jederzeit ändern oder ausfallen kann.
+**Elica Connect Plus ist ein persönliches, inoffizielles Projekt. Es ist weder mit Elica S.p.A. verbunden noch von diesem Unternehmen** oder von Home Assistant **autorisiert oder unterstützt.** Die genannten Namen und Logos gehören ihren jeweiligen Inhabern. Die Integration verwendet eine Schnittstelle, die Elica nicht öffentlich dokumentiert. Sie kann sich jederzeit ändern oder ausfallen.
 
-Die Software wird „wie besehen“ und ohne jegliche Gewährleistung bereitgestellt.
-Die Autoren und Mitwirkenden übernehmen **keine Haftung** für Schäden an
-Geräten oder Eigentum, Fehlfunktionen, Datenverlust, Dienstunterbrechungen
-oder Kontoprobleme, die aus der Nutzung entstehen. **Die Nutzung erfolgt
-vollständig auf eigenes Risiko.**
+Die Software wird „wie besehen“ und ohne Gewährleistung bereitgestellt. Soweit gesetzlich zulässig, haften der Autor und die Mitwirkenden nicht für Schäden, die aus der Nutzung entstehen.
 
-Den vollständigen Text findest du in [DISCLAIMER.md](DISCLAIMER.md) (auf
-Englisch, Italienisch, Deutsch, Spanisch, Französisch, Niederländisch und
-Portugiesisch).
+Den vollständigen Text findest du in sieben Sprachen in [DISCLAIMER.md](DISCLAIMER.md).

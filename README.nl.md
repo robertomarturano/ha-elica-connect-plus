@@ -44,7 +44,7 @@ Installeer eerst de Elica Connect-app, maak een account aan en voeg de afzuigkap
 
 Soms vindt Home Assistant de afzuigkap automatisch in het thuisnetwerk en verschijnt hij als voorstel onder *Instellingen → Apparaten en diensten*. Je hoeft dan alleen nog de accountgegevens in te vullen. Dit werkt voor de eerste afzuigkap, mits de netwerknaam met `elccore` begint, zoals bij de Illusion.
 
-1. HACS → ⋮ → *Aangepaste repositories*: voeg deze repository toe als **Integratie**
+1. Vanaf Home Assistant 2026.11: open *Instellingen → Marketplace → Via link toevoegen* en vul `https://github.com/robertomarturano/ha-elica-connect-plus` in. Vóór 2026.11: open HACS → ⋮ → *Aangepaste repositories* en voeg hetzelfde adres toe als **Integratie**
 2. Installeer **Elica Connect Plus** en herstart Home Assistant
 3. *Instellingen → Apparaten en diensten → Integratie toevoegen*: kies **Elica Connect Plus**
 4. **E-mailadres**: vul het adres in dat je in de Elica Connect-app gebruikt
@@ -53,13 +53,17 @@ Soms vindt Home Assistant de afzuigkap automatisch in het thuisnetwerk en versch
 
 [![Integratie toevoegen](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=elica_connect_plus)
 
-Gebruik je geen HACS, kopieer dan `custom_components/elica_connect_plus` naar de map `custom_components` en herstart Home Assistant.
+Gebruik je geen Marketplace of HACS, kopieer dan `custom_components/elica_connect_plus` naar de map `custom_components` en herstart Home Assistant.
+
+**Waarom een GitHub-account:** deze integratie wordt via haar adres toegevoegd, dus vraagt Home Assistant aan GitHub of er een nieuwe versie is. Je verbindt je eigen gratis account maar één keer, en Home Assistant leest alleen openbare informatie. Als je de verbinding verbreekt, blijft de integratie werken, maar krijg je geen updatemeldingen meer. Kopieer je de bestanden met de hand, dan zijn er geen meldingen: kijk af en toe bij de [gepubliceerde versies](https://github.com/robertomarturano/ha-elica-connect-plus/releases).
 
 ## Verwijderen
 
-Verwijder de integratie onder *Instellingen → Apparaten en diensten*. Verwijder daarna de download in HACS, of de map als je die met de hand hebt gekopieerd, en herstart Home Assistant. In de app en op de afzuigkap blijft niets achter.
+Verwijder de integratie onder *Instellingen → Apparaten en diensten*. Verwijder haar daarna ook uit de Marketplace of uit HACS, of de map als je die met de hand hebt gekopieerd, en herstart Home Assistant. In de app en op de afzuigkap blijft niets achter.
 
 ## Bijwerken vanaf 1.0
+
+**Versie 1.0.0 wordt verwijderd zodra 2.0.0 is gepubliceerd.** Je kunt haar dan niet meer downloaden. Waar ze al is geïnstalleerd, blijft ze werken, maar ze krijgt geen correcties meer: werk bij zodra 2.0.0 uitkomt.
 
 De entiteiten en hun ID's blijven gelijk. Alleen de weergegeven naam van de ventilator verandert: die is nu gelijk aan de naam van de afzuigkap. Bij bestaande installaties staat de optie *Functies herkennen aan het model* uit. Schakel die zelf in als je de functies van het model wilt gebruiken. In de [release-opmerkingen](docs/releases/2.0.0-beta.1.md) (in het Engels) lees je wat er aan de percentages van de ventilator verandert.
 
@@ -104,24 +108,20 @@ De afzuigkap heeft geen lokale bediening. Zonder internet of zonder de Elica-clo
 
 ## Ontwikkeling
 
-Pull requests dien je in op de branch `beta`: zie [CONTRIBUTING.md](CONTRIBUTING.md) (in het Engels). GitHub voert de controles van HACS, Hassfest en Ruff uit. De beheerder voert vóór elke publicatie alle tests uit. Licentie: [MIT](LICENSE).
+Pull requests dien je in op de branch `beta`: zie [CONTRIBUTING.md](CONTRIBUTING.md) (in het Engels). GitHub voert de controles van HACS, Hassfest en Ruff uit. De beheerder voert vóór elke publicatie alle tests uit.
+
+## Licentie
+
+Gratis gebruik voor niet-commerciële doeleinden, ook om aan te passen en te delen, volgens de [PolyForm Noncommercial License 1.0.0](LICENSE). Voor commercieel gebruik is schriftelijke toestemming van de auteur, Roberto Marturano, nodig.
+
+## Met dank aan
+
+De auteurs van [paho-mqtt](https://github.com/eclipse-paho/paho.mqtt.python) (EPL 2.0 of BSD-licentie met 3 clausules), de bibliotheek waarmee deze integratie de live-updates ontvangt. Het is een apart project: problemen met deze integratie meld je hier, niet daar.
 
 ## Disclaimer
 
-**Elica Connect Plus is een onafhankelijk, niet-officieel project. Het is niet
-gelieerd aan, geautoriseerd door of goedgekeurd door Elica S.p.A.**, de
-aanbieder van het Elica Connect-systeem en het bijbehorende ecosysteem.
-“Elica”, “Elica Connect” en alle bijbehorende namen, merken en logo's zijn
-handelsmerken van Elica S.p.A. of van de respectieve eigenaren en worden hier
-uitsluitend ter identificatie gebruikt. Deze integratie maakt gebruik van een
-niet-gedocumenteerde interface die door reverse engineering is achterhaald en
-die op elk moment kan veranderen of niet meer kan werken.
+**Elica Connect Plus is een persoonlijk, niet-officieel project. Het is niet gelieerd aan Elica S.p.A. en is niet door dit bedrijf** of door Home Assistant **geautoriseerd of goedgekeurd.** De genoemde namen en logo's zijn van hun respectieve eigenaren. De integratie gebruikt een interface die Elica niet openbaar documenteert: die kan op elk moment veranderen of niet meer werken.
 
-De software wordt geleverd in de huidige staat (“as is”), zonder enige
-garantie. De auteurs en bijdragers aanvaarden **geen aansprakelijkheid** voor schade aan apparaten of
-eigendommen, storingen, gegevensverlies, onderbreking van de dienst of
-problemen met het account die uit het gebruik voortvloeien. **Je gebruikt de
-software volledig op eigen risico.**
+De software wordt geleverd in de huidige staat (“as is”), zonder garantie. Voor zover de wet dat toestaat, zijn de auteur en de bijdragers niet aansprakelijk voor schade door het gebruik ervan.
 
-De volledige tekst staat in [DISCLAIMER.md](DISCLAIMER.md) (in het Engels,
-Italiaans, Duits, Spaans, Frans, Nederlands en Portugees).
+De volledige tekst staat in zeven talen in [DISCLAIMER.md](DISCLAIMER.md).

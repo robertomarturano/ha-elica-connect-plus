@@ -44,7 +44,7 @@ Avant de commencer, installez l'application Elica Connect, créez un compte et a
 
 Il se peut que Home Assistant détecte automatiquement la hotte sur le réseau domestique et la propose dans *Paramètres → Appareils et services*. Il ne vous reste alors qu'à saisir les identifiants du compte. Cela fonctionne pour la première hotte, si son nom sur le réseau commence par `elccore`, comme celui de l'Illusion.
 
-1. HACS → ⋮ → *Dépôts personnalisés* : ajoutez ce dépôt comme **Intégration**
+1. À partir de Home Assistant 2026.11 : ouvrez *Paramètres → Marketplace → Ajouter grâce à un lien* et saisissez `https://github.com/robertomarturano/ha-elica-connect-plus`. Avant la version 2026.11 : ouvrez HACS → ⋮ → *Dépôts personnalisés* et ajoutez la même adresse comme **Intégration**
 2. Installez **Elica Connect Plus** et redémarrez Home Assistant
 3. *Paramètres → Appareils et services → Ajouter une intégration* : choisissez **Elica Connect Plus**
 4. **Adresse e-mail** : celle que vous utilisez dans l'application Elica Connect
@@ -53,13 +53,17 @@ Il se peut que Home Assistant détecte automatiquement la hotte sur le réseau d
 
 [![Ajouter l'intégration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=elica_connect_plus)
 
-Sans HACS, copiez `custom_components/elica_connect_plus` dans le dossier `custom_components` et redémarrez Home Assistant.
+Sans Marketplace ni HACS, copiez `custom_components/elica_connect_plus` dans le dossier `custom_components` et redémarrez Home Assistant.
+
+**Pourquoi un compte GitHub :** cette intégration s'ajoute à partir de son adresse ; Home Assistant demande donc à GitHub s'il existe une nouvelle version. Vous connectez votre compte gratuit une seule fois, et Home Assistant ne lit que des informations publiques. Si vous le déconnectez, l'intégration continue de fonctionner, mais vous ne recevez plus les notifications de mise à jour. Si vous copiez les fichiers à la main, il n'y a pas de notification : consultez de temps en temps les [versions publiées](https://github.com/robertomarturano/ha-elica-connect-plus/releases).
 
 ## Suppression
 
-Supprimez l'entrée dans *Paramètres → Appareils et services*, puis le téléchargement dans HACS, ou le dossier si vous l'avez copié à la main, et redémarrez Home Assistant. Il ne reste rien à nettoyer dans l'application ni sur la hotte.
+Supprimez l'entrée dans *Paramètres → Appareils et services*, puis l'intégration dans le Marketplace ou dans HACS, ou le dossier si vous l'avez copié à la main, et redémarrez Home Assistant. Il ne reste rien à nettoyer dans l'application ni sur la hotte.
 
 ## Mise à jour depuis la 1.0
+
+**La version 1.0.0 sera retirée à la publication de la 2.0.0.** Il ne sera plus possible de la télécharger. Là où elle est déjà installée, elle continuera de fonctionner, mais ne recevra plus de corrections : passez à la 2.0.0 dès sa sortie.
 
 Les entités et leurs ID ne changent pas ; le ventilateur porte maintenant le nom de la hotte. Sur les installations existantes, la reconnaissance d'après le modèle est désactivée ; vous pouvez l'activer dans les options. Les changements concernant les pourcentages du ventilateur sont décrits dans les [notes de version](docs/releases/2.0.0-beta.1.md) (en anglais).
 
@@ -104,23 +108,20 @@ La hotte ne peut pas être commandée localement : sans internet ou sans le clo
 
 ## Développement
 
-Les pull requests sont à ouvrir sur la branche `beta` : voir [CONTRIBUTING.md](CONTRIBUTING.md). GitHub exécute HACS, Hassfest et Ruff ; le mainteneur exécute les tests complets avant chaque publication. Licence : [MIT](LICENSE).
+Les pull requests sont à ouvrir sur la branche `beta` : voir [CONTRIBUTING.md](CONTRIBUTING.md). GitHub exécute HACS, Hassfest et Ruff ; le mainteneur exécute les tests complets avant chaque publication.
+
+## Licence
+
+Utilisation gratuite à des fins non commerciales, y compris pour la modifier et la partager, selon la [PolyForm Noncommercial License 1.0.0](LICENSE). L'utilisation commerciale nécessite l'autorisation écrite de l'auteur, Roberto Marturano.
+
+## Remerciements
+
+Aux auteurs de [paho-mqtt](https://github.com/eclipse-paho/paho.mqtt.python) (licence EPL 2.0 ou BSD à 3 clauses), la bibliothèque avec laquelle cette intégration reçoit les mises à jour en temps réel. C'est un projet distinct : les problèmes de cette intégration se signalent ici, pas là-bas.
 
 ## Avertissement
 
-**Elica Connect Plus est un projet indépendant et non officiel. Il n'est ni
-affilié, ni autorisé, ni approuvé par Elica S.p.A.**, fournisseur du système
-Elica Connect et de son écosystème. « Elica », « Elica Connect » et tous les
-noms, marques et logos associés sont des marques d'Elica S.p.A. ou de leurs
-propriétaires respectifs, utilisés ici uniquement à des fins d'identification.
-Cette intégration repose sur une interface obtenue par rétro-ingénierie et non
-documentée, susceptible de changer ou de cesser de fonctionner à tout moment.
+**Elica Connect Plus est un projet personnel et non officiel. Il n'est ni affilié à Elica S.p.A., ni autorisé ou approuvé par elle**, ni par Home Assistant. Les noms et logos cités appartiennent à leurs propriétaires respectifs. L'intégration utilise une interface qu'Elica ne documente pas publiquement : elle peut changer ou cesser de fonctionner à tout moment.
 
-Le logiciel est fourni « tel quel », sans garantie d'aucune sorte. Les auteurs
-et contributeurs déclinent **toute responsabilité** en cas de dommage aux
-appareils ou aux biens, de dysfonctionnement, de perte de données,
-d'interruption de service ou de problème de compte résultant de son
-utilisation. **Vous l'utilisez entièrement à vos propres risques.**
+Le logiciel est fourni « tel quel », sans garantie. Dans toute la mesure permise par la loi, l'auteur et les contributeurs ne répondent pas des dommages résultant de son utilisation.
 
-Voir [DISCLAIMER.md](DISCLAIMER.md) pour le texte complet (disponible en
-anglais, italien, allemand, espagnol, français, néerlandais et portugais).
+Le texte complet se trouve dans [DISCLAIMER.md](DISCLAIMER.md), en sept langues.

@@ -2,271 +2,114 @@
 
 🇬🇧 English · 🇮🇹 Italiano · 🇩🇪 Deutsch · 🇪🇸 Español · 🇫🇷 Français · 🇳🇱 Nederlands · 🇵🇹 Português
 
----
-
 ## 🇬🇧 English
 
-**No affiliation.** Elica Connect Plus is an independent, unofficial project.
-It is not affiliated with, associated with, authorized by, endorsed by, or in
-any way officially connected to Elica S.p.A., the provider of the Elica
-Connect system and its related ecosystem, nor to any of its subsidiaries or
-affiliates.
+**Independent project.** Elica Connect Plus is a personal, unofficial project. It is not affiliated with, authorized or endorsed by Elica S.p.A. or the companies of its group, nor by Home Assistant.
 
-**Trademarks.** "Elica", "Elica Connect", and all related names, marks,
-logos, and images are trademarks or registered trademarks of Elica S.p.A. or
-their respective owners. They are used in this project for identification and
-descriptive purposes only, and their use does not imply any endorsement.
-All other product names, brands, and trademarks are the property of their
-respective owners.
+**Trademarks.** "Elica", "Elica Connect" and the other names and logos mentioned belong to their respective owners. They are used only to identify the compatible products.
 
-**Reverse engineering.** This integration communicates with the Elica cloud
-service through an interface that was determined by observation
-(reverse engineering) and is not publicly documented by Elica. That interface
-may change or stop working at any time without notice, which may break this
-integration in whole or in part.
+**The paho-mqtt library.** To receive live updates the integration uses [paho-mqtt](https://github.com/eclipse-paho/paho.mqtt.python), a third-party library of the Eclipse Foundation under the EPL 2.0 or the 3-clause BSD licence, installed separately by Home Assistant. This project is not connected to its authors, does not control the library and is not responsible for its errors, its changes or its interruption. The authors of paho-mqtt are not responsible for this integration.
 
-**Limitation of liability.** This software is provided "as is", without
-warranty of any kind, express or implied. To the maximum extent permitted by
-applicable law, the authors and contributors shall not be liable for any
-direct, indirect, incidental, special, consequential, or exemplary damages —
-including but not limited to damage to appliances or property, malfunction,
-data loss, loss of service, or account issues — arising from or in connection
-with the use of, or inability to use, this integration. You use it entirely
-at your own risk.
+**Unofficial interface.** The integration talks to the Elica cloud through an interface determined by observation, which Elica does not document publicly. It may change or stop working at any time, without notice.
 
-**No warranty on your appliance.** Use of this integration may not be
-foreseen by the manufacturer and could, in principle, affect the warranty or
-terms of service of your appliance and/or Elica account. Verify the
-implications for your situation before use.
+**Data and account.** Home Assistant keeps your Elica Connect credentials on your system, and the integration uses them only to sign in to the Elica cloud. The author receives no credentials and no usage data. The use of unofficial software may not be foreseen by the terms of Elica or by the warranty of the hood: check them before use.
 
----
+**Safety and health.** This is neither a medical device nor a safety system. Commands may arrive late or not at all, and measurements may be wrong. If there is a fireplace, a stove or a gas boiler at home, the hood can draw its exhaust fumes back into the room: always ensure fresh air and do not rely on the integration alone.
+
+**Liability.** The software is provided "as is", without warranty. To the maximum extent permitted by law, the author and the contributors are not liable for damages arising from its use or from the inability to use it, including damage to appliances or property, loss of data and problems with the account. Rights and liabilities that the law does not allow to be excluded remain unaffected.
 
 ## 🇮🇹 Italiano
 
-**Nessuna affiliazione.** Elica Connect Plus è un progetto indipendente e non
-ufficiale. Non è affiliato, associato né in alcun modo ufficialmente collegato a
-Elica S.p.A., fornitrice del sistema Elica Connect e del relativo ecosistema,
-né ad alcuna sua controllata o consociata, e non è da queste autorizzato né
-approvato.
+**Progetto indipendente.** Elica Connect Plus è un progetto personale e non ufficiale. Non è affiliato, autorizzato né approvato da Elica S.p.A. o dalle società del suo gruppo, e nemmeno da Home Assistant.
 
-**Marchi.** «Elica», «Elica Connect» e tutti i nomi, marchi, loghi e immagini
-correlati sono marchi commerciali o marchi registrati di Elica S.p.A. o dei
-rispettivi proprietari. Sono utilizzati in questo progetto unicamente a scopo
-identificativo e descrittivo, e il loro uso non implica alcuna approvazione.
-Tutti gli altri nomi di prodotto e marchi appartengono ai rispettivi
-proprietari.
+**Marchi.** «Elica», «Elica Connect» e gli altri nomi e loghi citati appartengono ai rispettivi proprietari. Sono usati solo per indicare i prodotti compatibili.
 
-**Reverse engineering.** Questa integrazione comunica con il servizio cloud
-di Elica tramite un'interfaccia ricavata mediante osservazione (reverse
-engineering) e non documentata pubblicamente da Elica. Tale interfaccia può
-cambiare o smettere di funzionare in qualsiasi momento senza preavviso,
-compromettendo in tutto o in parte il funzionamento dell'integrazione.
+**Libreria paho-mqtt.** Per ricevere gli aggiornamenti in tempo reale l'integrazione usa [paho-mqtt](https://github.com/eclipse-paho/paho.mqtt.python), una libreria di terzi della Eclipse Foundation con licenza EPL 2.0 o BSD a 3 clausole, installata separatamente da Home Assistant. Questo progetto non è collegato ai suoi autori, non controlla la libreria e non risponde dei suoi errori, delle sue modifiche o della sua interruzione. Gli autori di paho-mqtt non rispondono di questa integrazione.
 
-**Limitazione di responsabilità.** Il software è fornito «così com'è», senza
-garanzie di alcun tipo, esplicite o implicite. Nella misura massima
-consentita dalla legge applicabile, gli autori e i contributori non potranno
-essere ritenuti responsabili per alcun danno diretto, indiretto, incidentale,
-speciale, consequenziale o punitivo — inclusi, a titolo esemplificativo,
-danni ad apparecchiature o cose, malfunzionamenti, perdita di dati, interruzione
-del servizio o problemi con l'account — derivanti dall'uso di questa integrazione o
-dall'impossibilità di usarla, o a essi connessi. L'utilizzo è interamente a tuo rischio.
+**Interfaccia non ufficiale.** L'integrazione comunica con il cloud Elica tramite un'interfaccia ricavata mediante osservazione, che Elica non documenta pubblicamente. Può cambiare o smettere di funzionare in qualsiasi momento, senza preavviso.
 
-**Nessuna garanzia sull'apparecchio.** L'uso di questa integrazione potrebbe
-non essere previsto dal produttore e potrebbe, in linea di principio,
-incidere sulla garanzia o sulle condizioni di servizio del tuo apparecchio
-e/o del tuo account Elica. Verifica le implicazioni per la tua situazione
-prima dell'uso.
+**Dati e account.** Home Assistant conserva le credenziali Elica Connect sul tuo sistema, e l'integrazione le usa solo per accedere al cloud Elica. L'autore non riceve credenziali né dati d'uso. L'impiego di software non ufficiale potrebbe non essere previsto dalle condizioni di Elica o dalla garanzia della cappa: verificale prima dell'uso.
 
----
+**Sicurezza e salute.** Non è un dispositivo medico né un sistema di sicurezza. I comandi possono arrivare in ritardo o non arrivare, e le misure possono essere sbagliate. Se in casa c'è un camino, una stufa o una caldaia a gas, la cappa può risucchiare nella stanza i fumi di scarico: assicura sempre il ricambio d'aria e non affidarti solo all'integrazione.
+
+**Responsabilità.** Il software è fornito «così com'è», senza garanzie. Nella misura massima consentita dalla legge, l'autore e chi contribuisce non rispondono dei danni derivanti dall'uso o dall'impossibilità di usarlo, compresi danni ad apparecchi o cose, perdita di dati e problemi con l'account. Restano salvi i diritti e le responsabilità che la legge non permette di escludere.
 
 ## 🇩🇪 Deutsch
 
-**Keine Verbindung zum Hersteller.** Elica Connect Plus ist ein unabhängiges,
-inoffizielles Projekt. Es steht in keiner Verbindung zu Elica S.p.A., dem
-Anbieter des Elica-Connect-Systems und des zugehörigen Ökosystems, oder zu
-deren Tochter- und verbundenen Unternehmen. Es wird von diesen weder
-autorisiert noch unterstützt und hat auch sonst keinerlei offiziellen Bezug zu
-ihnen.
+**Unabhängiges Projekt.** Elica Connect Plus ist ein persönliches, inoffizielles Projekt. Es ist weder mit Elica S.p.A. oder den Unternehmen der Elica-Gruppe verbunden noch von ihnen oder von Home Assistant autorisiert oder unterstützt.
 
-**Marken.** „Elica“, „Elica Connect“ sowie alle zugehörigen Namen, Marken,
-Logos und Bilder sind Marken oder eingetragene Marken von Elica S.p.A. bzw.
-ihrer jeweiligen Eigentümer. Sie werden in diesem Projekt ausschließlich zur
-Identifikation und Beschreibung verwendet. Ihre Verwendung bedeutet nicht, dass
-die Rechteinhaber das Projekt unterstützen oder empfehlen. Alle anderen
-Produktnamen, Marken und Warenzeichen sind Eigentum ihrer jeweiligen Inhaber.
+**Marken.** „Elica“, „Elica Connect“ und die anderen genannten Namen und Logos gehören ihren jeweiligen Inhabern. Sie werden nur verwendet, um die kompatiblen Produkte zu bezeichnen.
 
-**Reverse Engineering.** Diese Integration kommuniziert mit dem
-Elica-Cloud-Dienst über eine Schnittstelle, die durch Beobachtung ermittelt
-wurde (Reverse Engineering) und von Elica nicht öffentlich dokumentiert ist.
-Diese Schnittstelle kann sich jederzeit ohne Vorankündigung ändern oder
-ausfallen. Dadurch kann diese Integration ganz oder teilweise unbrauchbar
-werden.
+**Bibliothek paho-mqtt.** Für die Live-Aktualisierungen verwendet die Integration [paho-mqtt](https://github.com/eclipse-paho/paho.mqtt.python), eine Bibliothek Dritter der Eclipse Foundation unter der EPL 2.0 oder der 3-Klausel-BSD-Lizenz, die Home Assistant separat installiert. Dieses Projekt steht in keiner Verbindung zu ihren Autoren, hat keinen Einfluss auf die Bibliothek und haftet nicht für ihre Fehler, ihre Änderungen oder ihren Ausfall. Die Autoren von paho-mqtt haften nicht für diese Integration.
 
-**Haftungsbeschränkung.** Diese Software wird „wie besehen“ und ohne jegliche
-ausdrückliche oder stillschweigende Gewährleistung bereitgestellt. Soweit nach
-geltendem Recht zulässig, haften die Autoren und Mitwirkenden nicht für
-direkte, indirekte, beiläufig entstandene oder besondere Schäden, für
-Folgeschäden oder für Strafschadensersatz, die aus oder im Zusammenhang mit der
-Nutzung oder Nichtnutzbarkeit dieser Integration entstehen. Das gilt
-insbesondere, aber nicht ausschließlich, für Schäden an Geräten oder Eigentum,
-Fehlfunktionen, Datenverlust, Dienstausfälle und Kontoprobleme. Die Nutzung
-erfolgt vollständig auf eigenes Risiko.
+**Inoffizielle Schnittstelle.** Die Integration kommuniziert mit der Elica-Cloud über eine durch Beobachtung ermittelte Schnittstelle, die Elica nicht öffentlich dokumentiert. Sie kann sich jederzeit ohne Vorankündigung ändern oder ausfallen.
 
-**Keine Garantie für dein Gerät.** Die Nutzung dieser Integration ist vom
-Hersteller möglicherweise nicht vorgesehen. Sie könnte sich grundsätzlich auf
-die Garantie deines Geräts oder auf die Nutzungsbedingungen für dein Gerät
-und/oder dein Elica-Konto auswirken. Prüfe vor der Nutzung, was das in deinem
-Fall bedeutet.
+**Daten und Konto.** Home Assistant speichert deine Zugangsdaten für Elica Connect auf deinem System, und die Integration verwendet sie nur für die Anmeldung bei der Elica-Cloud. Der Autor erhält weder Zugangsdaten noch Nutzungsdaten. Die Verwendung inoffizieller Software ist in den Bedingungen von Elica oder in der Garantie der Haube möglicherweise nicht vorgesehen: Prüfe beides vor der Nutzung.
 
----
+**Sicherheit und Gesundheit.** Dies ist weder ein Medizinprodukt noch ein Sicherheitssystem. Befehle können verspätet oder gar nicht ankommen, und Messwerte können falsch sein. Gibt es im Haus einen Kamin, einen Ofen oder eine Gastherme, kann die Haube deren Abgase in den Raum zurücksaugen: Sorge immer für Frischluft und verlass dich nicht allein auf die Integration.
+
+**Haftung.** Die Software wird „wie besehen“ und ohne Gewährleistung bereitgestellt. Soweit gesetzlich zulässig, haften der Autor und die Mitwirkenden nicht für Schäden, die aus der Nutzung oder der fehlenden Nutzbarkeit entstehen, einschließlich Schäden an Geräten oder Eigentum, Datenverlust und Kontoproblemen. Rechte und Haftungen, die sich gesetzlich nicht ausschließen lassen, bleiben unberührt.
 
 ## 🇪🇸 Español
 
-**Sin afiliación.** Elica Connect Plus es un proyecto independiente y no
-oficial. No está afiliado ni asociado a Elica S.p.A., proveedora del sistema
-Elica Connect y su ecosistema, ni a ninguna de sus filiales o empresas
-asociadas. Tampoco cuenta con su autorización o respaldo ni mantiene con ellas
-ningún vínculo oficial.
+**Proyecto independiente.** Elica Connect Plus es un proyecto personal y no oficial. No está afiliado a Elica S.p.A. ni a las empresas de su grupo, ni cuenta con su autorización o respaldo; tampoco con los de Home Assistant.
 
-**Marcas.** «Elica», «Elica Connect» y todos los nombres, marcas, logotipos e
-imágenes relacionados son marcas comerciales o marcas registradas de Elica
-S.p.A. o de sus respectivos propietarios. Se utilizan en este proyecto
-únicamente con fines identificativos y descriptivos, y su uso no implica
-ningún respaldo. Todos los demás nombres de productos y marcas pertenecen a
-sus respectivos propietarios.
+**Marcas.** «Elica», «Elica Connect» y los demás nombres y logotipos citados pertenecen a sus respectivos propietarios. Se usan solo para indicar los productos compatibles.
 
-**Ingeniería inversa.** Esta integración se comunica con el servicio en la
-nube de Elica mediante una interfaz que se ha determinado por observación
-(ingeniería inversa) y que Elica no ha documentado públicamente. Dicha interfaz
-puede cambiar o dejar de funcionar en cualquier momento sin previo aviso, lo
-que puede inutilizar total o parcialmente esta integración.
+**Biblioteca paho-mqtt.** Para recibir las actualizaciones en tiempo real, la integración usa [paho-mqtt](https://github.com/eclipse-paho/paho.mqtt.python), una biblioteca de terceros de la Eclipse Foundation con licencia EPL 2.0 o BSD de 3 cláusulas que Home Assistant instala por separado. Este proyecto no está vinculado a sus autores, no controla la biblioteca y no responde de sus errores, de sus cambios ni de su interrupción. Los autores de paho-mqtt no responden de esta integración.
 
-**Limitación de responsabilidad.** Este software se proporciona «tal cual»,
-sin garantía de ningún tipo, expresa o implícita. En la máxima medida
-permitida por la legislación aplicable, los autores y colaboradores no serán
-responsables de ningún daño directo, indirecto, incidental, especial,
-consecuente o punitivo —incluidos, entre otros, los daños a electrodomésticos o
-bienes, los fallos de funcionamiento, la pérdida de datos, la interrupción
-del servicio o los problemas con la cuenta— derivado del uso de esta integración o
-de la imposibilidad de usarla, o relacionado con dicho uso o imposibilidad. La usas bajo tu
-exclusiva responsabilidad.
+**Interfaz no oficial.** La integración se comunica con la nube de Elica mediante una interfaz obtenida por observación que Elica no documenta públicamente. Puede cambiar o dejar de funcionar en cualquier momento, sin previo aviso.
 
-**Sin garantía sobre tu electrodoméstico.** Es posible que el fabricante no
-haya previsto el uso de esta integración, que en principio podría afectar a la
-garantía o a las condiciones de servicio de tu electrodoméstico o de tu cuenta
-de Elica. Comprueba qué implica en tu caso antes de usarla.
+**Datos y cuenta.** Home Assistant guarda las credenciales de Elica Connect en tu sistema y la integración las usa solo para acceder a la nube de Elica. El autor no recibe credenciales ni datos de uso. Es posible que las condiciones de Elica o la garantía de la campana no contemplen el uso de software no oficial: compruébalas antes de usarlo.
 
----
+**Seguridad y salud.** No es un producto sanitario ni un sistema de seguridad. Las órdenes pueden llegar tarde o no llegar, y las mediciones pueden ser erróneas. Si en casa hay una chimenea, una estufa o una caldera de gas, la campana puede hacer que sus humos de combustión vuelvan a la habitación: asegura siempre la entrada de aire fresco y no confíes solo en la integración.
+
+**Responsabilidad.** El software se proporciona «tal cual», sin garantías. En la máxima medida permitida por la ley, el autor y los colaboradores no responden de los daños derivados de su uso o de la imposibilidad de usarlo, incluidos los daños a aparatos o bienes, la pérdida de datos y los problemas con la cuenta. Quedan a salvo los derechos y las responsabilidades que la ley no permite excluir.
 
 ## 🇫🇷 Français
 
-**Aucune affiliation.** Elica Connect Plus est un projet indépendant et non
-officiel. Il n'est ni affilié, ni associé, ni autorisé, ni approuvé, ni
-officiellement lié d'aucune manière à Elica S.p.A., fournisseur du système
-Elica Connect et de son écosystème, ni à aucune de ses filiales ou sociétés
-affiliées.
+**Projet indépendant.** Elica Connect Plus est un projet personnel et non officiel. Il n'est ni affilié à Elica S.p.A. ou aux sociétés de son groupe, ni autorisé ou approuvé par elles, ni par Home Assistant.
 
-**Marques.** « Elica », « Elica Connect » ainsi que tous les noms, marques,
-logos et images associés sont des marques commerciales ou des marques
-déposées d'Elica S.p.A. ou de leurs propriétaires respectifs. Ils sont
-utilisés dans ce projet uniquement à des fins d'identification et de
-description, et leur utilisation n'implique aucune approbation. Tous les
-autres noms de produits, marques et marques commerciales appartiennent à
-leurs propriétaires respectifs.
+**Marques.** « Elica », « Elica Connect » et les autres noms et logos cités appartiennent à leurs propriétaires respectifs. Ils servent uniquement à désigner les produits compatibles.
 
-**Rétro-ingénierie.** Cette intégration communique avec le service cloud
-d'Elica au moyen d'une interface reconstituée par observation (rétro-ingénierie)
-et qu'Elica n'a pas documentée publiquement. Cette interface peut changer ou
-cesser de fonctionner à tout moment sans préavis, ce qui peut rendre cette
-intégration totalement ou partiellement inopérante.
+**Bibliothèque paho-mqtt.** Pour recevoir les mises à jour en temps réel, l'intégration utilise [paho-mqtt](https://github.com/eclipse-paho/paho.mqtt.python), une bibliothèque tierce de la Eclipse Foundation sous licence EPL 2.0 ou BSD à 3 clauses, installée séparément par Home Assistant. Ce projet n'est pas lié à ses auteurs, ne contrôle pas la bibliothèque et ne répond ni de ses erreurs, ni de ses modifications, ni de son interruption. Les auteurs de paho-mqtt ne répondent pas de cette intégration.
 
-**Limitation de responsabilité.** Ce logiciel est fourni « tel quel », sans
-garantie d'aucune sorte, expresse ou implicite. Dans toute la mesure permise
-par la loi applicable, les auteurs et contributeurs ne sauraient être tenus
-responsables d'aucun dommage direct, indirect, accessoire, spécial, consécutif
-ou exemplaire — y compris, sans s'y limiter, les dommages aux appareils ou aux
-biens, les dysfonctionnements, la perte de données, l'interruption de service
-ou les problèmes de compte — résultant de l'utilisation ou de l'impossibilité
-d'utiliser cette intégration. Vous l'utilisez entièrement à vos propres
-risques.
+**Interface non officielle.** L'intégration communique avec le cloud Elica par une interface reconstituée par observation, qu'Elica ne documente pas publiquement. Elle peut changer ou cesser de fonctionner à tout moment, sans préavis.
 
-**Aucune garantie sur votre appareil.** L'utilisation de cette intégration
-peut ne pas être prévue par le fabricant et pourrait, en principe, affecter la
-garantie ou les conditions de service de votre appareil et/ou de votre compte
-Elica. Vérifiez ce qu'il en est dans votre cas avant de l'utiliser.
+**Données et compte.** Home Assistant conserve vos identifiants Elica Connect sur votre système, et l'intégration ne les utilise que pour se connecter au cloud Elica. L'auteur ne reçoit ni identifiants ni données d'utilisation. L'emploi d'un logiciel non officiel peut ne pas être prévu par les conditions d'Elica ou par la garantie de la hotte : vérifiez-les avant l'utilisation.
 
----
+**Sécurité et santé.** Ce n'est ni un dispositif médical ni un système de sécurité. Les commandes peuvent arriver en retard ou ne pas arriver, et les mesures peuvent être fausses. Si votre logement est équipé d'une cheminée, d'un poêle ou d'une chaudière à gaz, la hotte peut refouler leurs fumées dans la pièce : assurez toujours un apport d'air frais et ne vous fiez pas uniquement à l'intégration.
+
+**Responsabilité.** Le logiciel est fourni « tel quel », sans garantie. Dans toute la mesure permise par la loi, l'auteur et les contributeurs ne répondent pas des dommages résultant de son utilisation ou de l'impossibilité de l'utiliser, y compris les dommages aux appareils ou aux biens, la perte de données et les problèmes de compte. Les droits et responsabilités que la loi ne permet pas d'exclure restent inchangés.
 
 ## 🇳🇱 Nederlands
 
-**Geen banden met de fabrikant.** Elica Connect Plus is een onafhankelijk,
-niet-officieel project. Het is niet gelieerd aan, geassocieerd met,
-geautoriseerd of goedgekeurd door, noch op enige wijze officieel verbonden aan
-Elica S.p.A., de aanbieder van het Elica Connect-systeem en het bijbehorende
-ecosysteem, noch aan een van haar dochterondernemingen of gelieerde ondernemingen.
+**Onafhankelijk project.** Elica Connect Plus is een persoonlijk, niet-officieel project. Het is niet gelieerd aan Elica S.p.A. of de bedrijven van haar groep, en is niet door hen of door Home Assistant geautoriseerd of goedgekeurd.
 
-**Handelsmerken.** “Elica”, “Elica Connect” en alle bijbehorende namen, merken,
-logo's en afbeeldingen zijn handelsmerken of gedeponeerde handelsmerken van
-Elica S.p.A. of van de respectieve eigenaren. Ze worden in dit project
-uitsluitend gebruikt ter identificatie en beschrijving; het gebruik ervan houdt
-geen goedkeuring in. Alle overige productnamen, merken en handelsmerken zijn
-eigendom van de respectieve eigenaren.
+**Handelsmerken.** “Elica”, “Elica Connect” en de andere genoemde namen en logo's zijn van hun respectieve eigenaren. Ze worden alleen gebruikt om de compatibele producten aan te duiden.
 
-**Reverse engineering.** Deze integratie communiceert met de clouddienst van
-Elica via een interface die door observatie is achterhaald (reverse
-engineering) en die Elica niet openbaar heeft gedocumenteerd. Die interface kan
-op elk moment zonder voorafgaande kennisgeving veranderen of niet meer werken,
-waardoor deze integratie geheel of gedeeltelijk kan uitvallen.
+**Bibliotheek paho-mqtt.** Voor de live-updates gebruikt de integratie [paho-mqtt](https://github.com/eclipse-paho/paho.mqtt.python), een bibliotheek van derden van de Eclipse Foundation onder de EPL 2.0 of de BSD-licentie met 3 clausules, die Home Assistant apart installeert. Dit project is niet verbonden met de auteurs ervan, heeft geen zeggenschap over de bibliotheek en is niet aansprakelijk voor fouten, wijzigingen of uitval ervan. De auteurs van paho-mqtt zijn niet aansprakelijk voor deze integratie.
 
-**Beperking van aansprakelijkheid.** Deze software wordt geleverd in de
-huidige staat (“as is”), zonder enige garantie, uitdrukkelijk of impliciet. Voor
-zover maximaal toegestaan door het toepasselijke recht zijn de auteurs en
-bijdragers niet aansprakelijk voor enige directe, indirecte, incidentele,
-bijzondere, gevolg- of punitieve schade — met inbegrip van, maar niet
-beperkt tot, schade aan apparaten of eigendommen, storingen, gegevensverlies,
-uitval van de dienst of problemen met het account — die voortvloeit uit of
-verband houdt met het gebruik van deze integratie of het niet kunnen gebruiken
-ervan. Je gebruikt deze integratie volledig op eigen risico.
+**Niet-officiële interface.** De integratie communiceert met de Elica-cloud via een interface die door observatie is achterhaald en die Elica niet openbaar documenteert. Die kan op elk moment zonder aankondiging veranderen of niet meer werken.
 
-**Garantie op je apparaat.** De fabrikant heeft het gebruik van deze
-integratie mogelijk niet voorzien; dat gebruik kan in principe gevolgen hebben
-voor de garantie of de gebruiksvoorwaarden van je apparaat en/of je
-Elica-account. Ga vóór gebruik na wat dit in jouw situatie betekent.
+**Gegevens en account.** Home Assistant bewaart je inloggegevens van Elica Connect op je eigen systeem, en de integratie gebruikt ze alleen om in te loggen bij de Elica-cloud. De auteur ontvangt geen inloggegevens en geen gebruiksgegevens. Het gebruik van niet-officiële software is mogelijk niet voorzien in de voorwaarden van Elica of in de garantie van de afzuigkap: controleer die vóór gebruik.
 
----
+**Veiligheid en gezondheid.** Dit is geen medisch hulpmiddel en geen beveiligingssysteem. Opdrachten kunnen te laat of helemaal niet aankomen, en metingen kunnen onjuist zijn. Is er in huis een open haard, een kachel of een gasketel, dan kan de afzuigkap de rookgassen daarvan terug de kamer in zuigen: zorg altijd voor frisse lucht en vertrouw niet alleen op de integratie.
+
+**Aansprakelijkheid.** De software wordt geleverd in de huidige staat (“as is”), zonder garantie. Voor zover de wet dat toestaat, zijn de auteur en de bijdragers niet aansprakelijk voor schade door het gebruik of door het niet kunnen gebruiken ervan, met inbegrip van schade aan apparaten of eigendommen, gegevensverlies en problemen met het account. Rechten en aansprakelijkheden die wettelijk niet kunnen worden uitgesloten, blijven gelden.
 
 ## 🇵🇹 Português
 
-**Sem afiliação.** O Elica Connect Plus é um projeto independente e não oficial.
-Não está afiliado nem associado à Elica S.p.A., fornecedora do sistema Elica
-Connect e do respetivo ecossistema, nem a qualquer das suas subsidiárias ou
-empresas associadas; também não é autorizado nem aprovado por nenhuma delas, nem
-tem com elas qualquer ligação oficial.
+**Projeto independente.** O Elica Connect Plus é um projeto pessoal e não oficial. Não está afiliado à Elica S.p.A. nem às empresas do seu grupo, nem é autorizado ou aprovado por elas ou pelo Home Assistant.
 
-**Marcas.** «Elica», «Elica Connect» e todos os nomes, marcas, logótipos e
-imagens relacionados são marcas comerciais ou marcas registadas da Elica S.p.A.
-ou dos respetivos proprietários. São utilizados neste projeto exclusivamente
-para fins de identificação e descrição, e a sua utilização não implica qualquer
-aprovação. Todos os outros nomes de produtos e marcas pertencem aos respetivos
-proprietários.
+**Marcas.** «Elica», «Elica Connect» e os outros nomes e logótipos citados pertencem aos respetivos proprietários. São usados apenas para indicar os produtos compatíveis.
 
-**Engenharia inversa.** Esta integração comunica com o serviço de nuvem da Elica
-através de uma interface cujo funcionamento foi determinado por observação
-(engenharia inversa) e que a Elica não documenta publicamente. Essa
-interface pode mudar ou deixar de funcionar a qualquer momento, sem aviso
-prévio, o que pode comprometer total ou parcialmente o funcionamento desta
-integração.
+**Biblioteca paho-mqtt.** Para receber as atualizações em tempo real, a integração usa o [paho-mqtt](https://github.com/eclipse-paho/paho.mqtt.python), uma biblioteca de terceiros da Eclipse Foundation com licença EPL 2.0 ou BSD de 3 cláusulas, instalada separadamente pelo Home Assistant. Este projeto não está ligado aos seus autores, não controla a biblioteca e não responde pelos seus erros, pelas suas alterações nem pela sua interrupção. Os autores do paho-mqtt não respondem por esta integração.
 
-**Limitação de responsabilidade.** Este software é fornecido «tal como está»,
-sem garantias de qualquer tipo, expressas ou implícitas. Na máxima medida
-permitida pela lei aplicável, os autores e contribuidores não serão responsáveis
-por quaisquer danos diretos, indiretos, incidentais, especiais, consequenciais
-ou punitivos — incluindo, entre outros, danos em aparelhos ou bens, avarias,
-perda de dados, interrupção do serviço ou problemas com a conta — resultantes da
-utilização desta integração ou da impossibilidade de a utilizar, ou com elas
-relacionados. A utilização é feita inteiramente por sua conta e risco.
+**Interface não oficial.** A integração comunica com a nuvem da Elica através de uma interface determinada por observação, que a Elica não documenta publicamente. Pode mudar ou deixar de funcionar a qualquer momento, sem aviso prévio.
 
-**Sem garantia para o seu aparelho.** A utilização desta integração pode não
-estar prevista pelo fabricante e pode, em princípio, afetar a garantia ou as
-condições de serviço do seu aparelho e/ou da sua conta Elica. Verifique o que
-isso implica no seu caso antes de a utilizar.
+**Dados e conta.** O Home Assistant guarda as credenciais do Elica Connect no seu sistema, e a integração usa-as apenas para aceder à nuvem da Elica. O autor não recebe credenciais nem dados de utilização. O uso de software não oficial pode não estar previsto nas condições da Elica ou na garantia do exaustor: verifique-as antes de o utilizar.
+
+**Segurança e saúde.** Não é um dispositivo médico nem um sistema de segurança. Os comandos podem chegar tarde ou não chegar, e as medições podem estar erradas. Se houver em casa uma lareira, uma salamandra, um esquentador ou uma caldeira a gás, o exaustor pode puxar os gases de combustão de volta para a divisão: assegure sempre a entrada de ar fresco e não confie apenas na integração.
+
+**Responsabilidade.** O software é fornecido «tal como está», sem garantias. Na máxima medida permitida por lei, o autor e os contribuidores não respondem pelos danos resultantes da sua utilização ou da impossibilidade de o utilizar, incluindo danos em aparelhos ou bens, perda de dados e problemas com a conta. Ficam ressalvados os direitos e as responsabilidades que a lei não permite excluir.

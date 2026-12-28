@@ -44,7 +44,7 @@ Antes de começar, instale a aplicação Elica Connect, crie uma conta e adicion
 
 O Home Assistant pode detetar automaticamente o exaustor na rede doméstica e apresentá-lo em *Configurações → Dispositivos e serviços*. Nesse caso, só precisa de introduzir os dados da conta. Isto funciona com o primeiro exaustor, desde que o respetivo nome de rede comece por `elccore`, como acontece com o Illusion.
 
-1. HACS → ⋮ → *Repositórios personalizados*: adicione este repositório como **Integração**
+1. A partir do Home Assistant 2026.11: abra *Configurações → Marketplace → Adicionar a partir de link* e introduza `https://github.com/robertomarturano/ha-elica-connect-plus`. Antes da versão 2026.11: abra HACS → ⋮ → *Repositórios personalizados* e adicione o mesmo endereço como **Integração**
 2. Instale **Elica Connect Plus** e reinicie o Home Assistant
 3. *Configurações → Dispositivos e serviços → Adicionar integração*: escolha **Elica Connect Plus**
 4. **Endereço de email**: o que utiliza na aplicação Elica Connect
@@ -53,13 +53,17 @@ O Home Assistant pode detetar automaticamente o exaustor na rede doméstica e ap
 
 [![Adicionar a integração](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=elica_connect_plus)
 
-Sem o HACS, copie `custom_components/elica_connect_plus` para a pasta `custom_components` e reinicie o Home Assistant.
+Sem o Marketplace nem o HACS, copie `custom_components/elica_connect_plus` para a pasta `custom_components` e reinicie o Home Assistant.
+
+**Porquê uma conta GitHub:** esta integração é adicionada a partir do seu endereço, por isso o Home Assistant pergunta ao GitHub se há uma versão nova. Liga a sua conta gratuita uma única vez, e o Home Assistant só lê informações públicas. Se a desligar, a integração continua a funcionar, mas deixa de receber os avisos de atualização. Se copiar os ficheiros manualmente, não há avisos: consulte de vez em quando as [versões publicadas](https://github.com/robertomarturano/ha-elica-connect-plus/releases).
 
 ## Remoção
 
-Elimine a integração em *Configurações → Dispositivos e serviços*. Em seguida, remova-a também do HACS (ou elimine a pasta, se a copiou manualmente) e reinicie o Home Assistant. Não é necessário fazer mais nada na aplicação nem no exaustor.
+Elimine a integração em *Configurações → Dispositivos e serviços*. Em seguida, remova-a também do Marketplace ou do HACS (ou elimine a pasta, se a copiou manualmente) e reinicie o Home Assistant. Não é necessário fazer mais nada na aplicação nem no exaustor.
 
 ## Atualizar a partir da versão 1.0
+
+**A versão 1.0.0 será removida quando a 2.0.0 for publicada.** Deixará de ser possível transferi-la. Onde já estiver instalada, continua a funcionar, mas não receberá correções: atualize assim que a 2.0.0 for publicada.
 
 As entidades e os respetivos ID mantêm-se, mas o ventilador passa a ter o nome do exaustor. Nas instalações existentes, o reconhecimento das funções pelo modelo está desativado; pode ativá-lo nas opções. As alterações às percentagens do ventilador são explicadas nas [notas da versão](docs/releases/2.0.0-beta.1.md) (em inglês).
 
@@ -104,23 +108,20 @@ O exaustor não permite controlo local: sem internet ou sem a nuvem da Elica, n�
 
 ## Desenvolvimento
 
-Envie os pull requests para o ramo `beta`: consulte [CONTRIBUTING.md](CONTRIBUTING.md) (em inglês). O GitHub executa as verificações do HACS, do Hassfest e do Ruff; o responsável pelo projeto executa os testes completos antes de cada publicação. Licença: [MIT](LICENSE).
+Envie os pull requests para o ramo `beta`: consulte [CONTRIBUTING.md](CONTRIBUTING.md) (em inglês). O GitHub executa as verificações do HACS, do Hassfest e do Ruff; o responsável pelo projeto executa os testes completos antes de cada publicação.
+
+## Licença
+
+Utilização gratuita para fins não comerciais, também para a modificar e partilhar, segundo a [PolyForm Noncommercial License 1.0.0](LICENSE). A utilização comercial requer a autorização escrita do autor, Roberto Marturano.
+
+## Agradecimentos
+
+Aos autores do [paho-mqtt](https://github.com/eclipse-paho/paho.mqtt.python) (licença EPL 2.0 ou BSD de 3 cláusulas), a biblioteca com que esta integração recebe as atualizações em tempo real. É um projeto separado: os problemas desta integração comunicam-se aqui, não lá.
 
 ## Aviso legal
 
-**O Elica Connect Plus é um projeto independente e não oficial, sem afiliação,
-autorização nem aprovação da Elica S.p.A.**, fornecedora do sistema Elica
-Connect e do respetivo ecossistema. «Elica», «Elica Connect» e todos os nomes,
-marcas e logótipos relacionados são marcas comerciais da Elica S.p.A. ou dos
-respetivos proprietários, utilizadas aqui apenas para fins de identificação.
-Esta integração baseia-se numa interface não documentada, conhecida apenas por
-engenharia inversa, que pode mudar ou deixar de funcionar a qualquer momento.
+**O Elica Connect Plus é um projeto pessoal e não oficial. Não está afiliado à Elica S.p.A., nem é autorizado ou aprovado por ela** ou pelo Home Assistant. Os nomes e logótipos citados pertencem aos respetivos proprietários. A integração usa uma interface que a Elica não documenta publicamente: pode mudar ou deixar de funcionar a qualquer momento.
 
-O software é fornecido «tal como está», sem garantias de qualquer tipo. Os
-autores e contribuidores **não assumem qualquer responsabilidade** por danos em
-aparelhos ou bens, avarias, perda de dados, interrupção do serviço ou problemas
-com a conta resultantes da sua utilização. **A utilização é feita inteiramente
-por sua conta e risco.**
+O software é fornecido «tal como está», sem garantias. Na máxima medida permitida por lei, o autor e os contribuidores não respondem pelos danos resultantes da sua utilização.
 
-O texto completo está em [DISCLAIMER.md](DISCLAIMER.md) (disponível em inglês,
-italiano, alemão, espanhol, francês, neerlandês e português).
+O texto completo está em [DISCLAIMER.md](DISCLAIMER.md), em sete línguas.
