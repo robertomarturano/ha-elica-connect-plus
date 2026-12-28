@@ -1,0 +1,126 @@
+# Elica Connect Plus
+
+Integração do Home Assistant para os exaustores **Elica Connect** da [Elica](https://www.elica.com), ou seja, os que se controlam com a aplicação Elica Connect. Funciona através da nuvem da Elica, com a qual comunica por meio de uma biblioteca própria.
+
+🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇳🇱 [Nederlands](README.nl.md)
+
+> Testada com: **Elica Illusion** (modelo 7, código de produto PRF0172645B). A página [Compatibilidade](docs/guides/compatibility.pt.md) indica o que foi verificado com esta versão e o que ainda não foi. Home Assistant 2026.1 ou posterior.
+
+## O que pode fazer
+
+- Ligar o exaustor quando a placa de cozinha está em funcionamento e aumentar a velocidade quando a qualidade do ar piora
+- Desligá-lo automaticamente alguns minutos depois de cozinhar
+- Receber uma notificação quando for necessário lavar o filtro de gorduras
+- Utilizar as luzes do exaustor como luzes de presença à noite
+
+## Entidades
+
+- **Ventilador**, com o nome do exaustor — velocidades predefinidas (baixa, média, alta, intensiva e boost) e modo automático
+- **Luz** — brilho, branco regulável e cinco tons predefinidos
+- **Luz ambiente** — segunda luz, nos exaustores que a têm
+- **Temporizador** — minutos que faltam para o exaustor se desligar
+- **Filtro** — eficiência do filtro de gorduras, em percentagem
+- **Qualidade do ar** — de excelente a muito má, enquanto o exaustor a mede
+- **Temporizador da velocidade** — minutos que faltam para o exaustor passar de uma velocidade intensiva para uma mais baixa
+- **Velocidade** — nome da velocidade; é opcional e destina-se a dashboards e anúncios de voz
+- **Ligação** — indica se o exaustor está ligado à nuvem; após 5 minutos sem contacto, o sensor passa a indicar *Desligado* e as outras entidades ficam indisponíveis
+- **Filtro de carvão, código de avaria** — entidades de diagnóstico, desativadas por predefinição
+
+O estado é atualizado em tempo real. Quando envia um comando, a alteração aparece de imediato; se a nuvem o recusar, o estado anterior é reposto e uma mensagem explica o motivo.
+
+## Como chegam os dados
+
+As alterações chegam da nuvem da Elica em poucos segundos. Além disso, é feita uma leitura completa a cada 5 minutos, ou a cada 30 segundos enquanto as atualizações em tempo real estiverem interrompidas.
+
+## Exaustores
+
+As novas instalações reconhecem automaticamente as funções dos modelos 1 a 9. Só o modelo 7 foi verificado num exaustor real; os restantes seguem a descrição do fabricante. Em qualquer outro exaustor funcionam o ventilador, a luz e o filtro; as outras funções ativam-se com os códigos que pode encontrar com a ajuda do guia [DISCOVERY.pt.md](custom_components/elica_connect_plus/DISCOVERY.pt.md).
+
+Não são compatíveis os exaustores que não funcionam com a aplicação Elica Connect nem o purificador de ar Snap, que utiliza outros códigos.
+
+## Instalação
+
+Antes de começar, instale a aplicação Elica Connect, crie uma conta e adicione o exaustor. Continue apenas quando o exaustor já funcionar na aplicação.
+
+O Home Assistant pode detetar automaticamente o exaustor na rede doméstica e apresentá-lo em *Configurações → Dispositivos e serviços*. Nesse caso, só precisa de introduzir os dados da conta. Isto funciona com o primeiro exaustor, desde que o respetivo nome de rede comece por `elccore`, como acontece com o Illusion.
+
+1. HACS → ⋮ → *Repositórios personalizados*: adicione este repositório como **Integração**
+2. Instale **Elica Connect Plus** e reinicie o Home Assistant
+3. *Configurações → Dispositivos e serviços → Adicionar integração*: escolha **Elica Connect Plus**
+4. **Endereço de email**: o que utiliza na aplicação Elica Connect
+5. **Palavra-passe**: a da mesma conta
+6. **Exaustor**: só é pedido se a conta tiver mais do que um; adicione os restantes um de cada vez
+
+[![Adicionar a integração](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=elica_connect_plus)
+
+Sem o HACS, copie `custom_components/elica_connect_plus` para a pasta `custom_components` e reinicie o Home Assistant.
+
+## Remoção
+
+Elimine a integração em *Configurações → Dispositivos e serviços*. Em seguida, remova-a também do HACS (ou elimine a pasta, se a copiou manualmente) e reinicie o Home Assistant. Não é necessário fazer mais nada na aplicação nem no exaustor.
+
+## Atualizar a partir da versão 1.0
+
+As entidades e os respetivos ID mantêm-se, mas o ventilador passa a ter o nome do exaustor. Nas instalações existentes, o reconhecimento das funções pelo modelo está desativado; pode ativá-lo nas opções. As alterações às percentagens do ventilador são explicadas nas [notas da versão](docs/releases/2.0.0-beta.1.md) (em inglês).
+
+## Opções
+
+| Opção | Para que serve |
+|---|---|
+| Reconhecer as funções pelo modelo | Utiliza as velocidades e as funções próprias do modelo. Podem surgir novas entidades e, nos exaustores de quatro velocidades, as percentagens mudam. Só o modelo 7 (Illusion) foi verificado. |
+| Pesquisa de códigos: anotar as alterações no registo | Cada alteração é anotada com o prefixo 🔍 DISCOVERY. Desative a opção quando terminar, porque o registo cresce rapidamente. |
+| Código da qualidade do ar | Illusion: 112. |
+| Valor do código 64 no modo automático | Acrescenta o modo automático ao ventilador. Illusion: 16. |
+| Código da cor da luz | Permite regular o branco da luz principal, de quente a frio. Illusion: 97. |
+| Código da luz ambiente | Acrescenta uma segunda luz. Illusion: 100. |
+| Código da cor da luz ambiente | Apenas se for possível regular o tom de branco da luz ambiente; no Illusion não é possível. |
+| Código do temporizador de desligamento | Illusion: 432. |
+| Código do temporizador da velocidade | Minutos que faltam para o exaustor passar automaticamente de uma velocidade intensiva para uma mais baixa. Illusion: 69. |
+| Adicionar um sensor com o nome da velocidade | Útil para dashboards e anúncios de voz. |
+| Manter ativa a ligação do exaustor | Em cada leitura periódica, volta a enviar ao exaustor o brilho atual. Apenas para exaustores que perdem a ligação Wi-Fi. |
+| Servidor das atualizações em tempo real | Altere-o apenas se a Elica mudar de servidor. |
+| Porta das atualizações em tempo real | Normalmente é a 8883; a ligação é sempre encriptada. |
+
+## Limitações
+
+O exaustor não permite controlo local: sem internet ou sem a nuvem da Elica, não é possível consultar o seu estado nem enviar-lhe comandos. Também não é possível repor os indicadores dos filtros, utilizar os programas predefinidos da aplicação nem consultar as estatísticas. A integração e a aplicação Elica Connect partilham o mesmo utilizador da nuvem, pelo que uma poderia interromper por instantes as atualizações em tempo real da outra, embora tal não tenha sido observado.
+
+## Se algo não funcionar
+
+- **As entidades estão indisponíveis.** A nuvem da Elica não responde ou está sem contacto com o exaustor há 5 minutos: consulte o sensor de ligação. Verifique se a aplicação funciona e aguarde; a integração volta a tentar automaticamente.
+- **O Home Assistant pede para iniciar sessão novamente.** A palavra-passe mudou. Introduza a nova quando lhe for pedida ou utilize *Reconfigurar*.
+- **O sensor de ligação indica *Desligado*.** O exaustor não está ligado à nuvem. Verifique a ligação Wi-Fi do exaustor; se não for restabelecida, desligue o exaustor da corrente durante um minuto.
+- **Depois de um comando, o exaustor volta ao estado anterior.** A nuvem recusou o comando ou o exaustor não o confirmou no prazo de 40 segundos. A mensagem explica o motivo.
+- **A qualidade do ar aparece como *Desconhecido*.** O exaustor só comunica este valor enquanto o mede, normalmente no modo automático.
+
+## Guias
+
+- [Todos os documentos](docs/README.pt.md)
+- [Automações](docs/guides/automations.pt.md)
+- [Dashboard](docs/guides/dashboard.pt.md)
+- [Alexa](docs/guides/alexa.pt.md)
+- [Compatibilidade](docs/guides/compatibility.pt.md)
+- [Erros conhecidos](docs/releases/known-bugs.md) (em inglês)
+
+## Desenvolvimento
+
+Envie os pull requests para o ramo `beta`: consulte [CONTRIBUTING.md](CONTRIBUTING.md) (em inglês). O GitHub executa as verificações do HACS, do Hassfest e do Ruff; o responsável pelo projeto executa os testes completos antes de cada publicação. Licença: [MIT](LICENSE).
+
+## Aviso legal
+
+**O Elica Connect Plus é um projeto independente e não oficial, sem afiliação,
+autorização nem aprovação da Elica S.p.A.**, fornecedora do sistema Elica
+Connect e do respetivo ecossistema. «Elica», «Elica Connect» e todos os nomes,
+marcas e logótipos relacionados são marcas comerciais da Elica S.p.A. ou dos
+respetivos proprietários, utilizadas aqui apenas para fins de identificação.
+Esta integração baseia-se numa interface não documentada, conhecida apenas por
+engenharia inversa, que pode mudar ou deixar de funcionar a qualquer momento.
+
+O software é fornecido «tal como está», sem garantias de qualquer tipo. Os
+autores e contribuidores **não assumem qualquer responsabilidade** por danos em
+aparelhos ou bens, avarias, perda de dados, interrupção do serviço ou problemas
+com a conta resultantes da sua utilização. **A utilização é feita inteiramente
+por sua conta e risco.**
+
+O texto completo está em [DISCLAIMER.md](DISCLAIMER.md) (disponível em inglês,
+italiano, alemão, espanhol, francês, neerlandês e português).

@@ -1,6 +1,6 @@
 # Compatibility
 
-🇮🇹 [Italiano](compatibility.it.md) · 🇩🇪 [Deutsch](compatibility.de.md) · 🇪🇸 [Español](compatibility.es.md) · 🇫🇷 [Français](compatibility.fr.md)
+🇮🇹 [Italiano](compatibility.it.md) · 🇩🇪 [Deutsch](compatibility.de.md) · 🇪🇸 [Español](compatibility.es.md) · 🇫🇷 [Français](compatibility.fr.md) · 🇳🇱 [Nederlands](compatibility.nl.md) · 🇵🇹 [Português](compatibility.pt.md)
 
 The supported versions and models, and how they have been checked.
 
@@ -66,4 +66,4 @@ The hood needs the Wi-Fi and the internet: there is no local control. Home Assis
 
 ## Languages
 
-Interface, README and guides are in English, Italian, German, Spanish and French. German, Spanish and French have not been checked by a native speaker: corrections are welcome.
+Interface, README and guides are in English, Italian, German, Spanish, French, Dutch and European Portuguese. German, Spanish, French, Dutch and Portuguese have not been checked by a native speaker: corrections are welcome.

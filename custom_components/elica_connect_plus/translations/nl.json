@@ -1,0 +1,213 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Aanmelden bij Elica Connect",
+        "description": "Meld je aan met het account van de Elica Connect-app. De afzuigkap moet al in de app werken.",
+        "data": {
+          "email": "E-mailadres",
+          "password": "Wachtwoord"
+        },
+        "data_description": {
+          "email": "Het adres dat je in de Elica Connect-app gebruikt.",
+          "password": "Het wachtwoord van hetzelfde account."
+        }
+      },
+      "select_device": {
+        "title": "Kies een afzuigkap",
+        "description": "Aan dit account zijn meerdere afzuigkappen gekoppeld. Voeg de andere daarna een voor een toe.",
+        "data": {
+          "device_id": "Afzuigkap"
+        },
+        "data_description": {
+          "device_id": "De afzuigkap die je nu wilt toevoegen, met de naam die hij in de app heeft."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Opnieuw aanmelden",
+        "description": "De Elica-cloud accepteert dit account niet meer. Voer het huidige wachtwoord in.",
+        "data": {
+          "email": "E-mailadres",
+          "password": "Wachtwoord"
+        },
+        "data_description": {
+          "email": "Het adres dat je in de Elica Connect-app gebruikt.",
+          "password": "Het wachtwoord van hetzelfde account."
+        }
+      },
+      "reconfigure": {
+        "title": "Account wijzigen",
+        "description": "Nodig als het e-mailadres of het wachtwoord is gewijzigd, of als de afzuigkap nu aan een ander account is gekoppeld.",
+        "data": {
+          "email": "E-mailadres",
+          "password": "Wachtwoord"
+        },
+        "data_description": {
+          "email": "Het adres dat je in de Elica Connect-app gebruikt.",
+          "password": "Het wachtwoord van hetzelfde account."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "De Elica-cloud heeft het e-mailadres of het wachtwoord geweigerd",
+      "cannot_connect": "De Elica-cloud reageert niet. Probeer het later opnieuw",
+      "no_devices": "Aan dit account is geen afzuigkap gekoppeld",
+      "unknown": "Er is een onverwachte fout opgetreden. De details staan in het logboek",
+      "other_account": "De afzuigkap is niet aan dit account gekoppeld"
+    },
+    "abort": {
+      "already_configured": "Deze afzuigkap is al toegevoegd",
+      "already_in_progress": "Er wordt al een afzuigkap ingesteld",
+      "reauth_successful": "Het account werkt weer",
+      "reconfigure_successful": "Het account is gewijzigd"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Functies van de afzuigkap",
+        "description": "De functies van de bekende modellen worden automatisch herkend. De codes heb je alleen nodig voor andere afzuigkappen. In DISCOVERY.nl.md lees je hoe je ze vindt. Bij 0 is de code niet ingesteld.",
+        "data": {
+          "auto_features": "Functies herkennen aan het model",
+          "discovery_mode": "Codes zoeken: codes in het logboek schrijven",
+          "cap_air_quality": "Code voor de luchtkwaliteit",
+          "fan_auto_value": "Waarde van code 64 in de automatische modus",
+          "cap_light_color": "Code voor de wittint van de hoofdverlichting",
+          "cap_ambient_brightness": "Code voor de sfeerverlichting",
+          "cap_ambient_color": "Code voor de wittint van de sfeerverlichting",
+          "cap_timer": "Code voor de uitschakeltimer",
+          "cap_speed_timer": "Code voor de snelheidstimer",
+          "speed_text_sensor": "Sensor met de naam van de snelheid toevoegen",
+          "aggressive_keepalive": "Wifiverbinding van de afzuigkap actief houden",
+          "mqtt_host": "Server voor live-updates",
+          "mqtt_port": "Poort voor live-updates"
+        },
+        "data_description": {
+          "auto_features": "Gebruikt de snelheden en functies van het model. Er kunnen nieuwe entiteiten bij komen en bij afzuigkappen met vier snelheden veranderen de percentages. Alleen model 7 (Illusion) is gecontroleerd.",
+          "discovery_mode": "Elke wijziging komt met het voorvoegsel 🔍 DISCOVERY in het logboek te staan. Schakel deze optie na het zoeken weer uit, want het logboek groeit snel.",
+          "cap_air_quality": "Illusion: 112.",
+          "fan_auto_value": "Voegt de automatische modus toe aan de ventilator. Illusion: 16.",
+          "cap_light_color": "Hiermee stel je de wittint van de hoofdverlichting in, van warm tot koel. Illusion: 97.",
+          "cap_ambient_brightness": "Voegt een tweede lamp toe. Illusion: 100.",
+          "cap_ambient_color": "Alleen nodig als de wittint van de sfeerverlichting instelbaar is. Bij de Illusion is dat niet zo.",
+          "cap_timer": "Illusion: 432.",
+          "cap_speed_timer": "Aantal minuten tot de afzuigkap een intensieve snelheid automatisch verlaagt. Illusion: 69.",
+          "speed_text_sensor": "Handig voor dashboards en gesproken berichten.",
+          "aggressive_keepalive": "Stuurt bij elke uitlezing de huidige helderheid opnieuw naar de afzuigkap. Alleen voor afzuigkappen die de wifiverbinding verliezen.",
+          "mqtt_host": "Wijzig dit alleen als Elica het serveradres verandert.",
+          "mqtt_port": "Normaal 8883, altijd versleuteld."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connection": {
+        "name": "Verbinding"
+      }
+    },
+    "fan": {
+      "fan": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Automatisch",
+              "low": "Laag",
+              "medium": "Gemiddeld",
+              "high": "Hoog",
+              "intensive": "Intensief",
+              "boost": "Boost"
+            }
+          }
+        }
+      }
+    },
+    "light": {
+      "light": {
+        "name": "Licht",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "very_warm": "Zeer warm",
+              "warm": "Warm",
+              "neutral": "Neutraal",
+              "cool": "Koel",
+              "very_cool": "Zeer koel"
+            }
+          }
+        }
+      },
+      "ambient_light": {
+        "name": "Sfeerverlichting",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "very_warm": "Zeer warm",
+              "warm": "Warm",
+              "neutral": "Neutraal",
+              "cool": "Koel",
+              "very_cool": "Zeer koel"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "timer": {
+        "name": "Timer"
+      }
+    },
+    "sensor": {
+      "filter": {
+        "name": "Filter"
+      },
+      "air_quality": {
+        "name": "Luchtkwaliteit",
+        "state": {
+          "excellent": "Uitstekend",
+          "good": "Goed",
+          "fair": "Redelijk",
+          "poor": "Slecht",
+          "very_poor": "Zeer slecht"
+        }
+      },
+      "speed_timer": {
+        "name": "Snelheidstimer"
+      },
+      "speed_text": {
+        "name": "Snelheid",
+        "state": {
+          "off": "Uit",
+          "low": "Laag",
+          "medium": "Gemiddeld",
+          "high": "Hoog",
+          "intensive": "Intensief",
+          "boost": "Boost"
+        }
+      },
+      "charcoal_filter": {
+        "name": "Koolstoffilter"
+      },
+      "fault_code": {
+        "name": "Storingscode"
+      }
+    }
+  },
+  "exceptions": {
+    "account_refused": {
+      "message": "De Elica-cloud accepteert dit account niet meer"
+    },
+    "read_failed": {
+      "message": "De afzuigkap kon niet worden uitgelezen: {error}"
+    },
+    "command_refused": {
+      "message": "De Elica-cloud heeft de opdracht geweigerd (HTTP {status})"
+    },
+    "command_failed": {
+      "message": "De opdracht heeft de Elica-cloud niet bereikt: {error}"
+    },
+    "unknown_effect": {
+      "message": "De wittint “{effect}” bestaat niet voor deze lamp"
+    }
+  }
+}

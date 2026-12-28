@@ -2,7 +2,7 @@
 
 Home-Assistant-Integration für **Elica-Connect**-Dunstabzugshauben von [Elica](https://www.elica.com), also für alle Hauben, die sich mit der Elica-Connect-App steuern lassen. Die Integration nutzt die Elica-Cloud und eine eigene Client-Bibliothek.
 
-🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md)
+🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇳🇱 [Nederlands](README.nl.md) · 🇵🇹 [Português](README.pt.md)
 
 > Getestet mit der **Elica Illusion** (Modell 7, Produktcode PRF0172645B). Was mit dieser Version bereits geprüft wurde und was nicht, steht unter [Kompatibilität](docs/guides/compatibility.de.md). Erforderlich ist Home Assistant 2026.1 oder neuer.
 
@@ -124,4 +124,5 @@ oder Kontoprobleme, die aus der Nutzung entstehen. **Die Nutzung erfolgt
 vollständig auf eigenes Risiko.**
 
 Den vollständigen Text findest du in [DISCLAIMER.md](DISCLAIMER.md) (auf
-Englisch, Italienisch, Deutsch, Spanisch und Französisch).
+Englisch, Italienisch, Deutsch, Spanisch, Französisch, Niederländisch und
+Portugiesisch).

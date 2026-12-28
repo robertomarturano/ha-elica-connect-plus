@@ -2,7 +2,7 @@
 
 Integración de Home Assistant para las campanas extractoras **Elica Connect** de [Elica](https://www.elica.com), es decir, las que se controlan con la aplicación Elica Connect. Funciona a través de la nube de Elica y usa una biblioteca de conexión propia.
 
-🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇫🇷 [Français](README.fr.md)
+🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇫🇷 [Français](README.fr.md) · 🇳🇱 [Nederlands](README.nl.md) · 🇵🇹 [Português](README.pt.md)
 
 > Probada en: **Elica Illusion** (modelo 7, código de producto PRF0172645B). En [Compatibilidad](docs/guides/compatibility.es.md) se indica qué se ha verificado con esta versión y qué no. Home Assistant 2026.1 o posterior.
 
@@ -123,4 +123,4 @@ interrupciones del servicio o problemas con la cuenta derivados de su uso.
 **Lo usas bajo tu exclusiva responsabilidad.**
 
 El texto completo está en [DISCLAIMER.md](DISCLAIMER.md) (disponible en inglés,
-italiano, alemán, español y francés).
+italiano, alemán, español, francés, neerlandés y portugués).

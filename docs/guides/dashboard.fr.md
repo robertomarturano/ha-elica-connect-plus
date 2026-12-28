@@ -1,6 +1,6 @@
 # Tableau de bord
 
-🇬🇧 [English](dashboard.md) · 🇮🇹 [Italiano](dashboard.it.md) · 🇩🇪 [Deutsch](dashboard.de.md) · 🇪🇸 [Español](dashboard.es.md)
+🇬🇧 [English](dashboard.md) · 🇮🇹 [Italiano](dashboard.it.md) · 🇩🇪 [Deutsch](dashboard.de.md) · 🇪🇸 [Español](dashboard.es.md) · 🇳🇱 [Nederlands](dashboard.nl.md) · 🇵🇹 [Português](dashboard.pt.md)
 
 Voici des cartes pour la hotte, de la plus simple à la plus complète. Pour les ajouter, choisissez *Modifier le tableau de bord → Ajouter une carte → Manuel*, puis collez le YAML.
 

@@ -1,6 +1,6 @@
 # Automazioni
 
-🇬🇧 [English](automations.md) · 🇩🇪 [Deutsch](automations.de.md) · 🇪🇸 [Español](automations.es.md) · 🇫🇷 [Français](automations.fr.md)
+🇬🇧 [English](automations.md) · 🇩🇪 [Deutsch](automations.de.md) · 🇪🇸 [Español](automations.es.md) · 🇫🇷 [Français](automations.fr.md) · 🇳🇱 [Nederlands](automations.nl.md) · 🇵🇹 [Português](automations.pt.md)
 
 Qui trovi tredici esempi pronti da incollare; ogni blocco è un'automazione completa. Per usarne uno apri *Impostazioni → Automazioni e scenari → Crea automazione → Crea una nuova automazione → ⋮ → Modifica in YAML* e incolla il blocco.
 

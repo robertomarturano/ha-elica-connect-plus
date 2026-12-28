@@ -1,6 +1,6 @@
 # Disclaimer
 
-🇬🇧 English · 🇮🇹 Italiano · 🇩🇪 Deutsch · 🇪🇸 Español · 🇫🇷 Français
+🇬🇧 English · 🇮🇹 Italiano · 🇩🇪 Deutsch · 🇪🇸 Español · 🇫🇷 Français · 🇳🇱 Nederlands · 🇵🇹 Português
 
 ---
 
@@ -194,3 +194,79 @@ risques.
 peut ne pas être prévue par le fabricant et pourrait, en principe, affecter la
 garantie ou les conditions de service de votre appareil et/ou de votre compte
 Elica. Vérifiez ce qu'il en est dans votre cas avant de l'utiliser.
+
+---
+
+## 🇳🇱 Nederlands
+
+**Geen banden met de fabrikant.** Elica Connect Plus is een onafhankelijk,
+niet-officieel project. Het is niet gelieerd aan, geassocieerd met,
+geautoriseerd of goedgekeurd door, noch op enige wijze officieel verbonden aan
+Elica S.p.A., de aanbieder van het Elica Connect-systeem en het bijbehorende
+ecosysteem, noch aan een van haar dochterondernemingen of gelieerde ondernemingen.
+
+**Handelsmerken.** “Elica”, “Elica Connect” en alle bijbehorende namen, merken,
+logo's en afbeeldingen zijn handelsmerken of gedeponeerde handelsmerken van
+Elica S.p.A. of van de respectieve eigenaren. Ze worden in dit project
+uitsluitend gebruikt ter identificatie en beschrijving; het gebruik ervan houdt
+geen goedkeuring in. Alle overige productnamen, merken en handelsmerken zijn
+eigendom van de respectieve eigenaren.
+
+**Reverse engineering.** Deze integratie communiceert met de clouddienst van
+Elica via een interface die door observatie is achterhaald (reverse
+engineering) en die Elica niet openbaar heeft gedocumenteerd. Die interface kan
+op elk moment zonder voorafgaande kennisgeving veranderen of niet meer werken,
+waardoor deze integratie geheel of gedeeltelijk kan uitvallen.
+
+**Beperking van aansprakelijkheid.** Deze software wordt geleverd in de
+huidige staat (“as is”), zonder enige garantie, uitdrukkelijk of impliciet. Voor
+zover maximaal toegestaan door het toepasselijke recht zijn de auteurs en
+bijdragers niet aansprakelijk voor enige directe, indirecte, incidentele,
+bijzondere, gevolg- of punitieve schade — met inbegrip van, maar niet
+beperkt tot, schade aan apparaten of eigendommen, storingen, gegevensverlies,
+uitval van de dienst of problemen met het account — die voortvloeit uit of
+verband houdt met het gebruik van deze integratie of het niet kunnen gebruiken
+ervan. Je gebruikt deze integratie volledig op eigen risico.
+
+**Garantie op je apparaat.** De fabrikant heeft het gebruik van deze
+integratie mogelijk niet voorzien; dat gebruik kan in principe gevolgen hebben
+voor de garantie of de gebruiksvoorwaarden van je apparaat en/of je
+Elica-account. Ga vóór gebruik na wat dit in jouw situatie betekent.
+
+---
+
+## 🇵🇹 Português
+
+**Sem afiliação.** O Elica Connect Plus é um projeto independente e não oficial.
+Não está afiliado nem associado à Elica S.p.A., fornecedora do sistema Elica
+Connect e do respetivo ecossistema, nem a qualquer das suas subsidiárias ou
+empresas associadas; também não é autorizado nem aprovado por nenhuma delas, nem
+tem com elas qualquer ligação oficial.
+
+**Marcas.** «Elica», «Elica Connect» e todos os nomes, marcas, logótipos e
+imagens relacionados são marcas comerciais ou marcas registadas da Elica S.p.A.
+ou dos respetivos proprietários. São utilizados neste projeto exclusivamente
+para fins de identificação e descrição, e a sua utilização não implica qualquer
+aprovação. Todos os outros nomes de produtos e marcas pertencem aos respetivos
+proprietários.
+
+**Engenharia inversa.** Esta integração comunica com o serviço de nuvem da Elica
+através de uma interface cujo funcionamento foi determinado por observação
+(engenharia inversa) e que a Elica não documenta publicamente. Essa
+interface pode mudar ou deixar de funcionar a qualquer momento, sem aviso
+prévio, o que pode comprometer total ou parcialmente o funcionamento desta
+integração.
+
+**Limitação de responsabilidade.** Este software é fornecido «tal como está»,
+sem garantias de qualquer tipo, expressas ou implícitas. Na máxima medida
+permitida pela lei aplicável, os autores e contribuidores não serão responsáveis
+por quaisquer danos diretos, indiretos, incidentais, especiais, consequenciais
+ou punitivos — incluindo, entre outros, danos em aparelhos ou bens, avarias,
+perda de dados, interrupção do serviço ou problemas com a conta — resultantes da
+utilização desta integração ou da impossibilidade de a utilizar, ou com elas
+relacionados. A utilização é feita inteiramente por sua conta e risco.
+
+**Sem garantia para o seu aparelho.** A utilização desta integração pode não
+estar prevista pelo fabricante e pode, em princípio, afetar a garantia ou as
+condições de serviço do seu aparelho e/ou da sua conta Elica. Verifique o que
+isso implica no seu caso antes de a utilizar.

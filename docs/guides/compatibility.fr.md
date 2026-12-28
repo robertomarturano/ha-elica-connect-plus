@@ -1,6 +1,6 @@
 # Compatibilité
 
-🇬🇧 [English](compatibility.md) · 🇮🇹 [Italiano](compatibility.it.md) · 🇩🇪 [Deutsch](compatibility.de.md) · 🇪🇸 [Español](compatibility.es.md)
+🇬🇧 [English](compatibility.md) · 🇮🇹 [Italiano](compatibility.it.md) · 🇩🇪 [Deutsch](compatibility.de.md) · 🇪🇸 [Español](compatibility.es.md) · 🇳🇱 [Nederlands](compatibility.nl.md) · 🇵🇹 [Português](compatibility.pt.md)
 
 Cette page indique avec quoi l'intégration fonctionne et comment cela a été vérifié.
 
@@ -66,4 +66,4 @@ La hotte a besoin du Wi-Fi et d'internet, car elle ne peut pas être commandée 
 
 ## Langues
 
-L'interface, le README et les guides sont en anglais, italien, allemand, espagnol et français. L'allemand, l'espagnol et le français n'ont pas été relus par un locuteur natif : les corrections sont bienvenues.
+L'interface, le README et les guides sont en anglais, italien, allemand, espagnol, français, néerlandais et portugais européen. L'allemand, l'espagnol, le français, le néerlandais et le portugais n'ont pas été relus par un locuteur natif : les corrections sont bienvenues.

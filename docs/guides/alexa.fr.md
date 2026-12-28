@@ -1,6 +1,6 @@
 # Alexa
 
-🇬🇧 [English](alexa.md) · 🇮🇹 [Italiano](alexa.it.md) · 🇩🇪 [Deutsch](alexa.de.md) · 🇪🇸 [Español](alexa.es.md)
+🇬🇧 [English](alexa.md) · 🇮🇹 [Italiano](alexa.it.md) · 🇩🇪 [Deutsch](alexa.de.md) · 🇪🇸 [Español](alexa.es.md) · 🇳🇱 [Nederlands](alexa.nl.md) · 🇵🇹 [Português](alexa.pt.md)
 
 Cette page explique comment commander la hotte à la voix et comment diffuser des annonces sur un Echo. Rien de tout cela ne fait partie de l'intégration : il s'agit de la configuration de votre Home Assistant.
 

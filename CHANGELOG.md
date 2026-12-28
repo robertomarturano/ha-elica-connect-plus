@@ -21,6 +21,7 @@ adheres to [Semantic Versioning](https://semver.org/).
 - **Reconfigure**: change the account without removing the hood
 - **Discovery mode** in the options, with the names of the known codes
 - Release channels `beta` and `stable`, compatibility page and known bugs
+- Dutch and European Portuguese, in the interface and in every guide
 
 ### Changed
 
@@ -54,7 +55,7 @@ adheres to [Semantic Versioning](https://semver.org/).
 - A light effect that does not exist raises an error instead of being ignored
 - The device page shows the real serial number
 - An unusable answer of the cloud no longer stops the other values
-- The guides are complete in five languages
+- The guides are complete in every language of the interface
 
 ## [1.0.0] - 2026-07-11
 

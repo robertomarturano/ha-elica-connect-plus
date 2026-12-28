@@ -1,0 +1,69 @@
+# Compatibiliteit
+
+🇬🇧 [English](compatibility.md) · 🇮🇹 [Italiano](compatibility.it.md) · 🇩🇪 [Deutsch](compatibility.de.md) · 🇪🇸 [Español](compatibility.es.md) · 🇫🇷 [Français](compatibility.fr.md) · 🇵🇹 [Português](compatibility.pt.md)
+
+Op deze pagina zie je welke versies en modellen worden ondersteund en hoe ze zijn gecontroleerd.
+
+## Home Assistant
+
+Ondersteund worden alle versies van 2026.1 tot en met de huidige stabiele versie. De minimale versie gaat alleen omhoog na een vastgelegde [beslissing](../decisions/ADR-0004-minimum-2026-1.md) (in het Engels).
+
+| Home Assistant | Controle |
+|---|---|
+| 2026.1 | Alle tests en import van elke module |
+| 2026.2 tot en met 2026.9 | Import van elke module |
+| 2026.10 | Alle tests en import van elke module |
+| 2026.11 | Import van elke module |
+| 2026.12 | Alle tests, strikte typecontrole, import van elke module en gebruik met een echte afzuigkap |
+
+Gecontroleerde versies: 2026.1, 2026.2, 2026.3, 2026.4, 2026.5, 2026.6, 2026.7, 2026.8, 2026.9, 2026.10, 2026.11, 2026.12.
+
+Voor Home Assistant 2024.11 tot en met 2025.12 blijft versie 1.0.0 beschikbaar, maar fouten worden daarin niet meer verholpen.
+
+## Wat op een echte afzuigkap is getest
+
+Sinds 27 december 2026 wordt er getest met een Elica Illusion en Home Assistant 2026.12.3.
+
+| Functie | Stand van zaken |
+|---|---|
+| Aanmelden, uitlezen en live-updates | gecontroleerd |
+| Opdrachten met versie 2.0.0-beta.1 | nog niet getest |
+| Uitschakeltimer met de nieuwe opdracht | nog niet getest |
+| Automatisch vinden in het thuisnetwerk | niet getest: de afzuigkap was al ingesteld |
+
+## Afzuigkappen
+
+Het modelnummer staat in de diagnostische gegevens onder `model`, bij `index`. Alleen model 7 is gecontroleerd. De gegevens van de andere modellen komen uit de beschrijving van de fabrikant.
+
+| Model | Snelheden | Instelbare wittint | Sfeerverlichting | Luchtkwaliteit | Automatische modus | Timer |
+|---|---|---|---|---|---|---|
+| 1 | 4 | ja | nee | nee | nee | nee |
+| 2 | 5 | nee | nee | nee | nee | nee |
+| 3 | 5 | nee | nee | nee | nee | nee |
+| 4 | 5 | ja | ja | nee | nee | nee |
+| 5 | 5 | ja | ja | nee | nee | nee |
+| 6 | 5 | ja | nee | nee | nee | nee |
+| **7**, Illusion | 5 | ja | ja | ja | ja | ja |
+| 8 | 4 | nee | nee | nee | nee | nee |
+| 9 | 4 | nee | nee | nee | nee | nee |
+
+“Nee” betekent dat de integratie de functie niet automatisch inschakelt. Heeft jouw afzuigkap die functie wel, zoek de code dan op met de [handleiding voor het zoeken van codes](../../custom_components/elica_connect_plus/DISCOVERY.nl.md), vul die in bij de opties en laat het ons weten.
+
+Niet ondersteund: afzuigkappen die niet met de Elica Connect-app werken, en de luchtreiniger Snap.
+
+## Met andere apparaten en apps
+
+| Apparaat of app | Opmerkingen |
+|---|---|
+| Elica Connect-app | Je kunt de app tegelijk met de integratie gebruiken. Omdat ze zich met dezelfde gebruiker bij de cloud aanmelden, zouden ze elkaars live-updates even kunnen onderbreken, al is dat nog niet waargenomen |
+| Afstandsbediening en knoppen van de afzuigkap | Die werken altijd, en de wijzigingen verschijnen in Home Assistant |
+| Meerdere afzuigkappen | Elke afzuigkap voeg je apart toe. Vanaf de tweede doe je dat met de hand |
+| Alexa, dashboards, automatiseringen | Zie de [handleidingen](../README.nl.md) |
+
+## Netwerk
+
+De afzuigkap heeft wifi en internet nodig: lokale bediening is er niet. Home Assistant moet `cloudprod.elica.com` kunnen bereiken op poort 443 en `cloudprodmqtt.elica.com` op poort 8883. Is die tweede verbinding geblokkeerd, dan werkt alles nog steeds, maar verschijnen wijzigingen binnen 30 seconden in plaats van meteen.
+
+## Talen
+
+De gebruikersinterface, de README en de handleidingen zijn er in het Engels, Italiaans, Duits, Spaans, Frans, Nederlands en Europees Portugees. De Duitse, Spaanse, Franse, Nederlandse en Portugese teksten zijn niet door een moedertaalspreker nagelezen. Verbeteringen zijn welkom.

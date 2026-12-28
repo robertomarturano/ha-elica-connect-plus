@@ -1,6 +1,6 @@
 # Automationen
 
-🇬🇧 [English](automations.md) · 🇮🇹 [Italiano](automations.it.md) · 🇪🇸 [Español](automations.es.md) · 🇫🇷 [Français](automations.fr.md)
+🇬🇧 [English](automations.md) · 🇮🇹 [Italiano](automations.it.md) · 🇪🇸 [Español](automations.es.md) · 🇫🇷 [Français](automations.fr.md) · 🇳🇱 [Nederlands](automations.nl.md) · 🇵🇹 [Português](automations.pt.md)
 
 Hier findest du dreizehn fertige Beispiele, eines pro Block. Zum Einfügen öffnest du *Einstellungen → Automationen & Szenen → Automation erstellen → Neue Automation erstellen → ⋮ → In YAML bearbeiten*.
 

@@ -1,6 +1,6 @@
 # Trovare i codici di una cappa
 
-🇬🇧 [English](DISCOVERY.md) · 🇩🇪 [Deutsch](DISCOVERY.de.md) · 🇪🇸 [Español](DISCOVERY.es.md) · 🇫🇷 [Français](DISCOVERY.fr.md)
+🇬🇧 [English](DISCOVERY.md) · 🇩🇪 [Deutsch](DISCOVERY.de.md) · 🇪🇸 [Español](DISCOVERY.es.md) · 🇫🇷 [Français](DISCOVERY.fr.md) · 🇳🇱 [Nederlands](DISCOVERY.nl.md) · 🇵🇹 [Português](DISCOVERY.pt.md)
 
 Ogni funzione di una cappa Elica è identificata da un numero, il codice, a cui corrisponde un valore. L'integrazione conosce già i modelli da 1 a 9. Se hai un'altra cappa, o vuoi attivare una funzione a mano, ti basta trovare il codice una volta e inserirlo nelle opzioni.
 

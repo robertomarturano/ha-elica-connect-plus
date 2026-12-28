@@ -1,0 +1,127 @@
+# Elica Connect Plus
+
+Home Assistant-integratie voor **Elica Connect**-afzuigkappen van [Elica](https://www.elica.com): de modellen die je met de Elica Connect-app bedient. De integratie werkt via de Elica-cloud en gebruikt een eigen clientbibliotheek.
+
+🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇵🇹 [Português](README.pt.md)
+
+> Getest met de **Elica Illusion** (model 7, productcode PRF0172645B). Op de pagina [Compatibiliteit](docs/guides/compatibility.nl.md) lees je wat er met deze versie is gecontroleerd en wat nog niet. Je hebt Home Assistant 2026.1 of nieuwer nodig.
+
+## Wat je ermee kunt doen
+
+- De afzuigkap inschakelen zodra de kookplaat aanstaat, en de snelheid verhogen als de lucht slechter wordt
+- De afzuigkap enkele minuten na het koken automatisch uitschakelen
+- Een melding krijgen als het vetfilter gereinigd moet worden
+- De verlichting van de afzuigkap 's avonds als oriëntatieverlichting gebruiken
+
+## Entiteiten
+
+- **Ventilator** (heeft de naam van de afzuigkap) — vaste snelheden (laag, gemiddeld, hoog, intensief, boost) en automatische modus
+- **Licht** — helderheid, instelbare wittint en vijf vaste wittinten
+- **Sfeerverlichting** — tweede lamp, indien aanwezig
+- **Timer** — aantal minuten tot de afzuigkap uitschakelt
+- **Filter** — efficiëntie van het vetfilter
+- **Luchtkwaliteit** — van uitstekend tot zeer slecht, zolang de afzuigkap die meet
+- **Snelheidstimer** — aantal minuten tot de afzuigkap een intensieve snelheid verlaagt
+- **Snelheid** — naam van de huidige snelheid, optioneel, voor dashboards en gesproken berichten
+- **Verbinding** — geeft aan of de afzuigkap met de cloud is verbonden. Na 5 minuten zonder contact toont de sensor *Verbroken* en zijn de andere entiteiten niet meer beschikbaar
+- **Koolstoffilter, storingscode** — diagnostische gegevens, standaard uitgeschakeld
+
+Wijzigingen verschijnen live. Na een opdracht zie je de nieuwe toestand meteen. Als de cloud de opdracht weigert, komt de vorige toestand terug en lees je in een melding waarom.
+
+## Hoe de gegevens binnenkomen
+
+De Elica-cloud geeft wijzigingen binnen enkele seconden door. Daarnaast leest de integratie elke 5 minuten de volledige toestand uit, of elke 30 seconden zolang er geen live-updates binnenkomen.
+
+## Afzuigkappen
+
+Bij nieuwe installaties worden de functies van de modellen 1 tot en met 9 automatisch herkend. Alleen model 7 is op een echte afzuigkap gecontroleerd. Voor de andere modellen volgt de integratie de beschrijving van de fabrikant. Bij elke andere afzuigkap werken de ventilator, het licht en het filter. De overige functies schakel je in met de codes die je met behulp van [DISCOVERY.nl.md](custom_components/elica_connect_plus/DISCOVERY.nl.md) vindt.
+
+Niet ondersteund: afzuigkappen die niet met de Elica Connect-app werken, en de luchtreiniger Snap, die andere codes gebruikt.
+
+## Installatie
+
+Installeer eerst de Elica Connect-app, maak een account aan en voeg de afzuigkap daar toe. Hij moet al in de app werken.
+
+Soms vindt Home Assistant de afzuigkap automatisch in het thuisnetwerk en verschijnt hij als voorstel onder *Instellingen → Apparaten en diensten*. Je hoeft dan alleen nog de accountgegevens in te vullen. Dit werkt voor de eerste afzuigkap, mits de netwerknaam met `elccore` begint, zoals bij de Illusion.
+
+1. HACS → ⋮ → *Aangepaste repositories*: voeg deze repository toe als **Integratie**
+2. Installeer **Elica Connect Plus** en herstart Home Assistant
+3. *Instellingen → Apparaten en diensten → Integratie toevoegen*: kies **Elica Connect Plus**
+4. **E-mailadres**: vul het adres in dat je in de Elica Connect-app gebruikt
+5. **Wachtwoord**: vul het wachtwoord van hetzelfde account in
+6. **Afzuigkap**: deze stap verschijnt alleen als er meerdere afzuigkappen aan het account zijn gekoppeld. Kies er één en voeg de andere daarna een voor een toe
+
+[![Integratie toevoegen](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=elica_connect_plus)
+
+Gebruik je geen HACS, kopieer dan `custom_components/elica_connect_plus` naar de map `custom_components` en herstart Home Assistant.
+
+## Verwijderen
+
+Verwijder de integratie onder *Instellingen → Apparaten en diensten*. Verwijder daarna de download in HACS, of de map als je die met de hand hebt gekopieerd, en herstart Home Assistant. In de app en op de afzuigkap blijft niets achter.
+
+## Bijwerken vanaf 1.0
+
+De entiteiten en hun ID's blijven gelijk. Alleen de weergegeven naam van de ventilator verandert: die is nu gelijk aan de naam van de afzuigkap. Bij bestaande installaties staat de optie *Functies herkennen aan het model* uit. Schakel die zelf in als je de functies van het model wilt gebruiken. In de [release-opmerkingen](docs/releases/2.0.0-beta.1.md) (in het Engels) lees je wat er aan de percentages van de ventilator verandert.
+
+## Opties
+
+| Optie | Wat de optie doet |
+|---|---|
+| Functies herkennen aan het model | Gebruikt de snelheden en functies van het model. Er kunnen nieuwe entiteiten bij komen en bij afzuigkappen met vier snelheden veranderen de percentages. Alleen model 7 (Illusion) is gecontroleerd. |
+| Codes zoeken: codes in het logboek schrijven | Elke wijziging komt met het voorvoegsel 🔍 DISCOVERY in het logboek te staan. Schakel deze optie na het zoeken weer uit, want het logboek groeit snel. |
+| Code voor de luchtkwaliteit | Illusion: 112. |
+| Waarde van code 64 in de automatische modus | Voegt de automatische modus toe aan de ventilator. Illusion: 16. |
+| Code voor de wittint van de hoofdverlichting | Hiermee stel je de wittint van de hoofdverlichting in, van warm tot koel. Illusion: 97. |
+| Code voor de sfeerverlichting | Voegt een tweede lamp toe. Illusion: 100. |
+| Code voor de wittint van de sfeerverlichting | Alleen nodig als de wittint van de sfeerverlichting instelbaar is. Bij de Illusion is dat niet zo. |
+| Code voor de uitschakeltimer | Illusion: 432. |
+| Code voor de snelheidstimer | Aantal minuten tot de afzuigkap een intensieve snelheid automatisch verlaagt. Illusion: 69. |
+| Sensor met de naam van de snelheid toevoegen | Handig voor dashboards en gesproken berichten. |
+| Wifiverbinding van de afzuigkap actief houden | Stuurt bij elke uitlezing de huidige helderheid opnieuw naar de afzuigkap. Alleen voor afzuigkappen die de wifiverbinding verliezen. |
+| Server voor live-updates | Wijzig dit alleen als Elica het serveradres verandert. |
+| Poort voor live-updates | Normaal 8883, altijd versleuteld. |
+
+## Beperkingen
+
+De afzuigkap heeft geen lokale bediening. Zonder internet of zonder de Elica-cloud kan de integratie hem niet uitlezen of bedienen. Je kunt met de integratie geen filters resetten. Ook de vooraf ingestelde programma's en de statistieken van de app zijn niet beschikbaar. De integratie en de Elica-app melden zich met dezelfde gebruiker aan bij de cloud. Daardoor zouden ze elkaars live-updates even kunnen onderbreken, al is dat nog niet waargenomen.
+
+## Als iets niet werkt
+
+- **De entiteiten zijn niet beschikbaar.** De Elica-cloud reageert niet, of de afzuigkap is al 5 minuten niet met de cloud verbonden. De verbindingssensor laat zien wat er aan de hand is. Controleer of de app werkt en wacht daarna even: de integratie probeert het automatisch opnieuw.
+- **Home Assistant vraagt je om je opnieuw aan te melden.** Het wachtwoord is gewijzigd. Vul het nieuwe wachtwoord in bij het verzoek om je opnieuw aan te melden, of kies *Opnieuw configureren*.
+- **De verbindingssensor toont *Verbroken*.** De afzuigkap heeft geen verbinding met de cloud. Controleer de wifiverbinding. Komt de verbinding niet terug, haal de afzuigkap dan een minuut van de stroom.
+- **Na een opdracht keert de afzuigkap terug naar de vorige toestand.** De cloud heeft de opdracht geweigerd of de afzuigkap heeft die niet binnen 40 seconden bevestigd. In de melding lees je de reden.
+- **De luchtkwaliteit is onbekend.** De afzuigkap geeft de luchtkwaliteit alleen door zolang hij die meet, meestal in de automatische modus.
+
+## Handleidingen
+
+- [Alle documenten](docs/README.nl.md)
+- [Automatiseringen](docs/guides/automations.nl.md)
+- [Dashboard](docs/guides/dashboard.nl.md)
+- [Alexa](docs/guides/alexa.nl.md)
+- [Compatibiliteit](docs/guides/compatibility.nl.md)
+- [Bekende fouten](docs/releases/known-bugs.md) (in het Engels)
+
+## Ontwikkeling
+
+Pull requests dien je in op de branch `beta`: zie [CONTRIBUTING.md](CONTRIBUTING.md) (in het Engels). GitHub voert de controles van HACS, Hassfest en Ruff uit. De beheerder voert vóór elke publicatie alle tests uit. Licentie: [MIT](LICENSE).
+
+## Disclaimer
+
+**Elica Connect Plus is een onafhankelijk, niet-officieel project. Het is niet
+gelieerd aan, geautoriseerd door of goedgekeurd door Elica S.p.A.**, de
+aanbieder van het Elica Connect-systeem en het bijbehorende ecosysteem.
+“Elica”, “Elica Connect” en alle bijbehorende namen, merken en logo's zijn
+handelsmerken van Elica S.p.A. of van de respectieve eigenaren en worden hier
+uitsluitend ter identificatie gebruikt. Deze integratie maakt gebruik van een
+niet-gedocumenteerde interface die door reverse engineering is achterhaald en
+die op elk moment kan veranderen of niet meer kan werken.
+
+De software wordt geleverd in de huidige staat (“as is”), zonder enige
+garantie. De auteurs en bijdragers aanvaarden **geen aansprakelijkheid** voor schade aan apparaten of
+eigendommen, storingen, gegevensverlies, onderbreking van de dienst of
+problemen met het account die uit het gebruik voortvloeien. **Je gebruikt de
+software volledig op eigen risico.**
+
+De volledige tekst staat in [DISCLAIMER.md](DISCLAIMER.md) (in het Engels,
+Italiaans, Duits, Spaans, Frans, Nederlands en Portugees).

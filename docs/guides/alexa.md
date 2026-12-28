@@ -1,6 +1,6 @@
 # Alexa
 
-🇮🇹 [Italiano](alexa.it.md) · 🇩🇪 [Deutsch](alexa.de.md) · 🇪🇸 [Español](alexa.es.md) · 🇫🇷 [Français](alexa.fr.md)
+🇮🇹 [Italiano](alexa.it.md) · 🇩🇪 [Deutsch](alexa.de.md) · 🇪🇸 [Español](alexa.es.md) · 🇫🇷 [Français](alexa.fr.md) · 🇳🇱 [Nederlands](alexa.nl.md) · 🇵🇹 [Português](alexa.pt.md)
 
 How to command the hood by voice and how to make an Echo speak. Nothing here is part of the integration: it is the configuration of your Home Assistant.
 

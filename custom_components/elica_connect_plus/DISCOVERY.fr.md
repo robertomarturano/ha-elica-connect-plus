@@ -1,6 +1,6 @@
 # Trouver les codes d'une hotte
 
-🇬🇧 [English](DISCOVERY.md) · 🇮🇹 [Italiano](DISCOVERY.it.md) · 🇩🇪 [Deutsch](DISCOVERY.de.md) · 🇪🇸 [Español](DISCOVERY.es.md)
+🇬🇧 [English](DISCOVERY.md) · 🇮🇹 [Italiano](DISCOVERY.it.md) · 🇩🇪 [Deutsch](DISCOVERY.de.md) · 🇪🇸 [Español](DISCOVERY.es.md) · 🇳🇱 [Nederlands](DISCOVERY.nl.md) · 🇵🇹 [Português](DISCOVERY.pt.md)
 
 Chaque fonction d'une hotte Elica est identifiée par un numéro, le code, auquel correspond une valeur. L'intégration connaît les modèles 1 à 9. Pour une autre hotte, ou pour activer une fonction manuellement, il suffit de trouver son code une fois et de le saisir dans les options.
 

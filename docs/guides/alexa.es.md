@@ -1,6 +1,6 @@
 # Alexa
 
-🇬🇧 [English](alexa.md) · 🇮🇹 [Italiano](alexa.it.md) · 🇩🇪 [Deutsch](alexa.de.md) · 🇫🇷 [Français](alexa.fr.md)
+🇬🇧 [English](alexa.md) · 🇮🇹 [Italiano](alexa.it.md) · 🇩🇪 [Deutsch](alexa.de.md) · 🇫🇷 [Français](alexa.fr.md) · 🇳🇱 [Nederlands](alexa.nl.md) · 🇵🇹 [Português](alexa.pt.md)
 
 Cómo controlar la campana con la voz y reproducir mensajes de voz en un Echo. Nada de esto forma parte de la integración: se configura en tu propio Home Assistant.
 

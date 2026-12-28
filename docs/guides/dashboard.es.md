@@ -1,6 +1,6 @@
 # Panel de control
 
-🇬🇧 [English](dashboard.md) · 🇮🇹 [Italiano](dashboard.it.md) · 🇩🇪 [Deutsch](dashboard.de.md) · 🇫🇷 [Français](dashboard.fr.md)
+🇬🇧 [English](dashboard.md) · 🇮🇹 [Italiano](dashboard.it.md) · 🇩🇪 [Deutsch](dashboard.de.md) · 🇫🇷 [Français](dashboard.fr.md) · 🇳🇱 [Nederlands](dashboard.nl.md) · 🇵🇹 [Português](dashboard.pt.md)
 
 Tarjetas para la campana, de la más sencilla a la más completa. Para añadirlas, elige *Editar panel de control → Añadir tarjeta → Manual* y pega el YAML.
 

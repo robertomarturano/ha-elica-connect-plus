@@ -2,7 +2,7 @@
 
 Integrazione di Home Assistant per le cappe **Elica Connect** di [Elica](https://www.elica.com), cioè quelle che si comandano con l'app Elica Connect. Funziona tramite il cloud Elica e usa una libreria sviluppata appositamente per questo progetto.
 
-🇬🇧 [English](README.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md)
+🇬🇧 [English](README.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇳🇱 [Nederlands](README.nl.md) · 🇵🇹 [Português](README.pt.md)
 
 > Provata su: **Elica Illusion** (modello 7, codice prodotto PRF0172645B). La pagina [Compatibilità](docs/guides/compatibility.it.md) dice che cosa è stato verificato con questa versione e che cosa no. Home Assistant 2026.1 o successivo.
 
@@ -124,4 +124,4 @@ servizio o problemi con l'account derivanti dal suo utilizzo. **L'uso è
 interamente a tuo rischio.**
 
 Il testo completo è in [DISCLAIMER.md](DISCLAIMER.md), disponibile in inglese,
-italiano, tedesco, spagnolo e francese.
+italiano, tedesco, spagnolo, francese, olandese e portoghese.

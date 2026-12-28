@@ -1,6 +1,6 @@
 # Compatibilità
 
-🇬🇧 [English](compatibility.md) · 🇩🇪 [Deutsch](compatibility.de.md) · 🇪🇸 [Español](compatibility.es.md) · 🇫🇷 [Français](compatibility.fr.md)
+🇬🇧 [English](compatibility.md) · 🇩🇪 [Deutsch](compatibility.de.md) · 🇪🇸 [Español](compatibility.es.md) · 🇫🇷 [Français](compatibility.fr.md) · 🇳🇱 [Nederlands](compatibility.nl.md) · 🇵🇹 [Português](compatibility.pt.md)
 
 Questa pagina elenca le versioni di Home Assistant e le cappe con cui funziona l'integrazione, e spiega come sono state verificate.
 
@@ -66,4 +66,4 @@ La cappa ha bisogno del Wi-Fi e di internet, perché non ha un controllo locale.
 
 ## Lingue
 
-Interfaccia, README e guide sono in inglese, italiano, tedesco, spagnolo e francese. Tedesco, spagnolo e francese non sono stati riletti da un madrelingua: le correzioni sono benvenute.
+Interfaccia, README e guide sono in inglese, italiano, tedesco, spagnolo, francese, olandese e portoghese europeo. Tedesco, spagnolo, francese, olandese e portoghese non sono stati riletti da un madrelingua: le correzioni sono benvenute.

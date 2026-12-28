@@ -2,7 +2,7 @@
 
 Intégration Home Assistant pour les hottes **Elica Connect** d'[Elica](https://www.elica.com), c'est-à-dire celles que l'on commande avec l'application Elica Connect. Elle passe par le cloud Elica, au moyen de sa propre bibliothèque.
 
-🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md)
+🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇳🇱 [Nederlands](README.nl.md) · 🇵🇹 [Português](README.pt.md)
 
 > Testée sur : **Elica Illusion** (modèle 7, code produit PRF0172645B). La page [Compatibilité](docs/guides/compatibility.fr.md) indique ce qui a été vérifié avec cette version et ce qui ne l'a pas été. Home Assistant 2026.1 ou ultérieur.
 
@@ -123,4 +123,4 @@ d'interruption de service ou de problème de compte résultant de son
 utilisation. **Vous l'utilisez entièrement à vos propres risques.**
 
 Voir [DISCLAIMER.md](DISCLAIMER.md) pour le texte complet (disponible en
-anglais, italien, allemand, espagnol et français).
+anglais, italien, allemand, espagnol, français, néerlandais et portugais).

@@ -1,0 +1,213 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Iniciar sessão no Elica Connect",
+        "description": "Utilize a conta da aplicação Elica Connect. É necessário que o exaustor já funcione na aplicação.",
+        "data": {
+          "email": "Endereço de email",
+          "password": "Palavra-passe"
+        },
+        "data_description": {
+          "email": "O endereço que utiliza na aplicação Elica Connect.",
+          "password": "A palavra-passe da mesma conta."
+        }
+      },
+      "select_device": {
+        "title": "Escolher um exaustor",
+        "description": "Esta conta tem mais do que um exaustor. Adicione os restantes um de cada vez.",
+        "data": {
+          "device_id": "Exaustor"
+        },
+        "data_description": {
+          "device_id": "O exaustor que pretende adicionar agora, com o nome que tem na aplicação."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Iniciar sessão novamente",
+        "description": "A nuvem da Elica deixou de aceitar esta conta. Introduza a palavra-passe atual.",
+        "data": {
+          "email": "Endereço de email",
+          "password": "Palavra-passe"
+        },
+        "data_description": {
+          "email": "O endereço que utiliza na aplicação Elica Connect.",
+          "password": "A palavra-passe da mesma conta."
+        }
+      },
+      "reconfigure": {
+        "title": "Alterar a conta",
+        "description": "Utilize esta opção se o email ou a palavra-passe tiverem mudado ou se o exaustor tiver passado para outra conta.",
+        "data": {
+          "email": "Endereço de email",
+          "password": "Palavra-passe"
+        },
+        "data_description": {
+          "email": "O endereço que utiliza na aplicação Elica Connect.",
+          "password": "A palavra-passe da mesma conta."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "A nuvem da Elica recusou o email ou a palavra-passe",
+      "cannot_connect": "A nuvem da Elica não responde. Tente novamente mais tarde",
+      "no_devices": "Esta conta não tem nenhum exaustor",
+      "unknown": "Ocorreu um erro inesperado. Consulte os detalhes no registo",
+      "other_account": "O exaustor não está associado a esta conta"
+    },
+    "abort": {
+      "already_configured": "Este exaustor já foi adicionado",
+      "already_in_progress": "Já está em curso a configuração de um exaustor",
+      "reauth_successful": "A sessão foi iniciada novamente com êxito",
+      "reconfigure_successful": "A conta foi alterada"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Funções do exaustor",
+        "description": "As funções dos modelos conhecidos são reconhecidas automaticamente. Os códigos só são necessários para outros exaustores: o ficheiro DISCOVERY.pt.md explica como os encontrar. O valor 0 significa que o código não está definido.",
+        "data": {
+          "auto_features": "Reconhecer as funções pelo modelo",
+          "discovery_mode": "Pesquisa de códigos: anotar as alterações no registo",
+          "cap_air_quality": "Código da qualidade do ar",
+          "fan_auto_value": "Valor do código 64 no modo automático",
+          "cap_light_color": "Código da cor da luz",
+          "cap_ambient_brightness": "Código da luz ambiente",
+          "cap_ambient_color": "Código da cor da luz ambiente",
+          "cap_timer": "Código do temporizador de desligamento",
+          "cap_speed_timer": "Código do temporizador da velocidade",
+          "speed_text_sensor": "Adicionar um sensor com o nome da velocidade",
+          "aggressive_keepalive": "Manter ativa a ligação do exaustor",
+          "mqtt_host": "Servidor das atualizações em tempo real",
+          "mqtt_port": "Porta das atualizações em tempo real"
+        },
+        "data_description": {
+          "auto_features": "Utiliza as velocidades e as funções próprias do modelo. Podem surgir novas entidades e, nos exaustores de quatro velocidades, as percentagens mudam. Só o modelo 7 (Illusion) foi verificado.",
+          "discovery_mode": "Cada alteração é anotada com o prefixo 🔍 DISCOVERY. Desative a opção quando terminar, porque o registo cresce rapidamente.",
+          "cap_air_quality": "Illusion: 112.",
+          "fan_auto_value": "Acrescenta o modo automático ao ventilador. Illusion: 16.",
+          "cap_light_color": "Permite regular o branco da luz principal, de quente a frio. Illusion: 97.",
+          "cap_ambient_brightness": "Acrescenta uma segunda luz. Illusion: 100.",
+          "cap_ambient_color": "Apenas se for possível regular o tom de branco da luz ambiente; no Illusion não é possível.",
+          "cap_timer": "Illusion: 432.",
+          "cap_speed_timer": "Minutos que faltam para o exaustor passar automaticamente de uma velocidade intensiva para uma mais baixa. Illusion: 69.",
+          "speed_text_sensor": "Útil para dashboards e anúncios de voz.",
+          "aggressive_keepalive": "Em cada leitura periódica, volta a enviar ao exaustor o brilho atual. Apenas para exaustores que perdem a ligação Wi-Fi.",
+          "mqtt_host": "Altere-o apenas se a Elica mudar de servidor.",
+          "mqtt_port": "Normalmente é a 8883; a ligação é sempre encriptada."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connection": {
+        "name": "Ligação"
+      }
+    },
+    "fan": {
+      "fan": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Automático",
+              "low": "Baixa",
+              "medium": "Média",
+              "high": "Alta",
+              "intensive": "Intensiva",
+              "boost": "Boost"
+            }
+          }
+        }
+      }
+    },
+    "light": {
+      "light": {
+        "name": "Luz",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "very_warm": "Muito quente",
+              "warm": "Quente",
+              "neutral": "Neutro",
+              "cool": "Frio",
+              "very_cool": "Muito frio"
+            }
+          }
+        }
+      },
+      "ambient_light": {
+        "name": "Luz ambiente",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "very_warm": "Muito quente",
+              "warm": "Quente",
+              "neutral": "Neutro",
+              "cool": "Frio",
+              "very_cool": "Muito frio"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "timer": {
+        "name": "Temporizador"
+      }
+    },
+    "sensor": {
+      "filter": {
+        "name": "Filtro"
+      },
+      "air_quality": {
+        "name": "Qualidade do ar",
+        "state": {
+          "excellent": "Excelente",
+          "good": "Boa",
+          "fair": "Razoável",
+          "poor": "Má",
+          "very_poor": "Muito má"
+        }
+      },
+      "speed_timer": {
+        "name": "Temporizador da velocidade"
+      },
+      "speed_text": {
+        "name": "Velocidade",
+        "state": {
+          "off": "Desligado",
+          "low": "Baixa",
+          "medium": "Média",
+          "high": "Alta",
+          "intensive": "Intensiva",
+          "boost": "Boost"
+        }
+      },
+      "charcoal_filter": {
+        "name": "Filtro de carvão"
+      },
+      "fault_code": {
+        "name": "Código de avaria"
+      }
+    }
+  },
+  "exceptions": {
+    "account_refused": {
+      "message": "A nuvem da Elica deixou de aceitar esta conta"
+    },
+    "read_failed": {
+      "message": "Não foi possível obter o estado do exaustor: {error}"
+    },
+    "command_refused": {
+      "message": "A nuvem da Elica recusou o comando (HTTP {status})"
+    },
+    "command_failed": {
+      "message": "O comando não chegou à nuvem da Elica: {error}"
+    },
+    "unknown_effect": {
+      "message": "A luz não tem nenhum tom chamado {effect}"
+    }
+  }
+}

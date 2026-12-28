@@ -1,6 +1,6 @@
 # Dashboard
 
-🇬🇧 [English](dashboard.md) · 🇮🇹 [Italiano](dashboard.it.md) · 🇪🇸 [Español](dashboard.es.md) · 🇫🇷 [Français](dashboard.fr.md)
+🇬🇧 [English](dashboard.md) · 🇮🇹 [Italiano](dashboard.it.md) · 🇪🇸 [Español](dashboard.es.md) · 🇫🇷 [Français](dashboard.fr.md) · 🇳🇱 [Nederlands](dashboard.nl.md) · 🇵🇹 [Português](dashboard.pt.md)
 
 Hier findest du Karten für die Haube, von einfach bis umfangreich. Wähle *Dashboard bearbeiten → Karte hinzufügen → Manuell* und füge das YAML ein.
 

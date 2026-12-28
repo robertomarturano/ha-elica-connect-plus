@@ -7,7 +7,7 @@
 
 Home Assistant integration for **Elica Connect** range hoods made by [Elica](https://www.elica.com), the ones controlled with the Elica Connect app. It works through the Elica cloud, with its own client library.
 
-🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md)
+🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇳🇱 [Nederlands](README.nl.md) · 🇵🇹 [Português](README.pt.md)
 
 > Tried on: **Elica Illusion** (model 7, product code PRF0172645B). [Compatibility](docs/guides/compatibility.md) says what has been verified with this version and what has not. Home Assistant 2026.1 or later.
 
@@ -127,4 +127,4 @@ property, malfunction, data loss, service disruption or account issues
 arising from its use. **You use it entirely at your own risk.**
 
 See [DISCLAIMER.md](DISCLAIMER.md) for the full text (available in English,
-Italiano, Deutsch, Español and Français).
+Italiano, Deutsch, Español, Français, Nederlands and Português).

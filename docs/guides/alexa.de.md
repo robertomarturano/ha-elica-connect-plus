@@ -1,6 +1,6 @@
 # Alexa
 
-🇬🇧 [English](alexa.md) · 🇮🇹 [Italiano](alexa.it.md) · 🇪🇸 [Español](alexa.es.md) · 🇫🇷 [Français](alexa.fr.md)
+🇬🇧 [English](alexa.md) · 🇮🇹 [Italiano](alexa.it.md) · 🇪🇸 [Español](alexa.es.md) · 🇫🇷 [Français](alexa.fr.md) · 🇳🇱 [Nederlands](alexa.nl.md) · 🇵🇹 [Português](alexa.pt.md)
 
 So steuerst du die Haube per Sprache und lässt einen Echo Ansagen machen. Das alles gehört nicht zur Integration, sondern zur Konfiguration deines Home Assistant.
 

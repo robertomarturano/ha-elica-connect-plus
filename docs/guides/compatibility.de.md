@@ -1,6 +1,6 @@
 # Kompatibilität
 
-🇬🇧 [English](compatibility.md) · 🇮🇹 [Italiano](compatibility.it.md) · 🇪🇸 [Español](compatibility.es.md) · 🇫🇷 [Français](compatibility.fr.md)
+🇬🇧 [English](compatibility.md) · 🇮🇹 [Italiano](compatibility.it.md) · 🇪🇸 [Español](compatibility.es.md) · 🇫🇷 [Français](compatibility.fr.md) · 🇳🇱 [Nederlands](compatibility.nl.md) · 🇵🇹 [Português](compatibility.pt.md)
 
 Diese Seite zeigt, welche Versionen und Modelle unterstützt werden und wie sie geprüft wurden.
 
@@ -66,4 +66,4 @@ Die Haube braucht WLAN und eine Internetverbindung, denn sie lässt sich nicht l
 
 ## Sprachen
 
-Benutzeroberfläche, README und Anleitungen gibt es auf Englisch, Italienisch, Deutsch, Spanisch und Französisch. Die deutschen, spanischen und französischen Texte wurden nicht von Muttersprachlern geprüft. Korrekturen sind willkommen.
+Benutzeroberfläche, README und Anleitungen gibt es auf Englisch, Italienisch, Deutsch, Spanisch, Französisch, Niederländisch und europäischem Portugiesisch. Die deutschen, spanischen, französischen, niederländischen und portugiesischen Texte wurden nicht von Muttersprachlern geprüft. Korrekturen sind willkommen.

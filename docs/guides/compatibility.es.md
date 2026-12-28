@@ -1,6 +1,6 @@
 # Compatibilidad
 
-🇬🇧 [English](compatibility.md) · 🇮🇹 [Italiano](compatibility.it.md) · 🇩🇪 [Deutsch](compatibility.de.md) · 🇫🇷 [Français](compatibility.fr.md)
+🇬🇧 [English](compatibility.md) · 🇮🇹 [Italiano](compatibility.it.md) · 🇩🇪 [Deutsch](compatibility.de.md) · 🇫🇷 [Français](compatibility.fr.md) · 🇳🇱 [Nederlands](compatibility.nl.md) · 🇵🇹 [Português](compatibility.pt.md)
 
 Con qué versiones y modelos funciona la integración, y cómo se ha comprobado.
 
@@ -66,4 +66,4 @@ La campana necesita Wi-Fi e internet, ya que no se puede controlar de forma loca
 
 ## Idiomas
 
-La interfaz, el README y las guías están en inglés, italiano, alemán, español y francés. Ningún hablante nativo ha revisado los textos en alemán, español y francés; las correcciones son bienvenidas.
+La interfaz, el README y las guías están en inglés, italiano, alemán, español, francés, neerlandés y portugués europeo. Ningún hablante nativo ha revisado los textos en alemán, español, francés, neerlandés y portugués; las correcciones son bienvenidas.

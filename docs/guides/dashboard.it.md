@@ -1,6 +1,6 @@
 # Plancia
 
-🇬🇧 [English](dashboard.md) · 🇩🇪 [Deutsch](dashboard.de.md) · 🇪🇸 [Español](dashboard.es.md) · 🇫🇷 [Français](dashboard.fr.md)
+🇬🇧 [English](dashboard.md) · 🇩🇪 [Deutsch](dashboard.de.md) · 🇪🇸 [Español](dashboard.es.md) · 🇫🇷 [Français](dashboard.fr.md) · 🇳🇱 [Nederlands](dashboard.nl.md) · 🇵🇹 [Português](dashboard.pt.md)
 
 Qui trovi le schede per la cappa, dalla più semplice alla più completa. Per aggiungerne una scegli *Modifica plancia → Aggiungi scheda → Manuale* e incolla il codice YAML.
 

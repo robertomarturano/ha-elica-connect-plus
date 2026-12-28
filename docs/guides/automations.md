@@ -1,6 +1,6 @@
 # Automations
 
-🇮🇹 [Italiano](automations.it.md) · 🇩🇪 [Deutsch](automations.de.md) · 🇪🇸 [Español](automations.es.md) · 🇫🇷 [Français](automations.fr.md)
+🇮🇹 [Italiano](automations.it.md) · 🇩🇪 [Deutsch](automations.de.md) · 🇪🇸 [Español](automations.es.md) · 🇫🇷 [Français](automations.fr.md) · 🇳🇱 [Nederlands](automations.nl.md) · 🇵🇹 [Português](automations.pt.md)
 
 Thirteen examples ready to paste, one for each block: *Settings → Automations & scenes → Create automation → Create new automation → ⋮ → Edit in YAML*.
 

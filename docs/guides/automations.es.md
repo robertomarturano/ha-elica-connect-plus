@@ -1,6 +1,6 @@
 # Automatizaciones
 
-🇬🇧 [English](automations.md) · 🇮🇹 [Italiano](automations.it.md) · 🇩🇪 [Deutsch](automations.de.md) · 🇫🇷 [Français](automations.fr.md)
+🇬🇧 [English](automations.md) · 🇮🇹 [Italiano](automations.it.md) · 🇩🇪 [Deutsch](automations.de.md) · 🇫🇷 [Français](automations.fr.md) · 🇳🇱 [Nederlands](automations.nl.md) · 🇵🇹 [Português](automations.pt.md)
 
 Trece ejemplos listos para pegar, uno en cada bloque. Para añadirlos, ve a *Configuración → Automatizaciones y escenas → Crear automatización → Crear nueva automatización → ⋮ → Editar en YAML*.
 

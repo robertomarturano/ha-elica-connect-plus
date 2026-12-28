@@ -1,6 +1,6 @@
 # Alexa
 
-🇬🇧 [English](alexa.md) · 🇩🇪 [Deutsch](alexa.de.md) · 🇪🇸 [Español](alexa.es.md) · 🇫🇷 [Français](alexa.fr.md)
+🇬🇧 [English](alexa.md) · 🇩🇪 [Deutsch](alexa.de.md) · 🇪🇸 [Español](alexa.es.md) · 🇫🇷 [Français](alexa.fr.md) · 🇳🇱 [Nederlands](alexa.nl.md) · 🇵🇹 [Português](alexa.pt.md)
 
 Questa guida spiega come comandare la cappa a voce e come far parlare un Echo. Nulla di quanto descritto fa parte dell'integrazione: si tratta di configurare il tuo Home Assistant.
 

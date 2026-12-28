@@ -1,6 +1,6 @@
 # Encontrar los códigos de una campana
 
-🇬🇧 [English](DISCOVERY.md) · 🇮🇹 [Italiano](DISCOVERY.it.md) · 🇩🇪 [Deutsch](DISCOVERY.de.md) · 🇫🇷 [Français](DISCOVERY.fr.md)
+🇬🇧 [English](DISCOVERY.md) · 🇮🇹 [Italiano](DISCOVERY.it.md) · 🇩🇪 [Deutsch](DISCOVERY.de.md) · 🇫🇷 [Français](DISCOVERY.fr.md) · 🇳🇱 [Nederlands](DISCOVERY.nl.md) · 🇵🇹 [Português](DISCOVERY.pt.md)
 
 Cada función de una campana Elica se identifica con un número, el código, que tiene un valor. La integración ya conoce los modelos 1 a 9. Si tienes otra campana o quieres activar una función a mano, solo tienes que encontrar el código una vez y escribirlo en las opciones.
 
