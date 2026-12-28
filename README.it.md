@@ -4,7 +4,7 @@ Integrazione di Home Assistant per le cappe **Elica Connect** di [Elica](https:/
 
 🇬🇧 [English](README.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇳🇱 [Nederlands](README.nl.md) · 🇵🇹 [Português](README.pt.md)
 
-> Provata su: **Elica Illusion** (modello 7, codice prodotto PRF0172645B). La pagina [Compatibilità](docs/guides/compatibility.it.md) dice che cosa è stato verificato con questa versione e che cosa no. Home Assistant 2026.1 o successivo.
+> Provata su: **Elica Illusion** (modello 7, codice prodotto PRF0172645B). La pagina [Compatibilità](docs/guides/compatibility.it.md) dice che cosa è stato verificato con questa versione e che cosa no. Home Assistant 2026.7 o successivo.
 
 ## Cosa ci puoi fare
 
@@ -25,6 +25,7 @@ Integrazione di Home Assistant per le cappe **Elica Connect** di [Elica](https:/
 - **Velocità** — il nome della velocità; è un sensore facoltativo, utile per le plance e gli annunci vocali
 - **Collegamento** — indica se la cappa è connessa al cloud; dopo 5 minuti senza contatto passa a *Disconnesso* e le altre entità diventano non disponibili
 - **Codice di guasto** e **Filtro al carbone** — entità di diagnostica, disabilitate per impostazione predefinita
+- **Aggiornamento Elica Connect Plus** — avvisa quando esce una versione nuova, se hai copiato i file a mano; con il Marketplace o HACS non c'è
 
 Lo stato si aggiorna in tempo reale. L'effetto di un comando si vede subito; se il cloud lo rifiuta, Home Assistant ripristina lo stato precedente e un messaggio spiega il motivo.
 
@@ -55,7 +56,7 @@ Home Assistant può rilevare automaticamente la cappa nella rete domestica e pro
 
 Senza Marketplace né HACS, copia `custom_components/elica_connect_plus` nella cartella `custom_components` e riavvia Home Assistant.
 
-**Perché un account GitHub:** questa integrazione si aggiunge dal suo indirizzo, quindi Home Assistant chiede a GitHub se c'è una versione nuova. Colleghi il tuo account gratuito una volta sola, e Home Assistant legge solo informazioni pubbliche. Se lo scolleghi, l'integrazione continua a funzionare, ma non ricevi più gli avvisi di aggiornamento. Se copi i file a mano gli avvisi non ci sono: guarda ogni tanto le [versioni pubblicate](https://github.com/robertomarturano/ha-elica-connect-plus/releases).
+**Perché un account GitHub:** questa integrazione si aggiunge dal suo indirizzo, quindi Home Assistant chiede a GitHub se c'è una versione nuova. Colleghi il tuo account gratuito una volta sola, e Home Assistant legge solo informazioni pubbliche. Se lo scolleghi, l'integrazione continua a funzionare, ma non ricevi più gli avvisi di aggiornamento. Se copi i file a mano l'account non serve: è l'integrazione stessa a cercare una versione nuova una volta al giorno, e puoi disattivare questo controllo nelle [opzioni](#opzioni).
 
 ## Rimozione
 
@@ -84,6 +85,7 @@ Le entità e i loro ID non cambiano; la ventola ora prende il nome della cappa. 
 | Mantieni attiva la connessione della cappa | A ogni lettura periodica invia di nuovo alla cappa la luminosità attuale. Serve solo per le cappe che si scollegano dal Wi-Fi. |
 | Server degli aggiornamenti in tempo reale | Modificalo solo se Elica cambia server. |
 | Porta degli aggiornamenti in tempo reale | Di norma è la 8883. La connessione è sempre cifrata. |
+| Verifica aggiornamenti automaticamente | Per chi ha copiato i file a mano: una volta al giorno Home Assistant chiede a GitHub se c'è una versione nuova e la mostra tra gli aggiornamenti. Non viene scaricato né installato nulla. Con il Marketplace o HACS, che avvisano già, non fa nulla. |
 
 ## Limiti
 

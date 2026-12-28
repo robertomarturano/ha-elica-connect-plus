@@ -4,7 +4,7 @@ Integração do Home Assistant para os exaustores **Elica Connect** da [Elica](h
 
 🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇳🇱 [Nederlands](README.nl.md)
 
-> Testada com: **Elica Illusion** (modelo 7, código de produto PRF0172645B). A página [Compatibilidade](docs/guides/compatibility.pt.md) indica o que foi verificado com esta versão e o que ainda não foi. Home Assistant 2026.1 ou posterior.
+> Testada com: **Elica Illusion** (modelo 7, código de produto PRF0172645B). A página [Compatibilidade](docs/guides/compatibility.pt.md) indica o que foi verificado com esta versão e o que ainda não foi. Home Assistant 2026.7 ou posterior.
 
 ## O que pode fazer
 
@@ -25,6 +25,7 @@ Integração do Home Assistant para os exaustores **Elica Connect** da [Elica](h
 - **Velocidade** — nome da velocidade; é opcional e destina-se a dashboards e anúncios de voz
 - **Ligação** — indica se o exaustor está ligado à nuvem; após 5 minutos sem contacto, o sensor passa a indicar *Desligado* e as outras entidades ficam indisponíveis
 - **Filtro de carvão, código de avaria** — entidades de diagnóstico, desativadas por predefinição
+- **Atualização do Elica Connect Plus** — avisa quando há uma versão nova, se copiou os ficheiros manualmente; com o Marketplace ou o HACS não existe
 
 O estado é atualizado em tempo real. Quando envia um comando, a alteração aparece de imediato; se a nuvem o recusar, o estado anterior é reposto e uma mensagem explica o motivo.
 
@@ -55,7 +56,7 @@ O Home Assistant pode detetar automaticamente o exaustor na rede doméstica e ap
 
 Sem o Marketplace nem o HACS, copie `custom_components/elica_connect_plus` para a pasta `custom_components` e reinicie o Home Assistant.
 
-**Porquê uma conta GitHub:** esta integração é adicionada a partir do seu endereço, por isso o Home Assistant pergunta ao GitHub se há uma versão nova. Liga a sua conta gratuita uma única vez, e o Home Assistant só lê informações públicas. Se a desligar, a integração continua a funcionar, mas deixa de receber os avisos de atualização. Se copiar os ficheiros manualmente, não há avisos: consulte de vez em quando as [versões publicadas](https://github.com/robertomarturano/ha-elica-connect-plus/releases).
+**Porquê uma conta GitHub:** esta integração é adicionada a partir do seu endereço, por isso o Home Assistant pergunta ao GitHub se há uma versão nova. Liga a sua conta gratuita uma única vez, e o Home Assistant só lê informações públicas. Se a desligar, a integração continua a funcionar, mas deixa de receber os avisos de atualização. Se copiar os ficheiros manualmente, não é necessária uma conta: a própria integração procura uma versão nova uma vez por dia, e pode desativar esta verificação nas [opções](#opções).
 
 ## Remoção
 
@@ -84,6 +85,7 @@ As entidades e os respetivos ID mantêm-se, mas o ventilador passa a ter o nome 
 | Manter ativa a ligação do exaustor | Em cada leitura periódica, volta a enviar ao exaustor o brilho atual. Apenas para exaustores que perdem a ligação Wi-Fi. |
 | Servidor das atualizações em tempo real | Altere-o apenas se a Elica mudar de servidor. |
 | Porta das atualizações em tempo real | Normalmente é a 8883; a ligação é sempre encriptada. |
+| Verificar atualizações automaticamente | Para quem copiou os ficheiros manualmente: uma vez por dia, o Home Assistant pergunta ao GitHub se há uma versão nova e mostra-a entre as atualizações. Nada é transferido nem instalado. Com o Marketplace ou o HACS, que já avisam, não faz nada. |
 
 ## Limitações
 

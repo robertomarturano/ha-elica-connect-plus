@@ -9,6 +9,7 @@ from typing import Final
 
 DOMAIN: Final = "elica_connect_plus"
 MANUFACTURER: Final = "Elica S.p.A."
+GITHUB_REPOSITORY: Final = "robertomarturano/ha-elica-connect-plus"
 
 CONF_DEVICE_ID: Final = "device_id"
 CONF_DEVICE_NAME: Final = "device_name"
@@ -27,6 +28,7 @@ OPT_DISCOVERY_MODE: Final = "discovery_mode"
 OPT_AGGRESSIVE_KEEPALIVE: Final = "aggressive_keepalive"
 OPT_MQTT_HOST: Final = "mqtt_host"
 OPT_MQTT_PORT: Final = "mqtt_port"
+OPT_CHECK_RELEASES: Final = "check_releases"
 
 DEFAULT_MQTT_HOST: Final = "cloudprodmqtt.elica.com"
 DEFAULT_MQTT_PORT: Final = 8883

@@ -80,7 +80,8 @@
           "speed_text_sensor": "Add a sensor with the speed in words",
           "aggressive_keepalive": "Keep the hood awake",
           "mqtt_host": "Server of the live messages",
-          "mqtt_port": "Port of the live messages"
+          "mqtt_port": "Port of the live messages",
+          "check_releases": "Check for updates automatically"
         },
         "data_description": {
           "auto_features": "Uses the speeds and the functions of the model. New entities may appear and hoods with four speeds change their percentages. Only model 7 (Illusion) has been verified.",
@@ -95,7 +96,8 @@
           "speed_text_sensor": "Useful for dashboards and spoken messages.",
           "aggressive_keepalive": "At every read, repeats the current brightness to the hood. Only for hoods that leave the Wi-Fi.",
           "mqtt_host": "Change it only if Elica moves it.",
-          "mqtt_port": "Normally 8883, always encrypted."
+          "mqtt_port": "Normally 8883, always encrypted.",
+          "check_releases": "For those who copied the files by hand: once a day Home Assistant asks GitHub whether there is a new version and shows it among the updates. Nothing is downloaded or installed. With the Marketplace or HACS, which tell you already, it does nothing."
         }
       }
     }
@@ -190,6 +192,11 @@
       },
       "fault_code": {
         "name": "Fault code"
+      }
+    },
+    "update": {
+      "release_check": {
+        "name": "Elica Connect Plus update"
       }
     }
   },

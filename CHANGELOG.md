@@ -21,6 +21,9 @@ adheres to [Semantic Versioning](https://semver.org/).
 - **Reconfigure**: change the account without removing the hood
 - **Discovery mode** in the options, with the names of the known codes
 - Release channels `beta` and `stable`, compatibility page and known bugs
+- **Notice of new versions** for those who copy the files by hand: once a day the
+  integration asks GitHub, without an account. It installs nothing. On at first;
+  with the Marketplace or HACS it does nothing, because they tell already
 - Dutch and European Portuguese, in the interface and in every guide
 
 ### Changed
@@ -32,7 +35,7 @@ adheres to [Semantic Versioning](https://semver.org/).
 - New icon, original and without text
 - Clearer names for some sensors in Italian, German and French; the IDs of
   existing installations stay
-- **Breaking:** Home Assistant 2026.1 or later is required
+- **Breaking:** Home Assistant 2026.7 or later is required
 - **Breaking:** fan percentages are now 20, 40, 60, 80 and 100 instead of 25,
   50, 75 and 100, and the `boost` preset is speed 5 instead of speed 4
 - A failed command raises a translated Home Assistant error

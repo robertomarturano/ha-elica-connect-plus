@@ -4,7 +4,7 @@ Integración de Home Assistant para las campanas extractoras **Elica Connect** d
 
 🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇫🇷 [Français](README.fr.md) · 🇳🇱 [Nederlands](README.nl.md) · 🇵🇹 [Português](README.pt.md)
 
-> Probada en: **Elica Illusion** (modelo 7, código de producto PRF0172645B). En [Compatibilidad](docs/guides/compatibility.es.md) se indica qué se ha verificado con esta versión y qué no. Home Assistant 2026.1 o posterior.
+> Probada en: **Elica Illusion** (modelo 7, código de producto PRF0172645B). En [Compatibilidad](docs/guides/compatibility.es.md) se indica qué se ha verificado con esta versión y qué no. Home Assistant 2026.7 o posterior.
 
 ## Qué puedes hacer
 
@@ -25,6 +25,7 @@ Integración de Home Assistant para las campanas extractoras **Elica Connect** d
 - **Velocidad** — nombre de la velocidad; es opcional y sirve para paneles de control y mensajes de voz
 - **Conexión** — indica si la campana está conectada a la nube; tras 5 minutos sin conexión pasa a *Desconectado* y las demás entidades dejan de estar disponibles
 - **Filtro de carbón, código de avería** — entidades de diagnóstico, deshabilitadas de forma predeterminada
+- **Actualización de Elica Connect Plus** — avisa de que hay una versión nueva si copiaste los archivos a mano; con el Marketplace o HACS no existe
 
 El estado se actualiza en tiempo real. Cuando envías una orden, el cambio se muestra enseguida; si la nube la rechaza, se deshace y un mensaje explica el motivo.
 
@@ -55,7 +56,7 @@ Es posible que Home Assistant detecte automáticamente la campana en la red dom�
 
 Sin el Marketplace ni HACS, copia `custom_components/elica_connect_plus` en la carpeta `custom_components` y reinicia Home Assistant.
 
-**Por qué una cuenta de GitHub:** esta integración se añade desde su dirección, así que Home Assistant pregunta a GitHub si hay una versión nueva. Conectas tu cuenta gratuita una sola vez y Home Assistant solo lee información pública. Si la desconectas, la integración sigue funcionando, pero dejas de recibir los avisos de actualización. Si copias los archivos a mano no hay avisos: consulta de vez en cuando las [versiones publicadas](https://github.com/robertomarturano/ha-elica-connect-plus/releases).
+**Por qué una cuenta de GitHub:** esta integración se añade desde su dirección, así que Home Assistant pregunta a GitHub si hay una versión nueva. Conectas tu cuenta gratuita una sola vez y Home Assistant solo lee información pública. Si la desconectas, la integración sigue funcionando, pero dejas de recibir los avisos de actualización. Si copias los archivos a mano no hace falta una cuenta: la propia integración busca una versión nueva una vez al día, y puedes desactivarlo en las [opciones](#opciones).
 
 ## Eliminación
 
@@ -84,6 +85,7 @@ Las entidades y sus ID no cambian, pero el ventilador lleva ahora el nombre de l
 | Mantener activa la conexión de la campana | En cada lectura periódica vuelve a enviar a la campana el brillo actual. Solo para campanas que se desconectan del Wi-Fi. |
 | Servidor de las actualizaciones en tiempo real | Cámbialo solo si Elica cambia de servidor. |
 | Puerto de las actualizaciones en tiempo real | Normalmente es el 8883; la conexión siempre está cifrada. |
+| Comprobar actualizaciones automáticamente | Para quienes han copiado los archivos a mano: una vez al día, Home Assistant pregunta a GitHub si hay una versión nueva y la muestra entre las actualizaciones. No se descarga ni se instala nada. Con el Marketplace o HACS, que ya avisan, no hace nada. |
 
 ## Limitaciones
 

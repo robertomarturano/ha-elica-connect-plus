@@ -4,7 +4,7 @@ Home Assistant-integratie voor **Elica Connect**-afzuigkappen van [Elica](https:
 
 🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇵🇹 [Português](README.pt.md)
 
-> Getest met de **Elica Illusion** (model 7, productcode PRF0172645B). Op de pagina [Compatibiliteit](docs/guides/compatibility.nl.md) lees je wat er met deze versie is gecontroleerd en wat nog niet. Je hebt Home Assistant 2026.1 of nieuwer nodig.
+> Getest met de **Elica Illusion** (model 7, productcode PRF0172645B). Op de pagina [Compatibiliteit](docs/guides/compatibility.nl.md) lees je wat er met deze versie is gecontroleerd en wat nog niet. Je hebt Home Assistant 2026.7 of nieuwer nodig.
 
 ## Wat je ermee kunt doen
 
@@ -25,6 +25,7 @@ Home Assistant-integratie voor **Elica Connect**-afzuigkappen van [Elica](https:
 - **Snelheid** — naam van de huidige snelheid, optioneel, voor dashboards en gesproken berichten
 - **Verbinding** — geeft aan of de afzuigkap met de cloud is verbonden. Na 5 minuten zonder contact toont de sensor *Verbroken* en zijn de andere entiteiten niet meer beschikbaar
 - **Koolstoffilter, storingscode** — diagnostische gegevens, standaard uitgeschakeld
+- **Update van Elica Connect Plus** — meldt een nieuwe versie als je de bestanden met de hand hebt gekopieerd; met de Marketplace of HACS bestaat deze entiteit niet
 
 Wijzigingen verschijnen live. Na een opdracht zie je de nieuwe toestand meteen. Als de cloud de opdracht weigert, komt de vorige toestand terug en lees je in een melding waarom.
 
@@ -55,7 +56,7 @@ Soms vindt Home Assistant de afzuigkap automatisch in het thuisnetwerk en versch
 
 Gebruik je geen Marketplace of HACS, kopieer dan `custom_components/elica_connect_plus` naar de map `custom_components` en herstart Home Assistant.
 
-**Waarom een GitHub-account:** deze integratie wordt via haar adres toegevoegd, dus vraagt Home Assistant aan GitHub of er een nieuwe versie is. Je verbindt je eigen gratis account maar één keer, en Home Assistant leest alleen openbare informatie. Als je de verbinding verbreekt, blijft de integratie werken, maar krijg je geen updatemeldingen meer. Kopieer je de bestanden met de hand, dan zijn er geen meldingen: kijk af en toe bij de [gepubliceerde versies](https://github.com/robertomarturano/ha-elica-connect-plus/releases).
+**Waarom een GitHub-account:** deze integratie wordt via haar adres toegevoegd, dus vraagt Home Assistant aan GitHub of er een nieuwe versie is. Je verbindt je eigen gratis account maar één keer, en Home Assistant leest alleen openbare informatie. Als je de verbinding verbreekt, blijft de integratie werken, maar krijg je geen updatemeldingen meer. Kopieer je de bestanden met de hand, dan is geen account nodig: de integratie zoekt zelf één keer per dag naar een nieuwe versie. Je kunt dit uitschakelen bij de [opties](#opties).
 
 ## Verwijderen
 
@@ -84,6 +85,7 @@ De entiteiten en hun ID's blijven gelijk. Alleen de weergegeven naam van de vent
 | Wifiverbinding van de afzuigkap actief houden | Stuurt bij elke uitlezing de huidige helderheid opnieuw naar de afzuigkap. Alleen voor afzuigkappen die de wifiverbinding verliezen. |
 | Server voor live-updates | Wijzig dit alleen als Elica het serveradres verandert. |
 | Poort voor live-updates | Normaal 8883, altijd versleuteld. |
+| Automatisch op updates controleren | Voor wie de bestanden met de hand heeft gekopieerd: één keer per dag vraagt Home Assistant aan GitHub of er een nieuwe versie is en toont die bij de updates. Er wordt niets gedownload of geïnstalleerd. Met de Marketplace of HACS, die al een melding geven, doet deze optie niets. |
 
 ## Beperkingen
 

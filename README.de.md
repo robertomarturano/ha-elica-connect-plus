@@ -4,7 +4,7 @@ Home-Assistant-Integration für **Elica-Connect**-Dunstabzugshauben von [Elica](
 
 🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇳🇱 [Nederlands](README.nl.md) · 🇵🇹 [Português](README.pt.md)
 
-> Getestet mit der **Elica Illusion** (Modell 7, Produktcode PRF0172645B). Was mit dieser Version bereits geprüft wurde und was nicht, steht unter [Kompatibilität](docs/guides/compatibility.de.md). Erforderlich ist Home Assistant 2026.1 oder neuer.
+> Getestet mit der **Elica Illusion** (Modell 7, Produktcode PRF0172645B). Was mit dieser Version bereits geprüft wurde und was nicht, steht unter [Kompatibilität](docs/guides/compatibility.de.md). Erforderlich ist Home Assistant 2026.7 oder neuer.
 
 ## Was du damit machen kannst
 
@@ -25,6 +25,7 @@ Home-Assistant-Integration für **Elica-Connect**-Dunstabzugshauben von [Elica](
 - **Lüfterstufe** — Name der aktuellen Stufe, optional, für Dashboards und Ansagen
 - **Verbindung** — zeigt, ob die Haube mit der Cloud verbunden ist; nach 5 Minuten ohne Verbindung wechselt der Sensor auf *Getrennt*, und die anderen Entitäten sind nicht verfügbar
 - **Kohlefilter, Fehlercode** — Diagnose, standardmäßig deaktiviert
+- **Update für Elica Connect Plus** — meldet eine neue Version, wenn du die Dateien von Hand kopiert hast; mit dem Marketplace oder HACS gibt es diese Entität nicht
 
 Zustandsänderungen erscheinen in Echtzeit. Nach einem Befehl wird der neue Zustand sofort angezeigt. Lehnt die Cloud ihn ab, erscheint wieder der vorherige Zustand, und eine Meldung nennt den Grund.
 
@@ -55,7 +56,7 @@ Unter Umständen findet Home Assistant die Haube automatisch im Heimnetz und sch
 
 Ohne Marketplace und HACS kopierst du `custom_components/elica_connect_plus` in den Ordner `custom_components` und startest Home Assistant neu.
 
-**Warum ein GitHub-Konto:** Diese Integration wird über ihre Adresse hinzugefügt, deshalb fragt Home Assistant bei GitHub nach, ob es eine neue Version gibt. Du verbindest dein kostenloses Konto nur einmal, und Home Assistant liest nur öffentliche Informationen. Wenn du die Verbindung trennst, funktioniert die Integration weiter, aber du erhältst keine Hinweise auf Updates mehr. Kopierst du die Dateien von Hand, gibt es keine Hinweise: Sieh ab und zu bei den [veröffentlichten Versionen](https://github.com/robertomarturano/ha-elica-connect-plus/releases) nach.
+**Warum ein GitHub-Konto:** Diese Integration wird über ihre Adresse hinzugefügt, deshalb fragt Home Assistant bei GitHub nach, ob es eine neue Version gibt. Du verbindest dein kostenloses Konto nur einmal, und Home Assistant liest nur öffentliche Informationen. Wenn du die Verbindung trennst, funktioniert die Integration weiter, aber du erhältst keine Hinweise auf Updates mehr. Kopierst du die Dateien von Hand, ist kein Konto nötig: Die Integration sucht selbst einmal am Tag nach einer neuen Version. In den [Optionen](#optionen) kannst du das deaktivieren.
 
 ## Entfernen
 
@@ -84,6 +85,7 @@ Die Entitäten und ihre IDs bleiben gleich, nur der Lüfter trägt jetzt den Nam
 | WLAN-Verbindung der Haube aktiv halten | Sendet der Haube bei jeder Abfrage erneut die aktuelle Helligkeit. Nur für Hauben, die die WLAN-Verbindung verlieren. |
 | Server für Live-Aktualisierungen | Nur ändern, wenn Elica die Serveradresse ändert. |
 | Port für Live-Aktualisierungen | Normalerweise 8883, immer verschlüsselt. |
+| Automatisch nach Updates suchen | Für alle, die die Dateien von Hand kopiert haben: Einmal am Tag fragt Home Assistant bei GitHub nach, ob es eine neue Version gibt, und zeigt sie bei den Updates an. Es wird nichts heruntergeladen oder installiert. Mit dem Marketplace oder HACS, die bereits Bescheid geben, hat die Option keine Wirkung. |
 
 ## Einschränkungen
 

@@ -6,19 +6,16 @@ Diese Seite zeigt, welche Versionen und Modelle unterstützt werden und wie sie 
 
 ## Home Assistant
 
-Unterstützt werden alle Versionen von 2026.1 bis zur aktuellen stabilen Version. Die Mindestversion wird nur nach einer dokumentierten [Entscheidung](../decisions/ADR-0004-minimum-2026-1.md) (auf Englisch) angehoben.
+Unterstützt werden alle Versionen von 2026.7 bis zur aktuellen stabilen Version. Die Mindestversion wird nur nach einer dokumentierten [Entscheidung](../decisions/ADR-0007-minimum-2026-7.md) (auf Englisch) angehoben.
 
 | Home Assistant | Prüfung |
 |---|---|
-| 2026.1 | Alle Tests und Import jedes Moduls |
-| 2026.2 bis 2026.9 | Import jedes Moduls |
-| 2026.10 | Alle Tests und Import jedes Moduls |
-| 2026.11 | Import jedes Moduls |
+| 2026.7 bis 2026.11 | Alle Tests und Import jedes Moduls |
 | 2026.12 | Alle Tests, strikte Typprüfung, Import jedes Moduls und Betrieb mit einer echten Haube |
 
-Geprüfte Versionen: 2026.1, 2026.2, 2026.3, 2026.4, 2026.5, 2026.6, 2026.7, 2026.8, 2026.9, 2026.10, 2026.11, 2026.12.
+Geprüfte Versionen: 2026.7, 2026.8, 2026.9, 2026.10, 2026.11, 2026.12.
 
-Für Home Assistant 2024.11 bis 2025.12 bleibt Version 1.0.0 verfügbar, erhält aber keine Korrekturen mehr.
+Für Home Assistant 2024.11 bis 2026.6 gibt es Version 1.0.0, ohne Korrekturen, bis 2.0.0 veröffentlicht wird: Dann wird sie entfernt.
 
 ## Was an einer echten Haube geprüft wurde
 

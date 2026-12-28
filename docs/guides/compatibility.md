@@ -6,19 +6,16 @@ The supported versions and models, and how they have been checked.
 
 ## Home Assistant
 
-From 2026.1 to the current stable release. The minimum rises only with a [decision](../decisions/ADR-0004-minimum-2026-1.md).
+From 2026.7 to the current stable release. The minimum rises only with a [decision](../decisions/ADR-0007-minimum-2026-7.md).
 
 | Home Assistant | Evidence |
 |---|---|
-| 2026.1 | Complete test suite and import of every module |
-| 2026.2 to 2026.9 | Import of every module |
-| 2026.10 | Complete test suite and import of every module |
-| 2026.11 | Import of every module |
+| 2026.7 to 2026.11 | Complete test suite and import of every module |
 | 2026.12 | Complete test suite, strict types, import of every module, and a real hood |
 
-Lines checked: 2026.1, 2026.2, 2026.3, 2026.4, 2026.5, 2026.6, 2026.7, 2026.8, 2026.9, 2026.10, 2026.11, 2026.12.
+Lines checked: 2026.7, 2026.8, 2026.9, 2026.10, 2026.11, 2026.12.
 
-For Home Assistant from 2024.11 to 2025.12 version 1.0.0 remains available, but it no longer receives corrections.
+For Home Assistant from 2024.11 to 2026.6 there is version 1.0.0, without corrections, until 2.0.0 is published: then it will be removed.
 
 ## What has been tried on a real hood
 

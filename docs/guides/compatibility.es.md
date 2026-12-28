@@ -6,19 +6,16 @@ Con qué versiones y modelos funciona la integración, y cómo se ha comprobado.
 
 ## Home Assistant
 
-La integración funciona desde la versión 2026.1 hasta la versión estable actual. La versión mínima solo se aumenta mediante una [decisión documentada](../decisions/ADR-0004-minimum-2026-1.md) (en inglés).
+La integración funciona desde la versión 2026.7 hasta la versión estable actual. La versión mínima solo se aumenta mediante una [decisión documentada](../decisions/ADR-0007-minimum-2026-7.md) (en inglés).
 
 | Home Assistant | Comprobación |
 |---|---|
-| 2026.1 | Todas las pruebas e importación de cada módulo |
-| De 2026.2 a 2026.9 | Importación de cada módulo |
-| 2026.10 | Todas las pruebas e importación de cada módulo |
-| 2026.11 | Importación de cada módulo |
+| De 2026.7 a 2026.11 | Todas las pruebas e importación de cada módulo |
 | 2026.12 | Todas las pruebas, comprobación estricta de tipos, importación de cada módulo y uso con una campana real |
 
-Versiones comprobadas: 2026.1, 2026.2, 2026.3, 2026.4, 2026.5, 2026.6, 2026.7, 2026.8, 2026.9, 2026.10, 2026.11, 2026.12.
+Versiones comprobadas: 2026.7, 2026.8, 2026.9, 2026.10, 2026.11, 2026.12.
 
-Para las versiones de Home Assistant de la 2024.11 a la 2025.12 sigue disponible la versión 1.0.0 de la integración, que ya no recibe correcciones.
+Para Home Assistant de la 2024.11 a la 2026.6 está la versión 1.0.0, sin correcciones, hasta que se publique la 2.0.0: entonces se retirará.
 
 ## Qué se ha probado en una campana real
 

@@ -6,19 +6,16 @@ As versões e os modelos com que a integração funciona, e como foram verificad
 
 ## Home Assistant
 
-A integração funciona desde a versão 2026.1 até à versão estável atual. A versão mínima só aumenta mediante uma [decisão documentada](../decisions/ADR-0004-minimum-2026-1.md) (em inglês).
+A integração funciona desde a versão 2026.7 até à versão estável atual. A versão mínima só aumenta mediante uma [decisão documentada](../decisions/ADR-0007-minimum-2026-7.md) (em inglês).
 
 | Home Assistant | Verificação |
 |---|---|
-| 2026.1 | Todos os testes e importação de cada módulo |
-| De 2026.2 a 2026.9 | Importação de cada módulo |
-| 2026.10 | Todos os testes e importação de cada módulo |
-| 2026.11 | Importação de cada módulo |
+| De 2026.7 a 2026.11 | Todos os testes e importação de cada módulo |
 | 2026.12 | Todos os testes, verificação rigorosa de tipos, importação de cada módulo e utilização com um exaustor real |
 
-Versões verificadas: 2026.1, 2026.2, 2026.3, 2026.4, 2026.5, 2026.6, 2026.7, 2026.8, 2026.9, 2026.10, 2026.11, 2026.12.
+Versões verificadas: 2026.7, 2026.8, 2026.9, 2026.10, 2026.11, 2026.12.
 
-Para as versões do Home Assistant de 2024.11 a 2025.12, continua disponível a versão 1.0.0 da integração, que já não recebe correções.
+Para o Home Assistant de 2024.11 a 2026.6 existe a versão 1.0.0, sem correções, até à publicação da 2.0.0: nessa altura será removida.
 
 ## O que foi testado num exaustor real
 

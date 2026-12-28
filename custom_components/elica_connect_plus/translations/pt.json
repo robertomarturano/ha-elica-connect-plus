@@ -80,7 +80,8 @@
           "speed_text_sensor": "Adicionar um sensor com o nome da velocidade",
           "aggressive_keepalive": "Manter ativa a ligação do exaustor",
           "mqtt_host": "Servidor das atualizações em tempo real",
-          "mqtt_port": "Porta das atualizações em tempo real"
+          "mqtt_port": "Porta das atualizações em tempo real",
+          "check_releases": "Verificar atualizações automaticamente"
         },
         "data_description": {
           "auto_features": "Utiliza as velocidades e as funções próprias do modelo. Podem surgir novas entidades e, nos exaustores de quatro velocidades, as percentagens mudam. Só o modelo 7 (Illusion) foi verificado.",
@@ -95,7 +96,8 @@
           "speed_text_sensor": "Útil para dashboards e anúncios de voz.",
           "aggressive_keepalive": "Em cada leitura periódica, volta a enviar ao exaustor o brilho atual. Apenas para exaustores que perdem a ligação Wi-Fi.",
           "mqtt_host": "Altere-o apenas se a Elica mudar de servidor.",
-          "mqtt_port": "Normalmente é a 8883; a ligação é sempre encriptada."
+          "mqtt_port": "Normalmente é a 8883; a ligação é sempre encriptada.",
+          "check_releases": "Para quem copiou os ficheiros manualmente: uma vez por dia, o Home Assistant pergunta ao GitHub se há uma versão nova e mostra-a entre as atualizações. Nada é transferido nem instalado. Com o Marketplace ou o HACS, que já avisam, não faz nada."
         }
       }
     }
@@ -190,6 +192,11 @@
       },
       "fault_code": {
         "name": "Código de avaria"
+      }
+    },
+    "update": {
+      "release_check": {
+        "name": "Atualização do Elica Connect Plus"
       }
     }
   },

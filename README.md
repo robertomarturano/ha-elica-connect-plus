@@ -3,13 +3,13 @@
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 [![Validate](https://github.com/robertomarturano/ha-elica-connect-plus/actions/workflows/validate.yml/badge.svg)](https://github.com/robertomarturano/ha-elica-connect-plus/actions/workflows/validate.yml)
 ![Version](https://img.shields.io/badge/version-2.0.0--beta.1-blue.svg)
-![HA min](https://img.shields.io/badge/Home%20Assistant-2026.1%2B-41BDF5.svg)
+![HA min](https://img.shields.io/badge/Home%20Assistant-2026.7%2B-41BDF5.svg)
 
 Home Assistant integration for **Elica Connect** range hoods made by [Elica](https://www.elica.com), the ones controlled with the Elica Connect app. It works through the Elica cloud, with its own client library.
 
 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇳🇱 [Nederlands](README.nl.md) · 🇵🇹 [Português](README.pt.md)
 
-> Tried on: **Elica Illusion** (model 7, product code PRF0172645B). [Compatibility](docs/guides/compatibility.md) says what has been verified with this version and what has not. Home Assistant 2026.1 or later.
+> Tried on: **Elica Illusion** (model 7, product code PRF0172645B). [Compatibility](docs/guides/compatibility.md) says what has been verified with this version and what has not. Home Assistant 2026.7 or later.
 
 ## What you can do with it
 
@@ -30,6 +30,7 @@ Home Assistant integration for **Elica Connect** range hoods made by [Elica](htt
 - **Speed** — in words, optional, for dashboards and voice
 - **Connection** — whether the cloud reaches the hood. After 5 minutes without contact it shows *Disconnected*, and the other entities become unavailable
 - **Charcoal filter, fault code** — diagnostics, disabled at first
+- **Elica Connect Plus update** — tells you that a new version is out, if you copied the files by hand; with the Marketplace or HACS it does not exist
 
 The state arrives live. A command is shown at once; if the cloud refuses it, the previous state returns and a message explains why.
 
@@ -60,7 +61,7 @@ Home Assistant may find the hood in the home network by itself and propose it un
 
 Without the Marketplace or HACS, copy `custom_components/elica_connect_plus` into the `custom_components` folder and restart.
 
-**Why a GitHub account:** this integration is added from its address, so Home Assistant asks GitHub whether there is a new version. You connect your own free account only once, and Home Assistant reads only public information. If you disconnect it, the integration keeps working but you no longer get update notices. If you copy the files by hand there are no notices: look at the [published versions](https://github.com/robertomarturano/ha-elica-connect-plus/releases) from time to time.
+**Why a GitHub account:** this integration is added from its address, so Home Assistant asks GitHub whether there is a new version. You connect your own free account only once, and Home Assistant reads only public information. If you disconnect it, the integration keeps working but you no longer get update notices. With the files copied by hand no account is needed: the integration itself looks for a new version once a day, and you can turn this off in the [options](#options).
 
 ## Removal
 
@@ -89,6 +90,7 @@ The entities and their IDs stay the same; the fan now has the name of the hood. 
 | Keep the hood awake | At every read, repeats the current brightness to the hood. Only for hoods that leave the Wi-Fi. |
 | Server of the live messages | Change it only if Elica moves it. |
 | Port of the live messages | Normally 8883, always encrypted. |
+| Check for updates automatically | For those who copied the files by hand: once a day Home Assistant asks GitHub whether there is a new version and shows it among the updates. Nothing is downloaded or installed. With the Marketplace or HACS, which tell you already, it does nothing. |
 
 ## Limits
 

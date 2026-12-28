@@ -80,7 +80,8 @@
           "speed_text_sensor": "Añadir un sensor con el nombre de la velocidad",
           "aggressive_keepalive": "Mantener activa la conexión de la campana",
           "mqtt_host": "Servidor de las actualizaciones en tiempo real",
-          "mqtt_port": "Puerto de las actualizaciones en tiempo real"
+          "mqtt_port": "Puerto de las actualizaciones en tiempo real",
+          "check_releases": "Comprobar actualizaciones automáticamente"
         },
         "data_description": {
           "auto_features": "Usa las velocidades y las funciones propias del modelo. Pueden aparecer entidades nuevas y, en las campanas de cuatro velocidades, cambian los porcentajes. Solo se ha verificado el modelo 7 (Illusion).",
@@ -95,7 +96,8 @@
           "speed_text_sensor": "Útil para paneles de control y mensajes de voz.",
           "aggressive_keepalive": "En cada lectura periódica vuelve a enviar a la campana el brillo actual. Solo para campanas que se desconectan del Wi-Fi.",
           "mqtt_host": "Cámbialo solo si Elica cambia de servidor.",
-          "mqtt_port": "Normalmente es el 8883; la conexión siempre está cifrada."
+          "mqtt_port": "Normalmente es el 8883; la conexión siempre está cifrada.",
+          "check_releases": "Para quienes han copiado los archivos a mano: una vez al día, Home Assistant pregunta a GitHub si hay una versión nueva y la muestra entre las actualizaciones. No se descarga ni se instala nada. Con el Marketplace o HACS, que ya avisan, no hace nada."
         }
       }
     }
@@ -190,6 +192,11 @@
       },
       "fault_code": {
         "name": "Código de avería"
+      }
+    },
+    "update": {
+      "release_check": {
+        "name": "Actualización de Elica Connect Plus"
       }
     }
   },

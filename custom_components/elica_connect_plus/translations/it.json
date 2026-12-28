@@ -80,7 +80,8 @@
           "speed_text_sensor": "Aggiungi un sensore con il nome della velocità",
           "aggressive_keepalive": "Mantieni attiva la connessione della cappa",
           "mqtt_host": "Server degli aggiornamenti in tempo reale",
-          "mqtt_port": "Porta degli aggiornamenti in tempo reale"
+          "mqtt_port": "Porta degli aggiornamenti in tempo reale",
+          "check_releases": "Verifica aggiornamenti automaticamente"
         },
         "data_description": {
           "auto_features": "Usa le velocità e le funzioni previste per il modello. Possono comparire nuove entità e, sulle cappe a quattro velocità, cambiano le percentuali. Solo il modello 7 (Illusion) è stato verificato.",
@@ -95,7 +96,8 @@
           "speed_text_sensor": "È utile per le plance e gli annunci vocali.",
           "aggressive_keepalive": "A ogni lettura periodica invia di nuovo alla cappa la luminosità attuale. Serve solo per le cappe che si scollegano dal Wi-Fi.",
           "mqtt_host": "Modificalo solo se Elica cambia server.",
-          "mqtt_port": "Di norma è la 8883. La connessione è sempre cifrata."
+          "mqtt_port": "Di norma è la 8883. La connessione è sempre cifrata.",
+          "check_releases": "Per chi ha copiato i file a mano: una volta al giorno Home Assistant chiede a GitHub se c'è una versione nuova e la mostra tra gli aggiornamenti. Non viene scaricato né installato nulla. Con il Marketplace o HACS, che avvisano già, non fa nulla."
         }
       }
     }
@@ -190,6 +192,11 @@
       },
       "fault_code": {
         "name": "Codice di guasto"
+      }
+    },
+    "update": {
+      "release_check": {
+        "name": "Aggiornamento Elica Connect Plus"
       }
     }
   },

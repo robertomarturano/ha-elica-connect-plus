@@ -5,6 +5,7 @@
 | [ADR-0001](ADR-0001-release-channels.md) | Beta and stable release channels |
 | [ADR-0002](ADR-0002-compatibility.md) | Compatibility up to the current Home Assistant release |
 | [ADR-0003](ADR-0003-known-bugs.md) | Defect register and public known bugs |
-| [ADR-0004](ADR-0004-minimum-2026-1.md) | Minimum Home Assistant 2026.1 |
+| [ADR-0004](ADR-0004-minimum-2026-1.md) | Minimum Home Assistant 2026.1 (replaced by ADR-0007) |
 | [ADR-0005](ADR-0005-own-library.md) | Own client library |
 | [ADR-0006](ADR-0006-noncommercial-license.md) | Noncommercial licence |
+| [ADR-0007](ADR-0007-minimum-2026-7.md) | Minimum Home Assistant 2026.7 |

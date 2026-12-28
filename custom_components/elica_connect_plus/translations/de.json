@@ -80,7 +80,8 @@
           "speed_text_sensor": "Sensor mit dem Namen der Stufe hinzufügen",
           "aggressive_keepalive": "WLAN-Verbindung der Haube aktiv halten",
           "mqtt_host": "Server für Live-Aktualisierungen",
-          "mqtt_port": "Port für Live-Aktualisierungen"
+          "mqtt_port": "Port für Live-Aktualisierungen",
+          "check_releases": "Automatisch nach Updates suchen"
         },
         "data_description": {
           "auto_features": "Verwendet die Stufen und Funktionen des Modells. Dadurch können neue Entitäten hinzukommen, und bei Hauben mit vier Stufen ändern sich die Prozentwerte. Geprüft wurde nur Modell 7 (Illusion).",
@@ -95,7 +96,8 @@
           "speed_text_sensor": "Nützlich für Dashboards und Ansagen.",
           "aggressive_keepalive": "Sendet der Haube bei jeder Abfrage erneut die aktuelle Helligkeit. Nur für Hauben, die die WLAN-Verbindung verlieren.",
           "mqtt_host": "Nur ändern, wenn Elica die Serveradresse ändert.",
-          "mqtt_port": "Normalerweise 8883, immer verschlüsselt."
+          "mqtt_port": "Normalerweise 8883, immer verschlüsselt.",
+          "check_releases": "Für alle, die die Dateien von Hand kopiert haben: Einmal am Tag fragt Home Assistant bei GitHub nach, ob es eine neue Version gibt, und zeigt sie bei den Updates an. Es wird nichts heruntergeladen oder installiert. Mit dem Marketplace oder HACS, die bereits Bescheid geben, hat die Option keine Wirkung."
         }
       }
     }
@@ -190,6 +192,11 @@
       },
       "fault_code": {
         "name": "Fehlercode"
+      }
+    },
+    "update": {
+      "release_check": {
+        "name": "Update für Elica Connect Plus"
       }
     }
   },

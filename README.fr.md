@@ -4,7 +4,7 @@ Intégration Home Assistant pour les hottes **Elica Connect** d'[Elica](https://
 
 🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇳🇱 [Nederlands](README.nl.md) · 🇵🇹 [Português](README.pt.md)
 
-> Testée sur : **Elica Illusion** (modèle 7, code produit PRF0172645B). La page [Compatibilité](docs/guides/compatibility.fr.md) indique ce qui a été vérifié avec cette version et ce qui ne l'a pas été. Home Assistant 2026.1 ou ultérieur.
+> Testée sur : **Elica Illusion** (modèle 7, code produit PRF0172645B). La page [Compatibilité](docs/guides/compatibility.fr.md) indique ce qui a été vérifié avec cette version et ce qui ne l'a pas été. Home Assistant 2026.7 ou ultérieur.
 
 ## Ce que vous pouvez faire
 
@@ -25,6 +25,7 @@ Intégration Home Assistant pour les hottes **Elica Connect** d'[Elica](https://
 - **Vitesse** — nom de la vitesse, entité facultative pour les tableaux de bord et les annonces vocales
 - **Connexion** — indique si la hotte est connectée au cloud ; après 5 minutes sans liaison, l'état passe à *Déconnecté* et les autres entités deviennent indisponibles
 - **Filtre à charbon, code de défaut** — entités de diagnostic, désactivées par défaut
+- **Mise à jour d'Elica Connect Plus** — signale une nouvelle version si vous avez copié les fichiers à la main ; avec le Marketplace ou HACS, elle n'existe pas
 
 L'état est mis à jour en temps réel. L'effet d'une commande s'affiche aussitôt ; si le cloud la refuse, l'état précédent est rétabli et un message explique pourquoi.
 
@@ -55,7 +56,7 @@ Il se peut que Home Assistant détecte automatiquement la hotte sur le réseau d
 
 Sans Marketplace ni HACS, copiez `custom_components/elica_connect_plus` dans le dossier `custom_components` et redémarrez Home Assistant.
 
-**Pourquoi un compte GitHub :** cette intégration s'ajoute à partir de son adresse ; Home Assistant demande donc à GitHub s'il existe une nouvelle version. Vous connectez votre compte gratuit une seule fois, et Home Assistant ne lit que des informations publiques. Si vous le déconnectez, l'intégration continue de fonctionner, mais vous ne recevez plus les notifications de mise à jour. Si vous copiez les fichiers à la main, il n'y a pas de notification : consultez de temps en temps les [versions publiées](https://github.com/robertomarturano/ha-elica-connect-plus/releases).
+**Pourquoi un compte GitHub :** cette intégration s'ajoute à partir de son adresse ; Home Assistant demande donc à GitHub s'il existe une nouvelle version. Vous connectez votre compte gratuit une seule fois, et Home Assistant ne lit que des informations publiques. Si vous le déconnectez, l'intégration continue de fonctionner, mais vous ne recevez plus les notifications de mise à jour. Si vous copiez les fichiers à la main, aucun compte n'est nécessaire : l'intégration cherche elle-même une nouvelle version une fois par jour, et vous pouvez désactiver cette vérification dans les [options](#options).
 
 ## Suppression
 
@@ -84,6 +85,7 @@ Les entités et leurs ID ne changent pas ; le ventilateur porte maintenant le n
 | Maintenir la hotte connectée | À chaque lecture périodique, renvoie à la hotte sa luminosité actuelle. À réserver aux hottes qui perdent la connexion Wi-Fi. |
 | Serveur des mises à jour en temps réel | À modifier uniquement si Elica change de serveur. |
 | Port des mises à jour en temps réel | Normalement 8883, toujours chiffré. |
+| Vérifier les mises à jour automatiquement | Pour ceux qui ont copié les fichiers à la main : une fois par jour, Home Assistant demande à GitHub s'il existe une nouvelle version et l'affiche parmi les mises à jour. Rien n'est téléchargé ni installé. Avec le Marketplace ou HACS, qui préviennent déjà, cette option ne fait rien. |
 
 ## Limites
 

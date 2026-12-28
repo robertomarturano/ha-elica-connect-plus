@@ -45,6 +45,7 @@ from .const import (
     OPT_CAP_LIGHT_COLOR,
     OPT_CAP_SPEED_TIMER,
     OPT_CAP_TIMER,
+    OPT_CHECK_RELEASES,
     OPT_DISCOVERY_MODE,
     OPT_FAN_AUTO_VALUE,
     OPT_MQTT_HOST,
@@ -83,6 +84,7 @@ OPTIONS: tuple[tuple[str, Any, Any], ...] = (
     (OPT_AGGRESSIVE_KEEPALIVE, False, BooleanSelector()),
     (OPT_MQTT_HOST, DEFAULT_MQTT_HOST, TextSelector()),
     (OPT_MQTT_PORT, DEFAULT_MQTT_PORT, _number(1, 65535)),
+    (OPT_CHECK_RELEASES, True, BooleanSelector()),
 )
 
 

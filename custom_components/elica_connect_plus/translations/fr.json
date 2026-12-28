@@ -80,7 +80,8 @@
           "speed_text_sensor": "Ajouter un capteur indiquant le nom de la vitesse",
           "aggressive_keepalive": "Maintenir la hotte connectée",
           "mqtt_host": "Serveur des mises à jour en temps réel",
-          "mqtt_port": "Port des mises à jour en temps réel"
+          "mqtt_port": "Port des mises à jour en temps réel",
+          "check_releases": "Vérifier les mises à jour automatiquement"
         },
         "data_description": {
           "auto_features": "Utilise les vitesses et les fonctions prévues pour le modèle. De nouvelles entités peuvent apparaître et, sur les hottes à quatre vitesses, les pourcentages changent. Seul le modèle 7 (Illusion) a été vérifié.",
@@ -95,7 +96,8 @@
           "speed_text_sensor": "Utile pour les tableaux de bord et les annonces vocales.",
           "aggressive_keepalive": "À chaque lecture périodique, renvoie à la hotte sa luminosité actuelle. À réserver aux hottes qui perdent la connexion Wi-Fi.",
           "mqtt_host": "À modifier uniquement si Elica change de serveur.",
-          "mqtt_port": "Normalement 8883, toujours chiffré."
+          "mqtt_port": "Normalement 8883, toujours chiffré.",
+          "check_releases": "Pour ceux qui ont copié les fichiers à la main : une fois par jour, Home Assistant demande à GitHub s'il existe une nouvelle version et l'affiche parmi les mises à jour. Rien n'est téléchargé ni installé. Avec le Marketplace ou HACS, qui préviennent déjà, cette option ne fait rien."
         }
       }
     }
@@ -190,6 +192,11 @@
       },
       "fault_code": {
         "name": "Code de défaut"
+      }
+    },
+    "update": {
+      "release_check": {
+        "name": "Mise à jour d'Elica Connect Plus"
       }
     }
   },

@@ -40,6 +40,11 @@
       "fault_code": {
         "default": "mdi:alert-circle-outline"
       }
+    },
+    "update": {
+      "release_check": {
+        "default": "mdi:package-up"
+      }
     }
   }
 }

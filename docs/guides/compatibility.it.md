@@ -6,19 +6,16 @@ Questa pagina elenca le versioni di Home Assistant e le cappe con cui funziona l
 
 ## Home Assistant
 
-L'integrazione funziona dalla versione 2026.1 alla versione stabile corrente. La versione minima aumenta solo in seguito a una [decisione documentata](../decisions/ADR-0004-minimum-2026-1.md) (in inglese).
+L'integrazione funziona dalla versione 2026.7 alla versione stabile corrente. La versione minima aumenta solo in seguito a una [decisione documentata](../decisions/ADR-0007-minimum-2026-7.md) (in inglese).
 
 | Home Assistant | Verifica |
 |---|---|
-| 2026.1 | Tutti i test e importazione di ogni modulo |
-| Dalla 2026.2 alla 2026.9 | Importazione di ogni modulo |
-| 2026.10 | Tutti i test e importazione di ogni modulo |
-| 2026.11 | Importazione di ogni modulo |
+| Dalla 2026.7 alla 2026.11 | Tutti i test e importazione di ogni modulo |
 | 2026.12 | Tutti i test, controllo rigoroso dei tipi, importazione di ogni modulo e prova su una cappa vera |
 
-Versioni controllate: 2026.1, 2026.2, 2026.3, 2026.4, 2026.5, 2026.6, 2026.7, 2026.8, 2026.9, 2026.10, 2026.11, 2026.12.
+Versioni controllate: 2026.7, 2026.8, 2026.9, 2026.10, 2026.11, 2026.12.
 
-Per le versioni di Home Assistant dalla 2024.11 alla 2025.12 resta disponibile la 1.0.0 dell'integrazione, che non riceve più correzioni.
+Per Home Assistant dalla 2024.11 alla 2026.6 c'è la versione 1.0.0, senza correzioni, fino alla pubblicazione della 2.0.0: poi sarà rimossa.
 
 ## Cosa è stato provato su una cappa vera
 

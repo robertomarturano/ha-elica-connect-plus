@@ -6,19 +6,16 @@ Op deze pagina zie je welke versies en modellen worden ondersteund en hoe ze zij
 
 ## Home Assistant
 
-Ondersteund worden alle versies van 2026.1 tot en met de huidige stabiele versie. De minimale versie gaat alleen omhoog na een vastgelegde [beslissing](../decisions/ADR-0004-minimum-2026-1.md) (in het Engels).
+Ondersteund worden alle versies van 2026.7 tot en met de huidige stabiele versie. De minimale versie gaat alleen omhoog na een vastgelegde [beslissing](../decisions/ADR-0007-minimum-2026-7.md) (in het Engels).
 
 | Home Assistant | Controle |
 |---|---|
-| 2026.1 | Alle tests en import van elke module |
-| 2026.2 tot en met 2026.9 | Import van elke module |
-| 2026.10 | Alle tests en import van elke module |
-| 2026.11 | Import van elke module |
+| 2026.7 tot en met 2026.11 | Alle tests en import van elke module |
 | 2026.12 | Alle tests, strikte typecontrole, import van elke module en gebruik met een echte afzuigkap |
 
-Gecontroleerde versies: 2026.1, 2026.2, 2026.3, 2026.4, 2026.5, 2026.6, 2026.7, 2026.8, 2026.9, 2026.10, 2026.11, 2026.12.
+Gecontroleerde versies: 2026.7, 2026.8, 2026.9, 2026.10, 2026.11, 2026.12.
 
-Voor Home Assistant 2024.11 tot en met 2025.12 blijft versie 1.0.0 beschikbaar, maar fouten worden daarin niet meer verholpen.
+Voor Home Assistant 2024.11 tot en met 2026.6 is er versie 1.0.0, zonder correcties, totdat 2.0.0 is gepubliceerd: dan wordt ze verwijderd.
 
 ## Wat op een echte afzuigkap is getest
 

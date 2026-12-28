@@ -6,19 +6,16 @@ Cette page indique avec quoi l'intégration fonctionne et comment cela a été v
 
 ## Home Assistant
 
-L'intégration fonctionne de la version 2026.1 à la version stable actuelle. La version minimale n'est relevée que par une [décision documentée](../decisions/ADR-0004-minimum-2026-1.md) (en anglais).
+L'intégration fonctionne de la version 2026.7 à la version stable actuelle. La version minimale n'est relevée que par une [décision documentée](../decisions/ADR-0007-minimum-2026-7.md) (en anglais).
 
 | Home Assistant | Vérification |
 |---|---|
-| 2026.1 | Tous les tests et importation de chaque module |
-| De 2026.2 à 2026.9 | Importation de chaque module |
-| 2026.10 | Tous les tests et importation de chaque module |
-| 2026.11 | Importation de chaque module |
+| De 2026.7 à 2026.11 | Tous les tests et importation de chaque module |
 | 2026.12 | Tous les tests, vérification stricte des types, importation de chaque module et essai sur une vraie hotte |
 
-Versions vérifiées : 2026.1, 2026.2, 2026.3, 2026.4, 2026.5, 2026.6, 2026.7, 2026.8, 2026.9, 2026.10, 2026.11, 2026.12.
+Versions vérifiées : 2026.7, 2026.8, 2026.9, 2026.10, 2026.11, 2026.12.
 
-Pour Home Assistant de 2024.11 à 2025.12, la version 1.0.0 reste disponible, mais elle ne reçoit plus de corrections.
+Pour Home Assistant de 2024.11 à 2026.6, il existe la version 1.0.0, sans corrections, jusqu'à la publication de la 2.0.0 : elle sera alors retirée.
 
 ## Ce qui a été essayé sur une vraie hotte
 
