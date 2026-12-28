@@ -26,7 +26,7 @@ Codes 11, 72, 128, 129 and 131 and the meaning of 5 come from the description of
 
 ## Search with discovery mode
 
-1. In *Settings → Devices & services → Elica Connect Plus → Configure* turn on **Discovery: write the codes in the log**. No restart is needed.
+1. In *Settings → Devices & services → Elica Connect Plus → Configure → Support and discovery* turn on **Discovery: write the codes in the log**. No restart is needed.
 2. Open *Settings → System → Logs*, choose *Show full logs* (menu ⋮) and search for `DISCOVERY`.
 3. Change **one** thing with the app or the remote control. The log shows the code that moved, for example `🔍 DISCOVERY | changes: 97 (light_color): 50→0`. A code without a known meaning has the mark `[UNKNOWN]`.
 4. Repeat the change in the other direction, to be sure.

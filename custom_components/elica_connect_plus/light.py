@@ -23,6 +23,7 @@ from .const import DOMAIN
 from .coordinator import ElicaConfigEntry, ElicaCoordinator
 from .elica_api import Code
 from .entity import ElicaEntity
+from .localization import localized_key
 
 # The coordinator queues the commands of all the platforms.
 PARALLEL_UPDATES = 0
@@ -104,7 +105,9 @@ class ElicaLight(ElicaEntity, LightEntity):
                 if effect not in EFFECTS:
                     raise ServiceValidationError(
                         translation_domain=DOMAIN,
-                        translation_key="unknown_effect",
+                        translation_key=localized_key(
+                            "unknown_effect", self.coordinator.config_entry.options
+                        ),
                         translation_placeholders={"effect": effect},
                     )
                 codes[self._color_code] = EFFECTS[effect]

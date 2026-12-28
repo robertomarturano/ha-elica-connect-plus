@@ -1,6 +1,10 @@
 {
   "domain": "elica_connect_plus",
   "name": "Elica Connect Plus",
+  "after_dependencies": [
+    "frontend",
+    "http"
+  ],
   "categories": [
     "appliances_cleaning.cooking",
     "climate.fans_ventilation"
@@ -25,5 +29,5 @@
   "requirements": [
     "paho-mqtt>=2.1.0"
   ],
-  "version": "2.0.0-beta.1"
+  "version": "2.0.0-beta.2"
 }

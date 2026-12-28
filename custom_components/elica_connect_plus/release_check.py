@@ -36,7 +36,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.event import async_call_later, async_track_time_interval
 from homeassistant.loader import Integration, async_get_integration
 
-RELEASE_CHECK_VERSION = "1.0.1"  # of this file, to know which copy an integration has
+RELEASE_CHECK_VERSION = "1.0.3"  # of this file, to know which copy an integration has
 FIRST_CHECK = timedelta(minutes=5)  # not among everything else that starts
 CHECK_INTERVAL = timedelta(hours=24)
 MANAGERS = ("hacs", "marketplace")
@@ -144,13 +144,18 @@ class ReleaseCheck(UpdateEntity):
             entry.async_on_unload(stop)
 
     async def _async_check(self, _now: datetime) -> None:
+        # Through Home Assistant, which leaves out a second update while one is running.
+        await self.async_device_update(warning=False)
+        self.async_write_ha_state()
+
+    async def async_update(self) -> None:
+        """Ask GitHub: at the daily check, and with "Check for updates" of Home Assistant."""
         session = async_get_clientsession(self.hass)
         if (release := await async_latest_release(session, self._repository)) is None:
             return  # nothing published, or GitHub not reached: the next check will tell
         self._notes = release.notes
         self._attr_latest_version = release.version
         self._attr_release_url = release.url
-        self.async_write_ha_state()
 
     async def async_release_notes(self) -> str | None:
         """Text of the release, as written on GitHub."""

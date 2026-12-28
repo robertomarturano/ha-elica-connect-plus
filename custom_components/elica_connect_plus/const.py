@@ -29,6 +29,7 @@ OPT_AGGRESSIVE_KEEPALIVE: Final = "aggressive_keepalive"
 OPT_MQTT_HOST: Final = "mqtt_host"
 OPT_MQTT_PORT: Final = "mqtt_port"
 OPT_CHECK_RELEASES: Final = "check_releases"
+OPT_LANGUAGE: Final = "integration_language"
 
 DEFAULT_MQTT_HOST: Final = "cloudprodmqtt.elica.com"
 DEFAULT_MQTT_PORT: Final = 8883

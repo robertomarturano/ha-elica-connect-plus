@@ -26,6 +26,7 @@ from homeassistant.helpers.selector import (
     SelectOptionDict,
     SelectSelector,
     SelectSelectorConfig,
+    SelectSelectorMode,
     TextSelector,
     TextSelectorConfig,
     TextSelectorType,
@@ -48,12 +49,14 @@ from .const import (
     OPT_CHECK_RELEASES,
     OPT_DISCOVERY_MODE,
     OPT_FAN_AUTO_VALUE,
+    OPT_LANGUAGE,
     OPT_MQTT_HOST,
     OPT_MQTT_PORT,
     OPT_SPEED_TEXT_SENSOR,
 )
 from .coordinator import ElicaConfigEntry
 from .elica_api import CloudClient, ElicaAuthError, ElicaConnectionError, Hood, Session
+from .localization import AUTOMATIC, LANGUAGES, language_choice, localized_key
 
 if TYPE_CHECKING:
     # From 2026.10 Home Assistant serves this library under the old name.
@@ -69,23 +72,30 @@ def _number(low: int, high: int) -> Any:
     return vol.All(NumberSelector(field), vol.Coerce(int))
 
 
-# Option, value when missing, field; in the order of the dialog.
-OPTIONS: tuple[tuple[str, Any, Any], ...] = (
-    (OPT_AUTO_FEATURES, False, BooleanSelector()),
-    (OPT_DISCOVERY_MODE, False, BooleanSelector()),
-    (OPT_CAP_AIR_QUALITY, 0, _number(0, 999)),
-    (OPT_FAN_AUTO_VALUE, 0, _number(0, 999)),
-    (OPT_CAP_LIGHT_COLOR, 0, _number(0, 999)),
-    (OPT_CAP_AMBIENT_BRIGHTNESS, 0, _number(0, 999)),
-    (OPT_CAP_AMBIENT_COLOR, 0, _number(0, 999)),
-    (OPT_CAP_TIMER, 0, _number(0, 999)),
-    (OPT_CAP_SPEED_TIMER, 0, _number(0, 999)),
-    (OPT_SPEED_TEXT_SENSOR, False, BooleanSelector()),
-    (OPT_AGGRESSIVE_KEEPALIVE, False, BooleanSelector()),
-    (OPT_MQTT_HOST, DEFAULT_MQTT_HOST, TextSelector()),
-    (OPT_MQTT_PORT, DEFAULT_MQTT_PORT, _number(1, 65535)),
-    (OPT_CHECK_RELEASES, True, BooleanSelector()),
-)
+# Pages of the options: option, value when missing, field; in the order of the menu.
+PAGES: dict[str, tuple[tuple[str, Any, Any], ...]] = {
+    "functions": (
+        (OPT_AUTO_FEATURES, False, BooleanSelector()),
+        (OPT_SPEED_TEXT_SENSOR, False, BooleanSelector()),
+    ),
+    "codes": (
+        (OPT_CAP_AIR_QUALITY, 0, _number(0, 999)),
+        (OPT_FAN_AUTO_VALUE, 0, _number(0, 999)),
+        (OPT_CAP_LIGHT_COLOR, 0, _number(0, 999)),
+        (OPT_CAP_AMBIENT_BRIGHTNESS, 0, _number(0, 999)),
+        (OPT_CAP_AMBIENT_COLOR, 0, _number(0, 999)),
+        (OPT_CAP_TIMER, 0, _number(0, 999)),
+        (OPT_CAP_SPEED_TIMER, 0, _number(0, 999)),
+    ),
+    "connection": (
+        (OPT_AGGRESSIVE_KEEPALIVE, False, BooleanSelector()),
+        (OPT_MQTT_HOST, DEFAULT_MQTT_HOST, TextSelector()),
+        (OPT_MQTT_PORT, DEFAULT_MQTT_PORT, _number(1, 65535)),
+    ),
+    "release_check": ((OPT_CHECK_RELEASES, True, BooleanSelector()),),
+    "support": ((OPT_DISCOVERY_MODE, False, BooleanSelector()),),
+}
+MENU = ["functions", "codes", "connection", "language", "release_check", "support"]
 
 
 def _account_form(email: str) -> vol.Schema:
@@ -187,16 +197,20 @@ class ElicaConfigFlow(ConfigFlow, domain=DOMAIN):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Ask for the new password."""
-        return await self._change_account("reauth_confirm", self._get_reauth_entry(), user_input)
+        return await self._change_account(
+            "reauth_confirm", "reauth_successful", self._get_reauth_entry(), user_input
+        )
 
     async def async_step_reconfigure(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Change the account of a hood when the user wants."""
-        return await self._change_account("reconfigure", self._get_reconfigure_entry(), user_input)
+        return await self._change_account(
+            "reconfigure", "reconfigure_successful", self._get_reconfigure_entry(), user_input
+        )
 
     async def _change_account(
-        self, step_id: str, entry: ElicaConfigEntry, user_input: dict[str, Any] | None
+        self, step_id: str, done: str, entry: ElicaConfigEntry, user_input: dict[str, Any] | None
     ) -> ConfigFlowResult:
         """Accept an account only if it owns the hood of the entry."""
         errors = {}
@@ -205,25 +219,88 @@ class ElicaConfigFlow(ConfigFlow, domain=DOMAIN):
             if error is None and entry.data[CONF_DEVICE_ID] not in self._hoods:
                 error = "other_account"
             if error is None:
-                return self.async_update_reload_and_abort(entry, data_updates=user_input)
-            errors["base"] = error
+                return self.async_update_reload_and_abort(
+                    entry, data_updates=user_input, reason=localized_key(done, entry.options)
+                )
+            errors["base"] = localized_key(error, entry.options)
         return self.async_show_form(
-            step_id=step_id,
+            step_id=localized_key(step_id, entry.options),
             data_schema=_account_form(entry.data[CONF_EMAIL]),
             errors=errors,
         )
 
 
 class ElicaOptionsFlow(OptionsFlowWithReload):
-    """Functions of the hood and connection."""
+    """A menu of pages; each one saves its own options and keeps the others."""
+
+    def _key(self, key: str) -> str:
+        return localized_key(key, self.config_entry.options)
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        """Show every option in one form."""
-        if user_input is not None:
-            return self.async_create_entry(data=user_input)
+        """Show the menu."""
+        return self.async_show_menu(step_id=self._key("init"), menu_options=MENU)
+
+    async def _page(self, page: str, user_input: dict[str, Any] | None) -> ConfigFlowResult:
         current = self.config_entry.options
+        if user_input is not None:
+            return self.async_create_entry(data={**current, **user_input})
         schema = {
             vol.Optional(option, default=current.get(option, missing)): field
-            for option, missing, field in OPTIONS
+            for option, missing, field in PAGES[page]
         }
-        return self.async_show_form(step_id="init", data_schema=vol.Schema(schema))
+        return self.async_show_form(step_id=self._key(page), data_schema=vol.Schema(schema))
+
+    async def async_step_functions(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Functions of the hood."""
+        return await self._page("functions", user_input)
+
+    async def async_step_codes(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """Codes of the functions."""
+        return await self._page("codes", user_input)
+
+    async def async_step_connection(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Connection to the cloud."""
+        return await self._page("connection", user_input)
+
+    async def async_step_release_check(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Notice of new versions."""
+        return await self._page("release_check", user_input)
+
+    async def async_step_support(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Search of the codes."""
+        return await self._page("support", user_input)
+
+    async def async_step_language(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Language of names, states and messages."""
+        current = self.config_entry.options
+        if user_input is not None:
+            return self.async_create_entry(data={**current, **user_input})
+        languages = SelectSelectorConfig(
+            options=[AUTOMATIC, *LANGUAGES],
+            mode=SelectSelectorMode.DROPDOWN,
+            translation_key=self._key(OPT_LANGUAGE),
+        )
+        field = vol.Required(OPT_LANGUAGE, default=language_choice(current))
+        schema = vol.Schema({field: SelectSelector(languages)})
+        return self.async_show_form(step_id=self._key("language"), data_schema=schema)
+
+
+# A page in a fixed language has its own step ID, and answers to the same method.
+for _language in LANGUAGES:
+    for _flow, _steps in (
+        (ElicaConfigFlow, ("reauth_confirm", "reconfigure")),
+        (ElicaOptionsFlow, ("init", *MENU)),
+    ):
+        for _step in _steps:
+            _method = f"async_step_{_step}"
+            setattr(_flow, f"{_method}_lang_{_language}", getattr(_flow, _method))

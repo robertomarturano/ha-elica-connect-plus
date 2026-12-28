@@ -10,6 +10,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .const import GITHUB_REPOSITORY, OPT_CHECK_RELEASES
 from .coordinator import ElicaConfigEntry
+from .localization import localized_key
 from .release_check import async_setup_release_check
 
 PARALLEL_UPDATES = 0
@@ -25,5 +26,5 @@ async def async_setup_entry(
         async_add_entities,
         GITHUB_REPOSITORY,
         enabled=entry.options.get(OPT_CHECK_RELEASES, True),
-        translation_key="release_check",
+        translation_key=localized_key("release_check", entry.options),
     )

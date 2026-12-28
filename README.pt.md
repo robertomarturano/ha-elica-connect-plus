@@ -4,7 +4,16 @@ Integração do Home Assistant para os exaustores **Elica Connect** da [Elica](h
 
 🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇳🇱 [Nederlands](README.nl.md)
 
-> Testada com: **Elica Illusion** (modelo 7, código de produto PRF0172645B). A página [Compatibilidade](docs/guides/compatibility.pt.md) indica o que foi verificado com esta versão e o que ainda não foi. Home Assistant 2026.7 ou posterior.
+> Testada com: **Elica Illusion** (modelo 7, código de produto PRF0172645B). A página [Compatibilidade](docs/guides/compatibility.pt.md) indica o que foi verificado com esta versão e o que ainda não foi.
+
+## Versões do Home Assistant
+
+| Versão | Home Assistant |
+|---|---|
+| Mínima | **2026.7.0** |
+| Testada até à | **2026.12** |
+
+Cada versão da integração é testada com todas as versões mensais do Home Assistant compreendidas entre estas duas.
 
 ## O que pode fazer
 
@@ -56,7 +65,7 @@ O Home Assistant pode detetar automaticamente o exaustor na rede doméstica e ap
 
 Sem o Marketplace nem o HACS, copie `custom_components/elica_connect_plus` para a pasta `custom_components` e reinicie o Home Assistant.
 
-**Porquê uma conta GitHub:** esta integração é adicionada a partir do seu endereço, por isso o Home Assistant pergunta ao GitHub se há uma versão nova. Liga a sua conta gratuita uma única vez, e o Home Assistant só lê informações públicas. Se a desligar, a integração continua a funcionar, mas deixa de receber os avisos de atualização. Se copiar os ficheiros manualmente, não é necessária uma conta: a própria integração procura uma versão nova uma vez por dia, e pode desativar esta verificação nas [opções](#opções).
+**Porquê uma conta GitHub:** esta integração é adicionada a partir do seu endereço, por isso o Home Assistant pergunta ao GitHub se há uma versão nova. Liga a sua conta gratuita uma única vez, e o Home Assistant só lê informações públicas. Se a desligar, a integração continua a funcionar, mas deixa de receber os avisos de atualização. Se copiar os ficheiros manualmente, não é necessária uma conta: a própria integração procura uma versão nova uma vez por dia e sempre que verificar se há atualizações, e pode desativar esta verificação nas [opções](#opções).
 
 ## Remoção
 
@@ -66,14 +75,23 @@ Elimine a integração em *Configurações → Dispositivos e serviços*. Em seg
 
 **A versão 1.0.0 será removida quando a 2.0.0 for publicada.** Deixará de ser possível transferi-la. Onde já estiver instalada, continua a funcionar, mas não receberá correções: atualize assim que a 2.0.0 for publicada.
 
-As entidades e os respetivos ID mantêm-se, mas o ventilador passa a ter o nome do exaustor. Nas instalações existentes, o reconhecimento das funções pelo modelo está desativado; pode ativá-lo nas opções. As alterações às percentagens do ventilador são explicadas nas [notas da versão](docs/releases/2.0.0-beta.1.md) (em inglês).
+As entidades e os respetivos ID mantêm-se, mas o ventilador passa a ter o nome do exaustor. Nas instalações existentes, o reconhecimento das funções pelo modelo está desativado; pode ativá-lo nas opções. As alterações às percentagens do ventilador são explicadas nas [notas da versão](docs/releases/2.0.0-beta.2.md) (em inglês).
 
 ## Opções
+
+As opções encontram-se em *Configurações → Dispositivos e serviços → Elica Connect Plus → Configurar*, distribuídas por seis páginas. Cada página guarda apenas as suas próprias opções.
+
+### Funções do exaustor
 
 | Opção | Para que serve |
 |---|---|
 | Reconhecer as funções pelo modelo | Utiliza as velocidades e as funções próprias do modelo. Podem surgir novas entidades e, nos exaustores de quatro velocidades, as percentagens mudam. Só o modelo 7 (Illusion) foi verificado. |
-| Pesquisa de códigos: anotar as alterações no registo | Cada alteração é anotada com o prefixo 🔍 DISCOVERY. Desative a opção quando terminar, porque o registo cresce rapidamente. |
+| Adicionar um sensor com o nome da velocidade | Útil para dashboards e anúncios de voz. |
+
+### Códigos das funções
+
+| Opção | Para que serve |
+|---|---|
 | Código da qualidade do ar | Illusion: 112. |
 | Valor do código 64 no modo automático | Acrescenta o modo automático ao ventilador. Illusion: 16. |
 | Código da cor da luz | Permite regular o branco da luz principal, de quente a frio. Illusion: 97. |
@@ -81,11 +99,32 @@ As entidades e os respetivos ID mantêm-se, mas o ventilador passa a ter o nome 
 | Código da cor da luz ambiente | Apenas se for possível regular o tom de branco da luz ambiente; no Illusion não é possível. |
 | Código do temporizador de desligamento | Illusion: 432. |
 | Código do temporizador da velocidade | Minutos que faltam para o exaustor passar automaticamente de uma velocidade intensiva para uma mais baixa. Illusion: 69. |
-| Adicionar um sensor com o nome da velocidade | Útil para dashboards e anúncios de voz. |
+
+### Ligação
+
+| Opção | Para que serve |
+|---|---|
 | Manter ativa a ligação do exaustor | Em cada leitura periódica, volta a enviar ao exaustor o brilho atual. Apenas para exaustores que perdem a ligação Wi-Fi. |
 | Servidor das atualizações em tempo real | Altere-o apenas se a Elica mudar de servidor. |
 | Porta das atualizações em tempo real | Normalmente é a 8883; a ligação é sempre encriptada. |
-| Verificar atualizações automaticamente | Para quem copiou os ficheiros manualmente: uma vez por dia, o Home Assistant pergunta ao GitHub se há uma versão nova e mostra-a entre as atualizações. Nada é transferido nem instalado. Com o Marketplace ou o HACS, que já avisam, não faz nada. |
+
+### Idioma
+
+| Opção | Para que serve |
+|---|---|
+| Idioma da integração | Idioma dos nomes, dos estados e das mensagens. |
+
+### Novas versões da integração
+
+| Opção | Para que serve |
+|---|---|
+| Verificar atualizações automaticamente | Para quem copiou os ficheiros manualmente: uma vez por dia, e sempre que verificar se há atualizações, o Home Assistant pergunta ao GitHub se há uma versão nova e mostra-a em Configurações → Sistema → Atualizações. Nada é transferido nem instalado. Com o Marketplace ou o HACS, que já avisam, não faz nada. |
+
+### Suporte e discovery
+
+| Opção | Para que serve |
+|---|---|
+| Pesquisa de códigos: anotar as alterações no registo | Cada alteração é anotada com o prefixo 🔍 DISCOVERY. Desative a opção quando terminar, porque o registo cresce rapidamente. |
 
 ## Limitações
 

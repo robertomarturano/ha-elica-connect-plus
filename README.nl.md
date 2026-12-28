@@ -4,7 +4,16 @@ Home Assistant-integratie voor **Elica Connect**-afzuigkappen van [Elica](https:
 
 🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇵🇹 [Português](README.pt.md)
 
-> Getest met de **Elica Illusion** (model 7, productcode PRF0172645B). Op de pagina [Compatibiliteit](docs/guides/compatibility.nl.md) lees je wat er met deze versie is gecontroleerd en wat nog niet. Je hebt Home Assistant 2026.7 of nieuwer nodig.
+> Getest met de **Elica Illusion** (model 7, productcode PRF0172645B). Op de pagina [Compatibiliteit](docs/guides/compatibility.nl.md) lees je wat er met deze versie is gecontroleerd en wat nog niet.
+
+## Versies van Home Assistant
+
+| Versie | Home Assistant |
+|---|---|
+| Minimaal | **2026.7.0** |
+| Gecontroleerd tot en met | **2026.12** |
+
+Elke versie van de integratie wordt gecontroleerd met alle maandelijkse versies van Home Assistant tussen deze twee.
 
 ## Wat je ermee kunt doen
 
@@ -56,7 +65,7 @@ Soms vindt Home Assistant de afzuigkap automatisch in het thuisnetwerk en versch
 
 Gebruik je geen Marketplace of HACS, kopieer dan `custom_components/elica_connect_plus` naar de map `custom_components` en herstart Home Assistant.
 
-**Waarom een GitHub-account:** deze integratie wordt via haar adres toegevoegd, dus vraagt Home Assistant aan GitHub of er een nieuwe versie is. Je verbindt je eigen gratis account maar één keer, en Home Assistant leest alleen openbare informatie. Als je de verbinding verbreekt, blijft de integratie werken, maar krijg je geen updatemeldingen meer. Kopieer je de bestanden met de hand, dan is geen account nodig: de integratie zoekt zelf één keer per dag naar een nieuwe versie. Je kunt dit uitschakelen bij de [opties](#opties).
+**Waarom een GitHub-account:** deze integratie wordt via haar adres toegevoegd, dus vraagt Home Assistant aan GitHub of er een nieuwe versie is. Je verbindt je eigen gratis account maar één keer, en Home Assistant leest alleen openbare informatie. Als je de verbinding verbreekt, blijft de integratie werken, maar krijg je geen updatemeldingen meer. Kopieer je de bestanden met de hand, dan is geen account nodig: de integratie zoekt zelf naar een nieuwe versie, één keer per dag en telkens als je naar updates zoekt. Je kunt dit uitschakelen bij de [opties](#opties).
 
 ## Verwijderen
 
@@ -66,14 +75,23 @@ Verwijder de integratie onder *Instellingen → Apparaten en diensten*. Verwijde
 
 **Versie 1.0.0 wordt verwijderd zodra 2.0.0 is gepubliceerd.** Je kunt haar dan niet meer downloaden. Waar ze al is geïnstalleerd, blijft ze werken, maar ze krijgt geen correcties meer: werk bij zodra 2.0.0 uitkomt.
 
-De entiteiten en hun ID's blijven gelijk. Alleen de weergegeven naam van de ventilator verandert: die is nu gelijk aan de naam van de afzuigkap. Bij bestaande installaties staat de optie *Functies herkennen aan het model* uit. Schakel die zelf in als je de functies van het model wilt gebruiken. In de [release-opmerkingen](docs/releases/2.0.0-beta.1.md) (in het Engels) lees je wat er aan de percentages van de ventilator verandert.
+De entiteiten en hun ID's blijven gelijk. Alleen de weergegeven naam van de ventilator verandert: die is nu gelijk aan de naam van de afzuigkap. Bij bestaande installaties staat de optie *Functies herkennen aan het model* uit. Schakel die zelf in als je de functies van het model wilt gebruiken. In de [release-opmerkingen](docs/releases/2.0.0-beta.2.md) (in het Engels) lees je wat er aan de percentages van de ventilator verandert.
 
 ## Opties
+
+Je vindt de opties in *Instellingen → Apparaten en diensten → Elica Connect Plus → Configureren*, verdeeld over zes pagina's. Elke pagina slaat alleen haar eigen opties op.
+
+### Functies van de afzuigkap
 
 | Optie | Wat de optie doet |
 |---|---|
 | Functies herkennen aan het model | Gebruikt de snelheden en functies van het model. Er kunnen nieuwe entiteiten bij komen en bij afzuigkappen met vier snelheden veranderen de percentages. Alleen model 7 (Illusion) is gecontroleerd. |
-| Codes zoeken: codes in het logboek schrijven | Elke wijziging komt met het voorvoegsel 🔍 DISCOVERY in het logboek te staan. Schakel deze optie na het zoeken weer uit, want het logboek groeit snel. |
+| Sensor met de naam van de snelheid toevoegen | Handig voor dashboards en gesproken berichten. |
+
+### Codes van de functies
+
+| Optie | Wat de optie doet |
+|---|---|
 | Code voor de luchtkwaliteit | Illusion: 112. |
 | Waarde van code 64 in de automatische modus | Voegt de automatische modus toe aan de ventilator. Illusion: 16. |
 | Code voor de wittint van de hoofdverlichting | Hiermee stel je de wittint van de hoofdverlichting in, van warm tot koel. Illusion: 97. |
@@ -81,11 +99,32 @@ De entiteiten en hun ID's blijven gelijk. Alleen de weergegeven naam van de vent
 | Code voor de wittint van de sfeerverlichting | Alleen nodig als de wittint van de sfeerverlichting instelbaar is. Bij de Illusion is dat niet zo. |
 | Code voor de uitschakeltimer | Illusion: 432. |
 | Code voor de snelheidstimer | Aantal minuten tot de afzuigkap een intensieve snelheid automatisch verlaagt. Illusion: 69. |
-| Sensor met de naam van de snelheid toevoegen | Handig voor dashboards en gesproken berichten. |
+
+### Verbinding
+
+| Optie | Wat de optie doet |
+|---|---|
 | Wifiverbinding van de afzuigkap actief houden | Stuurt bij elke uitlezing de huidige helderheid opnieuw naar de afzuigkap. Alleen voor afzuigkappen die de wifiverbinding verliezen. |
 | Server voor live-updates | Wijzig dit alleen als Elica het serveradres verandert. |
 | Poort voor live-updates | Normaal 8883, altijd versleuteld. |
-| Automatisch op updates controleren | Voor wie de bestanden met de hand heeft gekopieerd: één keer per dag vraagt Home Assistant aan GitHub of er een nieuwe versie is en toont die bij de updates. Er wordt niets gedownload of geïnstalleerd. Met de Marketplace of HACS, die al een melding geven, doet deze optie niets. |
+
+### Taal
+
+| Optie | Wat de optie doet |
+|---|---|
+| Taal van de integratie | Taal van namen, statussen en meldingen. |
+
+### Nieuwe versies van de integratie
+
+| Optie | Wat de optie doet |
+|---|---|
+| Automatisch op updates controleren | Voor wie de bestanden met de hand heeft gekopieerd: één keer per dag, en telkens als je naar updates zoekt, vraagt Home Assistant aan GitHub of er een nieuwe versie is en toont die in Instellingen → Systeem → Updates. Er wordt niets gedownload of geïnstalleerd. Met de Marketplace of HACS, die al een melding geven, doet deze optie niets. |
+
+### Ondersteuning en discovery
+
+| Optie | Wat de optie doet |
+|---|---|
+| Codes zoeken: codes in het logboek schrijven | Elke wijziging komt met het voorvoegsel 🔍 DISCOVERY in het logboek te staan. Schakel deze optie na het zoeken weer uit, want het logboek groeit snel. |
 
 ## Beperkingen
 

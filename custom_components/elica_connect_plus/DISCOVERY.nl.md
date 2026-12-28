@@ -26,7 +26,7 @@ De codes 11, 72, 128, 129 en 131, de betekenis van code 5 en de waarden 20, 24 e
 
 ## Codes zoeken via het logboek
 
-1. Ga naar *Instellingen → Apparaten en diensten → Elica Connect Plus → Configureren* en schakel de optie **Codes zoeken: codes in het logboek schrijven** in. Herstarten is niet nodig.
+1. Ga naar *Instellingen → Apparaten en diensten → Elica Connect Plus → Configureren → Ondersteuning en discovery* en schakel de optie **Codes zoeken: codes in het logboek schrijven** in. Herstarten is niet nodig.
 2. Open *Instellingen → Systeem → Logboeken*, kies in het menu ⋮ *Toon volledig logboek* en zoek op `DISCOVERY`.
 3. Wijzig **één** ding met de app of de afstandsbediening. In het logboek verschijnt de code waarvan de waarde is veranderd, bijvoorbeeld `🔍 DISCOVERY | changes: 97 (light_color): 50→0`. Bij een code waarvan de betekenis niet bekend is, staat `[UNKNOWN]`.
 4. Maak de wijziging ter controle weer ongedaan en kijk of dezelfde code verschijnt.

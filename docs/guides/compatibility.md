@@ -24,7 +24,7 @@ An Elica Illusion with Home Assistant 2026.12.3, since 27 December 2026.
 | Function | State |
 |---|---|
 | Sign-in, reads and live messages | verified |
-| Commands with version 2.0.0-beta.1 | not tried yet |
+| Commands with version 2.0.0-beta.2 | not tried yet |
 | Switch-off timer with the new request | not tried yet |
 | Discovery in the home network | not tried: the hood was already set up |
 

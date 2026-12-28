@@ -4,7 +4,16 @@ Intégration Home Assistant pour les hottes **Elica Connect** d'[Elica](https://
 
 🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇳🇱 [Nederlands](README.nl.md) · 🇵🇹 [Português](README.pt.md)
 
-> Testée sur : **Elica Illusion** (modèle 7, code produit PRF0172645B). La page [Compatibilité](docs/guides/compatibility.fr.md) indique ce qui a été vérifié avec cette version et ce qui ne l'a pas été. Home Assistant 2026.7 ou ultérieur.
+> Testée sur : **Elica Illusion** (modèle 7, code produit PRF0172645B). La page [Compatibilité](docs/guides/compatibility.fr.md) indique ce qui a été vérifié avec cette version et ce qui ne l'a pas été.
+
+## Versions de Home Assistant
+
+| Version | Home Assistant |
+|---|---|
+| Minimale | **2026.7.0** |
+| Testée jusqu'à la | **2026.12** |
+
+Chaque version de l'intégration est testée avec toutes les versions mensuelles de Home Assistant comprises entre ces deux-là.
 
 ## Ce que vous pouvez faire
 
@@ -56,7 +65,7 @@ Il se peut que Home Assistant détecte automatiquement la hotte sur le réseau d
 
 Sans Marketplace ni HACS, copiez `custom_components/elica_connect_plus` dans le dossier `custom_components` et redémarrez Home Assistant.
 
-**Pourquoi un compte GitHub :** cette intégration s'ajoute à partir de son adresse ; Home Assistant demande donc à GitHub s'il existe une nouvelle version. Vous connectez votre compte gratuit une seule fois, et Home Assistant ne lit que des informations publiques. Si vous le déconnectez, l'intégration continue de fonctionner, mais vous ne recevez plus les notifications de mise à jour. Si vous copiez les fichiers à la main, aucun compte n'est nécessaire : l'intégration cherche elle-même une nouvelle version une fois par jour, et vous pouvez désactiver cette vérification dans les [options](#options).
+**Pourquoi un compte GitHub :** cette intégration s'ajoute à partir de son adresse ; Home Assistant demande donc à GitHub s'il existe une nouvelle version. Vous connectez votre compte gratuit une seule fois, et Home Assistant ne lit que des informations publiques. Si vous le déconnectez, l'intégration continue de fonctionner, mais vous ne recevez plus les notifications de mise à jour. Si vous copiez les fichiers à la main, aucun compte n'est nécessaire : l'intégration cherche elle-même une nouvelle version une fois par jour et chaque fois que vous recherchez des mises à jour, et vous pouvez désactiver cette vérification dans les [options](#options).
 
 ## Suppression
 
@@ -66,14 +75,23 @@ Supprimez l'entrée dans *Paramètres → Appareils et services*, puis l'intégr
 
 **La version 1.0.0 sera retirée à la publication de la 2.0.0.** Il ne sera plus possible de la télécharger. Là où elle est déjà installée, elle continuera de fonctionner, mais ne recevra plus de corrections : passez à la 2.0.0 dès sa sortie.
 
-Les entités et leurs ID ne changent pas ; le ventilateur porte maintenant le nom de la hotte. Sur les installations existantes, la reconnaissance d'après le modèle est désactivée ; vous pouvez l'activer dans les options. Les changements concernant les pourcentages du ventilateur sont décrits dans les [notes de version](docs/releases/2.0.0-beta.1.md) (en anglais).
+Les entités et leurs ID ne changent pas ; le ventilateur porte maintenant le nom de la hotte. Sur les installations existantes, la reconnaissance d'après le modèle est désactivée ; vous pouvez l'activer dans les options. Les changements concernant les pourcentages du ventilateur sont décrits dans les [notes de version](docs/releases/2.0.0-beta.2.md) (en anglais).
 
 ## Options
+
+Les options se trouvent dans *Paramètres → Appareils et services → Elica Connect Plus → Configurer*, réparties en six pages. Chaque page n'enregistre que ses propres options.
+
+### Fonctions de la hotte
 
 | Option | À quoi elle sert |
 |---|---|
 | Reconnaître les fonctions d'après le modèle | Utilise les vitesses et les fonctions prévues pour le modèle. De nouvelles entités peuvent apparaître et, sur les hottes à quatre vitesses, les pourcentages changent. Seul le modèle 7 (Illusion) a été vérifié. |
-| Recherche des codes : les inscrire dans le journal | Chaque changement est inscrit dans le journal avec le préfixe 🔍 DISCOVERY. Désactivez cette option dès que vous avez terminé, car le journal grossit vite. |
+| Ajouter un capteur indiquant le nom de la vitesse | Utile pour les tableaux de bord et les annonces vocales. |
+
+### Codes des fonctions
+
+| Option | À quoi elle sert |
+|---|---|
 | Code de la qualité de l'air | Illusion : 112. |
 | Valeur du code 64 en mode automatique | Ajoute le préréglage « Auto » au ventilateur. Illusion : 16. |
 | Code de la teinte de l'éclairage | Permet de régler le blanc de l'éclairage principal, du plus chaud au plus froid. Illusion : 97. |
@@ -81,11 +99,32 @@ Les entités et leurs ID ne changent pas ; le ventilateur porte maintenant le n
 | Code de la teinte de l'éclairage d'ambiance | Uniquement si le blanc de l'éclairage d'ambiance est réglable, ce qui n'est pas le cas sur l'Illusion. |
 | Code de la minuterie d'arrêt | Illusion : 432. |
 | Code de la durée de la vitesse intensive | Nombre de minutes au bout desquelles la hotte repasse automatiquement d'une vitesse intensive à une vitesse inférieure. Illusion : 69. |
-| Ajouter un capteur indiquant le nom de la vitesse | Utile pour les tableaux de bord et les annonces vocales. |
+
+### Connexion
+
+| Option | À quoi elle sert |
+|---|---|
 | Maintenir la hotte connectée | À chaque lecture périodique, renvoie à la hotte sa luminosité actuelle. À réserver aux hottes qui perdent la connexion Wi-Fi. |
 | Serveur des mises à jour en temps réel | À modifier uniquement si Elica change de serveur. |
 | Port des mises à jour en temps réel | Normalement 8883, toujours chiffré. |
-| Vérifier les mises à jour automatiquement | Pour ceux qui ont copié les fichiers à la main : une fois par jour, Home Assistant demande à GitHub s'il existe une nouvelle version et l'affiche parmi les mises à jour. Rien n'est téléchargé ni installé. Avec le Marketplace ou HACS, qui préviennent déjà, cette option ne fait rien. |
+
+### Langue
+
+| Option | À quoi elle sert |
+|---|---|
+| Langue de l'intégration | Langue des noms, des états et des messages. |
+
+### Nouvelles versions de l'intégration
+
+| Option | À quoi elle sert |
+|---|---|
+| Vérifier les mises à jour automatiquement | Pour ceux qui ont copié les fichiers à la main : une fois par jour, et chaque fois que vous recherchez des mises à jour, Home Assistant demande à GitHub s'il existe une nouvelle version et l'affiche dans Paramètres → Système → Mises à jour. Rien n'est téléchargé ni installé. Avec le Marketplace ou HACS, qui préviennent déjà, cette option ne fait rien. |
+
+### Assistance et discovery
+
+| Option | À quoi elle sert |
+|---|---|
+| Recherche des codes : les inscrire dans le journal | Chaque changement est inscrit dans le journal avec le préfixe 🔍 DISCOVERY. Désactivez cette option dès que vous avez terminé, car le journal grossit vite. |
 
 ## Limites
 

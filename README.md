@@ -2,14 +2,23 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 [![Validate](https://github.com/robertomarturano/ha-elica-connect-plus/actions/workflows/validate.yml/badge.svg)](https://github.com/robertomarturano/ha-elica-connect-plus/actions/workflows/validate.yml)
-![Version](https://img.shields.io/badge/version-2.0.0--beta.1-blue.svg)
+![Version](https://img.shields.io/badge/version-2.0.0--beta.2-blue.svg)
 ![HA min](https://img.shields.io/badge/Home%20Assistant-2026.7%2B-41BDF5.svg)
 
 Home Assistant integration for **Elica Connect** range hoods made by [Elica](https://www.elica.com), the ones controlled with the Elica Connect app. It works through the Elica cloud, with its own client library.
 
 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇳🇱 [Nederlands](README.nl.md) · 🇵🇹 [Português](README.pt.md)
 
-> Tried on: **Elica Illusion** (model 7, product code PRF0172645B). [Compatibility](docs/guides/compatibility.md) says what has been verified with this version and what has not. Home Assistant 2026.7 or later.
+> Tried on: **Elica Illusion** (model 7, product code PRF0172645B). [Compatibility](docs/guides/compatibility.md) says what has been verified with this version and what has not.
+
+## Home Assistant versions
+
+| Version | Home Assistant |
+|---|---|
+| Minimum | **2026.7.0** |
+| Checked up to | **2026.12** |
+
+Every version of the integration is checked on all the monthly releases of Home Assistant between these two.
 
 ## What you can do with it
 
@@ -61,7 +70,7 @@ Home Assistant may find the hood in the home network by itself and propose it un
 
 Without the Marketplace or HACS, copy `custom_components/elica_connect_plus` into the `custom_components` folder and restart.
 
-**Why a GitHub account:** this integration is added from its address, so Home Assistant asks GitHub whether there is a new version. You connect your own free account only once, and Home Assistant reads only public information. If you disconnect it, the integration keeps working but you no longer get update notices. With the files copied by hand no account is needed: the integration itself looks for a new version once a day, and you can turn this off in the [options](#options).
+**Why a GitHub account:** this integration is added from its address, so Home Assistant asks GitHub whether there is a new version. You connect your own free account only once, and Home Assistant reads only public information. If you disconnect it, the integration keeps working but you no longer get update notices. With the files copied by hand no account is needed: the integration itself looks for a new version once a day and whenever you check for updates, and you can turn this off in the [options](#options).
 
 ## Removal
 
@@ -71,14 +80,23 @@ Delete the entry in *Settings → Devices & services*. Then remove it in the Mar
 
 **Version 1.0.0 will be removed when 2.0.0 is published.** It will no longer be possible to download it. Where it is already installed it keeps working, but it will not receive corrections: update as soon as 2.0.0 is out.
 
-The entities and their IDs stay the same; the fan now has the name of the hood. The recognition by model is off for existing installations: turn it on in the options. Read the [release notes](docs/releases/2.0.0-beta.1.md) for the changes to the percentages of the fan.
+The entities and their IDs stay the same; the fan now has the name of the hood. The recognition by model is off for existing installations: turn it on in the options. Read the [release notes](docs/releases/2.0.0-beta.2.md) for the changes to the percentages of the fan.
 
 ## Options
+
+They are in *Settings → Devices & services → Elica Connect Plus → Configure*, in six pages. Each page saves only its own options.
+
+### Functions of the hood
 
 | Option | What it does |
 |---|---|
 | Recognize the functions by model | Uses the speeds and the functions of the model. New entities may appear and hoods with four speeds change their percentages. Only model 7 (Illusion) has been verified. |
-| Discovery: write the codes in the log | Every change is written with the prefix 🔍 DISCOVERY. Turn it off when you have finished: the log grows quickly. |
+| Add a sensor with the speed in words | Useful for dashboards and spoken messages. |
+
+### Codes of the functions
+
+| Option | What it does |
+|---|---|
 | Code of the air quality | Illusion: 112. |
 | Value of code 64 in automatic mode | Adds the auto preset to the fan. Illusion: 16. |
 | Code of the light colour | Adjusts the white of the main light, warm to cold. Illusion: 97. |
@@ -86,11 +104,32 @@ The entities and their IDs stay the same; the fan now has the name of the hood. 
 | Code of the ambient light colour | Only if the ambient light can change its white; Illusion cannot. |
 | Code of the switch-off timer | Illusion: 432. |
 | Code of the speed timer | Minutes before the hood lowers an intensive speed by itself. Illusion: 69. |
-| Add a sensor with the speed in words | Useful for dashboards and spoken messages. |
+
+### Connection
+
+| Option | What it does |
+|---|---|
 | Keep the hood awake | At every read, repeats the current brightness to the hood. Only for hoods that leave the Wi-Fi. |
 | Server of the live messages | Change it only if Elica moves it. |
 | Port of the live messages | Normally 8883, always encrypted. |
-| Check for updates automatically | For those who copied the files by hand: once a day Home Assistant asks GitHub whether there is a new version and shows it among the updates. Nothing is downloaded or installed. With the Marketplace or HACS, which tell you already, it does nothing. |
+
+### Language
+
+| Option | What it does |
+|---|---|
+| Language of the integration | Language of names, states and messages. |
+
+### New versions of the integration
+
+| Option | What it does |
+|---|---|
+| Check for updates automatically | For those who copied the files by hand: once a day, and whenever you check for updates, Home Assistant asks GitHub whether there is a new version and shows it in Settings → System → Updates. Nothing is downloaded or installed. With the Marketplace or HACS, which tell you already, it does nothing. |
+
+### Support and discovery
+
+| Option | What it does |
+|---|---|
+| Discovery: write the codes in the log | Every change is written with the prefix 🔍 DISCOVERY. Turn it off when you have finished: the log grows quickly. |
 
 ## Limits
 

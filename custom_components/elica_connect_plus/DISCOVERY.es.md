@@ -26,7 +26,7 @@ Los códigos 11, 72, 128, 129 y 131, el significado del código 5 y los valores 
 
 ## Buscar los códigos en el registro
 
-1. En *Configuración → Dispositivos y servicios → Elica Connect Plus → Configurar* activa **Búsqueda de códigos: anotar los cambios en el registro**. No hace falta reiniciar.
+1. En *Configuración → Dispositivos y servicios → Elica Connect Plus → Configurar → Soporte y discovery* activa **Búsqueda de códigos: anotar los cambios en el registro**. No hace falta reiniciar.
 2. Abre *Configuración → Sistema → Registros*, elige *Mostrar registros sin procesar* en el menú ⋮ y busca `DISCOVERY`.
 3. Cambia **una** sola cosa con la aplicación o con el mando a distancia. El registro muestra el código que ha cambiado, por ejemplo `🔍 DISCOVERY | changes: 97 (light_color): 50→0`. Los códigos de significado desconocido llevan la marca `[UNKNOWN]`.
 4. Haz el cambio contrario para confirmarlo.

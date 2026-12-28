@@ -17,6 +17,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from .const import CONF_DEVICE_NAME, DOMAIN, MANUFACTURER
 from .coordinator import ElicaCoordinator
 from .elica_api import ElicaError, ElicaResponseError
+from .localization import localized_key
 
 # How long a sent value is shown before the hood confirms it.
 CONFIRMATION_TIME = 40
@@ -32,7 +33,7 @@ class ElicaEntity(CoordinatorEntity[ElicaCoordinator]):
     def __init__(self, coordinator: ElicaCoordinator, key: str) -> None:
         super().__init__(coordinator)
         hood = coordinator.hood
-        self._attr_translation_key = key
+        self._attr_translation_key = localized_key(key, coordinator.config_entry.options)
         self._attr_unique_id = f"{coordinator.device_id}_{key}"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, coordinator.device_id)},
@@ -81,7 +82,10 @@ class ElicaEntity(CoordinatorEntity[ElicaCoordinator]):
             status = err.status if isinstance(err, ElicaResponseError) else None
             raise HomeAssistantError(
                 translation_domain=DOMAIN,
-                translation_key="command_refused" if status else "command_failed",
+                translation_key=localized_key(
+                    "command_refused" if status else "command_failed",
+                    self.coordinator.config_entry.options,
+                ),
                 translation_placeholders={"status": str(status), "error": str(err)},
             ) from err
 

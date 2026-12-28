@@ -2,9 +2,35 @@
 
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
-adheres to [Semantic Versioning](https://semver.org/).
+adheres to [Semantic Versioning](https://semver.org/). A number such as BUG-001 is
+the one of the corrected bug in the [known bugs](docs/releases/known-bugs.md).
 
-## [2.0.0-beta.1] - Unreleased
+## [2.0.0-beta.2] - 2026-12-28
+
+### Added
+
+- **Settings menu**: the options are in six pages with an icon each and a button
+  back to the menu; a page saves only its own options
+- **Language of the integration**: automatic, or one of the seven for names,
+  states, messages and settings, whatever the language of Home Assistant
+- The README files say at the top the minimum and the last checked version of Home Assistant
+
+### Changed
+
+- Security policy: fixes go to the latest version of `beta`, and from 2.0.0 on also
+  to the latest stable release; version 1.0.0 receives none
+
+### Fixed
+
+- *Check for updates* of Home Assistant also asks GitHub about the integration (BUG-015)
+- The option of the notice of new versions names the page where the notice is:
+  Settings → System → Updates (BUG-016)
+- The disclaimer says that GitHub sees the address of the home also after each
+  restart and when you check for updates (BUG-018)
+
+## [2.0.0-beta.1] - 2026-12-28
+
+Only on the `beta` branch, without a release.
 
 ### Added
 
@@ -57,21 +83,27 @@ adheres to [Semantic Versioning](https://semver.org/).
 ### Fixed
 
 - The switch-off timer uses the request of the vendor, because the old one was
-  cancelled by the hood after a few minutes
-- `fan.turn_on` with a preset uses the preset
-- A password changed while the integration runs asks to sign in at once
-- Automatic mode is recognized also while the motor runs at a boost speed
-- A light effect that does not exist raises an error instead of being ignored
-- The device page shows the real serial number
+  cancelled by the hood after a few minutes (BUG-010)
+- `fan.turn_on` with a preset uses the preset (BUG-001)
+- The fifth speed can be selected, and `boost` selects it (BUG-004)
+- A hood that the cloud says is offline is no longer shown as available (BUG-003)
+- A password changed while the integration runs asks to sign in at once (BUG-002)
+- Automatic mode is recognized also while the motor runs at a boost speed (BUG-008)
+- A light effect that does not exist raises an error instead of being ignored (BUG-012)
+- The device page shows the real serial number (BUG-013)
 - An unusable answer of the cloud no longer stops the other values
-- The Alexa example for the skill set up by hand says the language of the Echo
+- The Alexa example for the skill set up by hand says the language of the Echo (BUG-014)
 - The README explains the installation from the Marketplace of Home Assistant
   2026.11, and why it asks for a GitHub account
 - The guides are complete in every language of the interface
+- The README files no longer describe tests that are not in the repository (BUG-007)
+- The options can be opened on every supported version of Home Assistant; on
+  2024.11 they could not (BUG-006)
 
 ## [1.0.0] - 2026-07-11
 
 First public version, derived from an earlier project by Benedetto Siddi.
 
-[2.0.0-beta.1]: https://github.com/robertomarturano/ha-elica-connect-plus/tree/beta
+[2.0.0-beta.2]: https://github.com/robertomarturano/ha-elica-connect-plus/releases/tag/v2.0.0-beta.2
+[2.0.0-beta.1]: https://github.com/robertomarturano/ha-elica-connect-plus/tree/59d904d
 [1.0.0]: https://github.com/robertomarturano/ha-elica-connect-plus/releases/tag/v1.0.0

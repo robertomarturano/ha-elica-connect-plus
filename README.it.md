@@ -4,7 +4,16 @@ Integrazione di Home Assistant per le cappe **Elica Connect** di [Elica](https:/
 
 🇬🇧 [English](README.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇳🇱 [Nederlands](README.nl.md) · 🇵🇹 [Português](README.pt.md)
 
-> Provata su: **Elica Illusion** (modello 7, codice prodotto PRF0172645B). La pagina [Compatibilità](docs/guides/compatibility.it.md) dice che cosa è stato verificato con questa versione e che cosa no. Home Assistant 2026.7 o successivo.
+> Provata su: **Elica Illusion** (modello 7, codice prodotto PRF0172645B). La pagina [Compatibilità](docs/guides/compatibility.it.md) dice che cosa è stato verificato con questa versione e che cosa no.
+
+## Versioni di Home Assistant
+
+| Versione | Home Assistant |
+|---|---|
+| Minima | **2026.7.0** |
+| Provata fino alla | **2026.12** |
+
+Ogni versione dell'integrazione viene provata su tutte le versioni mensili di Home Assistant comprese tra queste due.
 
 ## Cosa ci puoi fare
 
@@ -56,7 +65,7 @@ Home Assistant può rilevare automaticamente la cappa nella rete domestica e pro
 
 Senza Marketplace né HACS, copia `custom_components/elica_connect_plus` nella cartella `custom_components` e riavvia Home Assistant.
 
-**Perché un account GitHub:** questa integrazione si aggiunge dal suo indirizzo, quindi Home Assistant chiede a GitHub se c'è una versione nuova. Colleghi il tuo account gratuito una volta sola, e Home Assistant legge solo informazioni pubbliche. Se lo scolleghi, l'integrazione continua a funzionare, ma non ricevi più gli avvisi di aggiornamento. Se copi i file a mano l'account non serve: è l'integrazione stessa a cercare una versione nuova una volta al giorno, e puoi disattivare questo controllo nelle [opzioni](#opzioni).
+**Perché un account GitHub:** questa integrazione si aggiunge dal suo indirizzo, quindi Home Assistant chiede a GitHub se c'è una versione nuova. Colleghi il tuo account gratuito una volta sola, e Home Assistant legge solo informazioni pubbliche. Se lo scolleghi, l'integrazione continua a funzionare, ma non ricevi più gli avvisi di aggiornamento. Se copi i file a mano l'account non serve: è l'integrazione stessa a cercare una versione nuova una volta al giorno e ogni volta che controlli gli aggiornamenti, e puoi disattivare questo controllo nelle [opzioni](#opzioni).
 
 ## Rimozione
 
@@ -66,14 +75,23 @@ Elimina la voce dell'integrazione in *Impostazioni → Dispositivi e servizi*, p
 
 **La versione 1.0.0 sarà rimossa alla pubblicazione della 2.0.0.** Non sarà più possibile scaricarla. Dove è già installata continua a funzionare, ma non riceverà correzioni: aggiorna appena esce la 2.0.0.
 
-Le entità e i loro ID non cambiano; la ventola ora prende il nome della cappa. Nelle installazioni esistenti il riconoscimento in base al modello è disattivato e si può attivare nelle opzioni. Per sapere come cambiano le percentuali della ventola leggi le [note di versione](docs/releases/2.0.0-beta.1.md) (in inglese).
+Le entità e i loro ID non cambiano; la ventola ora prende il nome della cappa. Nelle installazioni esistenti il riconoscimento in base al modello è disattivato e si può attivare nelle opzioni. Per sapere come cambiano le percentuali della ventola leggi le [note di versione](docs/releases/2.0.0-beta.2.md) (in inglese).
 
 ## Opzioni
+
+Le opzioni si trovano in *Impostazioni → Dispositivi e servizi → Elica Connect Plus → Configura* e sono divise in sei pagine. Ogni pagina salva solo le proprie opzioni.
+
+### Funzioni della cappa
 
 | Opzione | A cosa serve |
 |---|---|
 | Riconosci le funzioni in base al modello | Usa le velocità e le funzioni previste per il modello. Possono comparire nuove entità e, sulle cappe a quattro velocità, cambiano le percentuali. Solo il modello 7 (Illusion) è stato verificato. |
-| Ricerca dei codici: scrivili nel registro | Ogni cambiamento viene scritto nel registro con il prefisso 🔍 DISCOVERY. Disattiva l'opzione quando hai finito, perché il registro cresce in fretta. |
+| Aggiungi un sensore con il nome della velocità | È utile per le plance e gli annunci vocali. |
+
+### Codici delle funzioni
+
+| Opzione | A cosa serve |
+|---|---|
 | Codice della qualità dell'aria | Illusion: 112. |
 | Valore del codice 64 per la modalità automatica | Aggiunge la modalità automatica alla ventola. Illusion: 16. |
 | Codice della tonalità della luce principale | Permette di regolare la luce principale dal bianco caldo al bianco freddo. Illusion: 97. |
@@ -81,11 +99,32 @@ Le entità e i loro ID non cambiano; la ventola ora prende il nome della cappa. 
 | Codice della tonalità della luce ambiente | Serve solo se la tonalità della luce ambiente è regolabile; su Illusion non lo è. |
 | Codice del timer di spegnimento | Illusion: 432. |
 | Codice del timer della velocità | Indica i minuti che mancano prima che la cappa riduca automaticamente una velocità intensiva. Illusion: 69. |
-| Aggiungi un sensore con il nome della velocità | È utile per le plance e gli annunci vocali. |
+
+### Connessione
+
+| Opzione | A cosa serve |
+|---|---|
 | Mantieni attiva la connessione della cappa | A ogni lettura periodica invia di nuovo alla cappa la luminosità attuale. Serve solo per le cappe che si scollegano dal Wi-Fi. |
 | Server degli aggiornamenti in tempo reale | Modificalo solo se Elica cambia server. |
 | Porta degli aggiornamenti in tempo reale | Di norma è la 8883. La connessione è sempre cifrata. |
-| Verifica aggiornamenti automaticamente | Per chi ha copiato i file a mano: una volta al giorno Home Assistant chiede a GitHub se c'è una versione nuova e la mostra tra gli aggiornamenti. Non viene scaricato né installato nulla. Con il Marketplace o HACS, che avvisano già, non fa nulla. |
+
+### Lingua
+
+| Opzione | A cosa serve |
+|---|---|
+| Lingua dell'integrazione | Lingua di nomi, stati e messaggi. |
+
+### Nuove versioni dell'integrazione
+
+| Opzione | A cosa serve |
+|---|---|
+| Verifica aggiornamenti automaticamente | Per chi ha copiato i file a mano: una volta al giorno, e ogni volta che controlli gli aggiornamenti, Home Assistant chiede a GitHub se c'è una versione nuova e la mostra in Impostazioni → Sistema → Aggiornamenti. Non viene scaricato né installato nulla. Con il Marketplace o HACS, che avvisano già, non fa nulla. |
+
+### Supporto e discovery
+
+| Opzione | A cosa serve |
+|---|---|
+| Ricerca dei codici: scrivili nel registro | Ogni cambiamento viene scritto nel registro con il prefisso 🔍 DISCOVERY. Disattiva l'opzione quando hai finito, perché il registro cresce in fretta. |
 
 ## Limiti
 

@@ -14,10 +14,129 @@
             }
           }
         }
+      },
+      "fan_lang_en": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "mdi:fan-auto",
+              "low": "mdi:fan-speed-1",
+              "medium": "mdi:fan-speed-2",
+              "high": "mdi:fan-speed-3",
+              "intensive": "mdi:fan-plus",
+              "boost": "mdi:weather-windy"
+            }
+          }
+        }
+      },
+      "fan_lang_it": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "mdi:fan-auto",
+              "low": "mdi:fan-speed-1",
+              "medium": "mdi:fan-speed-2",
+              "high": "mdi:fan-speed-3",
+              "intensive": "mdi:fan-plus",
+              "boost": "mdi:weather-windy"
+            }
+          }
+        }
+      },
+      "fan_lang_de": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "mdi:fan-auto",
+              "low": "mdi:fan-speed-1",
+              "medium": "mdi:fan-speed-2",
+              "high": "mdi:fan-speed-3",
+              "intensive": "mdi:fan-plus",
+              "boost": "mdi:weather-windy"
+            }
+          }
+        }
+      },
+      "fan_lang_es": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "mdi:fan-auto",
+              "low": "mdi:fan-speed-1",
+              "medium": "mdi:fan-speed-2",
+              "high": "mdi:fan-speed-3",
+              "intensive": "mdi:fan-plus",
+              "boost": "mdi:weather-windy"
+            }
+          }
+        }
+      },
+      "fan_lang_fr": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "mdi:fan-auto",
+              "low": "mdi:fan-speed-1",
+              "medium": "mdi:fan-speed-2",
+              "high": "mdi:fan-speed-3",
+              "intensive": "mdi:fan-plus",
+              "boost": "mdi:weather-windy"
+            }
+          }
+        }
+      },
+      "fan_lang_nl": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "mdi:fan-auto",
+              "low": "mdi:fan-speed-1",
+              "medium": "mdi:fan-speed-2",
+              "high": "mdi:fan-speed-3",
+              "intensive": "mdi:fan-plus",
+              "boost": "mdi:weather-windy"
+            }
+          }
+        }
+      },
+      "fan_lang_pt": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "mdi:fan-auto",
+              "low": "mdi:fan-speed-1",
+              "medium": "mdi:fan-speed-2",
+              "high": "mdi:fan-speed-3",
+              "intensive": "mdi:fan-plus",
+              "boost": "mdi:weather-windy"
+            }
+          }
+        }
       }
     },
     "number": {
       "timer": {
+        "default": "mdi:timer-outline"
+      },
+      "timer_lang_en": {
+        "default": "mdi:timer-outline"
+      },
+      "timer_lang_it": {
+        "default": "mdi:timer-outline"
+      },
+      "timer_lang_de": {
+        "default": "mdi:timer-outline"
+      },
+      "timer_lang_es": {
+        "default": "mdi:timer-outline"
+      },
+      "timer_lang_fr": {
+        "default": "mdi:timer-outline"
+      },
+      "timer_lang_nl": {
+        "default": "mdi:timer-outline"
+      },
+      "timer_lang_pt": {
         "default": "mdi:timer-outline"
       }
     },
@@ -39,10 +158,157 @@
       },
       "fault_code": {
         "default": "mdi:alert-circle-outline"
+      },
+      "filter_lang_en": {
+        "default": "mdi:air-filter"
+      },
+      "filter_lang_it": {
+        "default": "mdi:air-filter"
+      },
+      "filter_lang_de": {
+        "default": "mdi:air-filter"
+      },
+      "filter_lang_es": {
+        "default": "mdi:air-filter"
+      },
+      "filter_lang_fr": {
+        "default": "mdi:air-filter"
+      },
+      "filter_lang_nl": {
+        "default": "mdi:air-filter"
+      },
+      "filter_lang_pt": {
+        "default": "mdi:air-filter"
+      },
+      "charcoal_filter_lang_en": {
+        "default": "mdi:air-filter"
+      },
+      "charcoal_filter_lang_it": {
+        "default": "mdi:air-filter"
+      },
+      "charcoal_filter_lang_de": {
+        "default": "mdi:air-filter"
+      },
+      "charcoal_filter_lang_es": {
+        "default": "mdi:air-filter"
+      },
+      "charcoal_filter_lang_fr": {
+        "default": "mdi:air-filter"
+      },
+      "charcoal_filter_lang_nl": {
+        "default": "mdi:air-filter"
+      },
+      "charcoal_filter_lang_pt": {
+        "default": "mdi:air-filter"
+      },
+      "air_quality_lang_en": {
+        "default": "mdi:weather-windy"
+      },
+      "air_quality_lang_it": {
+        "default": "mdi:weather-windy"
+      },
+      "air_quality_lang_de": {
+        "default": "mdi:weather-windy"
+      },
+      "air_quality_lang_es": {
+        "default": "mdi:weather-windy"
+      },
+      "air_quality_lang_fr": {
+        "default": "mdi:weather-windy"
+      },
+      "air_quality_lang_nl": {
+        "default": "mdi:weather-windy"
+      },
+      "air_quality_lang_pt": {
+        "default": "mdi:weather-windy"
+      },
+      "speed_timer_lang_en": {
+        "default": "mdi:fan-clock"
+      },
+      "speed_timer_lang_it": {
+        "default": "mdi:fan-clock"
+      },
+      "speed_timer_lang_de": {
+        "default": "mdi:fan-clock"
+      },
+      "speed_timer_lang_es": {
+        "default": "mdi:fan-clock"
+      },
+      "speed_timer_lang_fr": {
+        "default": "mdi:fan-clock"
+      },
+      "speed_timer_lang_nl": {
+        "default": "mdi:fan-clock"
+      },
+      "speed_timer_lang_pt": {
+        "default": "mdi:fan-clock"
+      },
+      "speed_text_lang_en": {
+        "default": "mdi:fan"
+      },
+      "speed_text_lang_it": {
+        "default": "mdi:fan"
+      },
+      "speed_text_lang_de": {
+        "default": "mdi:fan"
+      },
+      "speed_text_lang_es": {
+        "default": "mdi:fan"
+      },
+      "speed_text_lang_fr": {
+        "default": "mdi:fan"
+      },
+      "speed_text_lang_nl": {
+        "default": "mdi:fan"
+      },
+      "speed_text_lang_pt": {
+        "default": "mdi:fan"
+      },
+      "fault_code_lang_en": {
+        "default": "mdi:alert-circle-outline"
+      },
+      "fault_code_lang_it": {
+        "default": "mdi:alert-circle-outline"
+      },
+      "fault_code_lang_de": {
+        "default": "mdi:alert-circle-outline"
+      },
+      "fault_code_lang_es": {
+        "default": "mdi:alert-circle-outline"
+      },
+      "fault_code_lang_fr": {
+        "default": "mdi:alert-circle-outline"
+      },
+      "fault_code_lang_nl": {
+        "default": "mdi:alert-circle-outline"
+      },
+      "fault_code_lang_pt": {
+        "default": "mdi:alert-circle-outline"
       }
     },
     "update": {
       "release_check": {
+        "default": "mdi:package-up"
+      },
+      "release_check_lang_en": {
+        "default": "mdi:package-up"
+      },
+      "release_check_lang_it": {
+        "default": "mdi:package-up"
+      },
+      "release_check_lang_de": {
+        "default": "mdi:package-up"
+      },
+      "release_check_lang_es": {
+        "default": "mdi:package-up"
+      },
+      "release_check_lang_fr": {
+        "default": "mdi:package-up"
+      },
+      "release_check_lang_nl": {
+        "default": "mdi:package-up"
+      },
+      "release_check_lang_pt": {
         "default": "mdi:package-up"
       }
     }

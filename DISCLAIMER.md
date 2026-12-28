@@ -12,7 +12,7 @@
 
 **Unofficial interface.** The integration talks to the Elica cloud through an interface determined by observation, which Elica does not document publicly. It may change or stop working at any time, without notice.
 
-**Data and account.** Home Assistant keeps your Elica Connect credentials on your system, and the integration uses them only to sign in to the Elica cloud. The author receives no credentials and no usage data. If the check for new versions is on, GitHub sees the internet address of your home once a day. The use of unofficial software may not be foreseen by the terms of Elica or by the warranty of the hood: check them before use.
+**Data and account.** Home Assistant keeps your Elica Connect credentials on your system, and the integration uses them only to sign in to the Elica cloud. The author receives no credentials and no usage data. If the check for new versions is on, GitHub sees the internet address of your home once a day, after each restart of Home Assistant and when you check for updates yourself. The use of unofficial software may not be foreseen by the terms of Elica or by the warranty of the hood: check them before use.
 
 **Safety and health.** This is neither a medical device nor a safety system. Commands may arrive late or not at all, and measurements may be wrong. If there is a fireplace, a stove or a gas boiler at home, the hood can draw its exhaust fumes back into the room: always ensure fresh air and do not rely on the integration alone.
 
@@ -28,7 +28,7 @@
 
 **Interfaccia non ufficiale.** L'integrazione comunica con il cloud Elica tramite un'interfaccia ricavata mediante osservazione, che Elica non documenta pubblicamente. Può cambiare o smettere di funzionare in qualsiasi momento, senza preavviso.
 
-**Dati e account.** Home Assistant conserva le credenziali Elica Connect sul tuo sistema, e l'integrazione le usa solo per accedere al cloud Elica. L'autore non riceve credenziali né dati d'uso. Se il controllo delle nuove versioni è attivo, una volta al giorno GitHub vede l'indirizzo internet di casa tua. L'impiego di software non ufficiale potrebbe non essere previsto dalle condizioni di Elica o dalla garanzia della cappa: verificale prima dell'uso.
+**Dati e account.** Home Assistant conserva le credenziali Elica Connect sul tuo sistema, e l'integrazione le usa solo per accedere al cloud Elica. L'autore non riceve credenziali né dati d'uso. Se il controllo delle nuove versioni è attivo, GitHub vede l'indirizzo internet di casa tua una volta al giorno, dopo ogni riavvio di Home Assistant e quando controlli tu gli aggiornamenti. L'impiego di software non ufficiale potrebbe non essere previsto dalle condizioni di Elica o dalla garanzia della cappa: verificale prima dell'uso.
 
 **Sicurezza e salute.** Non è un dispositivo medico né un sistema di sicurezza. I comandi possono arrivare in ritardo o non arrivare, e le misure possono essere sbagliate. Se in casa c'è un camino, una stufa o una caldaia a gas, la cappa può risucchiare nella stanza i fumi di scarico: assicura sempre il ricambio d'aria e non affidarti solo all'integrazione.
 
@@ -44,7 +44,7 @@
 
 **Inoffizielle Schnittstelle.** Die Integration kommuniziert mit der Elica-Cloud über eine durch Beobachtung ermittelte Schnittstelle, die Elica nicht öffentlich dokumentiert. Sie kann sich jederzeit ohne Vorankündigung ändern oder ausfallen.
 
-**Daten und Konto.** Home Assistant speichert deine Zugangsdaten für Elica Connect auf deinem System, und die Integration verwendet sie nur für die Anmeldung bei der Elica-Cloud. Der Autor erhält weder Zugangsdaten noch Nutzungsdaten. Wenn die Suche nach neuen Versionen aktiviert ist, sieht GitHub einmal am Tag die Internetadresse deines Anschlusses. Die Verwendung inoffizieller Software ist in den Bedingungen von Elica oder in der Garantie der Haube möglicherweise nicht vorgesehen: Prüfe beides vor der Nutzung.
+**Daten und Konto.** Home Assistant speichert deine Zugangsdaten für Elica Connect auf deinem System, und die Integration verwendet sie nur für die Anmeldung bei der Elica-Cloud. Der Autor erhält weder Zugangsdaten noch Nutzungsdaten. Wenn die Suche nach neuen Versionen aktiviert ist, sieht GitHub die Internetadresse deines Anschlusses einmal am Tag, nach jedem Neustart von Home Assistant und wenn du selbst nach Updates suchst. Die Verwendung inoffizieller Software ist in den Bedingungen von Elica oder in der Garantie der Haube möglicherweise nicht vorgesehen: Prüfe beides vor der Nutzung.
 
 **Sicherheit und Gesundheit.** Dies ist weder ein Medizinprodukt noch ein Sicherheitssystem. Befehle können verspätet oder gar nicht ankommen, und Messwerte können falsch sein. Gibt es im Haus einen Kamin, einen Ofen oder eine Gastherme, kann die Haube deren Abgase in den Raum zurücksaugen: Sorge immer für Frischluft und verlass dich nicht allein auf die Integration.
 
@@ -60,7 +60,7 @@
 
 **Interfaz no oficial.** La integración se comunica con la nube de Elica mediante una interfaz obtenida por observación que Elica no documenta públicamente. Puede cambiar o dejar de funcionar en cualquier momento, sin previo aviso.
 
-**Datos y cuenta.** Home Assistant guarda las credenciales de Elica Connect en tu sistema y la integración las usa solo para acceder a la nube de Elica. El autor no recibe credenciales ni datos de uso. Si la comprobación de nuevas versiones está activada, GitHub ve una vez al día la dirección de internet de tu casa. Es posible que las condiciones de Elica o la garantía de la campana no contemplen el uso de software no oficial: compruébalas antes de usarlo.
+**Datos y cuenta.** Home Assistant guarda las credenciales de Elica Connect en tu sistema y la integración las usa solo para acceder a la nube de Elica. El autor no recibe credenciales ni datos de uso. Si la comprobación de nuevas versiones está activada, GitHub ve la dirección de internet de tu casa una vez al día, después de cada reinicio de Home Assistant y cuando buscas actualizaciones manualmente. Es posible que las condiciones de Elica o la garantía de la campana no contemplen el uso de software no oficial: compruébalas antes de usarlo.
 
 **Seguridad y salud.** No es un producto sanitario ni un sistema de seguridad. Las órdenes pueden llegar tarde o no llegar, y las mediciones pueden ser erróneas. Si en casa hay una chimenea, una estufa o una caldera de gas, la campana puede hacer que sus humos de combustión vuelvan a la habitación: asegura siempre la entrada de aire fresco y no confíes solo en la integración.
 
@@ -76,7 +76,7 @@
 
 **Interface non officielle.** L'intégration communique avec le cloud Elica par une interface reconstituée par observation, qu'Elica ne documente pas publiquement. Elle peut changer ou cesser de fonctionner à tout moment, sans préavis.
 
-**Données et compte.** Home Assistant conserve vos identifiants Elica Connect sur votre système, et l'intégration ne les utilise que pour se connecter au cloud Elica. L'auteur ne reçoit ni identifiants ni données d'utilisation. Si la vérification des nouvelles versions est activée, GitHub voit une fois par jour l'adresse internet de votre domicile. L'emploi d'un logiciel non officiel peut ne pas être prévu par les conditions d'Elica ou par la garantie de la hotte : vérifiez-les avant l'utilisation.
+**Données et compte.** Home Assistant conserve vos identifiants Elica Connect sur votre système, et l'intégration ne les utilise que pour se connecter au cloud Elica. L'auteur ne reçoit ni identifiants ni données d'utilisation. Si la vérification des nouvelles versions est activée, GitHub voit l'adresse internet de votre domicile une fois par jour, après chaque redémarrage de Home Assistant et lorsque vous recherchez vous-même les mises à jour. L'emploi d'un logiciel non officiel peut ne pas être prévu par les conditions d'Elica ou par la garantie de la hotte : vérifiez-les avant l'utilisation.
 
 **Sécurité et santé.** Ce n'est ni un dispositif médical ni un système de sécurité. Les commandes peuvent arriver en retard ou ne pas arriver, et les mesures peuvent être fausses. Si votre logement est équipé d'une cheminée, d'un poêle ou d'une chaudière à gaz, la hotte peut refouler leurs fumées dans la pièce : assurez toujours un apport d'air frais et ne vous fiez pas uniquement à l'intégration.
 
@@ -92,7 +92,7 @@
 
 **Niet-officiële interface.** De integratie communiceert met de Elica-cloud via een interface die door observatie is achterhaald en die Elica niet openbaar documenteert. Die kan op elk moment zonder aankondiging veranderen of niet meer werken.
 
-**Gegevens en account.** Home Assistant bewaart je inloggegevens van Elica Connect op je eigen systeem, en de integratie gebruikt ze alleen om in te loggen bij de Elica-cloud. De auteur ontvangt geen inloggegevens en geen gebruiksgegevens. Als de controle op nieuwe versies is ingeschakeld, ziet GitHub één keer per dag het internetadres van je woning. Het gebruik van niet-officiële software is mogelijk niet voorzien in de voorwaarden van Elica of in de garantie van de afzuigkap: controleer die vóór gebruik.
+**Gegevens en account.** Home Assistant bewaart je inloggegevens van Elica Connect op je eigen systeem, en de integratie gebruikt ze alleen om in te loggen bij de Elica-cloud. De auteur ontvangt geen inloggegevens en geen gebruiksgegevens. Als de controle op nieuwe versies is ingeschakeld, ziet GitHub het internetadres van je woning één keer per dag, na elke herstart van Home Assistant en wanneer je zelf naar updates zoekt. Het gebruik van niet-officiële software is mogelijk niet voorzien in de voorwaarden van Elica of in de garantie van de afzuigkap: controleer die vóór gebruik.
 
 **Veiligheid en gezondheid.** Dit is geen medisch hulpmiddel en geen beveiligingssysteem. Opdrachten kunnen te laat of helemaal niet aankomen, en metingen kunnen onjuist zijn. Is er in huis een open haard, een kachel of een gasketel, dan kan de afzuigkap de rookgassen daarvan terug de kamer in zuigen: zorg altijd voor frisse lucht en vertrouw niet alleen op de integratie.
 
@@ -108,7 +108,7 @@
 
 **Interface não oficial.** A integração comunica com a nuvem da Elica através de uma interface determinada por observação, que a Elica não documenta publicamente. Pode mudar ou deixar de funcionar a qualquer momento, sem aviso prévio.
 
-**Dados e conta.** O Home Assistant guarda as credenciais do Elica Connect no seu sistema, e a integração usa-as apenas para aceder à nuvem da Elica. O autor não recebe credenciais nem dados de utilização. Se a verificação de novas versões estiver ativada, o GitHub vê uma vez por dia o endereço de internet da sua casa. O uso de software não oficial pode não estar previsto nas condições da Elica ou na garantia do exaustor: verifique-as antes de o utilizar.
+**Dados e conta.** O Home Assistant guarda as credenciais do Elica Connect no seu sistema, e a integração usa-as apenas para aceder à nuvem da Elica. O autor não recebe credenciais nem dados de utilização. Se a verificação de novas versões estiver ativada, o GitHub vê o endereço de internet da sua casa uma vez por dia, após cada reinício do Home Assistant e quando procura atualizações manualmente. O uso de software não oficial pode não estar previsto nas condições da Elica ou na garantia do exaustor: verifique-as antes de o utilizar.
 
 **Segurança e saúde.** Não é um dispositivo médico nem um sistema de segurança. Os comandos podem chegar tarde ou não chegar, e as medições podem estar erradas. Se houver em casa uma lareira, uma salamandra, um esquentador ou uma caldeira a gás, o exaustor pode puxar os gases de combustão de volta para a divisão: assegure sempre a entrada de ar fresco e não confie apenas na integração.
 

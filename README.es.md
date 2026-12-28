@@ -4,7 +4,16 @@ Integración de Home Assistant para las campanas extractoras **Elica Connect** d
 
 🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇫🇷 [Français](README.fr.md) · 🇳🇱 [Nederlands](README.nl.md) · 🇵🇹 [Português](README.pt.md)
 
-> Probada en: **Elica Illusion** (modelo 7, código de producto PRF0172645B). En [Compatibilidad](docs/guides/compatibility.es.md) se indica qué se ha verificado con esta versión y qué no. Home Assistant 2026.7 o posterior.
+> Probada en: **Elica Illusion** (modelo 7, código de producto PRF0172645B). En [Compatibilidad](docs/guides/compatibility.es.md) se indica qué se ha verificado con esta versión y qué no.
+
+## Versiones de Home Assistant
+
+| Versión | Home Assistant |
+|---|---|
+| Mínima | **2026.7.0** |
+| Probada hasta la | **2026.12** |
+
+Cada versión de la integración se prueba con todas las versiones mensuales de Home Assistant comprendidas entre estas dos.
 
 ## Qué puedes hacer
 
@@ -56,7 +65,7 @@ Es posible que Home Assistant detecte automáticamente la campana en la red dom�
 
 Sin el Marketplace ni HACS, copia `custom_components/elica_connect_plus` en la carpeta `custom_components` y reinicia Home Assistant.
 
-**Por qué una cuenta de GitHub:** esta integración se añade desde su dirección, así que Home Assistant pregunta a GitHub si hay una versión nueva. Conectas tu cuenta gratuita una sola vez y Home Assistant solo lee información pública. Si la desconectas, la integración sigue funcionando, pero dejas de recibir los avisos de actualización. Si copias los archivos a mano no hace falta una cuenta: la propia integración busca una versión nueva una vez al día, y puedes desactivarlo en las [opciones](#opciones).
+**Por qué una cuenta de GitHub:** esta integración se añade desde su dirección, así que Home Assistant pregunta a GitHub si hay una versión nueva. Conectas tu cuenta gratuita una sola vez y Home Assistant solo lee información pública. Si la desconectas, la integración sigue funcionando, pero dejas de recibir los avisos de actualización. Si copias los archivos a mano no hace falta una cuenta: la propia integración busca una versión nueva una vez al día y cada vez que buscas actualizaciones, y puedes desactivarlo en las [opciones](#opciones).
 
 ## Eliminación
 
@@ -66,14 +75,23 @@ Elimina la integración en *Configuración → Dispositivos y servicios*, elimí
 
 **La versión 1.0.0 se retirará cuando se publique la 2.0.0.** Ya no se podrá descargar. Donde ya esté instalada seguirá funcionando, pero no recibirá correcciones: actualiza en cuanto salga la 2.0.0.
 
-Las entidades y sus ID no cambian, pero el ventilador lleva ahora el nombre de la campana. En las instalaciones existentes la detección según el modelo está desactivada; puedes activarla en las opciones. Los cambios en los porcentajes del ventilador se explican en las [notas de la versión](docs/releases/2.0.0-beta.1.md) (en inglés).
+Las entidades y sus ID no cambian, pero el ventilador lleva ahora el nombre de la campana. En las instalaciones existentes la detección según el modelo está desactivada; puedes activarla en las opciones. Los cambios en los porcentajes del ventilador se explican en las [notas de la versión](docs/releases/2.0.0-beta.2.md) (en inglés).
 
 ## Opciones
+
+Las opciones están en *Configuración → Dispositivos y servicios → Elica Connect Plus → Configurar*, repartidas en seis páginas. Cada página guarda solo sus propias opciones.
+
+### Funciones de la campana
 
 | Opción | Para qué sirve |
 |---|---|
 | Detectar las funciones según el modelo | Usa las velocidades y las funciones propias del modelo. Pueden aparecer entidades nuevas y, en las campanas de cuatro velocidades, cambian los porcentajes. Solo se ha verificado el modelo 7 (Illusion). |
-| Búsqueda de códigos: anotar los cambios en el registro | Cada cambio se anota con el prefijo 🔍 DISCOVERY. Desactiva la opción cuando termines, porque el registro crece muy deprisa. |
+| Añadir un sensor con el nombre de la velocidad | Útil para paneles de control y mensajes de voz. |
+
+### Códigos de las funciones
+
+| Opción | Para qué sirve |
+|---|---|
 | Código de la calidad del aire | Illusion: 112. |
 | Valor del código 64 para el modo automático | Añade el modo automático al ventilador. Illusion: 16. |
 | Código del color de la luz | Permite regular el blanco de la luz principal, de cálido a frío. Illusion: 97. |
@@ -81,11 +99,32 @@ Las entidades y sus ID no cambian, pero el ventilador lleva ahora el nombre de l
 | Código del color de la luz ambiental | Solo si se puede regular el tono de blanco de la luz ambiental; en la Illusion no es posible. |
 | Código del temporizador de apagado | Illusion: 432. |
 | Código del temporizador de velocidad | Minutos que faltan para que la campana baje automáticamente de una velocidad intensiva. Illusion: 69. |
-| Añadir un sensor con el nombre de la velocidad | Útil para paneles de control y mensajes de voz. |
+
+### Conexión
+
+| Opción | Para qué sirve |
+|---|---|
 | Mantener activa la conexión de la campana | En cada lectura periódica vuelve a enviar a la campana el brillo actual. Solo para campanas que se desconectan del Wi-Fi. |
 | Servidor de las actualizaciones en tiempo real | Cámbialo solo si Elica cambia de servidor. |
 | Puerto de las actualizaciones en tiempo real | Normalmente es el 8883; la conexión siempre está cifrada. |
-| Comprobar actualizaciones automáticamente | Para quienes han copiado los archivos a mano: una vez al día, Home Assistant pregunta a GitHub si hay una versión nueva y la muestra entre las actualizaciones. No se descarga ni se instala nada. Con el Marketplace o HACS, que ya avisan, no hace nada. |
+
+### Idioma
+
+| Opción | Para qué sirve |
+|---|---|
+| Idioma de la integración | Idioma de los nombres, los estados y los mensajes. |
+
+### Nuevas versiones de la integración
+
+| Opción | Para qué sirve |
+|---|---|
+| Comprobar actualizaciones automáticamente | Para quienes han copiado los archivos a mano: una vez al día, y cada vez que buscas actualizaciones, Home Assistant pregunta a GitHub si hay una versión nueva y la muestra en Configuración → Sistema → Actualizaciones. No se descarga ni se instala nada. Con el Marketplace o HACS, que ya avisan, no hace nada. |
+
+### Soporte y discovery
+
+| Opción | Para qué sirve |
+|---|---|
+| Búsqueda de códigos: anotar los cambios en el registro | Cada cambio se anota con el prefijo 🔍 DISCOVERY. Desactiva la opción cuando termines, porque el registro crece muy deprisa. |
 
 ## Limitaciones
 

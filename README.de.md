@@ -4,7 +4,16 @@ Home-Assistant-Integration für **Elica-Connect**-Dunstabzugshauben von [Elica](
 
 🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇳🇱 [Nederlands](README.nl.md) · 🇵🇹 [Português](README.pt.md)
 
-> Getestet mit der **Elica Illusion** (Modell 7, Produktcode PRF0172645B). Was mit dieser Version bereits geprüft wurde und was nicht, steht unter [Kompatibilität](docs/guides/compatibility.de.md). Erforderlich ist Home Assistant 2026.7 oder neuer.
+> Getestet mit der **Elica Illusion** (Modell 7, Produktcode PRF0172645B). Was mit dieser Version bereits geprüft wurde und was nicht, steht unter [Kompatibilität](docs/guides/compatibility.de.md).
+
+## Versionen von Home Assistant
+
+| Version | Home Assistant |
+|---|---|
+| Mindestens | **2026.7.0** |
+| Geprüft bis | **2026.12** |
+
+Jede Version der Integration wird mit allen monatlichen Versionen von Home Assistant zwischen diesen beiden geprüft.
 
 ## Was du damit machen kannst
 
@@ -56,7 +65,7 @@ Unter Umständen findet Home Assistant die Haube automatisch im Heimnetz und sch
 
 Ohne Marketplace und HACS kopierst du `custom_components/elica_connect_plus` in den Ordner `custom_components` und startest Home Assistant neu.
 
-**Warum ein GitHub-Konto:** Diese Integration wird über ihre Adresse hinzugefügt, deshalb fragt Home Assistant bei GitHub nach, ob es eine neue Version gibt. Du verbindest dein kostenloses Konto nur einmal, und Home Assistant liest nur öffentliche Informationen. Wenn du die Verbindung trennst, funktioniert die Integration weiter, aber du erhältst keine Hinweise auf Updates mehr. Kopierst du die Dateien von Hand, ist kein Konto nötig: Die Integration sucht selbst einmal am Tag nach einer neuen Version. In den [Optionen](#optionen) kannst du das deaktivieren.
+**Warum ein GitHub-Konto:** Diese Integration wird über ihre Adresse hinzugefügt, deshalb fragt Home Assistant bei GitHub nach, ob es eine neue Version gibt. Du verbindest dein kostenloses Konto nur einmal, und Home Assistant liest nur öffentliche Informationen. Wenn du die Verbindung trennst, funktioniert die Integration weiter, aber du erhältst keine Hinweise auf Updates mehr. Kopierst du die Dateien von Hand, ist kein Konto nötig: Die Integration sucht selbst nach einer neuen Version, einmal am Tag und jedes Mal, wenn du nach Updates suchst. In den [Optionen](#optionen) kannst du das deaktivieren.
 
 ## Entfernen
 
@@ -66,14 +75,23 @@ Lösche den Eintrag unter *Einstellungen → Geräte & Dienste*. Entferne die In
 
 **Die Version 1.0.0 wird mit der Veröffentlichung von 2.0.0 entfernt.** Sie lässt sich dann nicht mehr herunterladen. Wo sie bereits installiert ist, funktioniert sie weiter, erhält aber keine Korrekturen mehr: Aktualisiere, sobald 2.0.0 erscheint.
 
-Die Entitäten und ihre IDs bleiben gleich, nur der Lüfter trägt jetzt den Namen der Haube. Bei bestehenden Installationen ist die Erkennung anhand des Modells deaktiviert. Du kannst sie in den Optionen aktivieren. Was sich an den Prozentwerten des Lüfters ändert, steht in den [Versionshinweisen](docs/releases/2.0.0-beta.1.md) (auf Englisch).
+Die Entitäten und ihre IDs bleiben gleich, nur der Lüfter trägt jetzt den Namen der Haube. Bei bestehenden Installationen ist die Erkennung anhand des Modells deaktiviert. Du kannst sie in den Optionen aktivieren. Was sich an den Prozentwerten des Lüfters ändert, steht in den [Versionshinweisen](docs/releases/2.0.0-beta.2.md) (auf Englisch).
 
 ## Optionen
+
+Du findest die Optionen unter *Einstellungen → Geräte & Dienste → Elica Connect Plus → Konfigurieren*. Sie sind auf sechs Seiten verteilt, und jede Seite speichert nur ihre eigenen Optionen.
+
+### Funktionen der Haube
 
 | Option | Wirkung |
 |---|---|
 | Funktionen anhand des Modells erkennen | Verwendet die Stufen und Funktionen des Modells. Dadurch können neue Entitäten hinzukommen, und bei Hauben mit vier Stufen ändern sich die Prozentwerte. Geprüft wurde nur Modell 7 (Illusion). |
-| Codesuche: Codes ins Protokoll schreiben | Jede Änderung wird mit dem Präfix 🔍 DISCOVERY ins Protokoll geschrieben. Deaktiviere die Option nach der Suche wieder, denn das Protokoll wächst schnell. |
+| Sensor mit dem Namen der Stufe hinzufügen | Nützlich für Dashboards und Ansagen. |
+
+### Codes der Funktionen
+
+| Option | Wirkung |
+|---|---|
 | Code für die Luftqualität | Illusion: 112. |
 | Wert von Code 64 im Automatikbetrieb | Fügt dem Lüfter die Voreinstellung Auto hinzu. Illusion: 16. |
 | Code für den Weißton des Hauptlichts | Damit lässt sich das Weiß des Hauptlichts von warm bis kalt einstellen. Illusion: 97. |
@@ -81,11 +99,32 @@ Die Entitäten und ihre IDs bleiben gleich, nur der Lüfter trägt jetzt den Nam
 | Code für den Weißton des Ambientelichts | Nur nötig, wenn sich der Weißton des Ambientelichts einstellen lässt. Bei der Illusion ist das nicht möglich. |
 | Code für den Ausschalttimer | Illusion: 432. |
 | Code für den Stufentimer | Minuten, bis die Haube automatisch von einer Intensivstufe zurückschaltet. Illusion: 69. |
-| Sensor mit dem Namen der Stufe hinzufügen | Nützlich für Dashboards und Ansagen. |
+
+### Verbindung
+
+| Option | Wirkung |
+|---|---|
 | WLAN-Verbindung der Haube aktiv halten | Sendet der Haube bei jeder Abfrage erneut die aktuelle Helligkeit. Nur für Hauben, die die WLAN-Verbindung verlieren. |
 | Server für Live-Aktualisierungen | Nur ändern, wenn Elica die Serveradresse ändert. |
 | Port für Live-Aktualisierungen | Normalerweise 8883, immer verschlüsselt. |
-| Automatisch nach Updates suchen | Für alle, die die Dateien von Hand kopiert haben: Einmal am Tag fragt Home Assistant bei GitHub nach, ob es eine neue Version gibt, und zeigt sie bei den Updates an. Es wird nichts heruntergeladen oder installiert. Mit dem Marketplace oder HACS, die bereits Bescheid geben, hat die Option keine Wirkung. |
+
+### Sprache
+
+| Option | Wirkung |
+|---|---|
+| Sprache der Integration | Sprache der Namen, Zustände und Meldungen. |
+
+### Neue Versionen der Integration
+
+| Option | Wirkung |
+|---|---|
+| Automatisch nach Updates suchen | Für alle, die die Dateien von Hand kopiert haben: Einmal am Tag und jedes Mal, wenn du nach Updates suchst, fragt Home Assistant bei GitHub nach, ob es eine neue Version gibt, und zeigt sie unter Einstellungen → System → Updates an. Es wird nichts heruntergeladen oder installiert. Mit dem Marketplace oder HACS, die bereits Bescheid geben, hat die Option keine Wirkung. |
+
+### Support und Discovery
+
+| Option | Wirkung |
+|---|---|
+| Codesuche: Codes ins Protokoll schreiben | Jede Änderung wird mit dem Präfix 🔍 DISCOVERY ins Protokoll geschrieben. Deaktiviere die Option nach der Suche wieder, denn das Protokoll wächst schnell. |
 
 ## Einschränkungen
 

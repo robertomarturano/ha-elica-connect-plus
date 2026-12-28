@@ -24,7 +24,7 @@ Os testes decorrem desde 27 de dezembro de 2026 com um Elica Illusion e o Home A
 | Função | Estado |
 |---|---|
 | Início de sessão, leituras e atualizações em tempo real | verificados |
-| Comandos com a versão 2.0.0-beta.1 | ainda não testados |
+| Comandos com a versão 2.0.0-beta.2 | ainda não testados |
 | Temporizador de desligamento com o novo pedido à nuvem | ainda não testado |
 | Deteção na rede doméstica | não testada, porque o exaustor já estava configurado |
 

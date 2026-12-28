@@ -46,6 +46,174 @@
           "email": "La dirección que usas en la aplicación Elica Connect.",
           "password": "La contraseña de la misma cuenta."
         }
+      },
+      "reauth_confirm_lang_en": {
+        "title": "Sign in again",
+        "description": "The Elica cloud no longer accepts this account. Enter the current password.",
+        "data": {
+          "email": "Email address",
+          "password": "Password"
+        },
+        "data_description": {
+          "email": "The address you use in the Elica Connect app.",
+          "password": "The password of the same account."
+        }
+      },
+      "reconfigure_lang_en": {
+        "title": "Change the account",
+        "description": "Use it when the email or the password has changed, or when the hood has moved to another account.",
+        "data": {
+          "email": "Email address",
+          "password": "Password"
+        },
+        "data_description": {
+          "email": "The address you use in the Elica Connect app.",
+          "password": "The password of the same account."
+        }
+      },
+      "reauth_confirm_lang_it": {
+        "title": "Accedi di nuovo",
+        "description": "Il cloud Elica non accetta più questo account. Inserisci la password attuale.",
+        "data": {
+          "email": "Indirizzo email",
+          "password": "Password"
+        },
+        "data_description": {
+          "email": "L'indirizzo che usi nell'app Elica Connect.",
+          "password": "La password dello stesso account."
+        }
+      },
+      "reconfigure_lang_it": {
+        "title": "Modifica l'account",
+        "description": "Usa questa procedura se sono cambiate l'email o la password, oppure se la cappa è stata associata a un altro account.",
+        "data": {
+          "email": "Indirizzo email",
+          "password": "Password"
+        },
+        "data_description": {
+          "email": "L'indirizzo che usi nell'app Elica Connect.",
+          "password": "La password dello stesso account."
+        }
+      },
+      "reauth_confirm_lang_de": {
+        "title": "Erneut anmelden",
+        "description": "Die Elica-Cloud akzeptiert dieses Konto nicht mehr. Gib das aktuelle Passwort ein.",
+        "data": {
+          "email": "E-Mail-Adresse",
+          "password": "Passwort"
+        },
+        "data_description": {
+          "email": "Die Adresse, die du in der Elica-Connect-App verwendest.",
+          "password": "Das Passwort desselben Kontos."
+        }
+      },
+      "reconfigure_lang_de": {
+        "title": "Konto ändern",
+        "description": "Nötig, wenn sich die E-Mail-Adresse oder das Passwort geändert hat oder die Haube jetzt mit einem anderen Konto verknüpft ist.",
+        "data": {
+          "email": "E-Mail-Adresse",
+          "password": "Passwort"
+        },
+        "data_description": {
+          "email": "Die Adresse, die du in der Elica-Connect-App verwendest.",
+          "password": "Das Passwort desselben Kontos."
+        }
+      },
+      "reauth_confirm_lang_es": {
+        "title": "Vuelve a iniciar sesión",
+        "description": "La nube de Elica ya no acepta esta cuenta. Introduce la contraseña actual.",
+        "data": {
+          "email": "Correo electrónico",
+          "password": "Contraseña"
+        },
+        "data_description": {
+          "email": "La dirección que usas en la aplicación Elica Connect.",
+          "password": "La contraseña de la misma cuenta."
+        }
+      },
+      "reconfigure_lang_es": {
+        "title": "Cambiar la cuenta",
+        "description": "Usa esta opción si has cambiado el correo electrónico o la contraseña, o si la campana ha pasado a otra cuenta.",
+        "data": {
+          "email": "Correo electrónico",
+          "password": "Contraseña"
+        },
+        "data_description": {
+          "email": "La dirección que usas en la aplicación Elica Connect.",
+          "password": "La contraseña de la misma cuenta."
+        }
+      },
+      "reauth_confirm_lang_fr": {
+        "title": "Se reconnecter",
+        "description": "Le cloud Elica n'accepte plus ce compte. Saisissez le mot de passe actuel.",
+        "data": {
+          "email": "Adresse e-mail",
+          "password": "Mot de passe"
+        },
+        "data_description": {
+          "email": "L'adresse utilisée dans l'application Elica Connect.",
+          "password": "Le mot de passe du même compte."
+        }
+      },
+      "reconfigure_lang_fr": {
+        "title": "Modifier le compte",
+        "description": "À utiliser si l'adresse e-mail ou le mot de passe a changé, ou si la hotte est désormais associée à un autre compte.",
+        "data": {
+          "email": "Adresse e-mail",
+          "password": "Mot de passe"
+        },
+        "data_description": {
+          "email": "L'adresse utilisée dans l'application Elica Connect.",
+          "password": "Le mot de passe du même compte."
+        }
+      },
+      "reauth_confirm_lang_nl": {
+        "title": "Opnieuw aanmelden",
+        "description": "De Elica-cloud accepteert dit account niet meer. Voer het huidige wachtwoord in.",
+        "data": {
+          "email": "E-mailadres",
+          "password": "Wachtwoord"
+        },
+        "data_description": {
+          "email": "Het adres dat je in de Elica Connect-app gebruikt.",
+          "password": "Het wachtwoord van hetzelfde account."
+        }
+      },
+      "reconfigure_lang_nl": {
+        "title": "Account wijzigen",
+        "description": "Nodig als het e-mailadres of het wachtwoord is gewijzigd, of als de afzuigkap nu aan een ander account is gekoppeld.",
+        "data": {
+          "email": "E-mailadres",
+          "password": "Wachtwoord"
+        },
+        "data_description": {
+          "email": "Het adres dat je in de Elica Connect-app gebruikt.",
+          "password": "Het wachtwoord van hetzelfde account."
+        }
+      },
+      "reauth_confirm_lang_pt": {
+        "title": "Iniciar sessão novamente",
+        "description": "A nuvem da Elica deixou de aceitar esta conta. Introduza a palavra-passe atual.",
+        "data": {
+          "email": "Endereço de email",
+          "password": "Palavra-passe"
+        },
+        "data_description": {
+          "email": "O endereço que utiliza na aplicação Elica Connect.",
+          "password": "A palavra-passe da mesma conta."
+        }
+      },
+      "reconfigure_lang_pt": {
+        "title": "Alterar a conta",
+        "description": "Utilize esta opção se o email ou a palavra-passe tiverem mudado ou se o exaustor tiver passado para outra conta.",
+        "data": {
+          "email": "Endereço de email",
+          "password": "Palavra-passe"
+        },
+        "data_description": {
+          "email": "O endereço que utiliza na aplicação Elica Connect.",
+          "password": "A palavra-passe da mesma conta."
+        }
       }
     },
     "error": {
@@ -53,51 +221,758 @@
       "cannot_connect": "La nube de Elica no responde. Inténtalo más tarde",
       "no_devices": "No hay ninguna campana en esta cuenta",
       "unknown": "Se ha producido un error inesperado. Consulta los detalles en el registro",
-      "other_account": "Esta campana no está asociada a la cuenta indicada"
+      "other_account": "Esta campana no está asociada a la cuenta indicada",
+      "invalid_auth_lang_en": "The Elica cloud refused the email or the password",
+      "cannot_connect_lang_en": "The Elica cloud does not answer. Try again later",
+      "no_devices_lang_en": "This account has no hoods",
+      "unknown_lang_en": "Something unexpected happened. The log has the details",
+      "other_account_lang_en": "The hood is not linked to this account",
+      "invalid_auth_lang_it": "Il cloud Elica ha rifiutato l'email o la password",
+      "cannot_connect_lang_it": "Il cloud Elica non risponde. Riprova più tardi",
+      "no_devices_lang_it": "A questo account non è associata nessuna cappa",
+      "unknown_lang_it": "Si è verificato un errore imprevisto. I dettagli sono nel registro",
+      "other_account_lang_it": "La cappa non è associata a questo account",
+      "invalid_auth_lang_de": "Die Elica-Cloud hat die E-Mail-Adresse oder das Passwort abgelehnt",
+      "cannot_connect_lang_de": "Die Elica-Cloud antwortet nicht. Versuche es später erneut",
+      "no_devices_lang_de": "Mit diesem Konto ist keine Haube verknüpft",
+      "unknown_lang_de": "Ein unerwarteter Fehler ist aufgetreten. Einzelheiten stehen im Protokoll",
+      "other_account_lang_de": "Die Haube ist nicht mit diesem Konto verknüpft",
+      "invalid_auth_lang_es": "La nube de Elica ha rechazado el correo electrónico o la contraseña",
+      "cannot_connect_lang_es": "La nube de Elica no responde. Inténtalo más tarde",
+      "no_devices_lang_es": "No hay ninguna campana en esta cuenta",
+      "unknown_lang_es": "Se ha producido un error inesperado. Consulta los detalles en el registro",
+      "other_account_lang_es": "Esta campana no está asociada a la cuenta indicada",
+      "invalid_auth_lang_fr": "Le cloud Elica a refusé l'adresse e-mail ou le mot de passe",
+      "cannot_connect_lang_fr": "Le cloud Elica ne répond pas. Réessayez plus tard",
+      "no_devices_lang_fr": "Aucune hotte n'est associée à ce compte",
+      "unknown_lang_fr": "Une erreur inattendue s'est produite. Les détails figurent dans le journal",
+      "other_account_lang_fr": "Cette hotte n'est pas associée à ce compte",
+      "invalid_auth_lang_nl": "De Elica-cloud heeft het e-mailadres of het wachtwoord geweigerd",
+      "cannot_connect_lang_nl": "De Elica-cloud reageert niet. Probeer het later opnieuw",
+      "no_devices_lang_nl": "Aan dit account is geen afzuigkap gekoppeld",
+      "unknown_lang_nl": "Er is een onverwachte fout opgetreden. De details staan in het logboek",
+      "other_account_lang_nl": "De afzuigkap is niet aan dit account gekoppeld",
+      "invalid_auth_lang_pt": "A nuvem da Elica recusou o email ou a palavra-passe",
+      "cannot_connect_lang_pt": "A nuvem da Elica não responde. Tente novamente mais tarde",
+      "no_devices_lang_pt": "Esta conta não tem nenhum exaustor",
+      "unknown_lang_pt": "Ocorreu um erro inesperado. Consulte os detalhes no registo",
+      "other_account_lang_pt": "O exaustor não está associado a esta conta"
     },
     "abort": {
       "already_configured": "Esta campana ya se ha añadido",
       "already_in_progress": "Ya hay una configuración de campana en curso",
       "reauth_successful": "Has vuelto a iniciar sesión correctamente",
-      "reconfigure_successful": "La cuenta se ha actualizado"
+      "reconfigure_successful": "La cuenta se ha actualizado",
+      "already_configured_lang_en": "This hood has already been added",
+      "already_in_progress_lang_en": "The setup of a hood is already open",
+      "reauth_successful_lang_en": "The account works again",
+      "reconfigure_successful_lang_en": "The account has been changed",
+      "already_configured_lang_it": "Questa cappa è già stata aggiunta",
+      "already_in_progress_lang_it": "La configurazione di una cappa è già in corso",
+      "reauth_successful_lang_it": "Accesso ripristinato",
+      "reconfigure_successful_lang_it": "L'account è stato modificato",
+      "already_configured_lang_de": "Diese Haube wurde bereits hinzugefügt",
+      "already_in_progress_lang_de": "Die Einrichtung einer Haube läuft bereits",
+      "reauth_successful_lang_de": "Das Konto funktioniert wieder",
+      "reconfigure_successful_lang_de": "Das Konto wurde geändert",
+      "already_configured_lang_es": "Esta campana ya se ha añadido",
+      "already_in_progress_lang_es": "Ya hay una configuración de campana en curso",
+      "reauth_successful_lang_es": "Has vuelto a iniciar sesión correctamente",
+      "reconfigure_successful_lang_es": "La cuenta se ha actualizado",
+      "already_configured_lang_fr": "Cette hotte a déjà été ajoutée",
+      "already_in_progress_lang_fr": "La configuration d'une hotte est déjà en cours",
+      "reauth_successful_lang_fr": "Le compte fonctionne à nouveau",
+      "reconfigure_successful_lang_fr": "Le compte a été modifié",
+      "already_configured_lang_nl": "Deze afzuigkap is al toegevoegd",
+      "already_in_progress_lang_nl": "Er wordt al een afzuigkap ingesteld",
+      "reauth_successful_lang_nl": "Het account werkt weer",
+      "reconfigure_successful_lang_nl": "Het account is gewijzigd",
+      "already_configured_lang_pt": "Este exaustor já foi adicionado",
+      "already_in_progress_lang_pt": "Já está em curso a configuração de um exaustor",
+      "reauth_successful_lang_pt": "A sessão foi iniciada novamente com êxito",
+      "reconfigure_successful_lang_pt": "A conta foi alterada"
     }
   },
   "options": {
     "step": {
       "init": {
+        "title": "Configuración de Elica Connect Plus",
+        "menu_options": {
+          "functions": "Funciones de la campana",
+          "codes": "Códigos de las funciones",
+          "connection": "Conexión",
+          "language": "Idioma",
+          "release_check": "Nuevas versiones de la integración",
+          "support": "Soporte y discovery"
+        }
+      },
+      "functions": {
         "title": "Funciones de la campana",
-        "description": "Las funciones de los modelos conocidos se detectan automáticamente. Los códigos solo hacen falta para otras campanas; en DISCOVERY.es.md se explica cómo encontrarlos. El valor 0 significa que el código no está definido.",
         "data": {
           "auto_features": "Detectar las funciones según el modelo",
-          "discovery_mode": "Búsqueda de códigos: anotar los cambios en el registro",
+          "speed_text_sensor": "Añadir un sensor con el nombre de la velocidad"
+        },
+        "data_description": {
+          "auto_features": "Usa las velocidades y las funciones propias del modelo. Pueden aparecer entidades nuevas y, en las campanas de cuatro velocidades, cambian los porcentajes. Solo se ha verificado el modelo 7 (Illusion).",
+          "speed_text_sensor": "Útil para paneles de control y mensajes de voz."
+        }
+      },
+      "codes": {
+        "title": "Códigos de las funciones",
+        "description": "Las funciones de los modelos conocidos se detectan automáticamente. Los códigos solo hacen falta para otras campanas; en DISCOVERY.es.md se explica cómo encontrarlos. El valor 0 significa que el código no está definido.",
+        "data": {
           "cap_air_quality": "Código de la calidad del aire",
           "fan_auto_value": "Valor del código 64 para el modo automático",
           "cap_light_color": "Código del color de la luz",
           "cap_ambient_brightness": "Código de la luz ambiental",
           "cap_ambient_color": "Código del color de la luz ambiental",
           "cap_timer": "Código del temporizador de apagado",
-          "cap_speed_timer": "Código del temporizador de velocidad",
-          "speed_text_sensor": "Añadir un sensor con el nombre de la velocidad",
-          "aggressive_keepalive": "Mantener activa la conexión de la campana",
-          "mqtt_host": "Servidor de las actualizaciones en tiempo real",
-          "mqtt_port": "Puerto de las actualizaciones en tiempo real",
-          "check_releases": "Comprobar actualizaciones automáticamente"
+          "cap_speed_timer": "Código del temporizador de velocidad"
         },
         "data_description": {
-          "auto_features": "Usa las velocidades y las funciones propias del modelo. Pueden aparecer entidades nuevas y, en las campanas de cuatro velocidades, cambian los porcentajes. Solo se ha verificado el modelo 7 (Illusion).",
-          "discovery_mode": "Cada cambio se anota con el prefijo 🔍 DISCOVERY. Desactiva la opción cuando termines, porque el registro crece muy deprisa.",
           "cap_air_quality": "Illusion: 112.",
           "fan_auto_value": "Añade el modo automático al ventilador. Illusion: 16.",
           "cap_light_color": "Permite regular el blanco de la luz principal, de cálido a frío. Illusion: 97.",
           "cap_ambient_brightness": "Añade una segunda luz. Illusion: 100.",
           "cap_ambient_color": "Solo si se puede regular el tono de blanco de la luz ambiental; en la Illusion no es posible.",
           "cap_timer": "Illusion: 432.",
-          "cap_speed_timer": "Minutos que faltan para que la campana baje automáticamente de una velocidad intensiva. Illusion: 69.",
-          "speed_text_sensor": "Útil para paneles de control y mensajes de voz.",
+          "cap_speed_timer": "Minutos que faltan para que la campana baje automáticamente de una velocidad intensiva. Illusion: 69."
+        }
+      },
+      "connection": {
+        "title": "Conexión",
+        "data": {
+          "aggressive_keepalive": "Mantener activa la conexión de la campana",
+          "mqtt_host": "Servidor de las actualizaciones en tiempo real",
+          "mqtt_port": "Puerto de las actualizaciones en tiempo real"
+        },
+        "data_description": {
           "aggressive_keepalive": "En cada lectura periódica vuelve a enviar a la campana el brillo actual. Solo para campanas que se desconectan del Wi-Fi.",
           "mqtt_host": "Cámbialo solo si Elica cambia de servidor.",
-          "mqtt_port": "Normalmente es el 8883; la conexión siempre está cifrada.",
-          "check_releases": "Para quienes han copiado los archivos a mano: una vez al día, Home Assistant pregunta a GitHub si hay una versión nueva y la muestra entre las actualizaciones. No se descarga ni se instala nada. Con el Marketplace o HACS, que ya avisan, no hace nada."
+          "mqtt_port": "Normalmente es el 8883; la conexión siempre está cifrada."
+        }
+      },
+      "language": {
+        "title": "Idioma",
+        "description": "Con *Automático*, la integración usa el idioma de Home Assistant. Un idioma fijo se aplica a los nombres de las entidades, los estados, los mensajes y esta configuración. Los nombres que has cambiado, los ID de las entidades y los valores usados en las automatizaciones no cambian. Los menús de Home Assistant siguen en el idioma de tu perfil.",
+        "data": {
+          "integration_language": "Idioma de la integración"
+        },
+        "data_description": {
+          "integration_language": "Idioma de los nombres, los estados y los mensajes."
+        }
+      },
+      "release_check": {
+        "title": "Nuevas versiones de la integración",
+        "data": {
+          "check_releases": "Comprobar actualizaciones automáticamente"
+        },
+        "data_description": {
+          "check_releases": "Para quienes han copiado los archivos a mano: una vez al día, y cada vez que buscas actualizaciones, Home Assistant pregunta a GitHub si hay una versión nueva y la muestra en Configuración → Sistema → Actualizaciones. No se descarga ni se instala nada. Con el Marketplace o HACS, que ya avisan, no hace nada."
+        }
+      },
+      "support": {
+        "title": "Soporte y discovery",
+        "data": {
+          "discovery_mode": "Búsqueda de códigos: anotar los cambios en el registro"
+        },
+        "data_description": {
+          "discovery_mode": "Cada cambio se anota con el prefijo 🔍 DISCOVERY. Desactiva la opción cuando termines, porque el registro crece muy deprisa."
+        }
+      },
+      "init_lang_en": {
+        "title": "Elica Connect Plus settings",
+        "menu_options": {
+          "functions": "Functions of the hood",
+          "codes": "Codes of the functions",
+          "connection": "Connection",
+          "language": "Language",
+          "release_check": "New versions of the integration",
+          "support": "Support and discovery"
+        }
+      },
+      "functions_lang_en": {
+        "title": "Functions of the hood",
+        "data": {
+          "auto_features": "Recognize the functions by model",
+          "speed_text_sensor": "Add a sensor with the speed in words"
+        },
+        "data_description": {
+          "auto_features": "Uses the speeds and the functions of the model. New entities may appear and hoods with four speeds change their percentages. Only model 7 (Illusion) has been verified.",
+          "speed_text_sensor": "Useful for dashboards and spoken messages."
+        }
+      },
+      "codes_lang_en": {
+        "title": "Codes of the functions",
+        "description": "The functions of the known models are recognized automatically. The codes are needed only for other hoods: DISCOVERY.md explains how to find them. 0 means not set.",
+        "data": {
+          "cap_air_quality": "Code of the air quality",
+          "fan_auto_value": "Value of code 64 in automatic mode",
+          "cap_light_color": "Code of the light colour",
+          "cap_ambient_brightness": "Code of the ambient light",
+          "cap_ambient_color": "Code of the ambient light colour",
+          "cap_timer": "Code of the switch-off timer",
+          "cap_speed_timer": "Code of the speed timer"
+        },
+        "data_description": {
+          "cap_air_quality": "Illusion: 112.",
+          "fan_auto_value": "Adds the auto preset to the fan. Illusion: 16.",
+          "cap_light_color": "Adjusts the white of the main light, warm to cold. Illusion: 97.",
+          "cap_ambient_brightness": "Adds a second light. Illusion: 100.",
+          "cap_ambient_color": "Only if the ambient light can change its white; Illusion cannot.",
+          "cap_timer": "Illusion: 432.",
+          "cap_speed_timer": "Minutes before the hood lowers an intensive speed by itself. Illusion: 69."
+        }
+      },
+      "connection_lang_en": {
+        "title": "Connection",
+        "data": {
+          "aggressive_keepalive": "Keep the hood awake",
+          "mqtt_host": "Server of the live messages",
+          "mqtt_port": "Port of the live messages"
+        },
+        "data_description": {
+          "aggressive_keepalive": "At every read, repeats the current brightness to the hood. Only for hoods that leave the Wi-Fi.",
+          "mqtt_host": "Change it only if Elica moves it.",
+          "mqtt_port": "Normally 8883, always encrypted."
+        }
+      },
+      "language_lang_en": {
+        "title": "Language",
+        "description": "With *Automatic* the integration follows the language of Home Assistant. A fixed language applies to the names of the entities, their states, the messages and these settings. The names you have changed, the entity IDs and the values used in automations stay the same. The menus of Home Assistant keep the language of your profile.",
+        "data": {
+          "integration_language": "Language of the integration"
+        },
+        "data_description": {
+          "integration_language": "Language of names, states and messages."
+        }
+      },
+      "release_check_lang_en": {
+        "title": "New versions of the integration",
+        "data": {
+          "check_releases": "Check for updates automatically"
+        },
+        "data_description": {
+          "check_releases": "For those who copied the files by hand: once a day, and whenever you check for updates, Home Assistant asks GitHub whether there is a new version and shows it in Settings → System → Updates. Nothing is downloaded or installed. With the Marketplace or HACS, which tell you already, it does nothing."
+        }
+      },
+      "support_lang_en": {
+        "title": "Support and discovery",
+        "data": {
+          "discovery_mode": "Discovery: write the codes in the log"
+        },
+        "data_description": {
+          "discovery_mode": "Every change is written with the prefix 🔍 DISCOVERY. Turn it off when you have finished: the log grows quickly."
+        }
+      },
+      "init_lang_it": {
+        "title": "Impostazioni di Elica Connect Plus",
+        "menu_options": {
+          "functions": "Funzioni della cappa",
+          "codes": "Codici delle funzioni",
+          "connection": "Connessione",
+          "language": "Lingua",
+          "release_check": "Nuove versioni dell'integrazione",
+          "support": "Supporto e discovery"
+        }
+      },
+      "functions_lang_it": {
+        "title": "Funzioni della cappa",
+        "data": {
+          "auto_features": "Riconosci le funzioni in base al modello",
+          "speed_text_sensor": "Aggiungi un sensore con il nome della velocità"
+        },
+        "data_description": {
+          "auto_features": "Usa le velocità e le funzioni previste per il modello. Possono comparire nuove entità e, sulle cappe a quattro velocità, cambiano le percentuali. Solo il modello 7 (Illusion) è stato verificato.",
+          "speed_text_sensor": "È utile per le plance e gli annunci vocali."
+        }
+      },
+      "codes_lang_it": {
+        "title": "Codici delle funzioni",
+        "description": "Per i modelli noti all'integrazione le funzioni vengono riconosciute automaticamente. I codici servono solo per le altre cappe: DISCOVERY.it.md spiega come trovarli. Il valore 0 significa «non impostato».",
+        "data": {
+          "cap_air_quality": "Codice della qualità dell'aria",
+          "fan_auto_value": "Valore del codice 64 per la modalità automatica",
+          "cap_light_color": "Codice della tonalità della luce principale",
+          "cap_ambient_brightness": "Codice della luce ambiente",
+          "cap_ambient_color": "Codice della tonalità della luce ambiente",
+          "cap_timer": "Codice del timer di spegnimento",
+          "cap_speed_timer": "Codice del timer della velocità"
+        },
+        "data_description": {
+          "cap_air_quality": "Illusion: 112.",
+          "fan_auto_value": "Aggiunge la modalità automatica alla ventola. Illusion: 16.",
+          "cap_light_color": "Permette di regolare la luce principale dal bianco caldo al bianco freddo. Illusion: 97.",
+          "cap_ambient_brightness": "Aggiunge una seconda luce. Illusion: 100.",
+          "cap_ambient_color": "Serve solo se la tonalità della luce ambiente è regolabile; su Illusion non lo è.",
+          "cap_timer": "Illusion: 432.",
+          "cap_speed_timer": "Indica i minuti che mancano prima che la cappa riduca automaticamente una velocità intensiva. Illusion: 69."
+        }
+      },
+      "connection_lang_it": {
+        "title": "Connessione",
+        "data": {
+          "aggressive_keepalive": "Mantieni attiva la connessione della cappa",
+          "mqtt_host": "Server degli aggiornamenti in tempo reale",
+          "mqtt_port": "Porta degli aggiornamenti in tempo reale"
+        },
+        "data_description": {
+          "aggressive_keepalive": "A ogni lettura periodica invia di nuovo alla cappa la luminosità attuale. Serve solo per le cappe che si scollegano dal Wi-Fi.",
+          "mqtt_host": "Modificalo solo se Elica cambia server.",
+          "mqtt_port": "Di norma è la 8883. La connessione è sempre cifrata."
+        }
+      },
+      "language_lang_it": {
+        "title": "Lingua",
+        "description": "Con *Automatica* l'integrazione segue la lingua di Home Assistant. Una lingua fissa vale per i nomi delle entità, gli stati, i messaggi e queste impostazioni. I nomi che hai cambiato, gli ID delle entità e i valori usati nelle automazioni restano gli stessi. I menu di Home Assistant restano nella lingua del tuo profilo.",
+        "data": {
+          "integration_language": "Lingua dell'integrazione"
+        },
+        "data_description": {
+          "integration_language": "Lingua di nomi, stati e messaggi."
+        }
+      },
+      "release_check_lang_it": {
+        "title": "Nuove versioni dell'integrazione",
+        "data": {
+          "check_releases": "Verifica aggiornamenti automaticamente"
+        },
+        "data_description": {
+          "check_releases": "Per chi ha copiato i file a mano: una volta al giorno, e ogni volta che controlli gli aggiornamenti, Home Assistant chiede a GitHub se c'è una versione nuova e la mostra in Impostazioni → Sistema → Aggiornamenti. Non viene scaricato né installato nulla. Con il Marketplace o HACS, che avvisano già, non fa nulla."
+        }
+      },
+      "support_lang_it": {
+        "title": "Supporto e discovery",
+        "data": {
+          "discovery_mode": "Ricerca dei codici: scrivili nel registro"
+        },
+        "data_description": {
+          "discovery_mode": "Ogni cambiamento viene scritto nel registro con il prefisso 🔍 DISCOVERY. Disattiva l'opzione quando hai finito, perché il registro cresce in fretta."
+        }
+      },
+      "init_lang_de": {
+        "title": "Einstellungen für Elica Connect Plus",
+        "menu_options": {
+          "functions": "Funktionen der Haube",
+          "codes": "Codes der Funktionen",
+          "connection": "Verbindung",
+          "language": "Sprache",
+          "release_check": "Neue Versionen der Integration",
+          "support": "Support und Discovery"
+        }
+      },
+      "functions_lang_de": {
+        "title": "Funktionen der Haube",
+        "data": {
+          "auto_features": "Funktionen anhand des Modells erkennen",
+          "speed_text_sensor": "Sensor mit dem Namen der Stufe hinzufügen"
+        },
+        "data_description": {
+          "auto_features": "Verwendet die Stufen und Funktionen des Modells. Dadurch können neue Entitäten hinzukommen, und bei Hauben mit vier Stufen ändern sich die Prozentwerte. Geprüft wurde nur Modell 7 (Illusion).",
+          "speed_text_sensor": "Nützlich für Dashboards und Ansagen."
+        }
+      },
+      "codes_lang_de": {
+        "title": "Codes der Funktionen",
+        "description": "Die Funktionen der bekannten Modelle werden automatisch erkannt. Die Codes brauchst du nur für andere Hauben. Wie du sie findest, steht in DISCOVERY.de.md. Bei 0 wird der Code nicht verwendet.",
+        "data": {
+          "cap_air_quality": "Code für die Luftqualität",
+          "fan_auto_value": "Wert von Code 64 im Automatikbetrieb",
+          "cap_light_color": "Code für den Weißton des Hauptlichts",
+          "cap_ambient_brightness": "Code für das Ambientelicht",
+          "cap_ambient_color": "Code für den Weißton des Ambientelichts",
+          "cap_timer": "Code für den Ausschalttimer",
+          "cap_speed_timer": "Code für den Stufentimer"
+        },
+        "data_description": {
+          "cap_air_quality": "Illusion: 112.",
+          "fan_auto_value": "Fügt dem Lüfter die Voreinstellung Auto hinzu. Illusion: 16.",
+          "cap_light_color": "Damit lässt sich das Weiß des Hauptlichts von warm bis kalt einstellen. Illusion: 97.",
+          "cap_ambient_brightness": "Fügt ein zweites Licht hinzu. Illusion: 100.",
+          "cap_ambient_color": "Nur nötig, wenn sich der Weißton des Ambientelichts einstellen lässt. Bei der Illusion ist das nicht möglich.",
+          "cap_timer": "Illusion: 432.",
+          "cap_speed_timer": "Minuten, bis die Haube automatisch von einer Intensivstufe zurückschaltet. Illusion: 69."
+        }
+      },
+      "connection_lang_de": {
+        "title": "Verbindung",
+        "data": {
+          "aggressive_keepalive": "WLAN-Verbindung der Haube aktiv halten",
+          "mqtt_host": "Server für Live-Aktualisierungen",
+          "mqtt_port": "Port für Live-Aktualisierungen"
+        },
+        "data_description": {
+          "aggressive_keepalive": "Sendet der Haube bei jeder Abfrage erneut die aktuelle Helligkeit. Nur für Hauben, die die WLAN-Verbindung verlieren.",
+          "mqtt_host": "Nur ändern, wenn Elica die Serveradresse ändert.",
+          "mqtt_port": "Normalerweise 8883, immer verschlüsselt."
+        }
+      },
+      "language_lang_de": {
+        "title": "Sprache",
+        "description": "Mit *Automatisch* richtet sich die Integration nach der Sprache von Home Assistant. Eine feste Sprache gilt für die Namen der Entitäten, die Zustände, die Meldungen und diese Einstellungen. Namen, die du geändert hast, Entitäts-IDs und Werte in Automationen bleiben gleich. Die Menüs von Home Assistant behalten die Sprache deines Profils.",
+        "data": {
+          "integration_language": "Sprache der Integration"
+        },
+        "data_description": {
+          "integration_language": "Sprache der Namen, Zustände und Meldungen."
+        }
+      },
+      "release_check_lang_de": {
+        "title": "Neue Versionen der Integration",
+        "data": {
+          "check_releases": "Automatisch nach Updates suchen"
+        },
+        "data_description": {
+          "check_releases": "Für alle, die die Dateien von Hand kopiert haben: Einmal am Tag und jedes Mal, wenn du nach Updates suchst, fragt Home Assistant bei GitHub nach, ob es eine neue Version gibt, und zeigt sie unter Einstellungen → System → Updates an. Es wird nichts heruntergeladen oder installiert. Mit dem Marketplace oder HACS, die bereits Bescheid geben, hat die Option keine Wirkung."
+        }
+      },
+      "support_lang_de": {
+        "title": "Support und Discovery",
+        "data": {
+          "discovery_mode": "Codesuche: Codes ins Protokoll schreiben"
+        },
+        "data_description": {
+          "discovery_mode": "Jede Änderung wird mit dem Präfix 🔍 DISCOVERY ins Protokoll geschrieben. Deaktiviere die Option nach der Suche wieder, denn das Protokoll wächst schnell."
+        }
+      },
+      "init_lang_es": {
+        "title": "Configuración de Elica Connect Plus",
+        "menu_options": {
+          "functions": "Funciones de la campana",
+          "codes": "Códigos de las funciones",
+          "connection": "Conexión",
+          "language": "Idioma",
+          "release_check": "Nuevas versiones de la integración",
+          "support": "Soporte y discovery"
+        }
+      },
+      "functions_lang_es": {
+        "title": "Funciones de la campana",
+        "data": {
+          "auto_features": "Detectar las funciones según el modelo",
+          "speed_text_sensor": "Añadir un sensor con el nombre de la velocidad"
+        },
+        "data_description": {
+          "auto_features": "Usa las velocidades y las funciones propias del modelo. Pueden aparecer entidades nuevas y, en las campanas de cuatro velocidades, cambian los porcentajes. Solo se ha verificado el modelo 7 (Illusion).",
+          "speed_text_sensor": "Útil para paneles de control y mensajes de voz."
+        }
+      },
+      "codes_lang_es": {
+        "title": "Códigos de las funciones",
+        "description": "Las funciones de los modelos conocidos se detectan automáticamente. Los códigos solo hacen falta para otras campanas; en DISCOVERY.es.md se explica cómo encontrarlos. El valor 0 significa que el código no está definido.",
+        "data": {
+          "cap_air_quality": "Código de la calidad del aire",
+          "fan_auto_value": "Valor del código 64 para el modo automático",
+          "cap_light_color": "Código del color de la luz",
+          "cap_ambient_brightness": "Código de la luz ambiental",
+          "cap_ambient_color": "Código del color de la luz ambiental",
+          "cap_timer": "Código del temporizador de apagado",
+          "cap_speed_timer": "Código del temporizador de velocidad"
+        },
+        "data_description": {
+          "cap_air_quality": "Illusion: 112.",
+          "fan_auto_value": "Añade el modo automático al ventilador. Illusion: 16.",
+          "cap_light_color": "Permite regular el blanco de la luz principal, de cálido a frío. Illusion: 97.",
+          "cap_ambient_brightness": "Añade una segunda luz. Illusion: 100.",
+          "cap_ambient_color": "Solo si se puede regular el tono de blanco de la luz ambiental; en la Illusion no es posible.",
+          "cap_timer": "Illusion: 432.",
+          "cap_speed_timer": "Minutos que faltan para que la campana baje automáticamente de una velocidad intensiva. Illusion: 69."
+        }
+      },
+      "connection_lang_es": {
+        "title": "Conexión",
+        "data": {
+          "aggressive_keepalive": "Mantener activa la conexión de la campana",
+          "mqtt_host": "Servidor de las actualizaciones en tiempo real",
+          "mqtt_port": "Puerto de las actualizaciones en tiempo real"
+        },
+        "data_description": {
+          "aggressive_keepalive": "En cada lectura periódica vuelve a enviar a la campana el brillo actual. Solo para campanas que se desconectan del Wi-Fi.",
+          "mqtt_host": "Cámbialo solo si Elica cambia de servidor.",
+          "mqtt_port": "Normalmente es el 8883; la conexión siempre está cifrada."
+        }
+      },
+      "language_lang_es": {
+        "title": "Idioma",
+        "description": "Con *Automático*, la integración usa el idioma de Home Assistant. Un idioma fijo se aplica a los nombres de las entidades, los estados, los mensajes y esta configuración. Los nombres que has cambiado, los ID de las entidades y los valores usados en las automatizaciones no cambian. Los menús de Home Assistant siguen en el idioma de tu perfil.",
+        "data": {
+          "integration_language": "Idioma de la integración"
+        },
+        "data_description": {
+          "integration_language": "Idioma de los nombres, los estados y los mensajes."
+        }
+      },
+      "release_check_lang_es": {
+        "title": "Nuevas versiones de la integración",
+        "data": {
+          "check_releases": "Comprobar actualizaciones automáticamente"
+        },
+        "data_description": {
+          "check_releases": "Para quienes han copiado los archivos a mano: una vez al día, y cada vez que buscas actualizaciones, Home Assistant pregunta a GitHub si hay una versión nueva y la muestra en Configuración → Sistema → Actualizaciones. No se descarga ni se instala nada. Con el Marketplace o HACS, que ya avisan, no hace nada."
+        }
+      },
+      "support_lang_es": {
+        "title": "Soporte y discovery",
+        "data": {
+          "discovery_mode": "Búsqueda de códigos: anotar los cambios en el registro"
+        },
+        "data_description": {
+          "discovery_mode": "Cada cambio se anota con el prefijo 🔍 DISCOVERY. Desactiva la opción cuando termines, porque el registro crece muy deprisa."
+        }
+      },
+      "init_lang_fr": {
+        "title": "Paramètres d'Elica Connect Plus",
+        "menu_options": {
+          "functions": "Fonctions de la hotte",
+          "codes": "Codes des fonctions",
+          "connection": "Connexion",
+          "language": "Langue",
+          "release_check": "Nouvelles versions de l'intégration",
+          "support": "Assistance et discovery"
+        }
+      },
+      "functions_lang_fr": {
+        "title": "Fonctions de la hotte",
+        "data": {
+          "auto_features": "Reconnaître les fonctions d'après le modèle",
+          "speed_text_sensor": "Ajouter un capteur indiquant le nom de la vitesse"
+        },
+        "data_description": {
+          "auto_features": "Utilise les vitesses et les fonctions prévues pour le modèle. De nouvelles entités peuvent apparaître et, sur les hottes à quatre vitesses, les pourcentages changent. Seul le modèle 7 (Illusion) a été vérifié.",
+          "speed_text_sensor": "Utile pour les tableaux de bord et les annonces vocales."
+        }
+      },
+      "codes_lang_fr": {
+        "title": "Codes des fonctions",
+        "description": "Les fonctions des modèles connus sont reconnues automatiquement. Les codes ne sont nécessaires que pour les autres hottes : le fichier DISCOVERY.fr.md explique comment les trouver. La valeur 0 signifie « non défini ».",
+        "data": {
+          "cap_air_quality": "Code de la qualité de l'air",
+          "fan_auto_value": "Valeur du code 64 en mode automatique",
+          "cap_light_color": "Code de la teinte de l'éclairage",
+          "cap_ambient_brightness": "Code de l'éclairage d'ambiance",
+          "cap_ambient_color": "Code de la teinte de l'éclairage d'ambiance",
+          "cap_timer": "Code de la minuterie d'arrêt",
+          "cap_speed_timer": "Code de la durée de la vitesse intensive"
+        },
+        "data_description": {
+          "cap_air_quality": "Illusion : 112.",
+          "fan_auto_value": "Ajoute le préréglage « Auto » au ventilateur. Illusion : 16.",
+          "cap_light_color": "Permet de régler le blanc de l'éclairage principal, du plus chaud au plus froid. Illusion : 97.",
+          "cap_ambient_brightness": "Ajoute un second éclairage. Illusion : 100.",
+          "cap_ambient_color": "Uniquement si le blanc de l'éclairage d'ambiance est réglable, ce qui n'est pas le cas sur l'Illusion.",
+          "cap_timer": "Illusion : 432.",
+          "cap_speed_timer": "Nombre de minutes au bout desquelles la hotte repasse automatiquement d'une vitesse intensive à une vitesse inférieure. Illusion : 69."
+        }
+      },
+      "connection_lang_fr": {
+        "title": "Connexion",
+        "data": {
+          "aggressive_keepalive": "Maintenir la hotte connectée",
+          "mqtt_host": "Serveur des mises à jour en temps réel",
+          "mqtt_port": "Port des mises à jour en temps réel"
+        },
+        "data_description": {
+          "aggressive_keepalive": "À chaque lecture périodique, renvoie à la hotte sa luminosité actuelle. À réserver aux hottes qui perdent la connexion Wi-Fi.",
+          "mqtt_host": "À modifier uniquement si Elica change de serveur.",
+          "mqtt_port": "Normalement 8883, toujours chiffré."
+        }
+      },
+      "language_lang_fr": {
+        "title": "Langue",
+        "description": "Avec *Automatique*, l'intégration suit la langue de Home Assistant. Une langue fixe s'applique aux noms des entités, aux états, aux messages et à ces paramètres. Les noms que vous avez modifiés, les ID des entités et les valeurs utilisées dans les automatisations ne changent pas. Les menus de Home Assistant restent dans la langue de votre profil.",
+        "data": {
+          "integration_language": "Langue de l'intégration"
+        },
+        "data_description": {
+          "integration_language": "Langue des noms, des états et des messages."
+        }
+      },
+      "release_check_lang_fr": {
+        "title": "Nouvelles versions de l'intégration",
+        "data": {
+          "check_releases": "Vérifier les mises à jour automatiquement"
+        },
+        "data_description": {
+          "check_releases": "Pour ceux qui ont copié les fichiers à la main : une fois par jour, et chaque fois que vous recherchez des mises à jour, Home Assistant demande à GitHub s'il existe une nouvelle version et l'affiche dans Paramètres → Système → Mises à jour. Rien n'est téléchargé ni installé. Avec le Marketplace ou HACS, qui préviennent déjà, cette option ne fait rien."
+        }
+      },
+      "support_lang_fr": {
+        "title": "Assistance et discovery",
+        "data": {
+          "discovery_mode": "Recherche des codes : les inscrire dans le journal"
+        },
+        "data_description": {
+          "discovery_mode": "Chaque changement est inscrit dans le journal avec le préfixe 🔍 DISCOVERY. Désactivez cette option dès que vous avez terminé, car le journal grossit vite."
+        }
+      },
+      "init_lang_nl": {
+        "title": "Instellingen van Elica Connect Plus",
+        "menu_options": {
+          "functions": "Functies van de afzuigkap",
+          "codes": "Codes van de functies",
+          "connection": "Verbinding",
+          "language": "Taal",
+          "release_check": "Nieuwe versies van de integratie",
+          "support": "Ondersteuning en discovery"
+        }
+      },
+      "functions_lang_nl": {
+        "title": "Functies van de afzuigkap",
+        "data": {
+          "auto_features": "Functies herkennen aan het model",
+          "speed_text_sensor": "Sensor met de naam van de snelheid toevoegen"
+        },
+        "data_description": {
+          "auto_features": "Gebruikt de snelheden en functies van het model. Er kunnen nieuwe entiteiten bij komen en bij afzuigkappen met vier snelheden veranderen de percentages. Alleen model 7 (Illusion) is gecontroleerd.",
+          "speed_text_sensor": "Handig voor dashboards en gesproken berichten."
+        }
+      },
+      "codes_lang_nl": {
+        "title": "Codes van de functies",
+        "description": "De functies van de bekende modellen worden automatisch herkend. De codes heb je alleen nodig voor andere afzuigkappen. In DISCOVERY.nl.md lees je hoe je ze vindt. Bij 0 is de code niet ingesteld.",
+        "data": {
+          "cap_air_quality": "Code voor de luchtkwaliteit",
+          "fan_auto_value": "Waarde van code 64 in de automatische modus",
+          "cap_light_color": "Code voor de wittint van de hoofdverlichting",
+          "cap_ambient_brightness": "Code voor de sfeerverlichting",
+          "cap_ambient_color": "Code voor de wittint van de sfeerverlichting",
+          "cap_timer": "Code voor de uitschakeltimer",
+          "cap_speed_timer": "Code voor de snelheidstimer"
+        },
+        "data_description": {
+          "cap_air_quality": "Illusion: 112.",
+          "fan_auto_value": "Voegt de automatische modus toe aan de ventilator. Illusion: 16.",
+          "cap_light_color": "Hiermee stel je de wittint van de hoofdverlichting in, van warm tot koel. Illusion: 97.",
+          "cap_ambient_brightness": "Voegt een tweede lamp toe. Illusion: 100.",
+          "cap_ambient_color": "Alleen nodig als de wittint van de sfeerverlichting instelbaar is. Bij de Illusion is dat niet zo.",
+          "cap_timer": "Illusion: 432.",
+          "cap_speed_timer": "Aantal minuten tot de afzuigkap een intensieve snelheid automatisch verlaagt. Illusion: 69."
+        }
+      },
+      "connection_lang_nl": {
+        "title": "Verbinding",
+        "data": {
+          "aggressive_keepalive": "Wifiverbinding van de afzuigkap actief houden",
+          "mqtt_host": "Server voor live-updates",
+          "mqtt_port": "Poort voor live-updates"
+        },
+        "data_description": {
+          "aggressive_keepalive": "Stuurt bij elke uitlezing de huidige helderheid opnieuw naar de afzuigkap. Alleen voor afzuigkappen die de wifiverbinding verliezen.",
+          "mqtt_host": "Wijzig dit alleen als Elica het serveradres verandert.",
+          "mqtt_port": "Normaal 8883, altijd versleuteld."
+        }
+      },
+      "language_lang_nl": {
+        "title": "Taal",
+        "description": "Met *Automatisch* volgt de integratie de taal van Home Assistant. Een vaste taal geldt voor de namen van de entiteiten, de statussen, de meldingen en deze instellingen. Namen die je zelf hebt gewijzigd, entiteits-ID's en waarden in automatiseringen blijven gelijk. De menu's van Home Assistant houden de taal van je profiel.",
+        "data": {
+          "integration_language": "Taal van de integratie"
+        },
+        "data_description": {
+          "integration_language": "Taal van namen, statussen en meldingen."
+        }
+      },
+      "release_check_lang_nl": {
+        "title": "Nieuwe versies van de integratie",
+        "data": {
+          "check_releases": "Automatisch op updates controleren"
+        },
+        "data_description": {
+          "check_releases": "Voor wie de bestanden met de hand heeft gekopieerd: één keer per dag, en telkens als je naar updates zoekt, vraagt Home Assistant aan GitHub of er een nieuwe versie is en toont die in Instellingen → Systeem → Updates. Er wordt niets gedownload of geïnstalleerd. Met de Marketplace of HACS, die al een melding geven, doet deze optie niets."
+        }
+      },
+      "support_lang_nl": {
+        "title": "Ondersteuning en discovery",
+        "data": {
+          "discovery_mode": "Codes zoeken: codes in het logboek schrijven"
+        },
+        "data_description": {
+          "discovery_mode": "Elke wijziging komt met het voorvoegsel 🔍 DISCOVERY in het logboek te staan. Schakel deze optie na het zoeken weer uit, want het logboek groeit snel."
+        }
+      },
+      "init_lang_pt": {
+        "title": "Definições do Elica Connect Plus",
+        "menu_options": {
+          "functions": "Funções do exaustor",
+          "codes": "Códigos das funções",
+          "connection": "Ligação",
+          "language": "Idioma",
+          "release_check": "Novas versões da integração",
+          "support": "Suporte e discovery"
+        }
+      },
+      "functions_lang_pt": {
+        "title": "Funções do exaustor",
+        "data": {
+          "auto_features": "Reconhecer as funções pelo modelo",
+          "speed_text_sensor": "Adicionar um sensor com o nome da velocidade"
+        },
+        "data_description": {
+          "auto_features": "Utiliza as velocidades e as funções próprias do modelo. Podem surgir novas entidades e, nos exaustores de quatro velocidades, as percentagens mudam. Só o modelo 7 (Illusion) foi verificado.",
+          "speed_text_sensor": "Útil para dashboards e anúncios de voz."
+        }
+      },
+      "codes_lang_pt": {
+        "title": "Códigos das funções",
+        "description": "As funções dos modelos conhecidos são reconhecidas automaticamente. Os códigos só são necessários para outros exaustores: o ficheiro DISCOVERY.pt.md explica como os encontrar. O valor 0 significa que o código não está definido.",
+        "data": {
+          "cap_air_quality": "Código da qualidade do ar",
+          "fan_auto_value": "Valor do código 64 no modo automático",
+          "cap_light_color": "Código da cor da luz",
+          "cap_ambient_brightness": "Código da luz ambiente",
+          "cap_ambient_color": "Código da cor da luz ambiente",
+          "cap_timer": "Código do temporizador de desligamento",
+          "cap_speed_timer": "Código do temporizador da velocidade"
+        },
+        "data_description": {
+          "cap_air_quality": "Illusion: 112.",
+          "fan_auto_value": "Acrescenta o modo automático ao ventilador. Illusion: 16.",
+          "cap_light_color": "Permite regular o branco da luz principal, de quente a frio. Illusion: 97.",
+          "cap_ambient_brightness": "Acrescenta uma segunda luz. Illusion: 100.",
+          "cap_ambient_color": "Apenas se for possível regular o tom de branco da luz ambiente; no Illusion não é possível.",
+          "cap_timer": "Illusion: 432.",
+          "cap_speed_timer": "Minutos que faltam para o exaustor passar automaticamente de uma velocidade intensiva para uma mais baixa. Illusion: 69."
+        }
+      },
+      "connection_lang_pt": {
+        "title": "Ligação",
+        "data": {
+          "aggressive_keepalive": "Manter ativa a ligação do exaustor",
+          "mqtt_host": "Servidor das atualizações em tempo real",
+          "mqtt_port": "Porta das atualizações em tempo real"
+        },
+        "data_description": {
+          "aggressive_keepalive": "Em cada leitura periódica, volta a enviar ao exaustor o brilho atual. Apenas para exaustores que perdem a ligação Wi-Fi.",
+          "mqtt_host": "Altere-o apenas se a Elica mudar de servidor.",
+          "mqtt_port": "Normalmente é a 8883; a ligação é sempre encriptada."
+        }
+      },
+      "language_lang_pt": {
+        "title": "Idioma",
+        "description": "Com *Automático*, a integração segue o idioma do Home Assistant. Um idioma fixo aplica-se aos nomes das entidades, aos estados, às mensagens e a estas definições. Os nomes que alterou, os ID das entidades e os valores usados nas automatizações não mudam. Os menus do Home Assistant mantêm o idioma do seu perfil.",
+        "data": {
+          "integration_language": "Idioma da integração"
+        },
+        "data_description": {
+          "integration_language": "Idioma dos nomes, dos estados e das mensagens."
+        }
+      },
+      "release_check_lang_pt": {
+        "title": "Novas versões da integração",
+        "data": {
+          "check_releases": "Verificar atualizações automaticamente"
+        },
+        "data_description": {
+          "check_releases": "Para quem copiou os ficheiros manualmente: uma vez por dia, e sempre que verificar se há atualizações, o Home Assistant pergunta ao GitHub se há uma versão nova e mostra-a em Configurações → Sistema → Atualizações. Nada é transferido nem instalado. Com o Marketplace ou o HACS, que já avisam, não faz nada."
+        }
+      },
+      "support_lang_pt": {
+        "title": "Suporte e discovery",
+        "data": {
+          "discovery_mode": "Pesquisa de códigos: anotar as alterações no registo"
+        },
+        "data_description": {
+          "discovery_mode": "Cada alteração é anotada com o prefixo 🔍 DISCOVERY. Desative a opção quando terminar, porque o registo cresce rapidamente."
         }
       }
     }
@@ -106,6 +981,27 @@
     "binary_sensor": {
       "connection": {
         "name": "Conexión"
+      },
+      "connection_lang_en": {
+        "name": "Connection"
+      },
+      "connection_lang_it": {
+        "name": "Collegamento"
+      },
+      "connection_lang_de": {
+        "name": "Verbindung"
+      },
+      "connection_lang_es": {
+        "name": "Conexión"
+      },
+      "connection_lang_fr": {
+        "name": "Connexion"
+      },
+      "connection_lang_nl": {
+        "name": "Verbinding"
+      },
+      "connection_lang_pt": {
+        "name": "Ligação"
       }
     },
     "fan": {
@@ -116,6 +1012,104 @@
               "auto": "Automático",
               "low": "Baja",
               "medium": "Media",
+              "high": "Alta",
+              "intensive": "Intensiva",
+              "boost": "Boost"
+            }
+          }
+        }
+      },
+      "fan_lang_en": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Auto",
+              "low": "Low",
+              "medium": "Medium",
+              "high": "High",
+              "intensive": "Intensive",
+              "boost": "Boost"
+            }
+          }
+        }
+      },
+      "fan_lang_it": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Auto",
+              "low": "Bassa",
+              "medium": "Media",
+              "high": "Alta",
+              "intensive": "Intensiva",
+              "boost": "Boost"
+            }
+          }
+        }
+      },
+      "fan_lang_de": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Auto",
+              "low": "Niedrig",
+              "medium": "Mittel",
+              "high": "Hoch",
+              "intensive": "Intensiv",
+              "boost": "Boost"
+            }
+          }
+        }
+      },
+      "fan_lang_es": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Automático",
+              "low": "Baja",
+              "medium": "Media",
+              "high": "Alta",
+              "intensive": "Intensiva",
+              "boost": "Boost"
+            }
+          }
+        }
+      },
+      "fan_lang_fr": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Auto",
+              "low": "Faible",
+              "medium": "Moyenne",
+              "high": "Élevée",
+              "intensive": "Intensive",
+              "boost": "Boost"
+            }
+          }
+        }
+      },
+      "fan_lang_nl": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Automatisch",
+              "low": "Laag",
+              "medium": "Gemiddeld",
+              "high": "Hoog",
+              "intensive": "Intensief",
+              "boost": "Boost"
+            }
+          }
+        }
+      },
+      "fan_lang_pt": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Automático",
+              "low": "Baixa",
+              "medium": "Média",
               "high": "Alta",
               "intensive": "Intensiva",
               "boost": "Boost"
@@ -152,10 +1146,227 @@
             }
           }
         }
+      },
+      "light_lang_en": {
+        "name": "Light",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "very_warm": "Very warm",
+              "warm": "Warm",
+              "neutral": "Neutral",
+              "cool": "Cool",
+              "very_cool": "Very cool"
+            }
+          }
+        }
+      },
+      "ambient_light_lang_en": {
+        "name": "Ambient light",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "very_warm": "Very warm",
+              "warm": "Warm",
+              "neutral": "Neutral",
+              "cool": "Cool",
+              "very_cool": "Very cool"
+            }
+          }
+        }
+      },
+      "light_lang_it": {
+        "name": "Luce",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "very_warm": "Molto calda",
+              "warm": "Calda",
+              "neutral": "Neutra",
+              "cool": "Fredda",
+              "very_cool": "Molto fredda"
+            }
+          }
+        }
+      },
+      "ambient_light_lang_it": {
+        "name": "Luce ambiente",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "very_warm": "Molto calda",
+              "warm": "Calda",
+              "neutral": "Neutra",
+              "cool": "Fredda",
+              "very_cool": "Molto fredda"
+            }
+          }
+        }
+      },
+      "light_lang_de": {
+        "name": "Licht",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "very_warm": "Sehr warm",
+              "warm": "Warm",
+              "neutral": "Neutral",
+              "cool": "Kalt",
+              "very_cool": "Sehr kalt"
+            }
+          }
+        }
+      },
+      "ambient_light_lang_de": {
+        "name": "Ambientelicht",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "very_warm": "Sehr warm",
+              "warm": "Warm",
+              "neutral": "Neutral",
+              "cool": "Kalt",
+              "very_cool": "Sehr kalt"
+            }
+          }
+        }
+      },
+      "light_lang_es": {
+        "name": "Luz",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "very_warm": "Muy cálida",
+              "warm": "Cálida",
+              "neutral": "Neutra",
+              "cool": "Fría",
+              "very_cool": "Muy fría"
+            }
+          }
+        }
+      },
+      "ambient_light_lang_es": {
+        "name": "Luz ambiental",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "very_warm": "Muy cálida",
+              "warm": "Cálida",
+              "neutral": "Neutra",
+              "cool": "Fría",
+              "very_cool": "Muy fría"
+            }
+          }
+        }
+      },
+      "light_lang_fr": {
+        "name": "Éclairage",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "very_warm": "Très chaude",
+              "warm": "Chaude",
+              "neutral": "Neutre",
+              "cool": "Froide",
+              "very_cool": "Très froide"
+            }
+          }
+        }
+      },
+      "ambient_light_lang_fr": {
+        "name": "Éclairage d'ambiance",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "very_warm": "Très chaude",
+              "warm": "Chaude",
+              "neutral": "Neutre",
+              "cool": "Froide",
+              "very_cool": "Très froide"
+            }
+          }
+        }
+      },
+      "light_lang_nl": {
+        "name": "Licht",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "very_warm": "Zeer warm",
+              "warm": "Warm",
+              "neutral": "Neutraal",
+              "cool": "Koel",
+              "very_cool": "Zeer koel"
+            }
+          }
+        }
+      },
+      "ambient_light_lang_nl": {
+        "name": "Sfeerverlichting",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "very_warm": "Zeer warm",
+              "warm": "Warm",
+              "neutral": "Neutraal",
+              "cool": "Koel",
+              "very_cool": "Zeer koel"
+            }
+          }
+        }
+      },
+      "light_lang_pt": {
+        "name": "Luz",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "very_warm": "Muito quente",
+              "warm": "Quente",
+              "neutral": "Neutro",
+              "cool": "Frio",
+              "very_cool": "Muito frio"
+            }
+          }
+        }
+      },
+      "ambient_light_lang_pt": {
+        "name": "Luz ambiente",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "very_warm": "Muito quente",
+              "warm": "Quente",
+              "neutral": "Neutro",
+              "cool": "Frio",
+              "very_cool": "Muito frio"
+            }
+          }
+        }
       }
     },
     "number": {
       "timer": {
+        "name": "Temporizador"
+      },
+      "timer_lang_en": {
+        "name": "Timer"
+      },
+      "timer_lang_it": {
+        "name": "Timer"
+      },
+      "timer_lang_de": {
+        "name": "Timer"
+      },
+      "timer_lang_es": {
+        "name": "Temporizador"
+      },
+      "timer_lang_fr": {
+        "name": "Minuterie"
+      },
+      "timer_lang_nl": {
+        "name": "Timer"
+      },
+      "timer_lang_pt": {
         "name": "Temporizador"
       }
     },
@@ -192,11 +1403,263 @@
       },
       "fault_code": {
         "name": "Código de avería"
+      },
+      "filter_lang_en": {
+        "name": "Filter"
+      },
+      "air_quality_lang_en": {
+        "name": "Air quality",
+        "state": {
+          "excellent": "Excellent",
+          "good": "Good",
+          "fair": "Fair",
+          "poor": "Poor",
+          "very_poor": "Very poor"
+        }
+      },
+      "speed_timer_lang_en": {
+        "name": "Speed timer"
+      },
+      "speed_text_lang_en": {
+        "name": "Speed",
+        "state": {
+          "off": "Off",
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High",
+          "intensive": "Intensive",
+          "boost": "Boost"
+        }
+      },
+      "charcoal_filter_lang_en": {
+        "name": "Charcoal filter"
+      },
+      "fault_code_lang_en": {
+        "name": "Fault code"
+      },
+      "filter_lang_it": {
+        "name": "Filtro"
+      },
+      "air_quality_lang_it": {
+        "name": "Qualità dell'aria",
+        "state": {
+          "excellent": "Ottima",
+          "good": "Buona",
+          "fair": "Media",
+          "poor": "Scarsa",
+          "very_poor": "Pessima"
+        }
+      },
+      "speed_timer_lang_it": {
+        "name": "Timer della velocità"
+      },
+      "speed_text_lang_it": {
+        "name": "Velocità",
+        "state": {
+          "off": "Spenta",
+          "low": "Bassa",
+          "medium": "Media",
+          "high": "Alta",
+          "intensive": "Intensiva",
+          "boost": "Boost"
+        }
+      },
+      "charcoal_filter_lang_it": {
+        "name": "Filtro al carbone"
+      },
+      "fault_code_lang_it": {
+        "name": "Codice di guasto"
+      },
+      "filter_lang_de": {
+        "name": "Filter"
+      },
+      "air_quality_lang_de": {
+        "name": "Luftqualität",
+        "state": {
+          "excellent": "Ausgezeichnet",
+          "good": "Gut",
+          "fair": "Mäßig",
+          "poor": "Schlecht",
+          "very_poor": "Sehr schlecht"
+        }
+      },
+      "speed_timer_lang_de": {
+        "name": "Stufentimer"
+      },
+      "speed_text_lang_de": {
+        "name": "Lüfterstufe",
+        "state": {
+          "off": "Aus",
+          "low": "Niedrig",
+          "medium": "Mittel",
+          "high": "Hoch",
+          "intensive": "Intensiv",
+          "boost": "Boost"
+        }
+      },
+      "charcoal_filter_lang_de": {
+        "name": "Kohlefilter"
+      },
+      "fault_code_lang_de": {
+        "name": "Fehlercode"
+      },
+      "filter_lang_es": {
+        "name": "Filtro"
+      },
+      "air_quality_lang_es": {
+        "name": "Calidad del aire",
+        "state": {
+          "excellent": "Excelente",
+          "good": "Buena",
+          "fair": "Regular",
+          "poor": "Mala",
+          "very_poor": "Muy mala"
+        }
+      },
+      "speed_timer_lang_es": {
+        "name": "Temporizador de velocidad"
+      },
+      "speed_text_lang_es": {
+        "name": "Velocidad",
+        "state": {
+          "off": "Apagada",
+          "low": "Baja",
+          "medium": "Media",
+          "high": "Alta",
+          "intensive": "Intensiva",
+          "boost": "Boost"
+        }
+      },
+      "charcoal_filter_lang_es": {
+        "name": "Filtro de carbón"
+      },
+      "fault_code_lang_es": {
+        "name": "Código de avería"
+      },
+      "filter_lang_fr": {
+        "name": "Filtre"
+      },
+      "air_quality_lang_fr": {
+        "name": "Qualité de l'air",
+        "state": {
+          "excellent": "Excellente",
+          "good": "Bonne",
+          "fair": "Moyenne",
+          "poor": "Mauvaise",
+          "very_poor": "Très mauvaise"
+        }
+      },
+      "speed_timer_lang_fr": {
+        "name": "Durée de la vitesse intensive"
+      },
+      "speed_text_lang_fr": {
+        "name": "Vitesse",
+        "state": {
+          "off": "Éteinte",
+          "low": "Faible",
+          "medium": "Moyenne",
+          "high": "Élevée",
+          "intensive": "Intensive",
+          "boost": "Boost"
+        }
+      },
+      "charcoal_filter_lang_fr": {
+        "name": "Filtre à charbon"
+      },
+      "fault_code_lang_fr": {
+        "name": "Code de défaut"
+      },
+      "filter_lang_nl": {
+        "name": "Filter"
+      },
+      "air_quality_lang_nl": {
+        "name": "Luchtkwaliteit",
+        "state": {
+          "excellent": "Uitstekend",
+          "good": "Goed",
+          "fair": "Redelijk",
+          "poor": "Slecht",
+          "very_poor": "Zeer slecht"
+        }
+      },
+      "speed_timer_lang_nl": {
+        "name": "Snelheidstimer"
+      },
+      "speed_text_lang_nl": {
+        "name": "Snelheid",
+        "state": {
+          "off": "Uit",
+          "low": "Laag",
+          "medium": "Gemiddeld",
+          "high": "Hoog",
+          "intensive": "Intensief",
+          "boost": "Boost"
+        }
+      },
+      "charcoal_filter_lang_nl": {
+        "name": "Koolstoffilter"
+      },
+      "fault_code_lang_nl": {
+        "name": "Storingscode"
+      },
+      "filter_lang_pt": {
+        "name": "Filtro"
+      },
+      "air_quality_lang_pt": {
+        "name": "Qualidade do ar",
+        "state": {
+          "excellent": "Excelente",
+          "good": "Boa",
+          "fair": "Razoável",
+          "poor": "Má",
+          "very_poor": "Muito má"
+        }
+      },
+      "speed_timer_lang_pt": {
+        "name": "Temporizador da velocidade"
+      },
+      "speed_text_lang_pt": {
+        "name": "Velocidade",
+        "state": {
+          "off": "Desligado",
+          "low": "Baixa",
+          "medium": "Média",
+          "high": "Alta",
+          "intensive": "Intensiva",
+          "boost": "Boost"
+        }
+      },
+      "charcoal_filter_lang_pt": {
+        "name": "Filtro de carvão"
+      },
+      "fault_code_lang_pt": {
+        "name": "Código de avaria"
       }
     },
     "update": {
       "release_check": {
         "name": "Actualización de Elica Connect Plus"
+      },
+      "release_check_lang_en": {
+        "name": "Elica Connect Plus update"
+      },
+      "release_check_lang_it": {
+        "name": "Aggiornamento Elica Connect Plus"
+      },
+      "release_check_lang_de": {
+        "name": "Update für Elica Connect Plus"
+      },
+      "release_check_lang_es": {
+        "name": "Actualización de Elica Connect Plus"
+      },
+      "release_check_lang_fr": {
+        "name": "Mise à jour d'Elica Connect Plus"
+      },
+      "release_check_lang_nl": {
+        "name": "Update van Elica Connect Plus"
+      },
+      "release_check_lang_pt": {
+        "name": "Atualização do Elica Connect Plus"
       }
     }
   },
@@ -215,6 +1678,209 @@
     },
     "unknown_effect": {
       "message": "La luz no tiene ningún tono llamado {effect}"
+    },
+    "account_refused_lang_en": {
+      "message": "The Elica cloud no longer accepts this account"
+    },
+    "read_failed_lang_en": {
+      "message": "The hood could not be read: {error}"
+    },
+    "command_refused_lang_en": {
+      "message": "The Elica cloud refused the command (HTTP {status})"
+    },
+    "command_failed_lang_en": {
+      "message": "The command did not reach the Elica cloud: {error}"
+    },
+    "unknown_effect_lang_en": {
+      "message": "The light has no tone called {effect}"
+    },
+    "account_refused_lang_it": {
+      "message": "Il cloud Elica non accetta più questo account"
+    },
+    "read_failed_lang_it": {
+      "message": "Impossibile leggere lo stato della cappa: {error}"
+    },
+    "command_refused_lang_it": {
+      "message": "Il cloud Elica ha rifiutato il comando (HTTP {status})"
+    },
+    "command_failed_lang_it": {
+      "message": "Il comando non è arrivato al cloud Elica: {error}"
+    },
+    "unknown_effect_lang_it": {
+      "message": "Tonalità non disponibile per questa luce: {effect}"
+    },
+    "account_refused_lang_de": {
+      "message": "Die Elica-Cloud akzeptiert dieses Konto nicht mehr"
+    },
+    "read_failed_lang_de": {
+      "message": "Der Zustand der Haube konnte nicht abgerufen werden: {error}"
+    },
+    "command_refused_lang_de": {
+      "message": "Die Elica-Cloud hat den Befehl abgelehnt (HTTP {status})"
+    },
+    "command_failed_lang_de": {
+      "message": "Der Befehl hat die Elica-Cloud nicht erreicht: {error}"
+    },
+    "unknown_effect_lang_de": {
+      "message": "Den Weißton „{effect}“ gibt es bei diesem Licht nicht"
+    },
+    "account_refused_lang_es": {
+      "message": "La nube de Elica ya no acepta esta cuenta"
+    },
+    "read_failed_lang_es": {
+      "message": "No se ha podido obtener el estado de la campana: {error}"
+    },
+    "command_refused_lang_es": {
+      "message": "La nube de Elica ha rechazado la orden (HTTP {status})"
+    },
+    "command_failed_lang_es": {
+      "message": "La orden no ha llegado a la nube de Elica: {error}"
+    },
+    "unknown_effect_lang_es": {
+      "message": "La luz no tiene ningún tono llamado {effect}"
+    },
+    "account_refused_lang_fr": {
+      "message": "Le cloud Elica n'accepte plus ce compte"
+    },
+    "read_failed_lang_fr": {
+      "message": "Impossible d'obtenir l'état de la hotte : {error}"
+    },
+    "command_refused_lang_fr": {
+      "message": "Le cloud Elica a refusé la commande (HTTP {status})"
+    },
+    "command_failed_lang_fr": {
+      "message": "La commande n'a pas atteint le cloud Elica : {error}"
+    },
+    "unknown_effect_lang_fr": {
+      "message": "L'éclairage n'a pas de teinte nommée {effect}"
+    },
+    "account_refused_lang_nl": {
+      "message": "De Elica-cloud accepteert dit account niet meer"
+    },
+    "read_failed_lang_nl": {
+      "message": "De afzuigkap kon niet worden uitgelezen: {error}"
+    },
+    "command_refused_lang_nl": {
+      "message": "De Elica-cloud heeft de opdracht geweigerd (HTTP {status})"
+    },
+    "command_failed_lang_nl": {
+      "message": "De opdracht heeft de Elica-cloud niet bereikt: {error}"
+    },
+    "unknown_effect_lang_nl": {
+      "message": "De wittint “{effect}” bestaat niet voor deze lamp"
+    },
+    "account_refused_lang_pt": {
+      "message": "A nuvem da Elica deixou de aceitar esta conta"
+    },
+    "read_failed_lang_pt": {
+      "message": "Não foi possível obter o estado do exaustor: {error}"
+    },
+    "command_refused_lang_pt": {
+      "message": "A nuvem da Elica recusou o comando (HTTP {status})"
+    },
+    "command_failed_lang_pt": {
+      "message": "O comando não chegou à nuvem da Elica: {error}"
+    },
+    "unknown_effect_lang_pt": {
+      "message": "A luz não tem nenhum tom chamado {effect}"
+    }
+  },
+  "selector": {
+    "integration_language": {
+      "options": {
+        "auto": "🌐 Automático (el de Home Assistant)",
+        "en": "🇬🇧 English",
+        "it": "🇮🇹 Italiano",
+        "de": "🇩🇪 Deutsch",
+        "es": "🇪🇸 Español (España)",
+        "fr": "🇫🇷 Français",
+        "nl": "🇳🇱 Nederlands",
+        "pt": "🇵🇹 Português (Portugal)"
+      }
+    },
+    "integration_language_lang_en": {
+      "options": {
+        "auto": "🌐 Automatic (follows Home Assistant)",
+        "en": "🇬🇧 English",
+        "it": "🇮🇹 Italiano",
+        "de": "🇩🇪 Deutsch",
+        "es": "🇪🇸 Español (España)",
+        "fr": "🇫🇷 Français",
+        "nl": "🇳🇱 Nederlands",
+        "pt": "🇵🇹 Português (Portugal)"
+      }
+    },
+    "integration_language_lang_it": {
+      "options": {
+        "auto": "🌐 Automatica (segue Home Assistant)",
+        "en": "🇬🇧 English",
+        "it": "🇮🇹 Italiano",
+        "de": "🇩🇪 Deutsch",
+        "es": "🇪🇸 Español (España)",
+        "fr": "🇫🇷 Français",
+        "nl": "🇳🇱 Nederlands",
+        "pt": "🇵🇹 Português (Portugal)"
+      }
+    },
+    "integration_language_lang_de": {
+      "options": {
+        "auto": "🌐 Automatisch (wie Home Assistant)",
+        "en": "🇬🇧 English",
+        "it": "🇮🇹 Italiano",
+        "de": "🇩🇪 Deutsch",
+        "es": "🇪🇸 Español (España)",
+        "fr": "🇫🇷 Français",
+        "nl": "🇳🇱 Nederlands",
+        "pt": "🇵🇹 Português (Portugal)"
+      }
+    },
+    "integration_language_lang_es": {
+      "options": {
+        "auto": "🌐 Automático (el de Home Assistant)",
+        "en": "🇬🇧 English",
+        "it": "🇮🇹 Italiano",
+        "de": "🇩🇪 Deutsch",
+        "es": "🇪🇸 Español (España)",
+        "fr": "🇫🇷 Français",
+        "nl": "🇳🇱 Nederlands",
+        "pt": "🇵🇹 Português (Portugal)"
+      }
+    },
+    "integration_language_lang_fr": {
+      "options": {
+        "auto": "🌐 Automatique (celle de Home Assistant)",
+        "en": "🇬🇧 English",
+        "it": "🇮🇹 Italiano",
+        "de": "🇩🇪 Deutsch",
+        "es": "🇪🇸 Español (España)",
+        "fr": "🇫🇷 Français",
+        "nl": "🇳🇱 Nederlands",
+        "pt": "🇵🇹 Português (Portugal)"
+      }
+    },
+    "integration_language_lang_nl": {
+      "options": {
+        "auto": "🌐 Automatisch (volgt Home Assistant)",
+        "en": "🇬🇧 English",
+        "it": "🇮🇹 Italiano",
+        "de": "🇩🇪 Deutsch",
+        "es": "🇪🇸 Español (España)",
+        "fr": "🇫🇷 Français",
+        "nl": "🇳🇱 Nederlands",
+        "pt": "🇵🇹 Português (Portugal)"
+      }
+    },
+    "integration_language_lang_pt": {
+      "options": {
+        "auto": "🌐 Automático (o do Home Assistant)",
+        "en": "🇬🇧 English",
+        "it": "🇮🇹 Italiano",
+        "de": "🇩🇪 Deutsch",
+        "es": "🇪🇸 Español (España)",
+        "fr": "🇫🇷 Français",
+        "nl": "🇳🇱 Nederlands",
+        "pt": "🇵🇹 Português (Portugal)"
+      }
     }
   }
 }

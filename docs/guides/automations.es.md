@@ -104,7 +104,7 @@ actions:
 
 ### Diez minutos más, con el temporizador de la campana
 
-La propia campana lleva la cuenta atrás, así que se apaga aunque Home Assistant se reinicie mientras tanto. No uses este ejemplo junto con el anterior. Con la versión 2.0.0-beta.1 el temporizador [aún no se ha probado en una campana real](compatibility.es.md).
+La propia campana lleva la cuenta atrás, así que se apaga aunque Home Assistant se reinicie mientras tanto. No uses este ejemplo junto con el anterior. Con la versión 2.0.0-beta.2 el temporizador [aún no se ha probado en una campana real](compatibility.es.md).
 
 ```yaml
 alias: Campana - diez minutos más después de cocinar

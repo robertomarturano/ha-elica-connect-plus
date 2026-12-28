@@ -44,6 +44,7 @@ from .elica_api import (
     Session,
 )
 from .features import Features
+from .localization import localized_key
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -104,13 +105,14 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
             hood = await self.cloud.device(self.device_id)
         except ElicaAuthError as err:
             raise ConfigEntryAuthFailed(
-                translation_domain=DOMAIN, translation_key="account_refused"
+                translation_domain=DOMAIN,
+                translation_key=localized_key("account_refused", self.config_entry.options),
             ) from err
         except ElicaError as err:
             failure = CloudUnreachable if isinstance(err, ElicaConnectionError) else UpdateFailed
             raise failure(
                 translation_domain=DOMAIN,
-                translation_key="read_failed",
+                translation_key=localized_key("read_failed", self.config_entry.options),
                 translation_placeholders={"error": str(err)},
             ) from err
         if self.data is None:

@@ -24,7 +24,7 @@ Les essais se font sur une Elica Illusion avec Home Assistant 2026.12.3, depuis 
 | Fonction | État |
 |---|---|
 | Connexion au compte, lectures périodiques et mises à jour en temps réel | vérifiées |
-| Commandes avec la version 2.0.0-beta.1 | pas encore essayées |
+| Commandes avec la version 2.0.0-beta.2 | pas encore essayées |
 | Minuterie d'arrêt avec la nouvelle requête | pas encore essayée |
 | Détection sur le réseau domestique | pas essayée : la hotte était déjà configurée |
 

@@ -26,7 +26,7 @@ Les codes 11, 72, 128, 129 et 131, la signification du code 5 et les valeurs 20,
 
 ## Avec la recherche des codes
 
-1. Dans *Paramètres → Appareils et services → Elica Connect Plus → Configurer*, activez l'option **Recherche des codes : les inscrire dans le journal**. Il n'est pas nécessaire de redémarrer.
+1. Dans *Paramètres → Appareils et services → Elica Connect Plus → Configurer → Assistance et discovery*, activez l'option **Recherche des codes : les inscrire dans le journal**. Il n'est pas nécessaire de redémarrer.
 2. Ouvrez *Paramètres → Système → Journaux*, choisissez *Afficher les journaux bruts* dans le menu ⋮ et cherchez `DISCOVERY`.
 3. Modifiez **un seul** réglage avec l'application ou la télécommande. Le journal indique le code qui a changé, par exemple `🔍 DISCOVERY | changes: 97 (light_color): 50→0`. Un code dont la signification est inconnue porte la mention `[UNKNOWN]`.
 4. Faites le changement inverse, pour en être sûr.

@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the latest stable release and the latest pre-release receive security fixes.
+Only the latest version on the `beta` branch receives security fixes. From 2.0.0 on, the latest stable release will receive them too. Version 1.0.0 receives none.
 
 ## Reporting a vulnerability
 
