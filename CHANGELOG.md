@@ -13,6 +13,7 @@ adheres to [Semantic Versioning](https://semver.org/).
 - Recognition of the functions by model for new installations (option
   *Recognize the functions by model* for the existing ones)
 - **Discovery** of the first hood in the home network, by its DHCP name
+- Categories and connectivity for the Marketplace
 - **Connection** sensor, and optional sensors for the charcoal filter, the
   fault code, the speed timer and the speed in words
 - **Last messages** of the hood in the diagnostics while discovery is on, with

@@ -1,10 +1,17 @@
 {
   "domain": "elica_connect_plus",
   "name": "Elica Connect Plus",
+  "categories": [
+    "appliances_cleaning.cooking",
+    "climate.fans_ventilation"
+  ],
   "codeowners": [
     "@robertomarturano"
   ],
   "config_flow": true,
+  "connectivity": [
+    "cloud"
+  ],
   "dependencies": [],
   "dhcp": [
     {
