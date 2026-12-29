@@ -2,7 +2,7 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 [![Validate](https://github.com/robertomarturano/ha-elica-connect-plus/actions/workflows/validate.yml/badge.svg)](https://github.com/robertomarturano/ha-elica-connect-plus/actions/workflows/validate.yml)
-![Version](https://img.shields.io/badge/version-2.0.0--beta.3-blue.svg)
+![Version](https://img.shields.io/badge/version-2.0.0--beta.4-blue.svg)
 ![HA min](https://img.shields.io/badge/Home%20Assistant-2026.7%2B-41BDF5.svg)
 
 Home Assistant integration for **Elica Connect** range hoods made by [Elica](https://www.elica.com), the ones controlled with the Elica Connect app. It works through the Elica cloud, with its own client library.
@@ -80,7 +80,7 @@ Delete the entry in *Settings → Devices & services*. Then remove it in the Mar
 
 **Version 1.0.0 will be removed when 2.0.0 is published.** It will no longer be possible to download it. Where it is already installed it keeps working, but it will not receive corrections: update as soon as 2.0.0 is out.
 
-The entities and their IDs stay the same; the fan now has the name of the hood. The recognition by model is off for existing installations: turn it on in the options. Read the [release notes](docs/releases/2.0.0-beta.3.md) for the changes to the percentages of the fan.
+The entities and their IDs stay the same; the fan now has the name of the hood. The recognition by model is off for existing installations: turn it on in the options. Read the [release notes](docs/releases/2.0.0-beta.4.md) for the changes to the percentages of the fan.
 
 ## Options
 
@@ -137,10 +137,10 @@ The hood has no local control: without internet, or without the Elica cloud, it 
 
 ## If something does not work
 
-- **The entities are unavailable.** The Elica cloud does not answer, or it has not reached the hood for 5 minutes: look at the connection sensor. Check that the app works, then wait: the integration tries again by itself.
+- **The entities are unavailable.** For 5 minutes the Elica cloud has not answered, or it has not reached the hood: look at the connection sensor. Check that the app works, then wait: the integration tries again by itself.
 - **Home Assistant asks to sign in again.** The password has changed. Enter the new one in the request to sign in again, or use *Reconfigure*.
 - **The connection sensor shows *Disconnected*.** The hood is not reaching the cloud. Check its Wi-Fi; if it does not come back, disconnect it from the power for a minute.
-- **After a command the hood returns to its previous state.** The cloud refused it or the hood did not confirm it within 40 seconds. The message explains the reason.
+- **After a command the hood returns to its previous state.** The cloud refused it or the hood did not confirm it within 40 seconds. An error message explains a refusal. Without a confirmation a notification of Home Assistant tells you, and disappears if the confirmation arrives later: the hood may have carried out the command all the same. The integration never sends a command again by itself.
 - **The air quality is unknown.** The hood publishes it only while it measures it, usually in automatic mode.
 
 ## Guides

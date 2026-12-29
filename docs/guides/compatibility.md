@@ -24,8 +24,8 @@ An Elica Illusion with Home Assistant 2026.12.3, since 27 December 2026.
 | Function | State |
 |---|---|
 | Sign-in, reads and live messages | verified |
-| Commands with version 2.0.0-beta.3 | not tried yet |
-| Switch-off timer with the new request | not tried yet |
+| Commands with version 2.0.0-beta.3 | speeds, automatic mode, light and tones confirmed by the hood in 7 to 21 seconds; the commands sent while the hood reconnects can be lost |
+| Switch-off timer with the new request | tried once: accepted, then back to 0 after 10 seconds; being checked |
 | Discovery in the home network | not tried: the hood was already set up |
 
 ## Hoods

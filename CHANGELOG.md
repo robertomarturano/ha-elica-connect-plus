@@ -5,7 +5,35 @@ All notable changes to this project are documented here. The format follows
 adheres to [Semantic Versioning](https://semver.org/). A number such as BUG-001 is
 the one of the corrected bug in the [known bugs](docs/releases/known-bugs.md).
 
+## [2.0.0-beta.4] - 2026-12-29
+
+Only on the `beta` branch, until its release.
+
+### Changed
+
+- A command refused while the hood is disconnected from the cloud says so
+
+### Fixed
+
+- If the hood does not confirm a command in time, a notification of Home Assistant says
+  so and disappears if the confirmation arrives later; the cloud is asked once more
+  before (BUG-024)
+- One failed read no longer makes the entities unavailable: the last values stay until the
+  reads have failed for 5 minutes, the filter for an hour (BUG-025)
+- A read that started before a command no longer undoes it on screen (BUG-026)
+- The option that keeps the hood awake no longer sends an old brightness (BUG-027)
+- The switch-off timer no longer goes back to the value of an older countdown (BUG-028)
+- Without a proper answer of the cloud the message says that it is not known whether the
+  command arrived (BUG-029)
+- The 40 seconds of the confirmation start when the command is sent, not while it waits
+  for another one (BUG-031)
+- Two opposite commands close together no longer show the first again (BUG-032)
+- The return to the old state after a refused command is no longer signed by the person
+  who sent it, so an automation does not take it for a new command (BUG-036)
+
 ## [2.0.0-beta.3] - 2026-12-29
+
+Only on the `beta` branch, without a release.
 
 ### Changed
 
@@ -122,7 +150,8 @@ Only on the `beta` branch, without a release.
 
 First public version, derived from an earlier project by Benedetto Siddi.
 
-[2.0.0-beta.3]: https://github.com/robertomarturano/ha-elica-connect-plus/releases/tag/v2.0.0-beta.3
+[2.0.0-beta.4]: https://github.com/robertomarturano/ha-elica-connect-plus/tree/beta
+[2.0.0-beta.3]: https://github.com/robertomarturano/ha-elica-connect-plus/tree/f17f3c6
 [2.0.0-beta.2]: https://github.com/robertomarturano/ha-elica-connect-plus/tree/b7b12a8
 [2.0.0-beta.1]: https://github.com/robertomarturano/ha-elica-connect-plus/tree/59d904d
 [1.0.0]: https://github.com/robertomarturano/ha-elica-connect-plus/releases/tag/v1.0.0

@@ -102,6 +102,11 @@ class GreaseFilterSensor(ElicaEntity, SensorEntity):
     _attr_state_class = SensorStateClass.MEASUREMENT
 
     @property
+    def available(self) -> bool:
+        """Only the reads bring the filter: neither messages nor a fault change its age."""
+        return self.coordinator.read_is_recent
+
+    @property
     def native_value(self) -> int | None:
         """Efficiency of the grease filter."""
         info = self.coordinator.hood.grease_filter

@@ -14,7 +14,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .coordinator import ElicaConfigEntry, ElicaCoordinator
 from .elica_api import Code, is_auto
-from .entity import ElicaEntity
+from .entity import ElicaControl
 
 # The coordinator queues the commands of all the platforms.
 PARALLEL_UPDATES = 0
@@ -28,7 +28,7 @@ async def async_setup_entry(
     async_add_entities([ElicaFan(entry.runtime_data)])
 
 
-class ElicaFan(ElicaEntity, FanEntity):
+class ElicaFan(ElicaControl, FanEntity):
     """Every speed has a name and an equal share of the percentage."""
 
     # The main function has the name of the hood.

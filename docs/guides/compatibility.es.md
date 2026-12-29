@@ -24,8 +24,8 @@ Las pruebas se hacen desde el 27 de diciembre de 2026 con una Elica Illusion y H
 | Función | Estado |
 |---|---|
 | Inicio de sesión, lecturas periódicas y actualizaciones en tiempo real | verificados |
-| Órdenes con la versión 2.0.0-beta.3 | aún no se han probado |
-| Temporizador de apagado con la nueva petición a la nube | aún no se ha probado |
+| Órdenes con la versión 2.0.0-beta.3 | velocidades, modo automático, luz y tonos confirmados por la campana en 7-21 segundos; las órdenes enviadas mientras la campana se reconecta pueden perderse |
+| Temporizador de apagado con la nueva petición a la nube | probado una vez: aceptado, pero volvió a 0 a los 10 segundos; en revisión |
 | Detección en la red doméstica | no se ha probado, porque la campana ya estaba configurada |
 
 ## Campanas

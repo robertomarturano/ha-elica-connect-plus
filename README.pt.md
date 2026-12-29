@@ -75,7 +75,7 @@ Elimine a integração em *Configuração → Dispositivos & serviços*. Em segu
 
 **A versão 1.0.0 será removida quando a 2.0.0 for publicada.** Deixará de ser possível transferi-la. Onde já estiver instalada, continua a funcionar, mas não receberá correções: atualize assim que a 2.0.0 for publicada.
 
-As entidades e os respetivos ID mantêm-se, mas o ventilador passa a ter o nome do exaustor. Nas instalações existentes, o reconhecimento das funções pelo modelo está desativado; pode ativá-lo nas opções. As alterações às percentagens do ventilador são explicadas nas [notas da versão](docs/releases/2.0.0-beta.3.md) (em inglês).
+As entidades e os respetivos ID mantêm-se, mas o ventilador passa a ter o nome do exaustor. Nas instalações existentes, o reconhecimento das funções pelo modelo está desativado; pode ativá-lo nas opções. As alterações às percentagens do ventilador são explicadas nas [notas da versão](docs/releases/2.0.0-beta.4.md) (em inglês).
 
 ## Opções
 
@@ -132,10 +132,10 @@ O exaustor não permite controlo local: sem internet ou sem a nuvem da Elica, n�
 
 ## Se algo não funcionar
 
-- **As entidades estão indisponíveis.** A nuvem da Elica não responde ou está sem contacto com o exaustor há 5 minutos: consulte o sensor de ligação. Verifique se a aplicação funciona e aguarde; a integração volta a tentar automaticamente.
+- **As entidades estão indisponíveis.** Há 5 minutos que a nuvem da Elica não responde ou está sem contacto com o exaustor: consulte o sensor de ligação. Verifique se a aplicação funciona e aguarde; a integração volta a tentar automaticamente.
 - **O Home Assistant pede para iniciar sessão novamente.** A palavra-passe mudou. Introduza a nova quando lhe for pedida ou utilize *Reconfigurar*.
 - **O sensor de ligação indica *Desligado*.** O exaustor não está ligado à nuvem. Verifique a ligação Wi-Fi do exaustor; se não for restabelecida, desligue o exaustor da corrente durante um minuto.
-- **Depois de um comando, o exaustor volta ao estado anterior.** A nuvem recusou o comando ou o exaustor não o confirmou no prazo de 40 segundos. A mensagem explica o motivo.
+- **Depois de um comando, o exaustor volta ao estado anterior.** A nuvem recusou o comando ou o exaustor não o confirmou no prazo de 40 segundos. Em caso de recusa, uma mensagem de erro explica o motivo. Se faltar a confirmação, uma notificação do Home Assistant avisa e desaparece se a confirmação chegar mais tarde: é possível que o exaustor tenha executado o comando mesmo assim. A integração nunca repete um comando automaticamente.
 - **A qualidade do ar aparece como *Desconhecido*.** O exaustor só comunica este valor enquanto o mede, normalmente no modo automático.
 
 ## Guias

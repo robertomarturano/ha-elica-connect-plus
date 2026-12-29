@@ -24,8 +24,8 @@ Os testes decorrem desde 27 de dezembro de 2026 com um Elica Illusion e o Home A
 | Função | Estado |
 |---|---|
 | Início de sessão, leituras e atualizações em tempo real | verificados |
-| Comandos com a versão 2.0.0-beta.3 | ainda não testados |
-| Temporizador de desligamento com o novo pedido à nuvem | ainda não testado |
+| Comandos com a versão 2.0.0-beta.3 | velocidades, modo automático, luz e tons confirmados pelo exaustor em 7 a 21 segundos; os comandos enviados enquanto o exaustor restabelece a ligação podem perder-se |
+| Temporizador de desligamento com o novo pedido à nuvem | testado uma vez: aceite, mas voltou a 0 ao fim de 10 segundos; em verificação |
 | Deteção na rede doméstica | não testada, porque o exaustor já estava configurado |
 
 ## Exaustores

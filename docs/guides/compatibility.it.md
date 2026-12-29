@@ -24,8 +24,8 @@ Le prove si svolgono su una Elica Illusion con Home Assistant 2026.12.3, dal 27 
 | Funzione | Stato |
 |---|---|
 | Accesso, letture periodiche e aggiornamenti in tempo reale | verificati |
-| Comandi con la versione 2.0.0-beta.3 | non ancora provati |
-| Timer di spegnimento con la nuova richiesta | non ancora provato |
+| Comandi con la versione 2.0.0-beta.3 | velocità, modalità automatica, luce e tonalità confermate dalla cappa in 7-21 secondi; i comandi inviati mentre la cappa si ricollega possono andare persi |
+| Timer di spegnimento con la nuova richiesta | provato una volta: accettato, poi tornato a 0 dopo 10 secondi; verifica in corso |
 | Rilevamento nella rete domestica | non provato: la cappa era già configurata |
 
 ## Cappe

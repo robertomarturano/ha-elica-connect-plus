@@ -75,7 +75,7 @@ Supprimez l'entrée dans *Paramètres → Appareils et services*, puis l'intégr
 
 **La version 1.0.0 sera retirée à la publication de la 2.0.0.** Il ne sera plus possible de la télécharger. Là où elle est déjà installée, elle continuera de fonctionner, mais ne recevra plus de corrections : passez à la 2.0.0 dès sa sortie.
 
-Les entités et leurs ID ne changent pas ; le ventilateur porte maintenant le nom de la hotte. Sur les installations existantes, la reconnaissance d'après le modèle est désactivée ; vous pouvez l'activer dans les options. Les changements concernant les pourcentages du ventilateur sont décrits dans les [notes de version](docs/releases/2.0.0-beta.3.md) (en anglais).
+Les entités et leurs ID ne changent pas ; le ventilateur porte maintenant le nom de la hotte. Sur les installations existantes, la reconnaissance d'après le modèle est désactivée ; vous pouvez l'activer dans les options. Les changements concernant les pourcentages du ventilateur sont décrits dans les [notes de version](docs/releases/2.0.0-beta.4.md) (en anglais).
 
 ## Options
 
@@ -132,10 +132,10 @@ La hotte ne peut pas être commandée localement : sans internet ou sans le clo
 
 ## Si quelque chose ne fonctionne pas
 
-- **Les entités sont indisponibles.** Le cloud Elica ne répond pas, ou la hotte n'y est plus connectée depuis 5 minutes : consultez le capteur de connexion. Vérifiez que l'application fonctionne, puis patientez ; l'intégration réessaie automatiquement.
+- **Les entités sont indisponibles.** Depuis 5 minutes, le cloud Elica ne répond pas ou la hotte n'y est plus connectée : consultez le capteur de connexion. Vérifiez que l'application fonctionne, puis patientez ; l'intégration réessaie automatiquement.
 - **Home Assistant vous demande de vous reconnecter.** Le mot de passe a changé. Saisissez le nouveau dans la demande de reconnexion, ou utilisez *Reconfigurer*.
 - **Le capteur de connexion indique *Déconnecté*.** La hotte n'est plus connectée au cloud. Vérifiez sa connexion Wi-Fi ; si elle ne se rétablit pas, coupez l'alimentation électrique de la hotte pendant une minute.
-- **Après une commande, la hotte revient à son état précédent.** Le cloud l'a refusée ou la hotte ne l'a pas confirmée dans les 40 secondes. Le message explique la raison.
+- **Après une commande, la hotte revient à son état précédent.** Le cloud l'a refusée ou la hotte ne l'a pas confirmée dans les 40 secondes. En cas de refus, un message d'erreur en explique la raison. Sans confirmation, une notification de Home Assistant vous prévient ; elle disparaît si la confirmation arrive plus tard, car la hotte a peut-être exécuté la commande malgré tout. L'intégration ne répète jamais une commande automatiquement.
 - **La qualité de l'air est inconnue.** La hotte ne la communique que pendant qu'elle la mesure, en général en mode automatique.
 
 ## Guides

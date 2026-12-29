@@ -24,8 +24,8 @@ Geprüft wird seit dem 27. Dezember 2026 mit einer Elica Illusion und Home Assis
 | Funktion | Stand |
 |---|---|
 | Anmeldung, Abfragen und Live-Aktualisierungen | geprüft |
-| Befehle mit Version 2.0.0-beta.3 | noch nicht geprüft |
-| Ausschalttimer mit dem neuen Befehl | noch nicht geprüft |
+| Befehle mit Version 2.0.0-beta.3 | Stufen, Automatik, Licht und Weißtöne nach 7 bis 21 Sekunden von der Haube bestätigt; Befehle, die während einer Neuverbindung der Haube gesendet werden, können verloren gehen |
+| Ausschalttimer mit dem neuen Befehl | einmal geprüft: angenommen, nach 10 Sekunden wieder auf 0; wird untersucht |
 | Erkennung im Heimnetz | nicht geprüft, da die Haube bereits eingerichtet war |
 
 ## Hauben

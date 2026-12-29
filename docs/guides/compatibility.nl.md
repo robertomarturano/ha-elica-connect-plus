@@ -24,8 +24,8 @@ Sinds 27 december 2026 wordt er getest met een Elica Illusion en Home Assistant 
 | Functie | Stand van zaken |
 |---|---|
 | Aanmelden, uitlezen en live-updates | gecontroleerd |
-| Opdrachten met versie 2.0.0-beta.3 | nog niet getest |
-| Uitschakeltimer met de nieuwe opdracht | nog niet getest |
+| Opdrachten met versie 2.0.0-beta.3 | snelheden, automatische stand, licht en wittinten binnen 7 tot 21 seconden door de afzuigkap bevestigd; opdrachten die je verstuurt terwijl de afzuigkap opnieuw verbinding maakt, kunnen verloren gaan |
+| Uitschakeltimer met de nieuwe opdracht | één keer getest: geaccepteerd, maar na 10 seconden weer op 0; wordt onderzocht |
 | Automatisch vinden in het thuisnetwerk | niet getest: de afzuigkap was al ingesteld |
 
 ## Afzuigkappen

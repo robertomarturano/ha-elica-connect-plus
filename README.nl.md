@@ -75,7 +75,7 @@ Verwijder de integratie onder *Instellingen → Apparaten en diensten*. Verwijde
 
 **Versie 1.0.0 wordt verwijderd zodra 2.0.0 is gepubliceerd.** Je kunt haar dan niet meer downloaden. Waar ze al is geïnstalleerd, blijft ze werken, maar ze krijgt geen correcties meer: werk bij zodra 2.0.0 uitkomt.
 
-De entiteiten en hun ID's blijven gelijk. Alleen de weergegeven naam van de ventilator verandert: die is nu gelijk aan de naam van de afzuigkap. Bij bestaande installaties staat de optie *Functies herkennen aan het model* uit. Schakel die zelf in als je de functies van het model wilt gebruiken. In de [release-opmerkingen](docs/releases/2.0.0-beta.3.md) (in het Engels) lees je wat er aan de percentages van de ventilator verandert.
+De entiteiten en hun ID's blijven gelijk. Alleen de weergegeven naam van de ventilator verandert: die is nu gelijk aan de naam van de afzuigkap. Bij bestaande installaties staat de optie *Functies herkennen aan het model* uit. Schakel die zelf in als je de functies van het model wilt gebruiken. In de [release-opmerkingen](docs/releases/2.0.0-beta.4.md) (in het Engels) lees je wat er aan de percentages van de ventilator verandert.
 
 ## Opties
 
@@ -132,10 +132,10 @@ De afzuigkap heeft geen lokale bediening. Zonder internet of zonder de Elica-clo
 
 ## Als iets niet werkt
 
-- **De entiteiten zijn niet beschikbaar.** De Elica-cloud reageert niet, of de afzuigkap is al 5 minuten niet met de cloud verbonden. De verbindingssensor laat zien wat er aan de hand is. Controleer of de app werkt en wacht daarna even: de integratie probeert het automatisch opnieuw.
+- **De entiteiten zijn niet beschikbaar.** De Elica-cloud reageert al 5 minuten niet, of de afzuigkap is al 5 minuten niet met de cloud verbonden. De verbindingssensor laat zien wat er aan de hand is. Controleer of de app werkt en wacht daarna even: de integratie probeert het automatisch opnieuw.
 - **Home Assistant vraagt je om je opnieuw aan te melden.** Het wachtwoord is gewijzigd. Vul het nieuwe wachtwoord in bij het verzoek om je opnieuw aan te melden, of kies *Opnieuw configureren*.
 - **De verbindingssensor toont *Verbroken*.** De afzuigkap heeft geen verbinding met de cloud. Controleer de wifiverbinding. Komt de verbinding niet terug, haal de afzuigkap dan een minuut van de stroom.
-- **Na een opdracht keert de afzuigkap terug naar de vorige toestand.** De cloud heeft de opdracht geweigerd of de afzuigkap heeft die niet binnen 40 seconden bevestigd. In de melding lees je de reden.
+- **Na een opdracht keert de afzuigkap terug naar de vorige toestand.** De cloud heeft de opdracht geweigerd of de afzuigkap heeft die niet binnen 40 seconden bevestigd. Bij een weigering lees je de reden in een foutmelding. Blijft de bevestiging uit, dan krijg je een melding in Home Assistant. Die verdwijnt als de bevestiging later alsnog binnenkomt: misschien heeft de afzuigkap de opdracht toch uitgevoerd. De integratie herhaalt een opdracht nooit automatisch.
 - **De luchtkwaliteit is onbekend.** De afzuigkap geeft de luchtkwaliteit alleen door zolang hij die meet, meestal in de automatische modus.
 
 ## Handleidingen

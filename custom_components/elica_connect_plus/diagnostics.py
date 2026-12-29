@@ -48,6 +48,11 @@ async def async_get_config_entry_diagnostics(
             "verified": coordinator.features.model.verified,
         },
         "hood_connected": coordinator.hood_connected,
+        "commands": {
+            "waiting": {str(code): value for code, value in coordinator.codes.waiting.items()},
+            "unconfirmed": {str(code): value for code, value in coordinator.codes.unconfirmed.items()},
+            "hood_seen_by_cloud": coordinator.hood_seen,
+        },
         "mqtt_active": coordinator.push_active,
         "update_interval_seconds": interval.total_seconds() if interval else None,
         "last_update_success": coordinator.last_update_success,

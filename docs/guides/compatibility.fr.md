@@ -24,8 +24,8 @@ Les essais se font sur une Elica Illusion avec Home Assistant 2026.12.3, depuis 
 | Fonction | État |
 |---|---|
 | Connexion au compte, lectures périodiques et mises à jour en temps réel | vérifiées |
-| Commandes avec la version 2.0.0-beta.3 | pas encore essayées |
-| Minuterie d'arrêt avec la nouvelle requête | pas encore essayée |
+| Commandes avec la version 2.0.0-beta.3 | vitesses, mode automatique, éclairage et teintes confirmés par la hotte en 7 à 21 secondes ; les commandes envoyées pendant que la hotte se reconnecte peuvent être perdues |
+| Minuterie d'arrêt avec la nouvelle requête | essayée une fois : acceptée, puis revenue à 0 au bout de 10 secondes ; vérification en cours |
 | Détection sur le réseau domestique | pas essayée : la hotte était déjà configurée |
 
 ## Hottes

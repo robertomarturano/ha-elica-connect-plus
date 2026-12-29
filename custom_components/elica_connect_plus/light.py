@@ -22,7 +22,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from .const import DOMAIN
 from .coordinator import ElicaConfigEntry, ElicaCoordinator
 from .elica_api import Code
-from .entity import ElicaEntity
+from .entity import ElicaControl
 from .localization import localized_key
 
 # The coordinator queues the commands of all the platforms.
@@ -46,7 +46,7 @@ async def async_setup_entry(
     async_add_entities(lights)
 
 
-class ElicaLight(ElicaEntity, LightEntity):
+class ElicaLight(ElicaControl, LightEntity):
     """Dimmable light, with adjustable white if a colour code is known."""
 
     _attr_min_color_temp_kelvin = WARMEST

@@ -5,22 +5,18 @@
 
 """Base of every entity."""
 
-import time
 from collections.abc import Awaitable, Callable
 
-from homeassistant.core import HassJob, callback
+from homeassistant.core import Context
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.device_registry import DeviceInfo
-from homeassistant.helpers.event import async_call_later
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import CONF_DEVICE_NAME, DOMAIN, MANUFACTURER
 from .coordinator import ElicaCoordinator
-from .elica_api import ElicaError, ElicaResponseError
+from .elica_api import ElicaAuthError, ElicaError, ElicaResponseError
 from .localization import localized_key
-
-# How long a sent value is shown before the hood confirms it.
-CONFIRMATION_TIME = 40
+from .pending import Command
 
 
 class ElicaEntity(CoordinatorEntity[ElicaCoordinator]):
@@ -44,9 +40,6 @@ class ElicaEntity(CoordinatorEntity[ElicaCoordinator]):
             sw_version=hood.firmware,
             serial_number=hood.serial_number,
         )
-        # Values sent and not confirmed yet: code -> (value, end of the wait).
-        self._expected: dict[int, tuple[int, float]] = {}
-        self._cancel_wait: Callable[[], None] | None = None
 
     @property
     def available(self) -> bool:
@@ -55,66 +48,56 @@ class ElicaEntity(CoordinatorEntity[ElicaCoordinator]):
         return super().available and not lost
 
     def code(self, code: int) -> int | None:
-        """Value of a code, as sent if it is still waiting for confirmation."""
-        if code in self._expected:
-            return self._expected[code][0]
+        """Value of a code, as the hood reports it."""
         return self.coordinator.data.get(code)
 
+
+class ElicaControl(ElicaEntity):
+    """Entity that sends commands and shows them while they wait for the hood."""
+
+    def code(self, code: int) -> int | None:
+        """Value of a code, as sent if it is still waiting for confirmation."""
+        return self.coordinator.codes.shown(code)
+
     async def async_send(
-        self, codes: dict[int, int], request: Awaitable[None] | None = None
+        self, codes: dict[int, int], request: Callable[[], Awaitable[None]] | None = None
     ) -> None:
         """Send codes and show them at once; take them back if refused.
 
         A function with its own request passes it: the codes are what it will change.
         """
-        end = time.monotonic() + CONFIRMATION_TIME
-        sent = {code: (value, end) for code, value in codes.items()}
-        self._expected |= sent
-        self._wait()
+        coordinator = self.coordinator
+        command = coordinator.async_ask(codes)
         self.async_write_ha_state()
+        sending = False
         try:
-            async with self.coordinator.sending:
-                await (request or self.coordinator.cloud.send(self.coordinator.device_id, codes))
+            async with coordinator.sending:
+                sending = True
+                coordinator.codes.sent(command)
+                await (request() if request else coordinator.cloud.send(coordinator.device_id, codes))
         except ElicaError as err:
-            # A newer command may have replaced some of these values.
-            self._forget(lambda code, wait: sent.get(code) is wait)
-            self.async_write_ha_state()
             status = err.status if isinstance(err, ElicaResponseError) else None
+            if isinstance(err, ElicaAuthError):
+                key = "account_refused"
+            elif status is None:
+                key = "command_failed"
+            else:
+                key = "hood_offline" if coordinator.hood_seen is False else "command_refused"
+            self._take_back(command, refused=key != "command_failed")
             raise HomeAssistantError(
                 translation_domain=DOMAIN,
-                translation_key=localized_key(
-                    "command_refused" if status else "command_failed",
-                    self.coordinator.config_entry.options,
-                ),
+                translation_key=localized_key(key, coordinator.config_entry.options),
                 translation_placeholders={"status": str(status), "error": str(err)},
             ) from err
-
-    @callback
-    def _forget(self, condition: Callable[[int, tuple[int, float]], bool]) -> None:
-        self._expected = {c: w for c, w in self._expected.items() if not condition(c, w)}
-
-    @callback
-    def _wait(self) -> None:
-        if self._cancel_wait:
-            self._cancel_wait()
-        self._cancel_wait = async_call_later(
-            self.hass, CONFIRMATION_TIME, HassJob(self._end_wait, cancel_on_shutdown=True)
-        )
-
-    @callback
-    def _end_wait(self, _now: object) -> None:
-        self._cancel_wait = None
-        self._expected = {}
+        except BaseException:
+            # Cancelled, or a fault nobody expects: without a turn in the queue it never left.
+            self._take_back(command, refused=not sending)
+            raise
+        coordinator.async_accepted(command)
         self.async_write_ha_state()
 
-    @callback
-    def _handle_coordinator_update(self) -> None:
-        now, data = time.monotonic(), self.coordinator.data
-        self._forget(lambda code, wait: data.get(code) == wait[0] or now >= wait[1])
-        super()._handle_coordinator_update()
-
-    async def async_will_remove_from_hass(self) -> None:
-        """Stop waiting."""
-        if self._cancel_wait:
-            self._cancel_wait()
-        await super().async_will_remove_from_hass()
+    def _take_back(self, command: Command, *, refused: bool) -> None:
+        self.coordinator.async_failed(command, refused=refused)
+        # The return to the old value is not a wish of who sent the command.
+        self.async_set_context(Context())
+        self.async_write_ha_state()

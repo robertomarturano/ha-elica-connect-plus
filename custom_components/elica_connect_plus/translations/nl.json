@@ -1674,7 +1674,13 @@
       "message": "De Elica-cloud heeft de opdracht geweigerd (HTTP {status})"
     },
     "command_failed": {
-      "message": "De opdracht heeft de Elica-cloud niet bereikt: {error}"
+      "message": "De Elica-cloud heeft niet goed geantwoord. Het is daarom niet bekend of de afzuigkap de opdracht heeft ontvangen: {error}"
+    },
+    "hood_offline": {
+      "message": "De Elica-cloud heeft de opdracht geweigerd (HTTP {status}): de afzuigkap lijkt op dit moment niet met de cloud verbonden te zijn. Probeer het over een minuut opnieuw."
+    },
+    "command_unconfirmed": {
+      "message": "De afzuigkap heeft de laatste opdracht niet binnen {seconds} seconden bevestigd. Misschien is de opdracht toch uitgevoerd: je ziet nu de laatst gemelde toestand. De opdracht wordt niet opnieuw verzonden."
     },
     "unknown_effect": {
       "message": "De wittint “{effect}” bestaat niet voor deze lamp"
@@ -1689,7 +1695,13 @@
       "message": "The Elica cloud refused the command (HTTP {status})"
     },
     "command_failed_lang_en": {
-      "message": "The command did not reach the Elica cloud: {error}"
+      "message": "The Elica cloud did not answer properly, so it is not known whether the hood received the command: {error}"
+    },
+    "hood_offline_lang_en": {
+      "message": "The Elica cloud refused the command (HTTP {status}) because the hood seems to be disconnected from it. Try again in a minute."
+    },
+    "command_unconfirmed_lang_en": {
+      "message": "The hood did not confirm the last command within {seconds} seconds. It may have carried it out all the same: what you see now is the last state it reported. The command is not sent again."
     },
     "unknown_effect_lang_en": {
       "message": "The light has no tone called {effect}"
@@ -1704,7 +1716,13 @@
       "message": "Il cloud Elica ha rifiutato il comando (HTTP {status})"
     },
     "command_failed_lang_it": {
-      "message": "Il comando non è arrivato al cloud Elica: {error}"
+      "message": "Il cloud Elica non ha risposto correttamente, quindi non si sa se la cappa abbia ricevuto il comando: {error}"
+    },
+    "hood_offline_lang_it": {
+      "message": "Il cloud Elica ha rifiutato il comando (HTTP {status}): in questo momento la cappa risulta scollegata dal cloud. Riprova tra un minuto."
+    },
+    "command_unconfirmed_lang_it": {
+      "message": "La cappa non ha confermato l'ultimo comando entro {seconds} secondi. Potrebbe averlo eseguito lo stesso: ora vedi l'ultimo stato che ha comunicato. Il comando non viene inviato di nuovo."
     },
     "unknown_effect_lang_it": {
       "message": "Tonalità non disponibile per questa luce: {effect}"
@@ -1719,7 +1737,13 @@
       "message": "Die Elica-Cloud hat den Befehl abgelehnt (HTTP {status})"
     },
     "command_failed_lang_de": {
-      "message": "Der Befehl hat die Elica-Cloud nicht erreicht: {error}"
+      "message": "Die Elica-Cloud hat nicht richtig geantwortet. Ob die Haube den Befehl erhalten hat, ist daher nicht bekannt: {error}"
+    },
+    "hood_offline_lang_de": {
+      "message": "Die Elica-Cloud hat den Befehl abgelehnt (HTTP {status}): Die Haube ist zurzeit offenbar nicht mit der Cloud verbunden. Versuche es in einer Minute noch einmal."
+    },
+    "command_unconfirmed_lang_de": {
+      "message": "Die Haube hat den letzten Befehl nicht innerhalb von {seconds} Sekunden bestätigt. Möglicherweise hat sie ihn trotzdem ausgeführt: Angezeigt wird jetzt der zuletzt gemeldete Zustand. Der Befehl wird nicht erneut gesendet."
     },
     "unknown_effect_lang_de": {
       "message": "Den Weißton „{effect}“ gibt es bei diesem Licht nicht"
@@ -1734,7 +1758,13 @@
       "message": "La nube de Elica ha rechazado la orden (HTTP {status})"
     },
     "command_failed_lang_es": {
-      "message": "La orden no ha llegado a la nube de Elica: {error}"
+      "message": "La nube de Elica no ha respondido correctamente, así que no se sabe si la campana ha recibido la orden: {error}"
+    },
+    "hood_offline_lang_es": {
+      "message": "La nube de Elica ha rechazado la orden (HTTP {status}): en este momento la campana parece estar desconectada de la nube. Inténtalo de nuevo dentro de un minuto."
+    },
+    "command_unconfirmed_lang_es": {
+      "message": "La campana no ha confirmado la última orden en {seconds} segundos. Es posible que la haya ejecutado de todos modos: ahora ves el último estado que ha comunicado. La orden no se vuelve a enviar."
     },
     "unknown_effect_lang_es": {
       "message": "La luz no tiene ningún tono llamado {effect}"
@@ -1749,7 +1779,13 @@
       "message": "Le cloud Elica a refusé la commande (HTTP {status})"
     },
     "command_failed_lang_fr": {
-      "message": "La commande n'a pas atteint le cloud Elica : {error}"
+      "message": "Le cloud Elica n'a pas répondu correctement ; on ne sait donc pas si la hotte a reçu la commande : {error}"
+    },
+    "hood_offline_lang_fr": {
+      "message": "Le cloud Elica a refusé la commande (HTTP {status}) : la hotte semble actuellement déconnectée du cloud. Réessayez dans une minute."
+    },
+    "command_unconfirmed_lang_fr": {
+      "message": "La hotte n'a pas confirmé la dernière commande dans les {seconds} secondes. Elle l'a peut-être exécutée malgré tout : l'état affiché est le dernier qu'elle a communiqué. La commande n'est pas renvoyée."
     },
     "unknown_effect_lang_fr": {
       "message": "L'éclairage n'a pas de teinte nommée {effect}"
@@ -1764,7 +1800,13 @@
       "message": "De Elica-cloud heeft de opdracht geweigerd (HTTP {status})"
     },
     "command_failed_lang_nl": {
-      "message": "De opdracht heeft de Elica-cloud niet bereikt: {error}"
+      "message": "De Elica-cloud heeft niet goed geantwoord. Het is daarom niet bekend of de afzuigkap de opdracht heeft ontvangen: {error}"
+    },
+    "hood_offline_lang_nl": {
+      "message": "De Elica-cloud heeft de opdracht geweigerd (HTTP {status}): de afzuigkap lijkt op dit moment niet met de cloud verbonden te zijn. Probeer het over een minuut opnieuw."
+    },
+    "command_unconfirmed_lang_nl": {
+      "message": "De afzuigkap heeft de laatste opdracht niet binnen {seconds} seconden bevestigd. Misschien is de opdracht toch uitgevoerd: je ziet nu de laatst gemelde toestand. De opdracht wordt niet opnieuw verzonden."
     },
     "unknown_effect_lang_nl": {
       "message": "De wittint “{effect}” bestaat niet voor deze lamp"
@@ -1779,7 +1821,13 @@
       "message": "A nuvem da Elica recusou o comando (HTTP {status})"
     },
     "command_failed_lang_pt": {
-      "message": "O comando não chegou à nuvem da Elica: {error}"
+      "message": "A nuvem da Elica não respondeu corretamente, pelo que não se sabe se o exaustor recebeu o comando: {error}"
+    },
+    "hood_offline_lang_pt": {
+      "message": "A nuvem da Elica recusou o comando (HTTP {status}): neste momento, o exaustor parece estar sem ligação à nuvem. Tente novamente dentro de um minuto."
+    },
+    "command_unconfirmed_lang_pt": {
+      "message": "O exaustor não confirmou o último comando no prazo de {seconds} segundos. É possível que o tenha executado mesmo assim: o estado apresentado é o último que comunicou. O comando não volta a ser enviado."
     },
     "unknown_effect_lang_pt": {
       "message": "A luz não tem nenhum tom chamado {effect}"

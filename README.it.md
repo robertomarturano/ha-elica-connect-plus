@@ -75,7 +75,7 @@ Elimina la voce dell'integrazione in *Impostazioni → Dispositivi e servizi*, p
 
 **La versione 1.0.0 sarà rimossa alla pubblicazione della 2.0.0.** Non sarà più possibile scaricarla. Dove è già installata continua a funzionare, ma non riceverà correzioni: aggiorna appena esce la 2.0.0.
 
-Le entità e i loro ID non cambiano; la ventola ora prende il nome della cappa. Nelle installazioni esistenti il riconoscimento in base al modello è disattivato e si può attivare nelle opzioni. Per sapere come cambiano le percentuali della ventola leggi le [note di versione](docs/releases/2.0.0-beta.3.md) (in inglese).
+Le entità e i loro ID non cambiano; la ventola ora prende il nome della cappa. Nelle installazioni esistenti il riconoscimento in base al modello è disattivato e si può attivare nelle opzioni. Per sapere come cambiano le percentuali della ventola leggi le [note di versione](docs/releases/2.0.0-beta.4.md) (in inglese).
 
 ## Opzioni
 
@@ -132,10 +132,10 @@ La cappa non ha un controllo locale: senza internet, o se il cloud Elica non fun
 
 ## Se qualcosa non funziona
 
-- **Le entità non sono disponibili.** Il cloud Elica non risponde, oppure la cappa non è connessa al cloud da almeno 5 minuti: controlla il sensore di collegamento. Verifica che l'app funzioni, poi attendi: l'integrazione riprova automaticamente.
+- **Le entità non sono disponibili.** Da almeno 5 minuti il cloud Elica non risponde, oppure la cappa non è connessa al cloud: controlla il sensore di collegamento. Verifica che l'app funzioni, poi attendi: l'integrazione riprova automaticamente.
 - **Home Assistant chiede di accedere di nuovo.** La password è cambiata. Inserisci quella nuova quando Home Assistant te la chiede, oppure usa *Riconfigura*.
 - **Il sensore di collegamento indica *Disconnesso*.** La cappa non è connessa al cloud. Controlla la connessione Wi-Fi della cappa; se non si ripristina, togli corrente alla cappa per un minuto.
-- **Dopo un comando la cappa torna allo stato precedente.** Il cloud ha rifiutato il comando, oppure la cappa non lo ha confermato entro 40 secondi. Il messaggio spiega il motivo.
+- **Dopo un comando la cappa torna allo stato precedente.** Il cloud ha rifiutato il comando, oppure la cappa non lo ha confermato entro 40 secondi. Se il comando è stato rifiutato, un messaggio di errore spiega il motivo. Se manca la conferma, ti avvisa una notifica di Home Assistant, che scompare se la conferma arriva più tardi: la cappa potrebbe aver eseguito il comando lo stesso. L'integrazione non ripete mai un comando da sola.
 - **Il sensore della qualità dell'aria indica *Sconosciuto*.** La cappa comunica questo valore solo mentre lo misura, di solito in modalità automatica.
 
 ## Guide
