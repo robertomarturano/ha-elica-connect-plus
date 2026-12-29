@@ -24,7 +24,7 @@ Geprüft wird seit dem 27. Dezember 2026 mit einer Elica Illusion und Home Assis
 | Funktion | Stand |
 |---|---|
 | Anmeldung, Abfragen und Live-Aktualisierungen | geprüft |
-| Befehle mit Version 2.0.0-beta.2 | noch nicht geprüft |
+| Befehle mit Version 2.0.0-beta.3 | noch nicht geprüft |
 | Ausschalttimer mit dem neuen Befehl | noch nicht geprüft |
 | Erkennung im Heimnetz | nicht geprüft, da die Haube bereits eingerichtet war |
 

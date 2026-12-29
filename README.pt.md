@@ -31,7 +31,7 @@ Cada versão da integração é testada com todas as versões mensais do Home As
 - **Filtro** — eficiência do filtro de gorduras, em percentagem
 - **Qualidade do ar** — de excelente a muito má, enquanto o exaustor a mede
 - **Temporizador da velocidade** — minutos que faltam para o exaustor passar de uma velocidade intensiva para uma mais baixa
-- **Velocidade** — nome da velocidade; é opcional e destina-se a dashboards e anúncios de voz
+- **Velocidade** — nome da velocidade; é opcional e destina-se a painéis e anúncios de voz
 - **Ligação** — indica se o exaustor está ligado à nuvem; após 5 minutos sem contacto, o sensor passa a indicar *Desligado* e as outras entidades ficam indisponíveis
 - **Filtro de carvão, código de avaria** — entidades de diagnóstico, desativadas por predefinição
 - **Atualização do Elica Connect Plus** — avisa quando há uma versão nova, se copiou os ficheiros manualmente; com o Marketplace ou o HACS não existe
@@ -52,11 +52,11 @@ Não são compatíveis os exaustores que não funcionam com a aplicação Elica 
 
 Antes de começar, instale a aplicação Elica Connect, crie uma conta e adicione o exaustor. Continue apenas quando o exaustor já funcionar na aplicação.
 
-O Home Assistant pode detetar automaticamente o exaustor na rede doméstica e apresentá-lo em *Configurações → Dispositivos e serviços*. Nesse caso, só precisa de introduzir os dados da conta. Isto funciona com o primeiro exaustor, desde que o respetivo nome de rede comece por `elccore`, como acontece com o Illusion.
+O Home Assistant pode detetar automaticamente o exaustor na rede doméstica e apresentá-lo em *Configuração → Dispositivos & serviços*. Nesse caso, só precisa de introduzir os dados da conta. Isto funciona com o primeiro exaustor, desde que o respetivo nome de rede comece por `elccore`, como acontece com o Illusion.
 
-1. A partir do Home Assistant 2026.11: abra *Configurações → Marketplace → Adicionar a partir de link* e introduza `https://github.com/robertomarturano/ha-elica-connect-plus`. Antes da versão 2026.11: abra HACS → ⋮ → *Repositórios personalizados* e adicione o mesmo endereço como **Integração**
-2. Instale **Elica Connect Plus** e reinicie o Home Assistant
-3. *Configurações → Dispositivos e serviços → Adicionar integração*: escolha **Elica Connect Plus**
+1. A partir do Home Assistant 2026.11: abra *Configuração → Marketplace → Adicionar a partir do link* e introduza `https://github.com/robertomarturano/ha-elica-connect-plus`. Antes da versão 2026.11: abra HACS → ⋮ → *Repositórios personalizados* e adicione o mesmo endereço como **Integração**
+2. Instale **Elica Connect Plus**, reinicie o Home Assistant e recarregue a página
+3. *Configuração → Dispositivos & serviços → Adicionar integração*: escolha **Elica Connect Plus**
 4. **Endereço de email**: o que utiliza na aplicação Elica Connect
 5. **Palavra-passe**: a da mesma conta
 6. **Exaustor**: só é pedido se a conta tiver mais do que um; adicione os restantes um de cada vez
@@ -69,24 +69,24 @@ Sem o Marketplace nem o HACS, copie `custom_components/elica_connect_plus` para 
 
 ## Remoção
 
-Elimine a integração em *Configurações → Dispositivos e serviços*. Em seguida, remova-a também do Marketplace ou do HACS (ou elimine a pasta, se a copiou manualmente) e reinicie o Home Assistant. Não é necessário fazer mais nada na aplicação nem no exaustor.
+Elimine a integração em *Configuração → Dispositivos & serviços*. Em seguida, remova-a também do Marketplace ou do HACS (ou elimine a pasta, se a copiou manualmente) e reinicie o Home Assistant. Não é necessário fazer mais nada na aplicação nem no exaustor.
 
 ## Atualizar a partir da versão 1.0
 
 **A versão 1.0.0 será removida quando a 2.0.0 for publicada.** Deixará de ser possível transferi-la. Onde já estiver instalada, continua a funcionar, mas não receberá correções: atualize assim que a 2.0.0 for publicada.
 
-As entidades e os respetivos ID mantêm-se, mas o ventilador passa a ter o nome do exaustor. Nas instalações existentes, o reconhecimento das funções pelo modelo está desativado; pode ativá-lo nas opções. As alterações às percentagens do ventilador são explicadas nas [notas da versão](docs/releases/2.0.0-beta.2.md) (em inglês).
+As entidades e os respetivos ID mantêm-se, mas o ventilador passa a ter o nome do exaustor. Nas instalações existentes, o reconhecimento das funções pelo modelo está desativado; pode ativá-lo nas opções. As alterações às percentagens do ventilador são explicadas nas [notas da versão](docs/releases/2.0.0-beta.3.md) (em inglês).
 
 ## Opções
 
-As opções encontram-se em *Configurações → Dispositivos e serviços → Elica Connect Plus → Configurar*, distribuídas por seis páginas. Cada página guarda apenas as suas próprias opções.
+As opções encontram-se em *Configuração → Dispositivos & serviços → Elica Connect Plus → Configurar*, distribuídas por seis páginas. Cada página guarda apenas as suas próprias opções.
 
 ### Funções do exaustor
 
 | Opção | Para que serve |
 |---|---|
 | Reconhecer as funções pelo modelo | Utiliza as velocidades e as funções próprias do modelo. Podem surgir novas entidades e, nos exaustores de quatro velocidades, as percentagens mudam. Só o modelo 7 (Illusion) foi verificado. |
-| Adicionar um sensor com o nome da velocidade | Útil para dashboards e anúncios de voz. |
+| Adicionar um sensor com o nome da velocidade | Útil para painéis e anúncios de voz. |
 
 ### Códigos das funções
 
@@ -118,7 +118,7 @@ As opções encontram-se em *Configurações → Dispositivos e serviços → El
 
 | Opção | Para que serve |
 |---|---|
-| Verificar atualizações automaticamente | Para quem copiou os ficheiros manualmente: uma vez por dia, e sempre que verificar se há atualizações, o Home Assistant pergunta ao GitHub se há uma versão nova e mostra-a em Configurações → Sistema → Atualizações. Nada é transferido nem instalado. Com o Marketplace ou o HACS, que já avisam, não faz nada. |
+| Verificar atualizações automaticamente | Para quem copiou os ficheiros manualmente: uma vez por dia, e sempre que verificar se há atualizações, o Home Assistant pergunta ao GitHub se há uma versão nova e mostra-a em Configuração → Sistema → Atualizações. Nada é transferido nem instalado. Com o Marketplace ou o HACS, que já avisam, não faz nada. |
 
 ### Suporte e discovery
 
@@ -142,7 +142,7 @@ O exaustor não permite controlo local: sem internet ou sem a nuvem da Elica, n�
 
 - [Todos os documentos](docs/README.pt.md)
 - [Automações](docs/guides/automations.pt.md)
-- [Dashboard](docs/guides/dashboard.pt.md)
+- [Painel](docs/guides/dashboard.pt.md)
 - [Alexa](docs/guides/alexa.pt.md)
 - [Compatibilidade](docs/guides/compatibility.pt.md)
 - [Erros conhecidos](docs/releases/known-bugs.md) (em inglês)

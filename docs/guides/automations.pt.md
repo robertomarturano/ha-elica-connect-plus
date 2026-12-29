@@ -2,7 +2,7 @@
 
 🇬🇧 [English](automations.md) · 🇮🇹 [Italiano](automations.it.md) · 🇩🇪 [Deutsch](automations.de.md) · 🇪🇸 [Español](automations.es.md) · 🇫🇷 [Français](automations.fr.md) · 🇳🇱 [Nederlands](automations.nl.md)
 
-Treze exemplos prontos a colar, um em cada bloco. Para os adicionar, aceda a *Configurações → Automações e cenas → Criar automação → Criar nova automação → ⋮ → Editar em YAML*.
+Treze exemplos prontos a colar, um em cada bloco. Para os adicionar, aceda a *Configuração → Automatizações & cenários → Criar automatização → Criar automatização → ⋮ → Editar em YAML*.
 
 ## Antes de começar
 
@@ -104,7 +104,7 @@ actions:
 
 ### Mais dez minutos, com o temporizador do exaustor
 
-É o próprio exaustor que faz a contagem, pelo que se desliga mesmo que o Home Assistant seja reiniciado entretanto. Não utilize este exemplo em conjunto com o anterior. Com a versão 2.0.0-beta.2, o temporizador [ainda não foi testado num exaustor real](compatibility.pt.md).
+É o próprio exaustor que faz a contagem, pelo que se desliga mesmo que o Home Assistant seja reiniciado entretanto. Não utilize este exemplo em conjunto com o anterior. Com a versão 2.0.0-beta.3, o temporizador [ainda não foi testado num exaustor real](compatibility.pt.md).
 
 ```yaml
 alias: Exaustor - mais dez minutos depois de cozinhar

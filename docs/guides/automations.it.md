@@ -104,7 +104,7 @@ actions:
 
 ### Altri dieci minuti, con il timer della cappa
 
-Il conto alla rovescia è gestito dalla cappa, che quindi si spegne anche se nel frattempo Home Assistant viene riavviato. Non usare questo esempio insieme al precedente. Con la versione 2.0.0-beta.2 il timer [non è ancora stato provato su una cappa vera](compatibility.it.md).
+Il conto alla rovescia è gestito dalla cappa, che quindi si spegne anche se nel frattempo Home Assistant viene riavviato. Non usare questo esempio insieme al precedente. Con la versione 2.0.0-beta.3 il timer [non è ancora stato provato su una cappa vera](compatibility.it.md).
 
 ```yaml
 alias: Cappa - altri dieci minuti dopo la cottura

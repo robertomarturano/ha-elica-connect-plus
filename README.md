@@ -2,7 +2,7 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 [![Validate](https://github.com/robertomarturano/ha-elica-connect-plus/actions/workflows/validate.yml/badge.svg)](https://github.com/robertomarturano/ha-elica-connect-plus/actions/workflows/validate.yml)
-![Version](https://img.shields.io/badge/version-2.0.0--beta.2-blue.svg)
+![Version](https://img.shields.io/badge/version-2.0.0--beta.3-blue.svg)
 ![HA min](https://img.shields.io/badge/Home%20Assistant-2026.7%2B-41BDF5.svg)
 
 Home Assistant integration for **Elica Connect** range hoods made by [Elica](https://www.elica.com), the ones controlled with the Elica Connect app. It works through the Elica cloud, with its own client library.
@@ -60,7 +60,7 @@ Before you start, install the Elica Connect app, create an account and add the h
 Home Assistant may find the hood in the home network by itself and propose it under *Settings → Devices & services*: then only the account is needed. This works for the first hood, if its network name begins with `elccore`, as on the Illusion.
 
 1. From Home Assistant 2026.11: *Settings → Marketplace → Add from link*, then enter `https://github.com/robertomarturano/ha-elica-connect-plus`. Before 2026.11: HACS → ⋮ → *Custom repositories*, add the same address as **Integration**
-2. Install **Elica Connect Plus** and restart Home Assistant
+2. Install **Elica Connect Plus**, restart Home Assistant and load its page again
 3. *Settings → Devices & services → Add integration*: choose **Elica Connect Plus**
 4. **Email address**: the one you use in the Elica Connect app
 5. **Password**: the one of the same account
@@ -80,7 +80,7 @@ Delete the entry in *Settings → Devices & services*. Then remove it in the Mar
 
 **Version 1.0.0 will be removed when 2.0.0 is published.** It will no longer be possible to download it. Where it is already installed it keeps working, but it will not receive corrections: update as soon as 2.0.0 is out.
 
-The entities and their IDs stay the same; the fan now has the name of the hood. The recognition by model is off for existing installations: turn it on in the options. Read the [release notes](docs/releases/2.0.0-beta.2.md) for the changes to the percentages of the fan.
+The entities and their IDs stay the same; the fan now has the name of the hood. The recognition by model is off for existing installations: turn it on in the options. Read the [release notes](docs/releases/2.0.0-beta.3.md) for the changes to the percentages of the fan.
 
 ## Options
 

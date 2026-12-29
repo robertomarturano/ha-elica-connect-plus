@@ -55,7 +55,7 @@ Avant de commencer, installez l'application Elica Connect, créez un compte et a
 Il se peut que Home Assistant détecte automatiquement la hotte sur le réseau domestique et la propose dans *Paramètres → Appareils et services*. Il ne vous reste alors qu'à saisir les identifiants du compte. Cela fonctionne pour la première hotte, si son nom sur le réseau commence par `elccore`, comme celui de l'Illusion.
 
 1. À partir de Home Assistant 2026.11 : ouvrez *Paramètres → Marketplace → Ajouter grâce à un lien* et saisissez `https://github.com/robertomarturano/ha-elica-connect-plus`. Avant la version 2026.11 : ouvrez HACS → ⋮ → *Dépôts personnalisés* et ajoutez la même adresse comme **Intégration**
-2. Installez **Elica Connect Plus** et redémarrez Home Assistant
+2. Installez **Elica Connect Plus**, redémarrez Home Assistant et rechargez la page
 3. *Paramètres → Appareils et services → Ajouter une intégration* : choisissez **Elica Connect Plus**
 4. **Adresse e-mail** : celle que vous utilisez dans l'application Elica Connect
 5. **Mot de passe** : celui du même compte
@@ -75,7 +75,7 @@ Supprimez l'entrée dans *Paramètres → Appareils et services*, puis l'intégr
 
 **La version 1.0.0 sera retirée à la publication de la 2.0.0.** Il ne sera plus possible de la télécharger. Là où elle est déjà installée, elle continuera de fonctionner, mais ne recevra plus de corrections : passez à la 2.0.0 dès sa sortie.
 
-Les entités et leurs ID ne changent pas ; le ventilateur porte maintenant le nom de la hotte. Sur les installations existantes, la reconnaissance d'après le modèle est désactivée ; vous pouvez l'activer dans les options. Les changements concernant les pourcentages du ventilateur sont décrits dans les [notes de version](docs/releases/2.0.0-beta.2.md) (en anglais).
+Les entités et leurs ID ne changent pas ; le ventilateur porte maintenant le nom de la hotte. Sur les installations existantes, la reconnaissance d'après le modèle est désactivée ; vous pouvez l'activer dans les options. Les changements concernant les pourcentages du ventilateur sont décrits dans les [notes de version](docs/releases/2.0.0-beta.3.md) (en anglais).
 
 ## Options
 

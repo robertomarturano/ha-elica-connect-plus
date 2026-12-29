@@ -13,7 +13,7 @@ Como controlar o exaustor por voz e reproduzir anúncios de voz num Echo. Nada d
 
 ## Expor o exaustor
 
-1. Aceda a *Configurações → Assistentes de voz* e ative **Alexa**
+1. Aceda a *Configuração → Assistentes de voz* e ative **Alexa**
 2. Em *Expor*, adicione `fan.exaustor` e as luzes
 3. Na aplicação Alexa, associe a skill *Home Assistant* e diga «Alexa, procura dispositivos»
 

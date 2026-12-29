@@ -2,15 +2,26 @@
 
 Bugs known in every release. This page is generated.
 
-## 2.0.0-beta.2
+## 2.0.0-beta.3
 
 No known bugs.
+
+## 2.0.0-beta.2
+
+- **BUG-019** (low, corrected in 2.0.0-beta.3): The Portuguese texts name some menus of Home Assistant as in Brazilian Portuguese.
+- **BUG-020** (low, corrected in 2.0.0-beta.3): The Italian README gives a wrong name to the page of the custom repositories in HACS.
+- **BUG-021** (low, corrected in 2.0.0-beta.3): The flags may be missing in the list of the languages the first time it opens, on systems without colour flags.
+- **BUG-022** (low, corrected in 2.0.0-beta.3): If a file of the settings dialog is missing, after an incomplete copy by hand, the hood does not start.
+- **BUG-023** (low, corrected in 2.0.0-beta.3): An option emptied in the dialog keeps its old value without a word. Write 0 for a code, or the original address of the server.
 
 ## 2.0.0-beta.1
 
 - **BUG-015** (low, corrected in 2.0.0-beta.2): Check for updates of Home Assistant does not ask GitHub about a new version of the integration.
 - **BUG-016** (low, corrected in 2.0.0-beta.2): The option for the notice of new versions does not say the page where the notice is.
 - **BUG-018** (low, corrected in 2.0.0-beta.2): The disclaimer does not say that GitHub sees the address of the home also after each restart.
+- **BUG-019** (low, corrected in 2.0.0-beta.3): The Portuguese texts name some menus of Home Assistant as in Brazilian Portuguese.
+- **BUG-020** (low, corrected in 2.0.0-beta.3): The Italian README gives a wrong name to the page of the custom repositories in HACS.
+- **BUG-023** (low, corrected in 2.0.0-beta.3): An option emptied in the dialog keeps its old value without a word. Write 0 for a code, or the original address of the server.
 
 ## 1.0.0
 
@@ -25,3 +36,4 @@ No known bugs.
 - **BUG-012** (low, corrected in 2.0.0-beta.1): A light effect that does not exist is ignored without an error: the light turns on with the old colour.
 - **BUG-013** (low, corrected in 2.0.0-beta.1): The device page shows the cloud identifier as the serial number of the hood.
 - **BUG-014** (low, corrected in 2.0.0-beta.1): The Alexa example for the skill set up by hand does not say the language: Home Assistant then uses American English.
+- **BUG-023** (low, corrected in 2.0.0-beta.3): An option emptied in the dialog keeps its old value without a word. Write 0 for a code, or the original address of the server.

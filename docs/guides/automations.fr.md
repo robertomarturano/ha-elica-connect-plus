@@ -104,7 +104,7 @@ actions:
 
 ### Dix minutes de plus, avec la minuterie de la hotte
 
-C'est la hotte qui décompte le temps : elle s'arrête même si Home Assistant redémarre entre-temps. Ne l'utilisez pas en même temps que l'exemple précédent. Avec la version 2.0.0-beta.2, la minuterie [n'a pas encore été essayée sur une vraie hotte](compatibility.fr.md).
+C'est la hotte qui décompte le temps : elle s'arrête même si Home Assistant redémarre entre-temps. Ne l'utilisez pas en même temps que l'exemple précédent. Avec la version 2.0.0-beta.3, la minuterie [n'a pas encore été essayée sur une vraie hotte](compatibility.fr.md).
 
 ```yaml
 alias: Hotte - dix minutes de plus après la cuisson

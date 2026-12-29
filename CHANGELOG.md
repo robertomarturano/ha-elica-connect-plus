@@ -5,7 +5,25 @@ All notable changes to this project are documented here. The format follows
 adheres to [Semantic Versioning](https://semver.org/). A number such as BUG-001 is
 the one of the corrected bug in the [known bugs](docs/releases/known-bugs.md).
 
+## [2.0.0-beta.3] - 2026-12-29
+
+### Changed
+
+- The README files say to load the page of Home Assistant again after the installation:
+  the icons of the settings appear only then
+
+### Fixed
+
+- An emptied field of the options goes back to its first value, instead of keeping the
+  old one without a word (BUG-023)
+- The hood starts also when a file of the settings dialog is missing (BUG-022)
+- The flags appear in the list of the languages also when Home Assistant loads it late (BUG-021)
+- The Portuguese texts name the menus as in European Portuguese (BUG-019)
+- The Italian README gives the right name to the page of HACS for custom repositories (BUG-020)
+
 ## [2.0.0-beta.2] - 2026-12-28
+
+Only on the `beta` branch, without a release.
 
 ### Added
 
@@ -104,6 +122,7 @@ Only on the `beta` branch, without a release.
 
 First public version, derived from an earlier project by Benedetto Siddi.
 
-[2.0.0-beta.2]: https://github.com/robertomarturano/ha-elica-connect-plus/releases/tag/v2.0.0-beta.2
+[2.0.0-beta.3]: https://github.com/robertomarturano/ha-elica-connect-plus/releases/tag/v2.0.0-beta.3
+[2.0.0-beta.2]: https://github.com/robertomarturano/ha-elica-connect-plus/tree/b7b12a8
 [2.0.0-beta.1]: https://github.com/robertomarturano/ha-elica-connect-plus/tree/59d904d
 [1.0.0]: https://github.com/robertomarturano/ha-elica-connect-plus/releases/tag/v1.0.0

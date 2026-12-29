@@ -104,7 +104,7 @@ actions:
 
 ### Ten more minutes, with the timer of the hood
 
-The hood counts by itself: it switches off even if Home Assistant is restarted in the meantime. Do not use it together with the previous one. With version 2.0.0-beta.2 the timer has [not been tried on a real hood yet](compatibility.md).
+The hood counts by itself: it switches off even if Home Assistant is restarted in the meantime. Do not use it together with the previous one. With version 2.0.0-beta.3 the timer has [not been tried on a real hood yet](compatibility.md).
 
 ```yaml
 alias: Hood - ten more minutes after cooking

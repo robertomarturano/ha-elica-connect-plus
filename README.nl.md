@@ -55,7 +55,7 @@ Installeer eerst de Elica Connect-app, maak een account aan en voeg de afzuigkap
 Soms vindt Home Assistant de afzuigkap automatisch in het thuisnetwerk en verschijnt hij als voorstel onder *Instellingen → Apparaten en diensten*. Je hoeft dan alleen nog de accountgegevens in te vullen. Dit werkt voor de eerste afzuigkap, mits de netwerknaam met `elccore` begint, zoals bij de Illusion.
 
 1. Vanaf Home Assistant 2026.11: open *Instellingen → Marketplace → Via link toevoegen* en vul `https://github.com/robertomarturano/ha-elica-connect-plus` in. Vóór 2026.11: open HACS → ⋮ → *Aangepaste repositories* en voeg hetzelfde adres toe als **Integratie**
-2. Installeer **Elica Connect Plus** en herstart Home Assistant
+2. Installeer **Elica Connect Plus**, herstart Home Assistant en laad de pagina opnieuw
 3. *Instellingen → Apparaten en diensten → Integratie toevoegen*: kies **Elica Connect Plus**
 4. **E-mailadres**: vul het adres in dat je in de Elica Connect-app gebruikt
 5. **Wachtwoord**: vul het wachtwoord van hetzelfde account in
@@ -75,7 +75,7 @@ Verwijder de integratie onder *Instellingen → Apparaten en diensten*. Verwijde
 
 **Versie 1.0.0 wordt verwijderd zodra 2.0.0 is gepubliceerd.** Je kunt haar dan niet meer downloaden. Waar ze al is geïnstalleerd, blijft ze werken, maar ze krijgt geen correcties meer: werk bij zodra 2.0.0 uitkomt.
 
-De entiteiten en hun ID's blijven gelijk. Alleen de weergegeven naam van de ventilator verandert: die is nu gelijk aan de naam van de afzuigkap. Bij bestaande installaties staat de optie *Functies herkennen aan het model* uit. Schakel die zelf in als je de functies van het model wilt gebruiken. In de [release-opmerkingen](docs/releases/2.0.0-beta.2.md) (in het Engels) lees je wat er aan de percentages van de ventilator verandert.
+De entiteiten en hun ID's blijven gelijk. Alleen de weergegeven naam van de ventilator verandert: die is nu gelijk aan de naam van de afzuigkap. Bij bestaande installaties staat de optie *Functies herkennen aan het model* uit. Schakel die zelf in als je de functies van het model wilt gebruiken. In de [release-opmerkingen](docs/releases/2.0.0-beta.3.md) (in het Engels) lees je wat er aan de percentages van de ventilator verandert.
 
 ## Opties
 

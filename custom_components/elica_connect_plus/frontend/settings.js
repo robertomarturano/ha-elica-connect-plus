@@ -82,6 +82,7 @@ const isLanguageList = (element) =>
 function follow(start, visit) {
   const observers = [];
   const seen = new WeakSet();
+  const undefinedYet = new WeakSet();
   let active = true;
   const walk = (node) => {
     if (!active || node.nodeType !== Node.ELEMENT_NODE) return;
@@ -96,6 +97,12 @@ function follow(start, visit) {
       [...node.shadowRoot.children].forEach(walk);
     }
     [...node.children].forEach(walk);
+    // Home Assistant loads some elements only when they are needed.
+    const name = node.localName;
+    if (name.includes("-") && !customElements.get(name) && !undefinedYet.has(node)) {
+      undefinedYet.add(node);
+      customElements.whenDefined(name).then(() => walk(node), () => {});
+    }
     // The elements of Home Assistant draw their content a moment later.
     if (node.updateComplete && !seen.has(node)) {
       seen.add(node);

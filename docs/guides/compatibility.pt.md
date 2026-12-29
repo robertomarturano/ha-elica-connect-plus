@@ -24,7 +24,7 @@ Os testes decorrem desde 27 de dezembro de 2026 com um Elica Illusion e o Home A
 | Função | Estado |
 |---|---|
 | Início de sessão, leituras e atualizações em tempo real | verificados |
-| Comandos com a versão 2.0.0-beta.2 | ainda não testados |
+| Comandos com a versão 2.0.0-beta.3 | ainda não testados |
 | Temporizador de desligamento com o novo pedido à nuvem | ainda não testado |
 | Deteção na rede doméstica | não testada, porque o exaustor já estava configurado |
 
@@ -55,7 +55,7 @@ Não são compatíveis os exaustores que não funcionam com a aplicação Elica 
 | Aplicação Elica Connect | pode ser utilizada ao mesmo tempo que a integração. As duas partilham o mesmo utilizador da nuvem, pelo que uma poderia interromper por instantes as atualizações em tempo real da outra, embora tal não tenha sido observado |
 | Telecomando e botões do exaustor | funcionam sempre, e as respetivas alterações aparecem no Home Assistant |
 | Mais do que um exaustor | cada um é configurado separadamente; o segundo é adicionado manualmente |
-| Alexa, dashboards e automações | consulte os [guias](../README.pt.md) |
+| Alexa, painéis e automações | consulte os [guias](../README.pt.md) |
 
 ## Rede
 

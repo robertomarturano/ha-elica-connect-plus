@@ -54,8 +54,8 @@ Prima di iniziare installa l'app Elica Connect, crea un account e aggiungi la ca
 
 Home Assistant può rilevare automaticamente la cappa nella rete domestica e proporla in *Impostazioni → Dispositivi e servizi*. In questo caso devi inserire solo i dati dell'account. Il rilevamento funziona per la prima cappa, se il suo nome di rete inizia con `elccore`, come quello della Illusion.
 
-1. Da Home Assistant 2026.11: *Impostazioni → Marketplace → Aggiungi dal collegamento*, poi inserisci `https://github.com/robertomarturano/ha-elica-connect-plus`. Prima della 2026.11: HACS → ⋮ → *Repository personalizzati*, aggiungi lo stesso indirizzo come **Integrazione**
-2. Installa **Elica Connect Plus** e riavvia Home Assistant
+1. Da Home Assistant 2026.11: *Impostazioni → Marketplace → Aggiungi dal collegamento*, poi inserisci `https://github.com/robertomarturano/ha-elica-connect-plus`. Prima della 2026.11: HACS → ⋮ → *Archivi digitali personalizzati*, aggiungi lo stesso indirizzo come **Integrazione**
+2. Installa **Elica Connect Plus**, riavvia Home Assistant e ricarica la pagina
 3. *Impostazioni → Dispositivi e servizi → Aggiungi integrazione*: scegli **Elica Connect Plus**
 4. **Indirizzo email**: quello che usi nell'app Elica Connect
 5. **Password**: la password dello stesso account
@@ -75,7 +75,7 @@ Elimina la voce dell'integrazione in *Impostazioni → Dispositivi e servizi*, p
 
 **La versione 1.0.0 sarà rimossa alla pubblicazione della 2.0.0.** Non sarà più possibile scaricarla. Dove è già installata continua a funzionare, ma non riceverà correzioni: aggiorna appena esce la 2.0.0.
 
-Le entità e i loro ID non cambiano; la ventola ora prende il nome della cappa. Nelle installazioni esistenti il riconoscimento in base al modello è disattivato e si può attivare nelle opzioni. Per sapere come cambiano le percentuali della ventola leggi le [note di versione](docs/releases/2.0.0-beta.2.md) (in inglese).
+Le entità e i loro ID non cambiano; la ventola ora prende il nome della cappa. Nelle installazioni esistenti il riconoscimento in base al modello è disattivato e si può attivare nelle opzioni. Per sapere come cambiano le percentuali della ventola leggi le [note di versione](docs/releases/2.0.0-beta.3.md) (in inglese).
 
 ## Opzioni
 

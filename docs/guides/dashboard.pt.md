@@ -1,8 +1,8 @@
-# Dashboard
+# Painel
 
 🇬🇧 [English](dashboard.md) · 🇮🇹 [Italiano](dashboard.it.md) · 🇩🇪 [Deutsch](dashboard.de.md) · 🇪🇸 [Español](dashboard.es.md) · 🇫🇷 [Français](dashboard.fr.md) · 🇳🇱 [Nederlands](dashboard.nl.md)
 
-Cartões para o exaustor, do mais simples ao mais completo. Para os adicionar, escolha *Editar dashboard → Adicionar cartão → Manual* e cole o YAML.
+Cartões para o exaustor, do mais simples ao mais completo. Para os adicionar, escolha *Configurar painel → Adicionar cartão → Manual* e cole o YAML.
 
 ## Antes de começar
 
@@ -38,7 +38,7 @@ cards:
         entity: sensor.exaustor_filtro
 ```
 
-Para a segunda luz, copie o cartão *Bloco* da luz e utilize `light.exaustor_luz_ambiente`. A partir do Home Assistant 2026.9, a funcionalidade `light-effect` acrescenta um menu com os tons.
+Para a segunda luz, copie o cartão *Mosaico* da luz e utilize `light.exaustor_luz_ambiente`. A partir do Home Assistant 2026.9, a funcionalidade `light-effect` acrescenta um menu com os tons.
 
 ## Tons da luz
 
@@ -178,7 +178,7 @@ card:
 
 ## Filtro e qualidade do ar
 
-### Estado do filtro num indicador
+### Estado do filtro num manómetro
 
 ```yaml
 type: gauge
@@ -204,9 +204,9 @@ entities:
   - entity: sensor.exaustor_qualidade_do_ar
 ```
 
-### Emblema no topo da página
+### Crachá no topo da página
 
-Escolha *Editar dashboard → Adicionar emblema → Manual* e cole o YAML. O emblema só é visível enquanto o exaustor está ligado.
+Escolha *Configurar painel → Adicionar crachá → Manual* e cole o YAML. O crachá só é visível enquanto o exaustor está ligado.
 
 ```yaml
 type: entity

@@ -243,11 +243,18 @@ class ElicaOptionsFlow(OptionsFlowWithReload):
     async def _page(self, page: str, user_input: dict[str, Any] | None) -> ConfigFlowResult:
         current = self.config_entry.options
         if user_input is not None:
-            return self.async_create_entry(data={**current, **user_input})
-        schema = {
-            vol.Optional(option, default=current.get(option, missing)): field
-            for option, missing, field in PAGES[page]
-        }
+            # The dialog does not send an emptied field: it goes back to its first value.
+            sent = {option: value for option, value in user_input.items() if value != ""}
+            first = {option: missing for option, missing, _ in PAGES[page]}
+            return self.async_create_entry(data={**current, **first, **sent})
+        schema = {}
+        for option, missing, field in PAGES[page]:
+            value = current.get(option, missing)
+            if isinstance(missing, bool):
+                key = vol.Optional(option, default=value)
+            else:
+                key = vol.Optional(option, description={"suggested_value": value})
+            schema[key] = field
         return self.async_show_form(step_id=self._key(page), data_schema=vol.Schema(schema))
 
     async def async_step_functions(

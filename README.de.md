@@ -55,7 +55,7 @@ Installiere zuerst die Elica-Connect-App, lege ein Konto an und füge die Haube 
 Unter Umständen findet Home Assistant die Haube automatisch im Heimnetz und schlägt sie unter *Einstellungen → Geräte & Dienste* vor. Dann musst du nur noch die Kontodaten eingeben. Das klappt bei der ersten Haube, sofern ihr Netzwerkname wie bei der Illusion mit `elccore` beginnt.
 
 1. Ab Home Assistant 2026.11: Öffne *Einstellungen → Marketplace → Über Link hinzufügen* und gib `https://github.com/robertomarturano/ha-elica-connect-plus` ein. Vor 2026.11: Öffne HACS → ⋮ → *Benutzerdefinierte Repositories* und füge dieselbe Adresse als **Integration** hinzu
-2. Installiere **Elica Connect Plus** und starte Home Assistant neu
+2. Installiere **Elica Connect Plus**, starte Home Assistant neu und lade die Seite neu
 3. *Einstellungen → Geräte & Dienste → Integration hinzufügen*: Wähle **Elica Connect Plus**
 4. **E-Mail-Adresse**: Gib die Adresse ein, die du in der Elica-Connect-App verwendest
 5. **Passwort**: Gib das Passwort desselben Kontos ein
@@ -75,7 +75,7 @@ Lösche den Eintrag unter *Einstellungen → Geräte & Dienste*. Entferne die In
 
 **Die Version 1.0.0 wird mit der Veröffentlichung von 2.0.0 entfernt.** Sie lässt sich dann nicht mehr herunterladen. Wo sie bereits installiert ist, funktioniert sie weiter, erhält aber keine Korrekturen mehr: Aktualisiere, sobald 2.0.0 erscheint.
 
-Die Entitäten und ihre IDs bleiben gleich, nur der Lüfter trägt jetzt den Namen der Haube. Bei bestehenden Installationen ist die Erkennung anhand des Modells deaktiviert. Du kannst sie in den Optionen aktivieren. Was sich an den Prozentwerten des Lüfters ändert, steht in den [Versionshinweisen](docs/releases/2.0.0-beta.2.md) (auf Englisch).
+Die Entitäten und ihre IDs bleiben gleich, nur der Lüfter trägt jetzt den Namen der Haube. Bei bestehenden Installationen ist die Erkennung anhand des Modells deaktiviert. Du kannst sie in den Optionen aktivieren. Was sich an den Prozentwerten des Lüfters ändert, steht in den [Versionshinweisen](docs/releases/2.0.0-beta.3.md) (auf Englisch).
 
 ## Optionen
 

@@ -55,7 +55,7 @@ Antes de empezar, instala la aplicación Elica Connect, crea una cuenta y añade
 Es posible que Home Assistant detecte automáticamente la campana en la red doméstica y la muestre en *Configuración → Dispositivos y servicios*. En ese caso, solo tendrás que introducir los datos de la cuenta. Esto funciona con la primera campana y siempre que su nombre de red empiece por `elccore`, como el de la Illusion.
 
 1. Desde Home Assistant 2026.11: abre *Configuración → Marketplace → Añadir desde enlace* e introduce `https://github.com/robertomarturano/ha-elica-connect-plus`. Antes de 2026.11: abre HACS → ⋮ → *Repositorios personalizados* y añade la misma dirección como **Integración**
-2. Instala **Elica Connect Plus** y reinicia Home Assistant
+2. Instala **Elica Connect Plus**, reinicia Home Assistant y vuelve a cargar la página
 3. *Configuración → Dispositivos y servicios → Añadir integración*: elige **Elica Connect Plus**
 4. **Correo electrónico**: el que usas en la aplicación Elica Connect
 5. **Contraseña**: la de la misma cuenta
@@ -75,7 +75,7 @@ Elimina la integración en *Configuración → Dispositivos y servicios*, elimí
 
 **La versión 1.0.0 se retirará cuando se publique la 2.0.0.** Ya no se podrá descargar. Donde ya esté instalada seguirá funcionando, pero no recibirá correcciones: actualiza en cuanto salga la 2.0.0.
 
-Las entidades y sus ID no cambian, pero el ventilador lleva ahora el nombre de la campana. En las instalaciones existentes la detección según el modelo está desactivada; puedes activarla en las opciones. Los cambios en los porcentajes del ventilador se explican en las [notas de la versión](docs/releases/2.0.0-beta.2.md) (en inglés).
+Las entidades y sus ID no cambian, pero el ventilador lleva ahora el nombre de la campana. En las instalaciones existentes la detección según el modelo está desactivada; puedes activarla en las opciones. Los cambios en los porcentajes del ventilador se explican en las [notas de la versión](docs/releases/2.0.0-beta.3.md) (en inglés).
 
 ## Opciones
 

@@ -24,7 +24,7 @@ Sinds 27 december 2026 wordt er getest met een Elica Illusion en Home Assistant 
 | Functie | Stand van zaken |
 |---|---|
 | Aanmelden, uitlezen en live-updates | gecontroleerd |
-| Opdrachten met versie 2.0.0-beta.2 | nog niet getest |
+| Opdrachten met versie 2.0.0-beta.3 | nog niet getest |
 | Uitschakeltimer met de nieuwe opdracht | nog niet getest |
 | Automatisch vinden in het thuisnetwerk | niet getest: de afzuigkap was al ingesteld |
 

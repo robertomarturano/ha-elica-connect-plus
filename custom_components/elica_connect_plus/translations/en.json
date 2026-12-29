@@ -909,7 +909,7 @@
         },
         "data_description": {
           "auto_features": "Utiliza as velocidades e as funções próprias do modelo. Podem surgir novas entidades e, nos exaustores de quatro velocidades, as percentagens mudam. Só o modelo 7 (Illusion) foi verificado.",
-          "speed_text_sensor": "Útil para dashboards e anúncios de voz."
+          "speed_text_sensor": "Útil para painéis e anúncios de voz."
         }
       },
       "codes_lang_pt": {
@@ -963,7 +963,7 @@
           "check_releases": "Verificar atualizações automaticamente"
         },
         "data_description": {
-          "check_releases": "Para quem copiou os ficheiros manualmente: uma vez por dia, e sempre que verificar se há atualizações, o Home Assistant pergunta ao GitHub se há uma versão nova e mostra-a em Configurações → Sistema → Atualizações. Nada é transferido nem instalado. Com o Marketplace ou o HACS, que já avisam, não faz nada."
+          "check_releases": "Para quem copiou os ficheiros manualmente: uma vez por dia, e sempre que verificar se há atualizações, o Home Assistant pergunta ao GitHub se há uma versão nova e mostra-a em Configuração → Sistema → Atualizações. Nada é transferido nem instalado. Com o Marketplace ou o HACS, que já avisam, não faz nada."
         }
       },
       "support_lang_pt": {
