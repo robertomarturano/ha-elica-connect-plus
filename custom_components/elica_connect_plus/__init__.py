@@ -13,7 +13,7 @@ from .const import OPT_AUTO_FEATURES, OPT_DISCOVERY_MODE
 from .coordinator import ElicaConfigEntry, ElicaCoordinator
 from .discovery import async_set_log_level
 from .elica_api import CloudClient, Session
-from .frontend import async_setup_settings_script
+from .frontend import async_setup_scripts
 
 PLATFORMS = [
     Platform.BINARY_SENSOR,
@@ -35,7 +35,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ElicaConfigEntry) -> boo
     entry.runtime_data = coordinator
 
     await async_set_log_level(hass, entry.options.get(OPT_DISCOVERY_MODE, False))
-    await async_setup_settings_script(hass, entry)
+    await async_setup_scripts(hass, entry)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
     async def stop(_event: Event) -> None:

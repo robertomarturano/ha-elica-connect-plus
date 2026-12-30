@@ -55,7 +55,7 @@ alexa:
 
 ## Vaste snelheden, wittinten en timer
 
-Alexa kent de vaste snelheden van een ventilator, de vaste wittinten en de timer niet. Maak voor elke functie een script, maak dat beschikbaar en zeg bijvoorbeeld “Alexa, zet afzuigkap boost aan”.
+Alexa kent de vaste snelheden van een ventilator, de vaste wittinten en de timer niet. Maak voor elke functie een script, maak dat beschikbaar en zeg bijvoorbeeld “Alexa, zet afzuigkap boost aan”. Het script voor de timer werkt alleen als de motor al draait: zie [Timer](timer.nl.md).
 
 ```yaml
 script:

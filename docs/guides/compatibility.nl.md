@@ -24,8 +24,8 @@ Sinds 27 december 2026 wordt er getest met een Elica Illusion en Home Assistant 
 | Functie | Stand van zaken |
 |---|---|
 | Aanmelden, uitlezen en live-updates | gecontroleerd |
-| Opdrachten met versie 2.0.0-beta.3 | snelheden, automatische stand, licht en wittinten binnen 7 tot 21 seconden door de afzuigkap bevestigd; opdrachten die je verstuurt terwijl de afzuigkap opnieuw verbinding maakt, kunnen verloren gaan |
-| Uitschakeltimer met de nieuwe opdracht | één keer getest: geaccepteerd, maar na 10 seconden weer op 0; wordt onderzocht |
+| Opdrachten met de versies 2.0.0-beta.3 en 2.0.0-beta.4 | snelheden, automatische stand, licht en wittinten door de afzuigkap bevestigd, meestal binnen 7 tot 21 seconden, soms pas na twee minuten; opdrachten die je verstuurt terwijl de afzuigkap opnieuw verbinding maakt, kunnen verloren gaan of geweigerd worden |
+| Uitschakeltimer | werkt als de motor al draait; een timer die bij uitgeschakelde motor is ingesteld, wist de afzuigkap zodra de motor start, daarom weigert de integratie die |
 | Automatisch vinden in het thuisnetwerk | niet getest: de afzuigkap was al ingesteld |
 
 ## Afzuigkappen
@@ -59,7 +59,7 @@ Niet ondersteund: afzuigkappen die niet met de Elica Connect-app werken, en de l
 
 ## Netwerk
 
-De afzuigkap heeft wifi en internet nodig: lokale bediening is er niet. Home Assistant moet `cloudprod.elica.com` kunnen bereiken op poort 443 en `cloudprodmqtt.elica.com` op poort 8883. Is die tweede verbinding geblokkeerd, dan werkt alles nog steeds, maar verschijnen wijzigingen binnen 30 seconden in plaats van meteen.
+De afzuigkap heeft wifi en internet nodig: lokale bediening is er niet. Home Assistant moet `cloudprod.elica.com` kunnen bereiken op poort 443 en `cloudprodmqtt.elica.com` op poort 8883. Is die tweede verbinding geblokkeerd, dan werkt alles nog steeds, maar haalt Home Assistant wijzigingen slechts om de 30 seconden op.
 
 ## Talen
 

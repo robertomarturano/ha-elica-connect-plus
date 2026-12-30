@@ -10,6 +10,7 @@ Comincia dal [README](../README.it.md), che spiega l'installazione, le opzioni, 
 |---|---|
 | [Automazioni](guides/automations.it.md) | Tredici esempi pronti da incollare |
 | [Plancia](guides/dashboard.it.md) | Schede per velocità, luce, timer, filtro e qualità dell'aria |
+| [Timer](guides/timer.it.md) | Finestra del timer, ora di fine e automazioni |
 | [Alexa](guides/alexa.it.md) | Comandi e annunci vocali |
 | [Trovare i codici di una cappa](../custom_components/elica_connect_plus/DISCOVERY.it.md) | Attivare una funzione su una cappa non riconosciuta |
 | [Compatibilità](guides/compatibility.it.md) | Versioni di Home Assistant e modelli di cappa supportati, e come sono stati verificati |

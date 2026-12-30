@@ -99,6 +99,8 @@ cards:
 
 ## Timer
 
+De motor moet al draaien. De timerentiteit opent ook een venster dat aftelt: zie [Timer](timer.nl.md).
+
 ### Knoppen
 
 ```yaml

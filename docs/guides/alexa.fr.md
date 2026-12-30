@@ -55,7 +55,7 @@ alexa:
 
 ## Vitesses prédéfinies, teintes et minuterie
 
-Alexa ne connaît ni les vitesses prédéfinies du ventilateur, ni les teintes de l'éclairage, ni la minuterie. Écrivez un script pour chacune, exposez-le et dites « Alexa, allume la hotte au maximum ».
+Alexa ne connaît ni les vitesses prédéfinies du ventilateur, ni les teintes de l'éclairage, ni la minuterie. Écrivez un script pour chacune, exposez-le et dites « Alexa, allume la hotte au maximum ». Le script de la minuterie ne fonctionne que si le moteur tourne déjà : consultez [Minuterie](timer.fr.md).
 
 ```yaml
 script:

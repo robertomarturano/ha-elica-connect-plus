@@ -24,8 +24,8 @@ Les essais se font sur une Elica Illusion avec Home Assistant 2026.12.3, depuis 
 | Fonction | État |
 |---|---|
 | Connexion au compte, lectures périodiques et mises à jour en temps réel | vérifiées |
-| Commandes avec la version 2.0.0-beta.3 | vitesses, mode automatique, éclairage et teintes confirmés par la hotte en 7 à 21 secondes ; les commandes envoyées pendant que la hotte se reconnecte peuvent être perdues |
-| Minuterie d'arrêt avec la nouvelle requête | essayée une fois : acceptée, puis revenue à 0 au bout de 10 secondes ; vérification en cours |
+| Commandes avec les versions 2.0.0-beta.3 et 2.0.0-beta.4 | vitesses, mode automatique, éclairage et teintes confirmés par la hotte, en général en 7 à 21 secondes, parfois au bout de deux minutes ; les commandes envoyées pendant que la hotte se reconnecte peuvent être perdues ou refusées |
+| Minuterie d'arrêt | fonctionne si le moteur tourne déjà ; la hotte annule au démarrage du moteur une minuterie réglée moteur éteint, c'est pourquoi l'intégration la refuse |
 | Détection sur le réseau domestique | pas essayée : la hotte était déjà configurée |
 
 ## Hottes
@@ -59,7 +59,7 @@ Le purificateur d'air Snap et les hottes qui ne fonctionnent pas avec l'applicat
 
 ## Réseau
 
-La hotte a besoin du Wi-Fi et d'internet, car elle ne peut pas être commandée localement. Home Assistant doit pouvoir joindre `cloudprod.elica.com` sur le port 443 et `cloudprodmqtt.elica.com` sur le port 8883. Si le second est bloqué, tout fonctionne, mais les changements peuvent mettre jusqu'à 30 secondes à apparaître au lieu d'être immédiats.
+La hotte a besoin du Wi-Fi et d'internet, car elle ne peut pas être commandée localement. Home Assistant doit pouvoir joindre `cloudprod.elica.com` sur le port 443 et `cloudprodmqtt.elica.com` sur le port 8883. Si le second est bloqué, tout fonctionne, mais Home Assistant ne relève les changements que toutes les 30 secondes.
 
 ## Langues
 

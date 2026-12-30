@@ -99,6 +99,8 @@ cards:
 
 ## Timer
 
+Il motore deve essere già acceso. L'entità del timer apre anche una finestra con il conto alla rovescia: vedi [Timer](timer.it.md).
+
 ### Pulsanti
 
 ```yaml

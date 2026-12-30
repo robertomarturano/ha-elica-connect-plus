@@ -99,6 +99,8 @@ cards:
 
 ## Minuterie
 
+Le moteur doit déjà tourner. L'entité de la minuterie ouvre aussi une fenêtre avec un compte à rebours : consultez [Minuterie](timer.fr.md).
+
 ### Boutons
 
 ```yaml

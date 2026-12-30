@@ -24,8 +24,8 @@ Le prove si svolgono su una Elica Illusion con Home Assistant 2026.12.3, dal 27 
 | Funzione | Stato |
 |---|---|
 | Accesso, letture periodiche e aggiornamenti in tempo reale | verificati |
-| Comandi con la versione 2.0.0-beta.3 | velocità, modalità automatica, luce e tonalità confermate dalla cappa in 7-21 secondi; i comandi inviati mentre la cappa si ricollega possono andare persi |
-| Timer di spegnimento con la nuova richiesta | provato una volta: accettato, poi tornato a 0 dopo 10 secondi; verifica in corso |
+| Comandi con le versioni 2.0.0-beta.3 e 2.0.0-beta.4 | velocità, modalità automatica, luce e tonalità confermate dalla cappa, di solito in 7-21 secondi, a volte dopo due minuti; i comandi inviati mentre la cappa si ricollega possono andare persi o essere rifiutati |
+| Timer di spegnimento | funziona se il motore è già acceso; un timer impostato a motore spento viene azzerato dalla cappa quando il motore parte, quindi l'integrazione lo rifiuta |
 | Rilevamento nella rete domestica | non provato: la cappa era già configurata |
 
 ## Cappe
@@ -59,7 +59,7 @@ L'integrazione non supporta le cappe che non funzionano con l'app Elica Connect 
 
 ## Rete
 
-La cappa ha bisogno del Wi-Fi e di internet, perché non ha un controllo locale. Home Assistant deve raggiungere `cloudprod.elica.com` sulla porta 443 e `cloudprodmqtt.elica.com` sulla porta 8883. Se la porta 8883 è bloccata funziona comunque tutto, ma i cambiamenti arrivano entro 30 secondi invece che subito.
+La cappa ha bisogno del Wi-Fi e di internet, perché non ha un controllo locale. Home Assistant deve raggiungere `cloudprod.elica.com` sulla porta 443 e `cloudprodmqtt.elica.com` sulla porta 8883. Se la porta 8883 è bloccata funziona comunque tutto, ma Home Assistant legge i cambiamenti solo ogni 30 secondi.
 
 ## Lingue
 

@@ -2,14 +2,24 @@
 
 Bugs known in every release. This page is generated.
 
+## 2.0.0-beta.5
+
+- **BUG-030** (medium, open): When the cloud leaves out the state of the hood, the old values stay without an end; at the first read the fan and the lights look off instead of unknown.
+- **BUG-033** (low, open): If the live messages cannot be received, nothing says so, and the state can be up to five minutes old.
+- **BUG-034** (low, open): If the cloud sends the filters in an unexpected form, every entity is unavailable.
+- **BUG-035** (low, open): If the first read does not have the model of the hood, some functions are missing until the integration is reloaded.
+- **BUG-038** (low, open): On a hood that never reports the mode of the fan, the notification of a command not confirmed can appear, or stay, although the speed has changed. Not seen on a real hood; the Illusion reports it.
+
 ## 2.0.0-beta.4
 
 - **BUG-030** (medium, open): When the cloud leaves out the state of the hood, the old values stay without an end; at the first read the fan and the lights look off instead of unknown.
 - **BUG-033** (low, open): If the live messages cannot be received, nothing says so, and the state can be up to five minutes old.
 - **BUG-034** (low, open): If the cloud sends the filters in an unexpected form, every entity is unavailable.
 - **BUG-035** (low, open): If the first read does not have the model of the hood, some functions are missing until the integration is reloaded.
-- **BUG-037** (medium, open): The switch-off timer can go back to 0 a few seconds after it is set. Seen once on a real hood, with the timer set before the motor was on; the cause is not known.
+- **BUG-037** (medium, corrected in 2.0.0-beta.5): The switch-off timer goes back to 0 when the motor is turned on after the timer: the hood itself clears it. With the motor already on, the timer works. Seen on a real hood, the Illusion.
 - **BUG-038** (low, open): On a hood that never reports the mode of the fan, the notification of a command not confirmed can appear, or stay, although the speed has changed. Not seen on a real hood; the Illusion reports it.
+- **BUG-039** (medium, corrected in 2.0.0-beta.5): A command carried out by the hood but reported after two minutes is shown as undone after 40 seconds, with a notification.
+- **BUG-040** (low, corrected in 2.0.0-beta.5): If the hood ends or clears a timer and its message goes missing, the timer keeps its last value. Not seen on a real hood.
 
 ## 2.0.0-beta.3
 
@@ -26,7 +36,9 @@ Bugs known in every release. This page is generated.
 - **BUG-034** (low, open): If the cloud sends the filters in an unexpected form, every entity is unavailable.
 - **BUG-035** (low, open): If the first read does not have the model of the hood, some functions are missing until the integration is reloaded.
 - **BUG-036** (medium, corrected in 2.0.0-beta.4): After a refused command, the return to the old state looks like a new command of the same person: an automation that watches the hood can repeat an old command.
-- **BUG-037** (medium, open): The switch-off timer can go back to 0 a few seconds after it is set. Seen once on a real hood, with the timer set before the motor was on; the cause is not known.
+- **BUG-037** (medium, corrected in 2.0.0-beta.5): The switch-off timer goes back to 0 when the motor is turned on after the timer: the hood itself clears it. With the motor already on, the timer works. Seen on a real hood, the Illusion.
+- **BUG-039** (medium, corrected in 2.0.0-beta.5): A command carried out by the hood but reported after two minutes is shown as undone after 40 seconds, with a notification.
+- **BUG-040** (low, corrected in 2.0.0-beta.5): If the hood ends or clears a timer and its message goes missing, the timer keeps its last value. Not seen on a real hood.
 
 ## 2.0.0-beta.2
 
@@ -48,7 +60,9 @@ Bugs known in every release. This page is generated.
 - **BUG-034** (low, open): If the cloud sends the filters in an unexpected form, every entity is unavailable.
 - **BUG-035** (low, open): If the first read does not have the model of the hood, some functions are missing until the integration is reloaded.
 - **BUG-036** (medium, corrected in 2.0.0-beta.4): After a refused command, the return to the old state looks like a new command of the same person: an automation that watches the hood can repeat an old command.
-- **BUG-037** (medium, open): The switch-off timer can go back to 0 a few seconds after it is set. Seen once on a real hood, with the timer set before the motor was on; the cause is not known.
+- **BUG-037** (medium, corrected in 2.0.0-beta.5): The switch-off timer goes back to 0 when the motor is turned on after the timer: the hood itself clears it. With the motor already on, the timer works. Seen on a real hood, the Illusion.
+- **BUG-039** (medium, corrected in 2.0.0-beta.5): A command carried out by the hood but reported after two minutes is shown as undone after 40 seconds, with a notification.
+- **BUG-040** (low, corrected in 2.0.0-beta.5): If the hood ends or clears a timer and its message goes missing, the timer keeps its last value. Not seen on a real hood.
 
 ## 2.0.0-beta.1
 
@@ -71,7 +85,9 @@ Bugs known in every release. This page is generated.
 - **BUG-034** (low, open): If the cloud sends the filters in an unexpected form, every entity is unavailable.
 - **BUG-035** (low, open): If the first read does not have the model of the hood, some functions are missing until the integration is reloaded.
 - **BUG-036** (medium, corrected in 2.0.0-beta.4): After a refused command, the return to the old state looks like a new command of the same person: an automation that watches the hood can repeat an old command.
-- **BUG-037** (medium, open): The switch-off timer can go back to 0 a few seconds after it is set. Seen once on a real hood, with the timer set before the motor was on; the cause is not known.
+- **BUG-037** (medium, corrected in 2.0.0-beta.5): The switch-off timer goes back to 0 when the motor is turned on after the timer: the hood itself clears it. With the motor already on, the timer works. Seen on a real hood, the Illusion.
+- **BUG-039** (medium, corrected in 2.0.0-beta.5): A command carried out by the hood but reported after two minutes is shown as undone after 40 seconds, with a notification.
+- **BUG-040** (low, corrected in 2.0.0-beta.5): If the hood ends or clears a timer and its message goes missing, the timer keeps its last value. Not seen on a real hood.
 
 ## 1.0.0
 

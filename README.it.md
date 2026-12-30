@@ -28,11 +28,12 @@ Ogni versione dell'integrazione viene provata su tutte le versioni mensili di Ho
 - **Luce** — luminosità, bianco regolabile e cinque tonalità predefinite
 - **Luce ambiente** — la seconda luce, sulle cappe che ce l'hanno
 - **Timer** — i minuti che mancano allo spegnimento della cappa
+- **Fine timer** — l'ora in cui il timer spegne il motore
 - **Filtro** — l'efficienza del filtro antigrasso
 - **Qualità dell'aria** — da ottima a pessima, mentre la cappa la misura
 - **Timer della velocità** — i minuti che mancano prima che la cappa riduca una velocità intensiva
 - **Velocità** — il nome della velocità; è un sensore facoltativo, utile per le plance e gli annunci vocali
-- **Collegamento** — indica se la cappa è connessa al cloud; dopo 5 minuti senza contatto passa a *Disconnesso* e le altre entità diventano non disponibili
+- **Collegamento** — indica se la cappa è connessa al cloud; dopo 5 minuti senza contatto passa a *Disconnesso* e le altre entità, tranne il filtro, diventano non disponibili
 - **Codice di guasto** e **Filtro al carbone** — entità di diagnostica, disabilitate per impostazione predefinita
 - **Aggiornamento Elica Connect Plus** — avvisa quando esce una versione nuova, se hai copiato i file a mano; con il Marketplace o HACS non c'è
 
@@ -40,7 +41,7 @@ Lo stato si aggiorna in tempo reale. L'effetto di un comando si vede subito; se 
 
 ## Come arrivano i dati
 
-I cambiamenti arrivano dal cloud Elica in un paio di secondi. L'integrazione legge inoltre lo stato completo ogni 5 minuti, oppure ogni 30 secondi quando gli aggiornamenti in tempo reale non sono disponibili.
+I cambiamenti arrivano dal cloud Elica di solito entro una ventina di secondi, a volte più tardi. L'integrazione legge inoltre lo stato completo ogni 5 minuti, oppure ogni 30 secondi quando gli aggiornamenti in tempo reale non sono disponibili.
 
 ## Cappe
 
@@ -75,7 +76,7 @@ Elimina la voce dell'integrazione in *Impostazioni → Dispositivi e servizi*, p
 
 **La versione 1.0.0 sarà rimossa alla pubblicazione della 2.0.0.** Non sarà più possibile scaricarla. Dove è già installata continua a funzionare, ma non riceverà correzioni: aggiorna appena esce la 2.0.0.
 
-Le entità e i loro ID non cambiano; la ventola ora prende il nome della cappa. Nelle installazioni esistenti il riconoscimento in base al modello è disattivato e si può attivare nelle opzioni. Per sapere come cambiano le percentuali della ventola leggi le [note di versione](docs/releases/2.0.0-beta.4.md) (in inglese).
+Le entità e i loro ID non cambiano; la ventola ora prende il nome della cappa. Nelle installazioni esistenti il riconoscimento in base al modello è disattivato e si può attivare nelle opzioni. Per sapere come cambiano le percentuali della ventola leggi le [note di versione](docs/releases/2.0.0-beta.5.md) (in inglese).
 
 ## Opzioni
 
@@ -135,7 +136,7 @@ La cappa non ha un controllo locale: senza internet, o se il cloud Elica non fun
 - **Le entità non sono disponibili.** Da almeno 5 minuti il cloud Elica non risponde, oppure la cappa non è connessa al cloud: controlla il sensore di collegamento. Verifica che l'app funzioni, poi attendi: l'integrazione riprova automaticamente.
 - **Home Assistant chiede di accedere di nuovo.** La password è cambiata. Inserisci quella nuova quando Home Assistant te la chiede, oppure usa *Riconfigura*.
 - **Il sensore di collegamento indica *Disconnesso*.** La cappa non è connessa al cloud. Controlla la connessione Wi-Fi della cappa; se non si ripristina, togli corrente alla cappa per un minuto.
-- **Dopo un comando la cappa torna allo stato precedente.** Il cloud ha rifiutato il comando, oppure la cappa non lo ha confermato entro 40 secondi. Se il comando è stato rifiutato, un messaggio di errore spiega il motivo. Se manca la conferma, ti avvisa una notifica di Home Assistant, che scompare se la conferma arriva più tardi: la cappa potrebbe aver eseguito il comando lo stesso. L'integrazione non ripete mai un comando da sola.
+- **Dopo un comando la cappa torna allo stato precedente.** Il cloud ha rifiutato il comando, oppure la cappa non lo ha eseguito. Se il comando è stato rifiutato, un messaggio di errore spiega il motivo. Negli altri casi Home Assistant mostra il valore che hai scelto finché la cappa non comunica il suo stato, al massimo per tre minuti e mezzo: se il comando è andato perso, o la cappa non è riuscita a comunicarlo, torna lo stato precedente e ti avvisa una notifica di Home Assistant, che scompare se la conferma arriva più tardi. L'integrazione non ripete mai un comando da sola.
 - **Il sensore della qualità dell'aria indica *Sconosciuto*.** La cappa comunica questo valore solo mentre lo misura, di solito in modalità automatica.
 
 ## Guide
@@ -144,6 +145,7 @@ La cappa non ha un controllo locale: senza internet, o se il cloud Elica non fun
 - [Automazioni](docs/guides/automations.it.md)
 - [Plancia](docs/guides/dashboard.it.md)
 - [Alexa](docs/guides/alexa.it.md)
+- [Timer](docs/guides/timer.it.md)
 - [Compatibilità](docs/guides/compatibility.it.md)
 - [Difetti noti](docs/releases/known-bugs.md)
 

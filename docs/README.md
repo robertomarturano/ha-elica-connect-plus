@@ -10,6 +10,7 @@ Start from the [README](../README.md): installation, options, limits and problem
 |---|---|
 | [Automations](guides/automations.md) | Thirteen examples ready to paste |
 | [Dashboard](guides/dashboard.md) | Cards for speeds, light, timer, filter and air |
+| [Timer](guides/timer.md) | Timer window, end time and automations |
 | [Alexa](guides/alexa.md) | Voice commands and spoken messages |
 | [Finding the codes of a hood](../custom_components/elica_connect_plus/DISCOVERY.md) | Enable a function on a hood that is not recognized |
 | [Compatibility](guides/compatibility.md) | Versions of Home Assistant and models of hoods, with the evidence |

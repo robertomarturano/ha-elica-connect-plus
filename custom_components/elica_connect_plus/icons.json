@@ -159,6 +159,9 @@
       "fault_code": {
         "default": "mdi:alert-circle-outline"
       },
+      "timer_end": {
+        "default": "mdi:timer-check-outline"
+      },
       "filter_lang_en": {
         "default": "mdi:air-filter"
       },
@@ -284,6 +287,27 @@
       },
       "fault_code_lang_pt": {
         "default": "mdi:alert-circle-outline"
+      },
+      "timer_end_lang_en": {
+        "default": "mdi:timer-check-outline"
+      },
+      "timer_end_lang_it": {
+        "default": "mdi:timer-check-outline"
+      },
+      "timer_end_lang_de": {
+        "default": "mdi:timer-check-outline"
+      },
+      "timer_end_lang_es": {
+        "default": "mdi:timer-check-outline"
+      },
+      "timer_end_lang_fr": {
+        "default": "mdi:timer-check-outline"
+      },
+      "timer_end_lang_nl": {
+        "default": "mdi:timer-check-outline"
+      },
+      "timer_end_lang_pt": {
+        "default": "mdi:timer-check-outline"
       }
     },
     "update": {

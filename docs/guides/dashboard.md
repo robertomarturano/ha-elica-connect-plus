@@ -99,6 +99,8 @@ cards:
 
 ## Timer
 
+The motor must already be on. The timer entity also opens a window with a countdown: see [Timer](timer.md).
+
 ### Buttons
 
 ```yaml

@@ -4,7 +4,7 @@
 Accepted — 29 December 2026.
 
 ## Context
-The observed hood loses its Wi-Fi link up to two hundred times a day, for some seconds. A command sent in those seconds is lost, although the cloud accepted it, or is confirmed late.
+The observed hood joins the network again very often: about two hundred requests of an address in one day. A command sent in those seconds can be lost, although the cloud accepted it, or is confirmed late.
 
 ## Decision
 - A command is shown at once and waits 40 seconds from the answer of the cloud. Only a message that holds its code confirms it; a read or a message about something else does not.

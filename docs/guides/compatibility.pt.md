@@ -24,8 +24,8 @@ Os testes decorrem desde 27 de dezembro de 2026 com um Elica Illusion e o Home A
 | Função | Estado |
 |---|---|
 | Início de sessão, leituras e atualizações em tempo real | verificados |
-| Comandos com a versão 2.0.0-beta.3 | velocidades, modo automático, luz e tons confirmados pelo exaustor em 7 a 21 segundos; os comandos enviados enquanto o exaustor restabelece a ligação podem perder-se |
-| Temporizador de desligamento com o novo pedido à nuvem | testado uma vez: aceite, mas voltou a 0 ao fim de 10 segundos; em verificação |
+| Comandos com as versões 2.0.0-beta.3 e 2.0.0-beta.4 | velocidades, modo automático, luz e tons confirmados pelo exaustor, geralmente em 7 a 21 segundos, por vezes ao fim de dois minutos; os comandos enviados enquanto o exaustor restabelece a ligação podem perder-se ou ser recusados |
+| Temporizador de desligamento | funciona com o motor já ligado; o exaustor anula, quando o motor arranca, um temporizador definido com o motor desligado, pelo que a integração o recusa |
 | Deteção na rede doméstica | não testada, porque o exaustor já estava configurado |
 
 ## Exaustores
@@ -59,7 +59,7 @@ Não são compatíveis os exaustores que não funcionam com a aplicação Elica 
 
 ## Rede
 
-O exaustor precisa de Wi-Fi e de internet, uma vez que não permite controlo local. O Home Assistant tem de conseguir aceder a `cloudprod.elica.com` na porta 443 e a `cloudprodmqtt.elica.com` na porta 8883. Se a segunda ligação estiver bloqueada, tudo continua a funcionar, mas as alterações podem demorar até 30 segundos, em vez de chegarem de imediato.
+O exaustor precisa de Wi-Fi e de internet, uma vez que não permite controlo local. O Home Assistant tem de conseguir aceder a `cloudprod.elica.com` na porta 443 e a `cloudprodmqtt.elica.com` na porta 8883. Se a segunda ligação estiver bloqueada, tudo continua a funcionar, mas o Home Assistant só consulta as alterações a cada 30 segundos.
 
 ## Línguas
 

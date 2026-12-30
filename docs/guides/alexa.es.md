@@ -55,7 +55,7 @@ alexa:
 
 ## Velocidades predefinidas, tonos y temporizador
 
-Alexa no reconoce las velocidades predefinidas, los tonos de la luz ni el temporizador. Crea un script para cada función, exponlo y di, por ejemplo, «Alexa, enciende campana al máximo».
+Alexa no reconoce las velocidades predefinidas, los tonos de la luz ni el temporizador. Crea un script para cada función, exponlo y di, por ejemplo, «Alexa, enciende campana al máximo». El script del temporizador solo funciona con el motor ya encendido: consulta [Temporizador](timer.es.md).
 
 ```yaml
 script:

@@ -99,6 +99,8 @@ cards:
 
 ## Timer
 
+Der Motor muss bereits laufen. Die Timer-Entität öffnet außerdem ein Fenster mit Countdown: siehe [Timer](timer.de.md).
+
 ### Tasten
 
 ```yaml

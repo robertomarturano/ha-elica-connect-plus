@@ -10,6 +10,7 @@ Empieza por el [README](../README.es.md), que explica la instalación, las opcio
 |---|---|
 | [Automatizaciones](guides/automations.es.md) | Trece ejemplos listos para pegar |
 | [Panel de control](guides/dashboard.es.md) | Tarjetas para las velocidades, la luz, el temporizador, el filtro y la calidad del aire |
+| [Temporizador](guides/timer.es.md) | Ventana del temporizador, hora de fin y automatizaciones |
 | [Alexa](guides/alexa.es.md) | Control por voz y mensajes de voz |
 | [Encontrar los códigos de una campana](../custom_components/elica_connect_plus/DISCOVERY.es.md) | Activar funciones en una campana que la integración no reconoce |
 | [Compatibilidad](guides/compatibility.es.md) | Versiones de Home Assistant y modelos de campana compatibles, y cómo se han comprobado |

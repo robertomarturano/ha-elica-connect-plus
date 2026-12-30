@@ -59,7 +59,7 @@ class ElicaFan(ElicaControl, FanEntity):
     @property
     def is_on(self) -> bool:
         """In automatic mode the hood is on even with the motor still."""
-        return self._level > 0 or self._is_auto
+        return self.motor_on or False
 
     @property
     def percentage(self) -> int:

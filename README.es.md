@@ -28,11 +28,12 @@ Cada versión de la integración se prueba con todas las versiones mensuales de 
 - **Luz** — brillo, blanco regulable y cinco tonos predefinidos
 - **Luz ambiental** — segunda luz, si la campana la tiene
 - **Temporizador** — minutos que faltan para que la campana se apague
+- **Fin del temporizador** — hora a la que el temporizador apaga el motor
 - **Filtro** — eficiencia del filtro de grasa, en porcentaje
 - **Calidad del aire** — de excelente a muy mala, mientras la campana la mide
 - **Temporizador de velocidad** — minutos que faltan para que la campana baje de una velocidad intensiva
 - **Velocidad** — nombre de la velocidad; es opcional y sirve para paneles de control y mensajes de voz
-- **Conexión** — indica si la campana está conectada a la nube; tras 5 minutos sin conexión pasa a *Desconectado* y las demás entidades dejan de estar disponibles
+- **Conexión** — indica si la campana está conectada a la nube; tras 5 minutos sin conexión pasa a *Desconectado* y las demás entidades, salvo el filtro, dejan de estar disponibles
 - **Filtro de carbón, código de avería** — entidades de diagnóstico, deshabilitadas de forma predeterminada
 - **Actualización de Elica Connect Plus** — avisa de que hay una versión nueva si copiaste los archivos a mano; con el Marketplace o HACS no existe
 
@@ -40,7 +41,7 @@ El estado se actualiza en tiempo real. Cuando envías una orden, el cambio se mu
 
 ## Cómo llegan los datos
 
-Los cambios llegan desde la nube de Elica en un par de segundos. Además, se hace una lectura completa cada 5 minutos, o cada 30 segundos si no llegan las actualizaciones en tiempo real.
+Los cambios llegan desde la nube de Elica normalmente en unos 20 segundos, a veces más tarde. Además, se hace una lectura completa cada 5 minutos, o cada 30 segundos si no llegan las actualizaciones en tiempo real.
 
 ## Campanas
 
@@ -75,7 +76,7 @@ Elimina la integración en *Configuración → Dispositivos y servicios*, elimí
 
 **La versión 1.0.0 se retirará cuando se publique la 2.0.0.** Ya no se podrá descargar. Donde ya esté instalada seguirá funcionando, pero no recibirá correcciones: actualiza en cuanto salga la 2.0.0.
 
-Las entidades y sus ID no cambian, pero el ventilador lleva ahora el nombre de la campana. En las instalaciones existentes la detección según el modelo está desactivada; puedes activarla en las opciones. Los cambios en los porcentajes del ventilador se explican en las [notas de la versión](docs/releases/2.0.0-beta.4.md) (en inglés).
+Las entidades y sus ID no cambian, pero el ventilador lleva ahora el nombre de la campana. En las instalaciones existentes la detección según el modelo está desactivada; puedes activarla en las opciones. Los cambios en los porcentajes del ventilador se explican en las [notas de la versión](docs/releases/2.0.0-beta.5.md) (en inglés).
 
 ## Opciones
 
@@ -135,7 +136,7 @@ La campana no se puede controlar de forma local: sin internet o sin la nube de E
 - **Las entidades no están disponibles.** Desde hace al menos 5 minutos, la nube de Elica no responde o la campana no tiene conexión: consulta el sensor de conexión. Comprueba que la aplicación funciona y espera; la integración volverá a intentarlo automáticamente.
 - **Home Assistant te pide que vuelvas a iniciar sesión.** La contraseña ha cambiado. Introduce la nueva cuando se te pida o usa *Reconfigurar*.
 - **El sensor de conexión indica *Desconectado*.** La campana no está conectada a la nube. Comprueba su conexión Wi-Fi; si no se recupera, corta la corriente de la campana durante un minuto.
-- **Un cambio se deshace al poco tiempo.** La nube ha rechazado la orden o la campana no la ha confirmado en 40 segundos. Si la orden se ha rechazado, un mensaje de error explica el motivo. Si falta la confirmación, te avisa una notificación de Home Assistant, que desaparece si la confirmación llega más tarde: es posible que la campana haya ejecutado la orden de todos modos. La integración nunca repite una orden automáticamente.
+- **Un cambio se deshace al poco tiempo.** La nube ha rechazado la orden o la campana no la ha ejecutado. Si la orden se ha rechazado, un mensaje de error explica el motivo. En los demás casos Home Assistant muestra el valor que has elegido hasta que la campana comunica su estado, como máximo durante tres minutos y medio: si la orden se ha perdido, o la campana no ha podido comunicarlo, vuelve el estado anterior y te avisa una notificación de Home Assistant, que desaparece si la confirmación llega más tarde. La integración nunca repite una orden automáticamente.
 - **La calidad del aire aparece como *Desconocido*.** La campana solo comunica este dato mientras lo mide, normalmente en modo automático.
 
 ## Guías
@@ -144,6 +145,7 @@ La campana no se puede controlar de forma local: sin internet o sin la nube de E
 - [Automatizaciones](docs/guides/automations.es.md)
 - [Panel de control](docs/guides/dashboard.es.md)
 - [Alexa](docs/guides/alexa.es.md)
+- [Temporizador](docs/guides/timer.es.md)
 - [Compatibilidad](docs/guides/compatibility.es.md)
 - [Errores conocidos](docs/releases/known-bugs.md)
 

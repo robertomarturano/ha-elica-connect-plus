@@ -10,6 +10,7 @@ Begin met de [README](../README.nl.md). Daar lees je alles over installatie, opt
 |---|---|
 | [Automatiseringen](guides/automations.nl.md) | Dertien kant-en-klare voorbeelden om in Home Assistant te plakken |
 | [Dashboard](guides/dashboard.nl.md) | Kaarten voor snelheden, licht, timer, filter en luchtkwaliteit |
+| [Timer](guides/timer.nl.md) | Timervenster, eindtijd en automatiseringen |
 | [Alexa](guides/alexa.nl.md) | Spraakopdrachten en gesproken berichten |
 | [De codes van een afzuigkap vinden](../custom_components/elica_connect_plus/DISCOVERY.nl.md) | Een functie inschakelen op een afzuigkap die niet wordt herkend |
 | [Compatibiliteit](guides/compatibility.nl.md) | Ondersteunde Home Assistant-versies en afzuigkapmodellen, en hoe ze zijn gecontroleerd |

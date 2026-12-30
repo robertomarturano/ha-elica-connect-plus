@@ -10,6 +10,7 @@ Commencez par le [README](../README.fr.md), qui décrit l'installation, les opti
 |---|---|
 | [Automatisations](guides/automations.fr.md) | Treize exemples à copier-coller |
 | [Tableau de bord](guides/dashboard.fr.md) | Cartes pour les vitesses, l'éclairage, la minuterie, le filtre et la qualité de l'air |
+| [Minuterie](guides/timer.fr.md) | Fenêtre de la minuterie, heure de fin et automatisations |
 | [Alexa](guides/alexa.fr.md) | Commandes et annonces vocales |
 | [Trouver les codes d'une hotte](../custom_components/elica_connect_plus/DISCOVERY.fr.md) | Activer une fonction sur une hotte non reconnue |
 | [Compatibilité](guides/compatibility.fr.md) | Versions de Home Assistant et modèles de hottes, avec les vérifications effectuées |

@@ -14,7 +14,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import CONF_DEVICE_NAME, DOMAIN, MANUFACTURER
 from .coordinator import ElicaCoordinator
-from .elica_api import ElicaAuthError, ElicaError, ElicaResponseError
+from .elica_api import Code, ElicaAuthError, ElicaError, ElicaResponseError, is_auto
 from .localization import localized_key
 from .pending import Command
 
@@ -59,12 +59,28 @@ class ElicaControl(ElicaEntity):
         """Value of a code, as sent if it is still waiting for confirmation."""
         return self.coordinator.codes.shown(code)
 
+    @property
+    def _auto_mode(self) -> int:
+        return self.coordinator.features.auto
+
+    @property
+    def motor_on(self) -> bool | None:
+        """In automatic mode the hood is on even with the motor still."""
+        if is_auto(self.code(Code.FAN_MODE), self._auto_mode):
+            return True
+        speed = self.code(Code.FAN_SPEED)
+        return None if speed is None else speed > 0
+
     async def async_send(
-        self, codes: dict[int, int], request: Callable[[], Awaitable[None]] | None = None
+        self,
+        codes: dict[int, int],
+        request: Callable[[], Awaitable[None]] | None = None,
+        check: Callable[[], None] | None = None,
     ) -> None:
         """Send codes and show them at once; take them back if refused.
 
-        A function with its own request passes it: the codes are what it will change.
+        A function with its own request passes it: the codes are what it will change. A check
+        raises an error if the command makes no sense any more when its turn comes.
         """
         coordinator = self.coordinator
         command = coordinator.async_ask(codes)
@@ -72,6 +88,8 @@ class ElicaControl(ElicaEntity):
         sending = False
         try:
             async with coordinator.sending:
+                if check:
+                    check()
                 sending = True
                 coordinator.codes.sent(command)
                 await (request() if request else coordinator.cloud.send(coordinator.device_id, codes))

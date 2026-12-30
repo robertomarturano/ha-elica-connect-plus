@@ -10,6 +10,7 @@ Comece pelo [README](../README.pt.md), que explica a instalação, as opções, 
 |---|---|
 | [Automações](guides/automations.pt.md) | Treze exemplos prontos a colar |
 | [Painel](guides/dashboard.pt.md) | Cartões para as velocidades, a luz, o temporizador, o filtro e a qualidade do ar |
+| [Temporizador](guides/timer.pt.md) | Janela do temporizador, hora de fim e automações |
 | [Alexa](guides/alexa.pt.md) | Comandos e anúncios de voz |
 | [Encontrar os códigos de um exaustor](../custom_components/elica_connect_plus/DISCOVERY.pt.md) | Ativar uma função num exaustor que a integração não reconhece |
 | [Compatibilidade](guides/compatibility.pt.md) | Versões do Home Assistant e modelos de exaustor compatíveis e a forma como foram verificados |

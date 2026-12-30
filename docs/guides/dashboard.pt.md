@@ -99,6 +99,8 @@ cards:
 
 ## Temporizador
 
+O motor já tem de estar ligado. A entidade do temporizador também abre uma janela com a contagem decrescente: consulte [Temporizador](timer.pt.md).
+
 ### Botões
 
 ```yaml

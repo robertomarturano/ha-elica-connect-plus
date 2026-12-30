@@ -24,8 +24,8 @@ An Elica Illusion with Home Assistant 2026.12.3, since 27 December 2026.
 | Function | State |
 |---|---|
 | Sign-in, reads and live messages | verified |
-| Commands with version 2.0.0-beta.3 | speeds, automatic mode, light and tones confirmed by the hood in 7 to 21 seconds; the commands sent while the hood reconnects can be lost |
-| Switch-off timer with the new request | tried once: accepted, then back to 0 after 10 seconds; being checked |
+| Commands with versions 2.0.0-beta.3 and 2.0.0-beta.4 | speeds, automatic mode, light and tones confirmed by the hood, usually in 7 to 21 seconds, at times after two minutes; the commands sent while the hood reconnects can be lost or refused |
+| Switch-off timer | works with the motor already on; a timer set with the motor off is cleared by the hood when the motor starts, so the integration refuses it |
 | Discovery in the home network | not tried: the hood was already set up |
 
 ## Hoods
@@ -59,7 +59,7 @@ Not supported: hoods that do not work with the Elica Connect app, and the Snap a
 
 ## Network
 
-The hood needs the Wi-Fi and the internet: there is no local control. Home Assistant must reach `cloudprod.elica.com` on port 443 and `cloudprodmqtt.elica.com` on port 8883. If the second is blocked everything works, but the changes arrive within 30 seconds instead of at once.
+The hood needs the Wi-Fi and the internet: there is no local control. Home Assistant must reach `cloudprod.elica.com` on port 443 and `cloudprodmqtt.elica.com` on port 8883. If the second is blocked everything works, but Home Assistant reads the changes only every 30 seconds.
 
 ## Languages
 

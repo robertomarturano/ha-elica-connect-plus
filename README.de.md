@@ -28,11 +28,12 @@ Jede Version der Integration wird mit allen monatlichen Versionen von Home Assis
 - **Licht** — Helligkeit, einstellbarer Weißton und fünf feste Weißtöne
 - **Ambientelicht** — zweites Licht, falls vorhanden
 - **Timer** — Minuten, bis sich die Haube ausschaltet
+- **Timer-Ende** — Uhrzeit, zu der der Timer den Motor ausschaltet
 - **Filter** — Zustand des Fettfilters in Prozent
 - **Luftqualität** — von ausgezeichnet bis sehr schlecht, solange die Haube sie misst
 - **Stufentimer** — Minuten, bis die Haube von einer Intensivstufe zurückschaltet
 - **Lüfterstufe** — Name der aktuellen Stufe, optional, für Dashboards und Ansagen
-- **Verbindung** — zeigt, ob die Haube mit der Cloud verbunden ist; nach 5 Minuten ohne Verbindung wechselt der Sensor auf *Getrennt*, und die anderen Entitäten sind nicht verfügbar
+- **Verbindung** — zeigt, ob die Haube mit der Cloud verbunden ist; nach 5 Minuten ohne Verbindung wechselt der Sensor auf *Getrennt*, und die anderen Entitäten sind mit Ausnahme des Filters nicht verfügbar
 - **Kohlefilter, Fehlercode** — Diagnose, standardmäßig deaktiviert
 - **Update für Elica Connect Plus** — meldet eine neue Version, wenn du die Dateien von Hand kopiert hast; mit dem Marketplace oder HACS gibt es diese Entität nicht
 
@@ -40,7 +41,7 @@ Zustandsänderungen erscheinen in Echtzeit. Nach einem Befehl wird der neue Zust
 
 ## So kommen die Daten an
 
-Änderungen treffen innerhalb weniger Sekunden aus der Elica-Cloud ein. Zusätzlich fragt die Integration alle 5 Minuten den vollständigen Zustand ab, bei fehlenden Live-Aktualisierungen alle 30 Sekunden.
+Änderungen treffen meist innerhalb von etwa 20 Sekunden aus der Elica-Cloud ein, manchmal später. Zusätzlich fragt die Integration alle 5 Minuten den vollständigen Zustand ab, bei fehlenden Live-Aktualisierungen alle 30 Sekunden.
 
 ## Hauben
 
@@ -75,7 +76,7 @@ Lösche den Eintrag unter *Einstellungen → Geräte & Dienste*. Entferne die In
 
 **Die Version 1.0.0 wird mit der Veröffentlichung von 2.0.0 entfernt.** Sie lässt sich dann nicht mehr herunterladen. Wo sie bereits installiert ist, funktioniert sie weiter, erhält aber keine Korrekturen mehr: Aktualisiere, sobald 2.0.0 erscheint.
 
-Die Entitäten und ihre IDs bleiben gleich, nur der Lüfter trägt jetzt den Namen der Haube. Bei bestehenden Installationen ist die Erkennung anhand des Modells deaktiviert. Du kannst sie in den Optionen aktivieren. Was sich an den Prozentwerten des Lüfters ändert, steht in den [Versionshinweisen](docs/releases/2.0.0-beta.4.md) (auf Englisch).
+Die Entitäten und ihre IDs bleiben gleich, nur der Lüfter trägt jetzt den Namen der Haube. Bei bestehenden Installationen ist die Erkennung anhand des Modells deaktiviert. Du kannst sie in den Optionen aktivieren. Was sich an den Prozentwerten des Lüfters ändert, steht in den [Versionshinweisen](docs/releases/2.0.0-beta.5.md) (auf Englisch).
 
 ## Optionen
 
@@ -135,7 +136,7 @@ Die Haube lässt sich nicht lokal steuern. Ohne Internet oder ohne die Elica-Clo
 - **Die Entitäten sind nicht verfügbar.** Seit 5 Minuten antwortet entweder die Elica-Cloud nicht, oder die Haube ist nicht mit ihr verbunden. Welcher Fall vorliegt, siehst du am Verbindungssensor. Prüfe, ob die App funktioniert, und warte dann ab. Die Integration versucht es automatisch erneut.
 - **Home Assistant verlangt eine neue Anmeldung.** Das Passwort hat sich geändert. Gib das neue in der Aufforderung zur erneuten Anmeldung ein oder wähle *Neu konfigurieren*.
 - **Der Verbindungssensor zeigt *Getrennt*.** Die Haube ist nicht mit der Cloud verbunden. Prüfe ihre WLAN-Verbindung. Hilft das nicht, trenne die Haube eine Minute lang vom Strom.
-- **Nach einem Befehl kehrt die Haube in den vorherigen Zustand zurück.** Die Cloud hat den Befehl abgelehnt, oder die Haube hat ihn nicht innerhalb von 40 Sekunden bestätigt. Bei einer Ablehnung nennt eine Fehlermeldung den Grund. Fehlt die Bestätigung, weist dich eine Benachrichtigung in Home Assistant darauf hin. Sie verschwindet, wenn die Bestätigung später eintrifft: Möglicherweise hat die Haube den Befehl trotzdem ausgeführt. Die Integration wiederholt einen Befehl nie automatisch.
+- **Nach einem Befehl kehrt die Haube in den vorherigen Zustand zurück.** Die Cloud hat den Befehl abgelehnt, oder die Haube hat ihn nicht ausgeführt. Bei einer Ablehnung nennt eine Fehlermeldung den Grund. Andernfalls zeigt Home Assistant den gewählten Wert an, bis die Haube ihren Zustand meldet, höchstens dreieinhalb Minuten lang. Ist der Befehl verloren gegangen oder konnte die Haube es nicht melden, erscheint wieder der vorherige Zustand, und eine Benachrichtigung in Home Assistant weist dich darauf hin. Sie verschwindet, wenn die Bestätigung später eintrifft. Die Integration wiederholt einen Befehl nie automatisch.
 - **Die Luftqualität ist unbekannt.** Die Haube übermittelt sie nur, während sie misst, also meist im Automatikbetrieb.
 
 ## Anleitungen
@@ -144,6 +145,7 @@ Die Haube lässt sich nicht lokal steuern. Ohne Internet oder ohne die Elica-Clo
 - [Automationen](docs/guides/automations.de.md)
 - [Dashboard](docs/guides/dashboard.de.md)
 - [Alexa](docs/guides/alexa.de.md)
+- [Timer](docs/guides/timer.de.md)
 - [Kompatibilität](docs/guides/compatibility.de.md)
 - [Bekannte Fehler](docs/releases/known-bugs.md)
 

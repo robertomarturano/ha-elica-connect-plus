@@ -7,6 +7,7 @@
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import datetime
 from typing import Any
 
 from homeassistant.components.sensor import (
@@ -75,6 +76,8 @@ async def async_setup_entry(
         entities.append(AirQualitySensor(coordinator, "air_quality"))
     if entry.options.get(OPT_SPEED_TEXT_SENSOR):
         entities.append(SpeedNameSensor(coordinator, "speed_text"))
+    if coordinator.features.timer:
+        entities.append(TimerEndSensor(coordinator, "timer_end"))
     entities += [CodeSensor(coordinator, d) for d in CODE_SENSORS if d.present(coordinator)]
     async_add_entities(entities)
 
@@ -92,6 +95,17 @@ class CodeSensor(ElicaEntity, SensorEntity):
     def native_value(self) -> int | None:
         """Value of the code."""
         return self.code(self.entity_description.find(self.coordinator))
+
+
+class TimerEndSensor(ElicaEntity, SensorEntity):
+    """When the hood will switch the motor off; unknown without a timer."""
+
+    _attr_device_class = SensorDeviceClass.TIMESTAMP
+
+    @property
+    def native_value(self) -> datetime | None:
+        """Time computed from the minutes that the hood reports."""
+        return self.coordinator.timer_end
 
 
 class GreaseFilterSensor(ElicaEntity, SensorEntity):

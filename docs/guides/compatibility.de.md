@@ -24,8 +24,8 @@ Geprüft wird seit dem 27. Dezember 2026 mit einer Elica Illusion und Home Assis
 | Funktion | Stand |
 |---|---|
 | Anmeldung, Abfragen und Live-Aktualisierungen | geprüft |
-| Befehle mit Version 2.0.0-beta.3 | Stufen, Automatik, Licht und Weißtöne nach 7 bis 21 Sekunden von der Haube bestätigt; Befehle, die während einer Neuverbindung der Haube gesendet werden, können verloren gehen |
-| Ausschalttimer mit dem neuen Befehl | einmal geprüft: angenommen, nach 10 Sekunden wieder auf 0; wird untersucht |
+| Befehle mit den Versionen 2.0.0-beta.3 und 2.0.0-beta.4 | Stufen, Automatik, Licht und Weißtöne von der Haube bestätigt, meist nach 7 bis 21 Sekunden, manchmal erst nach zwei Minuten; Befehle, die während einer Neuverbindung der Haube gesendet werden, können verloren gehen oder abgelehnt werden |
+| Ausschalttimer | funktioniert bei bereits laufendem Motor; einen bei ausgeschaltetem Motor eingestellten Timer löscht die Haube beim Start des Motors, deshalb lehnt die Integration ihn ab |
 | Erkennung im Heimnetz | nicht geprüft, da die Haube bereits eingerichtet war |
 
 ## Hauben
@@ -59,7 +59,7 @@ Nicht unterstützt werden Hauben, die nicht mit der Elica-Connect-App funktionie
 
 ## Netzwerk
 
-Die Haube braucht WLAN und eine Internetverbindung, denn sie lässt sich nicht lokal steuern. Home Assistant muss `cloudprod.elica.com` über Port 443 und `cloudprodmqtt.elica.com` über Port 8883 erreichen. Ist die zweite Verbindung gesperrt, funktioniert trotzdem alles, aber Änderungen erscheinen erst innerhalb von 30 Sekunden statt sofort.
+Die Haube braucht WLAN und eine Internetverbindung, denn sie lässt sich nicht lokal steuern. Home Assistant muss `cloudprod.elica.com` über Port 443 und `cloudprodmqtt.elica.com` über Port 8883 erreichen. Ist die zweite Verbindung gesperrt, funktioniert trotzdem alles, aber Home Assistant ruft Änderungen nur alle 30 Sekunden ab.
 
 ## Sprachen
 

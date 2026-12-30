@@ -13,3 +13,4 @@
 | [ADR-0009](ADR-0009-withdrawal-of-1-0-0.md) | Withdrawal of version 1.0.0 |
 | [ADR-0010](ADR-0010-settings-menu-and-language.md) | Settings menu and language of the integration |
 | [ADR-0011](ADR-0011-confirmation-of-the-commands.md) | Confirmation of the commands and age of the values |
+| [ADR-0012](ADR-0012-complete-state-of-the-hood.md) | The complete state of the hood tells how a command went |

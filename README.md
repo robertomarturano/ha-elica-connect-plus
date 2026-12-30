@@ -2,7 +2,7 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 [![Validate](https://github.com/robertomarturano/ha-elica-connect-plus/actions/workflows/validate.yml/badge.svg)](https://github.com/robertomarturano/ha-elica-connect-plus/actions/workflows/validate.yml)
-![Version](https://img.shields.io/badge/version-2.0.0--beta.4-blue.svg)
+![Version](https://img.shields.io/badge/version-2.0.0--beta.5-blue.svg)
 ![HA min](https://img.shields.io/badge/Home%20Assistant-2026.7%2B-41BDF5.svg)
 
 Home Assistant integration for **Elica Connect** range hoods made by [Elica](https://www.elica.com), the ones controlled with the Elica Connect app. It works through the Elica cloud, with its own client library.
@@ -33,11 +33,12 @@ Every version of the integration is checked on all the monthly releases of Home 
 - **Light** — brightness, adjustable white and five named tones
 - **Ambient light** — second light, where present
 - **Timer** — minutes before the hood switches off
+- **Timer end** — time at which the timer switches the motor off
 - **Filter** — efficiency of the grease filter
 - **Air quality** — from excellent to very poor, while the hood measures it
 - **Speed timer** — minutes before the hood lowers an intensive speed
 - **Speed** — in words, optional, for dashboards and voice
-- **Connection** — whether the cloud reaches the hood. After 5 minutes without contact it shows *Disconnected*, and the other entities become unavailable
+- **Connection** — whether the cloud reaches the hood. After 5 minutes without contact it shows *Disconnected*, and the other entities, except the filter, become unavailable
 - **Charcoal filter, fault code** — diagnostics, disabled at first
 - **Elica Connect Plus update** — tells you that a new version is out, if you copied the files by hand; with the Marketplace or HACS it does not exist
 
@@ -45,7 +46,7 @@ The state arrives live. A command is shown at once; if the cloud refuses it, the
 
 ## How the data arrives
 
-Changes arrive within a couple of seconds from the Elica cloud. A complete read is made every 5 minutes, or every 30 seconds while the live messages are missing.
+Changes arrive from the Elica cloud usually within about 20 seconds, at times later. A complete read is made every 5 minutes, or every 30 seconds while the live messages are missing.
 
 ## Hoods
 
@@ -80,7 +81,7 @@ Delete the entry in *Settings → Devices & services*. Then remove it in the Mar
 
 **Version 1.0.0 will be removed when 2.0.0 is published.** It will no longer be possible to download it. Where it is already installed it keeps working, but it will not receive corrections: update as soon as 2.0.0 is out.
 
-The entities and their IDs stay the same; the fan now has the name of the hood. The recognition by model is off for existing installations: turn it on in the options. Read the [release notes](docs/releases/2.0.0-beta.4.md) for the changes to the percentages of the fan.
+The entities and their IDs stay the same; the fan now has the name of the hood. The recognition by model is off for existing installations: turn it on in the options. Read the [release notes](docs/releases/2.0.0-beta.5.md) for the changes to the percentages of the fan.
 
 ## Options
 
@@ -140,7 +141,7 @@ The hood has no local control: without internet, or without the Elica cloud, it 
 - **The entities are unavailable.** For 5 minutes the Elica cloud has not answered, or it has not reached the hood: look at the connection sensor. Check that the app works, then wait: the integration tries again by itself.
 - **Home Assistant asks to sign in again.** The password has changed. Enter the new one in the request to sign in again, or use *Reconfigure*.
 - **The connection sensor shows *Disconnected*.** The hood is not reaching the cloud. Check its Wi-Fi; if it does not come back, disconnect it from the power for a minute.
-- **After a command the hood returns to its previous state.** The cloud refused it or the hood did not confirm it within 40 seconds. An error message explains a refusal. Without a confirmation a notification of Home Assistant tells you, and disappears if the confirmation arrives later: the hood may have carried out the command all the same. The integration never sends a command again by itself.
+- **After a command the hood returns to its previous state.** The cloud refused it or the hood did not carry it out. An error message explains a refusal. Otherwise Home Assistant shows the value you chose until the hood reports its state, for three and a half minutes at most: if the command was lost, or the hood could not report it, the previous state comes back and a notification of Home Assistant tells you; it disappears if the confirmation arrives later. The integration never sends a command again by itself.
 - **The air quality is unknown.** The hood publishes it only while it measures it, usually in automatic mode.
 
 ## Guides
@@ -149,6 +150,7 @@ The hood has no local control: without internet, or without the Elica cloud, it 
 - [Automations](docs/guides/automations.md)
 - [Dashboard](docs/guides/dashboard.md)
 - [Alexa](docs/guides/alexa.md)
+- [Timer](docs/guides/timer.md)
 - [Compatibility](docs/guides/compatibility.md)
 - [Known bugs](docs/releases/known-bugs.md)
 

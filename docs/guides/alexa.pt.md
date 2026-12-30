@@ -57,7 +57,7 @@ Na documentação do Home Assistant sobre a Alexa, a única variante do portugu�
 
 ## Velocidades predefinidas, tons e temporizador
 
-A Alexa não reconhece as velocidades predefinidas do ventilador, os tons da luz nem o temporizador. Crie um script para cada velocidade, tom ou duração de que precisar, exponha-o e diga, por exemplo, «Alexa, liga exaustor no máximo».
+A Alexa não reconhece as velocidades predefinidas do ventilador, os tons da luz nem o temporizador. Crie um script para cada velocidade, tom ou duração de que precisar, exponha-o e diga, por exemplo, «Alexa, liga exaustor no máximo». O script do temporizador só funciona com o motor já ligado: consulte [Temporizador](timer.pt.md).
 
 ```yaml
 script:

@@ -55,7 +55,7 @@ alexa:
 
 ## Velocità predefinite, tonalità e timer
 
-Alexa non riconosce le velocità predefinite della ventola, le tonalità della luce e il timer. Crea uno script per ogni funzione che ti serve, esponilo e di', per esempio, «Alexa, accendi cappa al massimo».
+Alexa non riconosce le velocità predefinite della ventola, le tonalità della luce e il timer. Crea uno script per ogni funzione che ti serve, esponilo e di', per esempio, «Alexa, accendi cappa al massimo». Lo script del timer funziona solo a motore già acceso: vedi [Timer](timer.it.md).
 
 ```yaml
 script:

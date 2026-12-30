@@ -1387,6 +1387,9 @@
       "speed_timer": {
         "name": "Durée de la vitesse intensive"
       },
+      "timer_end": {
+        "name": "Fin de la minuterie"
+      },
       "speed_text": {
         "name": "Vitesse",
         "state": {
@@ -1419,6 +1422,9 @@
       },
       "speed_timer_lang_en": {
         "name": "Speed timer"
+      },
+      "timer_end_lang_en": {
+        "name": "Timer end"
       },
       "speed_text_lang_en": {
         "name": "Speed",
@@ -1453,6 +1459,9 @@
       "speed_timer_lang_it": {
         "name": "Timer della velocità"
       },
+      "timer_end_lang_it": {
+        "name": "Fine timer"
+      },
       "speed_text_lang_it": {
         "name": "Velocità",
         "state": {
@@ -1485,6 +1494,9 @@
       },
       "speed_timer_lang_de": {
         "name": "Stufentimer"
+      },
+      "timer_end_lang_de": {
+        "name": "Timer-Ende"
       },
       "speed_text_lang_de": {
         "name": "Lüfterstufe",
@@ -1519,6 +1531,9 @@
       "speed_timer_lang_es": {
         "name": "Temporizador de velocidad"
       },
+      "timer_end_lang_es": {
+        "name": "Fin del temporizador"
+      },
       "speed_text_lang_es": {
         "name": "Velocidad",
         "state": {
@@ -1551,6 +1566,9 @@
       },
       "speed_timer_lang_fr": {
         "name": "Durée de la vitesse intensive"
+      },
+      "timer_end_lang_fr": {
+        "name": "Fin de la minuterie"
       },
       "speed_text_lang_fr": {
         "name": "Vitesse",
@@ -1585,6 +1603,9 @@
       "speed_timer_lang_nl": {
         "name": "Snelheidstimer"
       },
+      "timer_end_lang_nl": {
+        "name": "Einde timer"
+      },
       "speed_text_lang_nl": {
         "name": "Snelheid",
         "state": {
@@ -1617,6 +1638,9 @@
       },
       "speed_timer_lang_pt": {
         "name": "Temporizador da velocidade"
+      },
+      "timer_end_lang_pt": {
+        "name": "Fim do temporizador"
       },
       "speed_text_lang_pt": {
         "name": "Velocidade",
@@ -1680,7 +1704,10 @@
       "message": "Le cloud Elica a refusé la commande (HTTP {status}) : la hotte semble actuellement déconnectée du cloud. Réessayez dans une minute."
     },
     "command_unconfirmed": {
-      "message": "La hotte n'a pas confirmé la dernière commande dans les {seconds} secondes. Elle l'a peut-être exécutée malgré tout : l'état affiché est le dernier qu'elle a communiqué. La commande n'est pas renvoyée."
+      "message": "La hotte n'a pas exécuté la dernière commande ou n'a pas pu le signaler : l'état affiché est le dernier qu'elle a communiqué. La commande n'est pas renvoyée. Si la hotte n'a pas réagi, répétez-la."
+    },
+    "timer_motor_off": {
+      "message": "Allumez le moteur avant de régler la minuterie : si vous la réglez moteur éteint, la hotte l'annule dès que le moteur démarre."
     },
     "unknown_effect": {
       "message": "L'éclairage n'a pas de teinte nommée {effect}"
@@ -1701,7 +1728,10 @@
       "message": "The Elica cloud refused the command (HTTP {status}) because the hood seems to be disconnected from it. Try again in a minute."
     },
     "command_unconfirmed_lang_en": {
-      "message": "The hood did not confirm the last command within {seconds} seconds. It may have carried it out all the same: what you see now is the last state it reported. The command is not sent again."
+      "message": "The hood did not carry out the last command, or could not report it: what you see now is the last state it reported. The command is not sent again. If the hood has not reacted, repeat it."
+    },
+    "timer_motor_off_lang_en": {
+      "message": "Turn the motor on before setting the timer: the hood clears a timer set while the motor is off as soon as the motor starts."
     },
     "unknown_effect_lang_en": {
       "message": "The light has no tone called {effect}"
@@ -1722,7 +1752,10 @@
       "message": "Il cloud Elica ha rifiutato il comando (HTTP {status}): in questo momento la cappa risulta scollegata dal cloud. Riprova tra un minuto."
     },
     "command_unconfirmed_lang_it": {
-      "message": "La cappa non ha confermato l'ultimo comando entro {seconds} secondi. Potrebbe averlo eseguito lo stesso: ora vedi l'ultimo stato che ha comunicato. Il comando non viene inviato di nuovo."
+      "message": "La cappa non ha eseguito l'ultimo comando, oppure non è riuscita a comunicarlo: ora vedi l'ultimo stato che ha comunicato. Il comando non viene inviato di nuovo. Se la cappa non ha reagito, ripetilo."
+    },
+    "timer_motor_off_lang_it": {
+      "message": "Accendi il motore prima di impostare il timer: se lo imposti a motore spento, la cappa lo azzera appena il motore parte."
     },
     "unknown_effect_lang_it": {
       "message": "Tonalità non disponibile per questa luce: {effect}"
@@ -1743,7 +1776,10 @@
       "message": "Die Elica-Cloud hat den Befehl abgelehnt (HTTP {status}): Die Haube ist zurzeit offenbar nicht mit der Cloud verbunden. Versuche es in einer Minute noch einmal."
     },
     "command_unconfirmed_lang_de": {
-      "message": "Die Haube hat den letzten Befehl nicht innerhalb von {seconds} Sekunden bestätigt. Möglicherweise hat sie ihn trotzdem ausgeführt: Angezeigt wird jetzt der zuletzt gemeldete Zustand. Der Befehl wird nicht erneut gesendet."
+      "message": "Die Haube hat den letzten Befehl nicht ausgeführt oder konnte es nicht melden: Angezeigt wird jetzt der zuletzt gemeldete Zustand. Der Befehl wird nicht erneut gesendet. Wenn die Haube nicht reagiert hat, wiederhole ihn."
+    },
+    "timer_motor_off_lang_de": {
+      "message": "Schalte den Motor ein, bevor du den Timer einstellst: Einen bei ausgeschaltetem Motor eingestellten Timer löscht die Haube, sobald der Motor startet."
     },
     "unknown_effect_lang_de": {
       "message": "Den Weißton „{effect}“ gibt es bei diesem Licht nicht"
@@ -1764,7 +1800,10 @@
       "message": "La nube de Elica ha rechazado la orden (HTTP {status}): en este momento la campana parece estar desconectada de la nube. Inténtalo de nuevo dentro de un minuto."
     },
     "command_unconfirmed_lang_es": {
-      "message": "La campana no ha confirmado la última orden en {seconds} segundos. Es posible que la haya ejecutado de todos modos: ahora ves el último estado que ha comunicado. La orden no se vuelve a enviar."
+      "message": "La campana no ha ejecutado la última orden o no ha podido comunicarlo: ahora ves el último estado que ha comunicado. La orden no se vuelve a enviar. Si la campana no ha reaccionado, repítela."
+    },
+    "timer_motor_off_lang_es": {
+      "message": "Enciende el motor antes de programar el temporizador: si lo programas con el motor apagado, la campana lo borra en cuanto el motor arranca."
     },
     "unknown_effect_lang_es": {
       "message": "La luz no tiene ningún tono llamado {effect}"
@@ -1785,7 +1824,10 @@
       "message": "Le cloud Elica a refusé la commande (HTTP {status}) : la hotte semble actuellement déconnectée du cloud. Réessayez dans une minute."
     },
     "command_unconfirmed_lang_fr": {
-      "message": "La hotte n'a pas confirmé la dernière commande dans les {seconds} secondes. Elle l'a peut-être exécutée malgré tout : l'état affiché est le dernier qu'elle a communiqué. La commande n'est pas renvoyée."
+      "message": "La hotte n'a pas exécuté la dernière commande ou n'a pas pu le signaler : l'état affiché est le dernier qu'elle a communiqué. La commande n'est pas renvoyée. Si la hotte n'a pas réagi, répétez-la."
+    },
+    "timer_motor_off_lang_fr": {
+      "message": "Allumez le moteur avant de régler la minuterie : si vous la réglez moteur éteint, la hotte l'annule dès que le moteur démarre."
     },
     "unknown_effect_lang_fr": {
       "message": "L'éclairage n'a pas de teinte nommée {effect}"
@@ -1806,7 +1848,10 @@
       "message": "De Elica-cloud heeft de opdracht geweigerd (HTTP {status}): de afzuigkap lijkt op dit moment niet met de cloud verbonden te zijn. Probeer het over een minuut opnieuw."
     },
     "command_unconfirmed_lang_nl": {
-      "message": "De afzuigkap heeft de laatste opdracht niet binnen {seconds} seconden bevestigd. Misschien is de opdracht toch uitgevoerd: je ziet nu de laatst gemelde toestand. De opdracht wordt niet opnieuw verzonden."
+      "message": "De afzuigkap heeft de laatste opdracht niet uitgevoerd of kon dat niet melden: je ziet nu de laatst gemelde toestand. De opdracht wordt niet opnieuw verzonden. Heeft de afzuigkap niet gereageerd, herhaal de opdracht dan."
+    },
+    "timer_motor_off_lang_nl": {
+      "message": "Zet de motor aan voordat je de timer instelt: een timer die je bij uitgeschakelde motor instelt, wist de afzuigkap zodra de motor start."
     },
     "unknown_effect_lang_nl": {
       "message": "De wittint “{effect}” bestaat niet voor deze lamp"
@@ -1827,7 +1872,10 @@
       "message": "A nuvem da Elica recusou o comando (HTTP {status}): neste momento, o exaustor parece estar sem ligação à nuvem. Tente novamente dentro de um minuto."
     },
     "command_unconfirmed_lang_pt": {
-      "message": "O exaustor não confirmou o último comando no prazo de {seconds} segundos. É possível que o tenha executado mesmo assim: o estado apresentado é o último que comunicou. O comando não volta a ser enviado."
+      "message": "O exaustor não executou o último comando ou não conseguiu comunicá-lo: o estado apresentado é o último que comunicou. O comando não volta a ser enviado. Se o exaustor não reagiu, repita-o."
+    },
+    "timer_motor_off_lang_pt": {
+      "message": "Ligue o motor antes de definir o temporizador: se o definir com o motor desligado, o exaustor anula-o assim que o motor arranca."
     },
     "unknown_effect_lang_pt": {
       "message": "A luz não tem nenhum tom chamado {effect}"

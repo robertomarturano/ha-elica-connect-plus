@@ -99,6 +99,8 @@ cards:
 
 ## Temporizador
 
+El motor ya debe estar encendido. La entidad del temporizador también abre una ventana con la cuenta atrás: consulta [Temporizador](timer.es.md).
+
 ### Botones
 
 ```yaml

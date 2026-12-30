@@ -24,8 +24,8 @@ Las pruebas se hacen desde el 27 de diciembre de 2026 con una Elica Illusion y H
 | Función | Estado |
 |---|---|
 | Inicio de sesión, lecturas periódicas y actualizaciones en tiempo real | verificados |
-| Órdenes con la versión 2.0.0-beta.3 | velocidades, modo automático, luz y tonos confirmados por la campana en 7-21 segundos; las órdenes enviadas mientras la campana se reconecta pueden perderse |
-| Temporizador de apagado con la nueva petición a la nube | probado una vez: aceptado, pero volvió a 0 a los 10 segundos; en revisión |
+| Órdenes con las versiones 2.0.0-beta.3 y 2.0.0-beta.4 | velocidades, modo automático, luz y tonos confirmados por la campana, normalmente en 7-21 segundos, a veces al cabo de dos minutos; las órdenes enviadas mientras la campana se reconecta pueden perderse o rechazarse |
+| Temporizador de apagado | funciona si el motor ya está encendido; la campana borra al arrancar el motor un temporizador programado con el motor apagado, por eso la integración lo rechaza |
 | Detección en la red doméstica | no se ha probado, porque la campana ya estaba configurada |
 
 ## Campanas
@@ -59,7 +59,7 @@ No son compatibles las campanas que no funcionan con la aplicación Elica Connec
 
 ## Red
 
-La campana necesita Wi-Fi e internet, ya que no se puede controlar de forma local. Home Assistant debe poder conectarse a `cloudprod.elica.com` por el puerto 443 y a `cloudprodmqtt.elica.com` por el puerto 8883. Si la segunda conexión está bloqueada, todo sigue funcionando, pero los cambios pueden tardar hasta 30 segundos en lugar de llegar al momento.
+La campana necesita Wi-Fi e internet, ya que no se puede controlar de forma local. Home Assistant debe poder conectarse a `cloudprod.elica.com` por el puerto 443 y a `cloudprodmqtt.elica.com` por el puerto 8883. Si la segunda conexión está bloqueada, todo sigue funcionando, pero Home Assistant solo consulta los cambios cada 30 segundos.
 
 ## Idiomas
 

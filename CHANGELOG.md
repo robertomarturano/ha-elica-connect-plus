@@ -5,9 +5,33 @@ All notable changes to this project are documented here. The format follows
 adheres to [Semantic Versioning](https://semver.org/). A number such as BUG-001 is
 the one of the corrected bug in the [known bugs](docs/releases/known-bugs.md).
 
-## [2.0.0-beta.4] - 2026-12-29
+## [2.0.0-beta.5] - 2026-12-30
 
 Only on the `beta` branch, until its release.
+
+### Added
+
+- Timer window, opened from the timer entity: hours and minutes, quick durations, a
+  countdown every second
+- Sensor with the time at which the timer switches the motor off
+
+### Changed
+
+- A timer is refused while the motor is off, and the message says why: the hood would clear
+  it as soon as the motor starts (BUG-037)
+
+### Fixed
+
+- A command carried out by the hood but reported late is no longer shown as undone after 40
+  seconds: the value asked for stays until the hood sends its complete state, for three and
+  a half minutes at most. The notification appears if the hood reports the old state, or
+  nothing in that time; without the live messages the wait is still 40 seconds (BUG-039)
+- The timer no longer keeps its last value when the hood ends it and its message goes
+  missing (BUG-040)
+
+## [2.0.0-beta.4] - 2026-12-29
+
+Only on the `beta` branch, without a release.
 
 ### Changed
 

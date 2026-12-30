@@ -5,14 +5,19 @@
 
 """Switch-off timer of the hood."""
 
+from typing import Any
+
 from homeassistant.components.number import NumberDeviceClass, NumberEntity, NumberMode
 from homeassistant.const import UnitOfTime
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
+from .const import DOMAIN, OPT_LANGUAGE
 from .coordinator import ElicaConfigEntry
-from .elica_api import Code
+from .elica_api import MODE_AUTO, Code
 from .entity import ElicaControl
+from .localization import language_choice, localized_key
 
 # The coordinator queues the commands of all the platforms.
 PARALLEL_UPDATES = 0
@@ -41,9 +46,48 @@ class ElicaTimer(ElicaControl, NumberEntity):
         """Minutes left."""
         return self.code(self.coordinator.features.timer) or 0
 
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """What the timer dialog and the automations need."""
+        coordinator = self.coordinator
+        code, codes = coordinator.features.timer, coordinator.codes
+        pending = code in codes.waiting
+        ends = coordinator.timer_end
+        return {
+            "elica_timer": 1,
+            OPT_LANGUAGE: language_choice(coordinator.config_entry.options),
+            "timer_active": self.native_value > 0,
+            "timer_ends_at": ends.isoformat() if ends and not pending else None,
+            "timer_pending": pending,
+            "timer_confirmation": (
+                "pending" if pending else "not_confirmed" if code in codes.unconfirmed else "none"
+            ),
+            "motor_on": self.motor_on,
+        }
+
     async def async_set_native_value(self, value: float) -> None:
         """Start, change or cancel the countdown."""
-        code, minutes = self.coordinator.features.timer, int(value)
+        # A value shown in hours comes back as a fraction; only a real zero cancels.
+        code, minutes = self.coordinator.features.timer, max(1, round(value)) if value > 0 else 0
+        check = self._check_motor if minutes and code == Code.TIMER else None
+        if check:
+            check()
         cloud, device_id = self.coordinator.cloud, self.coordinator.device_id
         own = (lambda: cloud.set_timer(device_id, minutes)) if code == Code.TIMER else None
-        await self.async_send({code: minutes}, own)
+        # The motor can be refused while the timer waits for its turn.
+        await self.async_send({code: minutes}, own, check)
+
+    @property
+    def _auto_mode(self) -> int:
+        """Old installations may not have the automatic mode among their options."""
+        return super()._auto_mode or MODE_AUTO
+
+    def _check_motor(self) -> None:
+        """The hood clears a timer set before the motor starts."""
+        if self.motor_on is False:
+            raise ServiceValidationError(
+                translation_domain=DOMAIN,
+                translation_key=localized_key(
+                    "timer_motor_off", self.coordinator.config_entry.options
+                ),
+            )

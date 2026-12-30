@@ -8,12 +8,13 @@
 from .auth import MqttCredentials, Session
 from .cloud import CloudClient
 from .errors import ElicaAuthError, ElicaConnectionError, ElicaError, ElicaResponseError
-from .models import FILTERS_WITH_CHARCOAL, GENERIC, MODELS, Code, HoodModel, is_auto
+from .models import FILTERS_WITH_CHARCOAL, GENERIC, MODE_AUTO, MODELS, Code, HoodModel, is_auto
 from .push import PushClient, PushListener
 from .state import FilterInfo, Hood, PushMessage, parse_push
 
 __all__ = [
     "FILTERS_WITH_CHARCOAL",
+    "MODE_AUTO",
     "GENERIC",
     "MODELS",
     "CloudClient",

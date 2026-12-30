@@ -55,7 +55,7 @@ alexa:
 
 ## Speeds with a name, tones and timer
 
-Alexa does not know the presets of a fan, the tones with a name or the timer. Write a script for each one, expose it and say "Alexa, turn on hood boost".
+Alexa does not know the presets of a fan, the tones with a name or the timer. Write a script for each one, expose it and say "Alexa, turn on hood boost". The timer script works only with the motor already on: see [Timer](timer.md).
 
 ```yaml
 script:

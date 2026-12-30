@@ -55,7 +55,7 @@ alexa:
 
 ## Feste Stufen, Weißtöne und Timer
 
-Alexa kennt weder die festen Stufen des Lüfters noch die festen Weißtöne oder den Timer. Erstelle für jede dieser Funktionen ein Skript, mache es verfügbar und sage zum Beispiel „Alexa, schalte Haube Boost ein“.
+Alexa kennt weder die festen Stufen des Lüfters noch die festen Weißtöne oder den Timer. Erstelle für jede dieser Funktionen ein Skript, mache es verfügbar und sage zum Beispiel „Alexa, schalte Haube Boost ein“. Das Skript für den Timer funktioniert nur bei laufendem Motor: siehe [Timer](timer.de.md).
 
 ```yaml
 script:

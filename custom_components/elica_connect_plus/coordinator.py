@@ -10,7 +10,7 @@ import logging
 import time
 from collections import deque
 from collections.abc import Callable, Coroutine
-from datetime import timedelta
+from datetime import datetime, timedelta
 from typing import Any
 
 from homeassistant.components import persistent_notification
@@ -47,7 +47,7 @@ from .elica_api import (
 )
 from .features import Features
 from .localization import localized_key
-from .pending import CONFIRMATION_TIME, Command, HoodCodes
+from .pending import Command, HoodCodes
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -72,6 +72,10 @@ FILTER_TOLERANCE = 3600
 LOGIN_PAUSE = 60
 LONGEST_LOGIN_PAUSE = 3600
 KEPT_MESSAGES = 50
+# The hood counts whole minutes: a small difference is not a change of the end of the timer.
+TIMER_TOLERANCE = timedelta(seconds=15)
+# A read can be a minute away from the live messages.
+TIMER_READ_TOLERANCE = timedelta(seconds=90)
 
 type ElicaConfigEntry = ConfigEntry[ElicaCoordinator]
 
@@ -111,6 +115,9 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         self._last_message = 0.0
         self._failing_since: float | None = None
         self._timers: dict[str, Callable[[], None]] = {}
+        # When the hood will switch the motor off, from the minutes it reports.
+        self.timer_end: datetime | None = None
+        self._timer_minutes = 0
 
     async def _async_update_data(self) -> dict[int, int]:
         self._last_read = started = time.monotonic()
@@ -148,6 +155,8 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         self._after("filter", FILTER_TOLERANCE, self.async_update_listeners)
         self.hood = hood
         self.codes.read(hood.codes, started)
+        if self.features.timer in hood.codes or not self.codes.reported.get(self.features.timer):
+            self._note_timer(live=False)
         self._update_notice()
         if self.hood_connected is None and hood.connected:
             # Later reads are not used: they were seen saying "false" with a working hood.
@@ -155,6 +164,19 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         if self.push_active and self.config_entry.options.get(OPT_AGGRESSIVE_KEEPALIVE):
             self._run(self._wake_hood())
         return dict(self.codes.reported)
+
+    def _note_timer(self, *, live: bool) -> None:
+        """Follow the countdown of the hood."""
+        if (minutes := self.codes.reported.get(self.features.timer, 0)) <= 0:
+            self.timer_end = None
+            return
+        end = dt_util.utcnow().replace(microsecond=0) + timedelta(minutes=minutes)
+        tolerance = TIMER_TOLERANCE if live else TIMER_READ_TOLERANCE
+        # The same minutes in a later read: an old value of the cloud, not a longer timer.
+        repeated = not live and minutes == self._timer_minutes
+        self._timer_minutes = minutes
+        if self.timer_end is None or (abs(end - self.timer_end) > tolerance and not repeated):
+            self.timer_end = end
 
     @property
     def read_is_recent(self) -> bool:
@@ -211,11 +233,12 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         read = self._last_good_read >= started
         if self._closed:
             return
-        lost = [command for command in late if self.codes.close(command, read=read)]
+        # Only the live messages bring the complete state of the hood; a short loss does not count.
+        patient = self.push_active or "link" in self._timers
+        lost = [c for c in late if self.codes.close(c, read=read, patient=patient)]
         self.async_update_listeners()
         self._plan_end()
         if lost:
-            _LOGGER.warning("The hood did not confirm a command: %s", self.codes.unconfirmed)
             await self._show_notice()
 
     @property
@@ -223,6 +246,7 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         return f"{DOMAIN}_{self.config_entry.entry_id}"
 
     async def _show_notice(self) -> None:
+        _LOGGER.warning("The hood did not carry out a command: %s", self.codes.unconfirmed)
         texts = await async_get_translations(
             self.hass, self.hass.config.language, "exceptions", [DOMAIN]
         )
@@ -231,9 +255,7 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         if self.codes.unconfirmed and not self._closed:
             persistent_notification.async_create(
                 self.hass,
-                texts[f"component.{DOMAIN}.exceptions.{key}.message"].format(
-                    seconds=CONFIRMATION_TIME
-                ),
+                texts[f"component.{DOMAIN}.exceptions.{key}.message"],
                 self.config_entry.title,
                 self._notice_id,
             )
@@ -336,8 +358,12 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         if self.config_entry.options.get(OPT_DISCOVERY_MODE):
             for line in describe(self.codes.reported, codes, self.features.codes):
                 _LOGGER.info(line)
-        self.codes.message(codes)
+        lost = self.codes.message(codes)
+        if self.features.timer in codes:
+            self._note_timer(live=True)
         self._update_notice()
+        if lost:
+            self._run(self._show_notice())
         self._last_message = time.monotonic()
         self.hood_seen = True
         self._note_hood(True)
@@ -372,6 +398,8 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         if self.hood_connected is False:
             self._set_hood_connected(None)
         self.update_interval = READ_WITHOUT_PUSH
+        self.codes.hurry()
+        self._plan_end()
         self._run(self.async_request_refresh())
 
     @callback
