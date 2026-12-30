@@ -1,7 +1,7 @@
 # ADR-0011 — Confirmation of the commands and age of the values
 
 ## Status
-Accepted — 29 December 2026.
+Accepted — 29 December 2026. [ADR-0013](ADR-0013-a-hood-that-is-reconnecting.md) lets a refused command be sent once more and withdraws the option that keeps the hood awake.
 
 ## Context
 The observed hood joins the network again very often: about two hundred requests of an address in one day. A command sent in those seconds can be lost, although the cloud accepted it, or is confirmed late.

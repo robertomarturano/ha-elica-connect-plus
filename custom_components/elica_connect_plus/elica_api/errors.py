@@ -9,6 +9,9 @@
 class ElicaError(Exception):
     """Base of every error of this library."""
 
+    # HTTP status, when the cloud answered.
+    status: int | None = None
+
 
 class ElicaAuthError(ElicaError):
     """The account is refused: a new password is needed."""
@@ -16,6 +19,18 @@ class ElicaAuthError(ElicaError):
 
 class ElicaConnectionError(ElicaError):
     """The cloud cannot be reached or is temporarily out of service."""
+
+    def __init__(self, message: str = "", status: int | None = None) -> None:
+        super().__init__(message)
+        self.status = status
+
+
+class ElicaLimitError(ElicaConnectionError):
+    """The cloud asks for fewer requests."""
+
+    def __init__(self, message: str, retry_after: float | None = None) -> None:
+        super().__init__(message, 429)
+        self.retry_after = retry_after
 
 
 class ElicaResponseError(ElicaError):

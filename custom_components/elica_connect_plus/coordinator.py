@@ -9,7 +9,7 @@ import asyncio
 import logging
 import time
 from collections import deque
-from collections.abc import Callable, Coroutine
+from collections.abc import Callable, Coroutine, Iterable
 from datetime import datetime, timedelta
 from typing import Any
 
@@ -29,18 +29,19 @@ from .const import (
     DEFAULT_MQTT_HOST,
     DEFAULT_MQTT_PORT,
     DOMAIN,
-    OPT_AGGRESSIVE_KEEPALIVE,
     OPT_DISCOVERY_MODE,
     OPT_MQTT_HOST,
     OPT_MQTT_PORT,
 )
+from .counters import Counters
 from .discovery import describe
 from .elica_api import (
     CloudClient,
-    Code,
+    CommandAnswer,
     ElicaAuthError,
     ElicaConnectionError,
     ElicaError,
+    ElicaLimitError,
     Hood,
     PushClient,
     Session,
@@ -59,6 +60,8 @@ CloudUnreachable: type[UpdateFailed] = getattr(
 READ_WITHOUT_PUSH = timedelta(seconds=30)
 # The live messages bring the changes: this read is only a check.
 READ_WITH_PUSH = timedelta(minutes=5)
+# The cloud asked for fewer requests: the pause is doubled each time, up to this one.
+LONGEST_READ_PAUSE = timedelta(minutes=30)
 # A short loss of the broker does not change the pace of the reads.
 PUSH_LOSS_TOLERANCE = 60
 # The cloud reports many losses of a few seconds: only a lasting one counts.
@@ -72,6 +75,9 @@ FILTER_TOLERANCE = 3600
 LOGIN_PAUSE = 60
 LONGEST_LOGIN_PAUSE = 3600
 KEPT_MESSAGES = 50
+KEPT_ANSWERS = 20
+# How long a command waits for a hood that has just left the cloud: usually it is back sooner.
+RETURN_TIME = 30
 # The hood counts whole minutes: a small difference is not a change of the end of the timer.
 TIMER_TOLERANCE = timedelta(seconds=15)
 # A read can be a minute away from the live messages.
@@ -103,6 +109,9 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         self.sending = asyncio.Lock()
         # Raw messages, in memory only: they leave through the diagnostics, hidden.
         self.messages: deque[tuple[str, Any]] = deque(maxlen=KEPT_MESSAGES)
+        # What the cloud answered to the last commands.
+        self.answers: deque[dict[str, Any]] = deque(maxlen=KEPT_ANSWERS)
+        self.counters = Counters()
         self._session = session
         self.codes = HoodCodes()
         self._push: PushClient | None = None
@@ -110,6 +119,15 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         self._renewing = False
         self._refused = False
         self._pause = LOGIN_PAUSE
+        self._lost_at = 0.0
+        self._last_sign = 0.0
+        # Command that waits for the hood to come back, and the codes that a newer one can replace.
+        self._return: asyncio.Future[bool] | None = None
+        self._return_codes: frozenset[int] = frozenset()
+        self._reads_are_slow = False
+        self._was_up = False
+        self._told = False
+        self._read_pause = timedelta(0)
         self._last_read = 0.0
         self._last_good_read = 0.0
         self._last_message = 0.0
@@ -129,18 +147,21 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
                 translation_key=localized_key("account_refused", self.config_entry.options),
             ) from err
         except ElicaError as err:
+            self.counters.add("failed_reads")
+            if isinstance(err, ElicaLimitError):
+                self._slow_down(err.retry_after)
             if self.data is not None:
                 if self._failing_since is None:
                     self._failing_since = started
                     _LOGGER.info("A read of the hood failed, the last values are kept: %s", err)
                 if started - max(self._failing_since, self._last_message) < VALUES_TOLERANCE:
+                    self._watch_values()
                     return dict(self.codes.reported)
-            failure = CloudUnreachable if isinstance(err, ElicaConnectionError) else UpdateFailed
-            raise failure(
-                translation_domain=DOMAIN,
-                translation_key=localized_key("read_failed", self.config_entry.options),
-                translation_placeholders={"error": str(err)},
-            ) from err
+            raise self._failure(err) from err
+        self._cancel("values")
+        if self._read_pause:
+            self._read_pause = timedelta(0)
+            self._set_pace()
         if self.data is None:
             # The model decides which entities exist: it is read once.
             self.features = Features.resolve(self.config_entry.options, hood.model_index)
@@ -161,9 +182,37 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         if self.hood_connected is None and hood.connected:
             # Later reads are not used: they were seen saying "false" with a working hood.
             self._note_hood(True)
-        if self.push_active and self.config_entry.options.get(OPT_AGGRESSIVE_KEEPALIVE):
-            self._run(self._wake_hood())
         return dict(self.codes.reported)
+
+    def _failure(self, err: ElicaError) -> UpdateFailed:
+        failure = CloudUnreachable if isinstance(err, ElicaConnectionError) else UpdateFailed
+        return failure(
+            translation_domain=DOMAIN,
+            translation_key=localized_key("read_failed", self.config_entry.options),
+            translation_placeholders={"error": str(err)},
+        )
+
+    @callback
+    def _watch_values(self) -> None:
+        """End the last values in time also when the next read is too far."""
+        if self._read_pause > READ_WITH_PUSH:
+            since = max(self._failing_since or 0, self._last_message)
+            self._after("values", since + VALUES_TOLERANCE - time.monotonic(), self._end_values)
+
+    @callback
+    def _end_values(self) -> None:
+        self.async_set_update_error(self._failure(ElicaLimitError("the reads are paused")))
+
+    def _slow_down(self, asked: float | None) -> None:
+        """Read less often, as the cloud asks."""
+        pace = self.update_interval or READ_WITHOUT_PUSH
+        pause = max(pace * 2, timedelta(seconds=min(asked or 0, LONGEST_READ_PAUSE.total_seconds())))
+        self._read_pause = min(pause, LONGEST_READ_PAUSE)
+        self._set_pace()
+
+    def _set_pace(self) -> None:
+        pace = READ_WITH_PUSH if self._reads_are_slow else READ_WITHOUT_PUSH
+        self.update_interval = max(pace, self._read_pause)
 
     def _note_timer(self, *, live: bool) -> None:
         """Follow the countdown of the hood."""
@@ -179,28 +228,69 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
             self.timer_end = end
 
     @property
+    def closed(self) -> bool:
+        """Tell whether the entry has been unloaded."""
+        return self._closed
+
+    @property
     def read_is_recent(self) -> bool:
         """Tell whether what only the reads bring is still worth."""
         return time.monotonic() - self._last_good_read < FILTER_TOLERANCE
-
-    async def _wake_hood(self) -> None:
-        """Repeat the current brightness: a command that changes nothing."""
-        try:
-            async with self.sending:
-                # Read here: a command may have been in the queue before this one.
-                brightness = self.codes.reported.get(Code.LIGHT)
-                if brightness is None or not self.codes.is_certain(Code.LIGHT):
-                    return
-                await self.cloud.send(self.device_id, {Code.LIGHT: brightness})
-        except ElicaError as err:
-            _LOGGER.debug("Keep-alive command failed: %s", err)
 
     # --- commands that wait for the hood
 
     @callback
     def async_ask(self, codes: dict[int, int]) -> Command:
         """Note a command that is about to be sent."""
-        return self.codes.ask(codes)
+        command = self.codes.ask(codes)
+        if self._return_codes.intersection(command.codes):
+            # The older one is not worth waiting for any more.
+            self._end_return()
+        return command
+
+    def return_end(self, begun: float) -> float:
+        """Until when a command begun at that time can wait for the hood."""
+        since = min(begun, self._lost_at) if self.hood_seen is False else begun
+        return since + RETURN_TIME
+
+    async def async_wait_return(
+        self, end: float, codes: Iterable[int] = (), since: float | None = None
+    ) -> bool:
+        """Wait for a sign of the hood; tell whether it came. One command at a time, in its turn.
+
+        A newer command for the same codes ends the wait; a sign after `since` is enough.
+        """
+        if since is not None and self._last_sign > since and self.hood_seen and not self._closed:
+            return True
+        wait = end - time.monotonic()
+        if self._closed or not self.push_active or wait <= 0:
+            return False
+        back: asyncio.Future[bool] = self.hass.loop.create_future()
+        self._return = back
+        self._return_codes = frozenset(codes)
+        self._after("return", wait, self._end_return)
+        try:
+            return await back
+        finally:
+            self._cancel("return")
+            self._return, self._return_codes = None, frozenset()
+
+    @callback
+    def _end_return(self, *, hood_back: bool = False) -> None:
+        if self._return is not None and not self._return.done():
+            self._return.set_result(hood_back)
+
+    @callback
+    def note_answer(self, command: Command, answer: CommandAnswer | None, status: int | None) -> None:
+        """Keep what the cloud said about a command, for the diagnostics."""
+        self.answers.append({
+            "time": dt_util.utcnow().isoformat(),
+            "codes": [int(code) for code in command.codes],
+            "status": answer.status if answer else status,
+            "acknowledged": answer.acknowledged if answer else None,
+            "timedout": answer.timedout if answer else None,
+            "running": answer.running if answer else None,
+        })
 
     @callback
     def async_accepted(self, command: Command) -> None:
@@ -228,7 +318,8 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
     async def _end_wait(self) -> None:
         """Look once more before saying that a command had no effect; never send it again."""
         started = time.monotonic()
-        if late := self.codes.overdue():
+        late = self.codes.overdue()
+        if late and not self._read_pause:
             await self.async_refresh()
         read = self._last_good_read >= started
         if self._closed:
@@ -246,6 +337,7 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         return f"{DOMAIN}_{self.config_entry.entry_id}"
 
     async def _show_notice(self) -> None:
+        self.counters.add("lost_commands")
         _LOGGER.warning("The hood did not carry out a command: %s", self.codes.unconfirmed)
         texts = await async_get_translations(
             self.hass, self.hass.config.language, "exceptions", [DOMAIN]
@@ -340,6 +432,7 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
     async def async_shutdown(self) -> None:
         """Release everything when the entry is unloaded."""
         self._closed = True
+        self._end_return()
         persistent_notification.async_dismiss(self.hass, self._notice_id)
         for name in list(self._timers):
             self._cancel(name)
@@ -365,8 +458,8 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         if lost:
             self._run(self._show_notice())
         self._last_message = time.monotonic()
-        self.hood_seen = True
-        self._note_hood(True)
+        self._watch_values()
+        self.push_hood_connected(True)
         self.async_set_updated_data(dict(self.codes.reported))
         # Every message puts the next read off: do not let it wait forever.
         interval = self.update_interval
@@ -376,19 +469,42 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
     @callback
     def push_hood_connected(self, connected: bool) -> None:
         """Receive a notice about the hood."""
+        if not connected and self.hood_seen is not False:
+            self._lost_at = time.monotonic()
+            self.counters.add("hood_disconnections")
         self.hood_seen = connected
+        if connected:
+            self._last_sign = time.monotonic()
+            self._end_return(hood_back=True)
         self._note_hood(connected)
 
     @callback
     def push_link_changed(self, up: bool) -> None:
         """Slow the reads down while the live messages arrive."""
-        self.push_active = up
+        was_active, self.push_active = self.push_active, up
+        if was_active and not up:
+            self.counters.add("link_losses")
         if up:
             self._cancel("link")
             self._pause = LOGIN_PAUSE
-            self.update_interval = READ_WITH_PUSH
-        elif "link" not in self._timers and self.update_interval != READ_WITHOUT_PUSH:
+            self._reads_are_slow = True
+            self._set_pace()
+            if self._told:
+                self._told = False
+                _LOGGER.info("The live messages of the hood arrive again")
+            if self._was_up and not was_active:
+                self._read_after_loss()
+            self._was_up = True
+        elif "link" not in self._timers and self._reads_are_slow:
             self._after("link", PUSH_LOSS_TOLERANCE, self._read_often)
+
+    @callback
+    def _read_after_loss(self) -> None:
+        """The messages sent in the meantime will not come any more."""
+        if self.hood_seen is False:
+            self.hood_seen = None
+        if not self._read_pause:
+            self._run(self.async_request_refresh())
 
     @callback
     def _read_often(self) -> None:
@@ -397,16 +513,28 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         self._cancel("hood")
         if self.hood_connected is False:
             self._set_hood_connected(None)
-        self.update_interval = READ_WITHOUT_PUSH
+        self._reads_are_slow = False
+        self._set_pace()
         self.codes.hurry()
         self._plan_end()
-        self._run(self.async_request_refresh())
+        if not self._read_pause:
+            self._run(self.async_request_refresh())
+
+    @callback
+    def push_problem(self, problem: str) -> None:
+        """Say once that the live messages do not arrive."""
+        level = logging.DEBUG if self._told else logging.WARNING
+        self._told = True
+        _LOGGER.log(level, "No live messages, the hood is read every 30 seconds: %s", problem)
 
     @callback
     def push_auth_rejected(self) -> None:
         """Sign in again and open a new connection, less and less often."""
         if self._closed or self._renewing:
             return
+        if "login" in self._timers:
+            # Just signed in: it is not an old password of the broker.
+            self.push_problem("access refused after a new sign-in")
         self._refused = True
         if "login" not in self._timers:
             self._renewing = True

@@ -76,7 +76,7 @@ Elimina la integración en *Configuración → Dispositivos y servicios*, elimí
 
 **La versión 1.0.0 se retirará cuando se publique la 2.0.0.** Ya no se podrá descargar. Donde ya esté instalada seguirá funcionando, pero no recibirá correcciones: actualiza en cuanto salga la 2.0.0.
 
-Las entidades y sus ID no cambian, pero el ventilador lleva ahora el nombre de la campana. En las instalaciones existentes la detección según el modelo está desactivada; puedes activarla en las opciones. Los cambios en los porcentajes del ventilador se explican en las [notas de la versión](docs/releases/2.0.0-beta.5.md) (en inglés).
+Las entidades y sus ID no cambian, pero el ventilador lleva ahora el nombre de la campana. En las instalaciones existentes la detección según el modelo está desactivada; puedes activarla en las opciones. Los cambios en los porcentajes del ventilador se explican en las [notas de la versión](docs/releases/2.0.0-beta.6.md) (en inglés).
 
 ## Opciones
 
@@ -105,7 +105,6 @@ Las opciones están en *Configuración → Dispositivos y servicios → Elica Co
 
 | Opción | Para qué sirve |
 |---|---|
-| Mantener activa la conexión de la campana | En cada lectura periódica vuelve a enviar a la campana el brillo actual. Solo para campanas que se desconectan del Wi-Fi. |
 | Servidor de las actualizaciones en tiempo real | Cámbialo solo si Elica cambia de servidor. |
 | Puerto de las actualizaciones en tiempo real | Normalmente es el 8883; la conexión siempre está cifrada. |
 
@@ -136,7 +135,7 @@ La campana no se puede controlar de forma local: sin internet o sin la nube de E
 - **Las entidades no están disponibles.** Desde hace al menos 5 minutos, la nube de Elica no responde o la campana no tiene conexión: consulta el sensor de conexión. Comprueba que la aplicación funciona y espera; la integración volverá a intentarlo automáticamente.
 - **Home Assistant te pide que vuelvas a iniciar sesión.** La contraseña ha cambiado. Introduce la nueva cuando se te pida o usa *Reconfigurar*.
 - **El sensor de conexión indica *Desconectado*.** La campana no está conectada a la nube. Comprueba su conexión Wi-Fi; si no se recupera, corta la corriente de la campana durante un minuto.
-- **Un cambio se deshace al poco tiempo.** La nube ha rechazado la orden o la campana no la ha ejecutado. Si la orden se ha rechazado, un mensaje de error explica el motivo. En los demás casos Home Assistant muestra el valor que has elegido hasta que la campana comunica su estado, como máximo durante tres minutos y medio: si la orden se ha perdido, o la campana no ha podido comunicarlo, vuelve el estado anterior y te avisa una notificación de Home Assistant, que desaparece si la confirmación llega más tarde. La integración nunca repite una orden automáticamente.
+- **Un cambio se deshace al poco tiempo.** La nube ha rechazado la orden o la campana no la ha ejecutado. Si la orden se ha rechazado, un mensaje de error explica el motivo. En los demás casos Home Assistant muestra el valor que has elegido hasta que la campana comunica su estado, como máximo durante tres minutos y medio: si la orden se ha perdido, o la campana no ha podido comunicarlo, vuelve el estado anterior y te avisa una notificación de Home Assistant, que desaparece si la confirmación llega más tarde. Si la campana se está reconectando a la nube, la orden la espera durante 30 segundos como máximo y, si la nube la rechaza porque no llega a la campana, se envía de nuevo una sola vez cuando la campana vuelve. Una orden aceptada por la nube nunca se repite.
 - **La calidad del aire aparece como *Desconocido*.** La campana solo comunica este dato mientras lo mide, normalmente en modo automático.
 
 ## Guías

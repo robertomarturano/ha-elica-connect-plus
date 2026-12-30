@@ -5,6 +5,7 @@
 
 """Base of every entity."""
 
+import time
 from collections.abc import Awaitable, Callable
 
 from homeassistant.core import Context
@@ -14,9 +15,19 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import CONF_DEVICE_NAME, DOMAIN, MANUFACTURER
 from .coordinator import ElicaCoordinator
-from .elica_api import Code, ElicaAuthError, ElicaError, ElicaResponseError, is_auto
+from .elica_api import (
+    Code,
+    CommandAnswer,
+    ElicaAuthError,
+    ElicaError,
+    ElicaResponseError,
+    is_auto,
+)
 from .localization import localized_key
 from .pending import Command
+
+# The cloud refuses with this status a command for a hood that it does not reach.
+HOOD_NOT_REACHED = 422
 
 
 class ElicaEntity(CoordinatorEntity[ElicaCoordinator]):
@@ -74,13 +85,15 @@ class ElicaControl(ElicaEntity):
     async def async_send(
         self,
         codes: dict[int, int],
-        request: Callable[[], Awaitable[None]] | None = None,
+        request: Callable[[], Awaitable[CommandAnswer]] | None = None,
         check: Callable[[], None] | None = None,
     ) -> None:
         """Send codes and show them at once; take them back if refused.
 
         A function with its own request passes it: the codes are what it will change. A check
-        raises an error if the command makes no sense any more when its turn comes.
+        raises an error if the command makes no sense any more when its turn comes. A hood that
+        has just left the cloud is awaited for a moment, and a command refused for this reason is
+        sent once more: a refused command has had no effect.
         """
         coordinator = self.coordinator
         command = coordinator.async_ask(codes)
@@ -88,11 +101,35 @@ class ElicaControl(ElicaEntity):
         sending = False
         try:
             async with coordinator.sending:
-                if check:
-                    check()
-                sending = True
-                coordinator.codes.sent(command)
-                await (request() if request else coordinator.cloud.send(coordinator.device_id, codes))
+                if coordinator.hood_seen is False:
+                    await coordinator.async_wait_return(coordinator.return_end(command.asked))
+                for again in (False, True):
+                    self._check_open()
+                    if check:
+                        check()
+                    sending, begun = True, time.monotonic()
+                    coordinator.codes.sent(command)
+                    try:
+                        answer = await (
+                            request() if request
+                            else coordinator.cloud.send(coordinator.device_id, codes)
+                        )
+                    except ElicaError as err:
+                        status = err.status if isinstance(err, ElicaResponseError) else None
+                        coordinator.note_answer(command, None, err.status)
+                        if status is None:
+                            raise
+                        coordinator.counters.add("refused_commands")
+                        sending = False
+                        coordinator.codes.refused(command)
+                        if again or status != HOOD_NOT_REACHED or not await self._is_back(command, begun):
+                            raise
+                        if coordinator.codes.settle_if_done(command):
+                            break
+                        coordinator.counters.add("repeated_commands")
+                    else:
+                        coordinator.note_answer(command, answer, None)
+                        break
         except ElicaError as err:
             status = err.status if isinstance(err, ElicaResponseError) else None
             if isinstance(err, ElicaAuthError):
@@ -113,6 +150,23 @@ class ElicaControl(ElicaEntity):
             raise
         coordinator.async_accepted(command)
         self.async_write_ha_state()
+
+    async def _is_back(self, command: Command, begun: float) -> bool:
+        """Wait for the hood after a refusal, unless a newer command takes the place of this one."""
+        coordinator = self.coordinator
+        return coordinator.codes.is_last(command) and await coordinator.async_wait_return(
+            coordinator.return_end(command.asked), command.codes, begun
+        )
+
+    def _check_open(self) -> None:
+        """Send nothing for an entry that was closed while the command waited."""
+        if self.coordinator.closed:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN,
+                translation_key=localized_key(
+                    "command_not_sent", self.coordinator.config_entry.options
+                ),
+            )
 
     def _take_back(self, command: Command, *, refused: bool) -> None:
         self.coordinator.async_failed(command, refused=refused)

@@ -76,7 +76,7 @@ Elimine a integração em *Configuração → Dispositivos & serviços*. Em segu
 
 **A versão 1.0.0 será removida quando a 2.0.0 for publicada.** Deixará de ser possível transferi-la. Onde já estiver instalada, continua a funcionar, mas não receberá correções: atualize assim que a 2.0.0 for publicada.
 
-As entidades e os respetivos ID mantêm-se, mas o ventilador passa a ter o nome do exaustor. Nas instalações existentes, o reconhecimento das funções pelo modelo está desativado; pode ativá-lo nas opções. As alterações às percentagens do ventilador são explicadas nas [notas da versão](docs/releases/2.0.0-beta.5.md) (em inglês).
+As entidades e os respetivos ID mantêm-se, mas o ventilador passa a ter o nome do exaustor. Nas instalações existentes, o reconhecimento das funções pelo modelo está desativado; pode ativá-lo nas opções. As alterações às percentagens do ventilador são explicadas nas [notas da versão](docs/releases/2.0.0-beta.6.md) (em inglês).
 
 ## Opções
 
@@ -105,7 +105,6 @@ As opções encontram-se em *Configuração → Dispositivos & serviços → Eli
 
 | Opção | Para que serve |
 |---|---|
-| Manter ativa a ligação do exaustor | Em cada leitura periódica, volta a enviar ao exaustor o brilho atual. Apenas para exaustores que perdem a ligação Wi-Fi. |
 | Servidor das atualizações em tempo real | Altere-o apenas se a Elica mudar de servidor. |
 | Porta das atualizações em tempo real | Normalmente é a 8883; a ligação é sempre encriptada. |
 
@@ -136,7 +135,7 @@ O exaustor não permite controlo local: sem internet ou sem a nuvem da Elica, n�
 - **As entidades estão indisponíveis.** Há 5 minutos que a nuvem da Elica não responde ou está sem contacto com o exaustor: consulte o sensor de ligação. Verifique se a aplicação funciona e aguarde; a integração volta a tentar automaticamente.
 - **O Home Assistant pede para iniciar sessão novamente.** A palavra-passe mudou. Introduza a nova quando lhe for pedida ou utilize *Reconfigurar*.
 - **O sensor de ligação indica *Desligado*.** O exaustor não está ligado à nuvem. Verifique a ligação Wi-Fi do exaustor; se não for restabelecida, desligue o exaustor da corrente durante um minuto.
-- **Depois de um comando, o exaustor volta ao estado anterior.** A nuvem recusou o comando ou o exaustor não o executou. Em caso de recusa, uma mensagem de erro explica o motivo. Nos outros casos, o Home Assistant apresenta o valor escolhido até o exaustor comunicar o seu estado, durante três minutos e meio no máximo: se o comando se perdeu, ou o exaustor não conseguiu comunicá-lo, volta o estado anterior e uma notificação do Home Assistant avisa; esta desaparece se a confirmação chegar mais tarde. A integração nunca repete um comando automaticamente.
+- **Depois de um comando, o exaustor volta ao estado anterior.** A nuvem recusou o comando ou o exaustor não o executou. Em caso de recusa, uma mensagem de erro explica o motivo. Nos outros casos, o Home Assistant apresenta o valor escolhido até o exaustor comunicar o seu estado, durante três minutos e meio no máximo: se o comando se perdeu, ou o exaustor não conseguiu comunicá-lo, volta o estado anterior e uma notificação do Home Assistant avisa; esta desaparece se a confirmação chegar mais tarde. Se o exaustor estiver a restabelecer a ligação à nuvem, o comando espera por ele durante 30 segundos no máximo e, se a nuvem o recusar por não conseguir contactar o exaustor, é enviado de novo uma única vez quando o exaustor voltar. Um comando aceite pela nuvem nunca é repetido.
 - **A qualidade do ar aparece como *Desconhecido*.** O exaustor só comunica este valor enquanto o mede, normalmente no modo automático.
 
 ## Guias

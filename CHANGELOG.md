@@ -5,6 +5,36 @@ All notable changes to this project are documented here. The format follows
 adheres to [Semantic Versioning](https://semver.org/). A number such as BUG-001 is
 the one of the corrected bug in the [known bugs](docs/releases/known-bugs.md).
 
+## [2.0.0-beta.6] - 2026-12-30
+
+Only on the `beta` branch, until its release.
+
+### Added
+
+- Diagnostics: disconnections of the hood, losses of the live messages, failed reads and
+  refused, repeated and lost commands, since the start and in the last 24 hours; answers of
+  the cloud to the last 20 commands
+
+### Changed
+
+- A command given while the hood is reconnecting to the cloud waits for it, up to 30 seconds.
+  If the cloud refuses it because it does not reach the hood, it is sent once more when the
+  hood is back. A command that the cloud has accepted is never sent again
+
+### Removed
+
+- **Breaking:** the option that keeps the hood awake. It did not prevent the disconnections
+  and sent a command every five minutes. The saved value is ignored
+
+### Fixed
+
+- A fault of the Elica cloud during the sign-in is no longer taken for a wrong password
+  (BUG-041)
+- The reads slow down when the cloud answers that the requests are too many (BUG-042)
+- The state is read again as soon as the live messages are back after a loss (BUG-043)
+- If the live messages cannot be received, the log says so once and the hood is read every 30
+  seconds (BUG-033)
+
 ## [2.0.0-beta.5] - 2026-12-30
 
 Only on the `beta` branch, until its release.

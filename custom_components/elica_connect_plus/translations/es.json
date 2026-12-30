@@ -342,12 +342,10 @@
       "connection": {
         "title": "Conexión",
         "data": {
-          "aggressive_keepalive": "Mantener activa la conexión de la campana",
           "mqtt_host": "Servidor de las actualizaciones en tiempo real",
           "mqtt_port": "Puerto de las actualizaciones en tiempo real"
         },
         "data_description": {
-          "aggressive_keepalive": "En cada lectura periódica vuelve a enviar a la campana el brillo actual. Solo para campanas que se desconectan del Wi-Fi.",
           "mqtt_host": "Cámbialo solo si Elica cambia de servidor.",
           "mqtt_port": "Normalmente es el 8883; la conexión siempre está cifrada."
         }
@@ -427,12 +425,10 @@
       "connection_lang_en": {
         "title": "Connection",
         "data": {
-          "aggressive_keepalive": "Keep the hood awake",
           "mqtt_host": "Server of the live messages",
           "mqtt_port": "Port of the live messages"
         },
         "data_description": {
-          "aggressive_keepalive": "At every read, repeats the current brightness to the hood. Only for hoods that leave the Wi-Fi.",
           "mqtt_host": "Change it only if Elica moves it.",
           "mqtt_port": "Normally 8883, always encrypted."
         }
@@ -512,12 +508,10 @@
       "connection_lang_it": {
         "title": "Connessione",
         "data": {
-          "aggressive_keepalive": "Mantieni attiva la connessione della cappa",
           "mqtt_host": "Server degli aggiornamenti in tempo reale",
           "mqtt_port": "Porta degli aggiornamenti in tempo reale"
         },
         "data_description": {
-          "aggressive_keepalive": "A ogni lettura periodica invia di nuovo alla cappa la luminosità attuale. Serve solo per le cappe che si scollegano dal Wi-Fi.",
           "mqtt_host": "Modificalo solo se Elica cambia server.",
           "mqtt_port": "Di norma è la 8883. La connessione è sempre cifrata."
         }
@@ -597,12 +591,10 @@
       "connection_lang_de": {
         "title": "Verbindung",
         "data": {
-          "aggressive_keepalive": "WLAN-Verbindung der Haube aktiv halten",
           "mqtt_host": "Server für Live-Aktualisierungen",
           "mqtt_port": "Port für Live-Aktualisierungen"
         },
         "data_description": {
-          "aggressive_keepalive": "Sendet der Haube bei jeder Abfrage erneut die aktuelle Helligkeit. Nur für Hauben, die die WLAN-Verbindung verlieren.",
           "mqtt_host": "Nur ändern, wenn Elica die Serveradresse ändert.",
           "mqtt_port": "Normalerweise 8883, immer verschlüsselt."
         }
@@ -682,12 +674,10 @@
       "connection_lang_es": {
         "title": "Conexión",
         "data": {
-          "aggressive_keepalive": "Mantener activa la conexión de la campana",
           "mqtt_host": "Servidor de las actualizaciones en tiempo real",
           "mqtt_port": "Puerto de las actualizaciones en tiempo real"
         },
         "data_description": {
-          "aggressive_keepalive": "En cada lectura periódica vuelve a enviar a la campana el brillo actual. Solo para campanas que se desconectan del Wi-Fi.",
           "mqtt_host": "Cámbialo solo si Elica cambia de servidor.",
           "mqtt_port": "Normalmente es el 8883; la conexión siempre está cifrada."
         }
@@ -767,12 +757,10 @@
       "connection_lang_fr": {
         "title": "Connexion",
         "data": {
-          "aggressive_keepalive": "Maintenir la hotte connectée",
           "mqtt_host": "Serveur des mises à jour en temps réel",
           "mqtt_port": "Port des mises à jour en temps réel"
         },
         "data_description": {
-          "aggressive_keepalive": "À chaque lecture périodique, renvoie à la hotte sa luminosité actuelle. À réserver aux hottes qui perdent la connexion Wi-Fi.",
           "mqtt_host": "À modifier uniquement si Elica change de serveur.",
           "mqtt_port": "Normalement 8883, toujours chiffré."
         }
@@ -852,12 +840,10 @@
       "connection_lang_nl": {
         "title": "Verbinding",
         "data": {
-          "aggressive_keepalive": "Wifiverbinding van de afzuigkap actief houden",
           "mqtt_host": "Server voor live-updates",
           "mqtt_port": "Poort voor live-updates"
         },
         "data_description": {
-          "aggressive_keepalive": "Stuurt bij elke uitlezing de huidige helderheid opnieuw naar de afzuigkap. Alleen voor afzuigkappen die de wifiverbinding verliezen.",
           "mqtt_host": "Wijzig dit alleen als Elica het serveradres verandert.",
           "mqtt_port": "Normaal 8883, altijd versleuteld."
         }
@@ -937,12 +923,10 @@
       "connection_lang_pt": {
         "title": "Ligação",
         "data": {
-          "aggressive_keepalive": "Manter ativa a ligação do exaustor",
           "mqtt_host": "Servidor das atualizações em tempo real",
           "mqtt_port": "Porta das atualizações em tempo real"
         },
         "data_description": {
-          "aggressive_keepalive": "Em cada leitura periódica, volta a enviar ao exaustor o brilho atual. Apenas para exaustores que perdem a ligação Wi-Fi.",
           "mqtt_host": "Altere-o apenas se a Elica mudar de servidor.",
           "mqtt_port": "Normalmente é a 8883; a ligação é sempre encriptada."
         }
@@ -1700,6 +1684,9 @@
     "command_failed": {
       "message": "La nube de Elica no ha respondido correctamente, así que no se sabe si la campana ha recibido la orden: {error}"
     },
+    "command_not_sent": {
+      "message": "La orden no se ha enviado porque la integración se estaba deteniendo"
+    },
     "hood_offline": {
       "message": "La nube de Elica ha rechazado la orden (HTTP {status}): en este momento la campana parece estar desconectada de la nube. Inténtalo de nuevo dentro de un minuto."
     },
@@ -1723,6 +1710,9 @@
     },
     "command_failed_lang_en": {
       "message": "The Elica cloud did not answer properly, so it is not known whether the hood received the command: {error}"
+    },
+    "command_not_sent_lang_en": {
+      "message": "The command was not sent, because the integration was stopping"
     },
     "hood_offline_lang_en": {
       "message": "The Elica cloud refused the command (HTTP {status}) because the hood seems to be disconnected from it. Try again in a minute."
@@ -1748,6 +1738,9 @@
     "command_failed_lang_it": {
       "message": "Il cloud Elica non ha risposto correttamente, quindi non si sa se la cappa abbia ricevuto il comando: {error}"
     },
+    "command_not_sent_lang_it": {
+      "message": "Il comando non è stato inviato perché l'integrazione si stava arrestando"
+    },
     "hood_offline_lang_it": {
       "message": "Il cloud Elica ha rifiutato il comando (HTTP {status}): in questo momento la cappa risulta scollegata dal cloud. Riprova tra un minuto."
     },
@@ -1771,6 +1764,9 @@
     },
     "command_failed_lang_de": {
       "message": "Die Elica-Cloud hat nicht richtig geantwortet. Ob die Haube den Befehl erhalten hat, ist daher nicht bekannt: {error}"
+    },
+    "command_not_sent_lang_de": {
+      "message": "Der Befehl wurde nicht gesendet, weil die Integration gerade beendet wurde"
     },
     "hood_offline_lang_de": {
       "message": "Die Elica-Cloud hat den Befehl abgelehnt (HTTP {status}): Die Haube ist zurzeit offenbar nicht mit der Cloud verbunden. Versuche es in einer Minute noch einmal."
@@ -1796,6 +1792,9 @@
     "command_failed_lang_es": {
       "message": "La nube de Elica no ha respondido correctamente, así que no se sabe si la campana ha recibido la orden: {error}"
     },
+    "command_not_sent_lang_es": {
+      "message": "La orden no se ha enviado porque la integración se estaba deteniendo"
+    },
     "hood_offline_lang_es": {
       "message": "La nube de Elica ha rechazado la orden (HTTP {status}): en este momento la campana parece estar desconectada de la nube. Inténtalo de nuevo dentro de un minuto."
     },
@@ -1819,6 +1818,9 @@
     },
     "command_failed_lang_fr": {
       "message": "Le cloud Elica n'a pas répondu correctement ; on ne sait donc pas si la hotte a reçu la commande : {error}"
+    },
+    "command_not_sent_lang_fr": {
+      "message": "La commande n'a pas été envoyée, car l'intégration était en cours d'arrêt"
     },
     "hood_offline_lang_fr": {
       "message": "Le cloud Elica a refusé la commande (HTTP {status}) : la hotte semble actuellement déconnectée du cloud. Réessayez dans une minute."
@@ -1844,6 +1846,9 @@
     "command_failed_lang_nl": {
       "message": "De Elica-cloud heeft niet goed geantwoord. Het is daarom niet bekend of de afzuigkap de opdracht heeft ontvangen: {error}"
     },
+    "command_not_sent_lang_nl": {
+      "message": "De opdracht is niet verzonden, omdat de integratie werd gestopt"
+    },
     "hood_offline_lang_nl": {
       "message": "De Elica-cloud heeft de opdracht geweigerd (HTTP {status}): de afzuigkap lijkt op dit moment niet met de cloud verbonden te zijn. Probeer het over een minuut opnieuw."
     },
@@ -1867,6 +1872,9 @@
     },
     "command_failed_lang_pt": {
       "message": "A nuvem da Elica não respondeu corretamente, pelo que não se sabe se o exaustor recebeu o comando: {error}"
+    },
+    "command_not_sent_lang_pt": {
+      "message": "O comando não foi enviado, porque a integração estava a ser encerrada"
     },
     "hood_offline_lang_pt": {
       "message": "A nuvem da Elica recusou o comando (HTTP {status}): neste momento, o exaustor parece estar sem ligação à nuvem. Tente novamente dentro de um minuto."

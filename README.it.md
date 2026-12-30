@@ -76,7 +76,7 @@ Elimina la voce dell'integrazione in *Impostazioni → Dispositivi e servizi*, p
 
 **La versione 1.0.0 sarà rimossa alla pubblicazione della 2.0.0.** Non sarà più possibile scaricarla. Dove è già installata continua a funzionare, ma non riceverà correzioni: aggiorna appena esce la 2.0.0.
 
-Le entità e i loro ID non cambiano; la ventola ora prende il nome della cappa. Nelle installazioni esistenti il riconoscimento in base al modello è disattivato e si può attivare nelle opzioni. Per sapere come cambiano le percentuali della ventola leggi le [note di versione](docs/releases/2.0.0-beta.5.md) (in inglese).
+Le entità e i loro ID non cambiano; la ventola ora prende il nome della cappa. Nelle installazioni esistenti il riconoscimento in base al modello è disattivato e si può attivare nelle opzioni. Per sapere come cambiano le percentuali della ventola leggi le [note di versione](docs/releases/2.0.0-beta.6.md) (in inglese).
 
 ## Opzioni
 
@@ -105,7 +105,6 @@ Le opzioni si trovano in *Impostazioni → Dispositivi e servizi → Elica Conne
 
 | Opzione | A cosa serve |
 |---|---|
-| Mantieni attiva la connessione della cappa | A ogni lettura periodica invia di nuovo alla cappa la luminosità attuale. Serve solo per le cappe che si scollegano dal Wi-Fi. |
 | Server degli aggiornamenti in tempo reale | Modificalo solo se Elica cambia server. |
 | Porta degli aggiornamenti in tempo reale | Di norma è la 8883. La connessione è sempre cifrata. |
 
@@ -136,7 +135,7 @@ La cappa non ha un controllo locale: senza internet, o se il cloud Elica non fun
 - **Le entità non sono disponibili.** Da almeno 5 minuti il cloud Elica non risponde, oppure la cappa non è connessa al cloud: controlla il sensore di collegamento. Verifica che l'app funzioni, poi attendi: l'integrazione riprova automaticamente.
 - **Home Assistant chiede di accedere di nuovo.** La password è cambiata. Inserisci quella nuova quando Home Assistant te la chiede, oppure usa *Riconfigura*.
 - **Il sensore di collegamento indica *Disconnesso*.** La cappa non è connessa al cloud. Controlla la connessione Wi-Fi della cappa; se non si ripristina, togli corrente alla cappa per un minuto.
-- **Dopo un comando la cappa torna allo stato precedente.** Il cloud ha rifiutato il comando, oppure la cappa non lo ha eseguito. Se il comando è stato rifiutato, un messaggio di errore spiega il motivo. Negli altri casi Home Assistant mostra il valore che hai scelto finché la cappa non comunica il suo stato, al massimo per tre minuti e mezzo: se il comando è andato perso, o la cappa non è riuscita a comunicarlo, torna lo stato precedente e ti avvisa una notifica di Home Assistant, che scompare se la conferma arriva più tardi. L'integrazione non ripete mai un comando da sola.
+- **Dopo un comando la cappa torna allo stato precedente.** Il cloud ha rifiutato il comando, oppure la cappa non lo ha eseguito. Se il comando è stato rifiutato, un messaggio di errore spiega il motivo. Negli altri casi Home Assistant mostra il valore che hai scelto finché la cappa non comunica il suo stato, al massimo per tre minuti e mezzo: se il comando è andato perso, o la cappa non è riuscita a comunicarlo, torna lo stato precedente e ti avvisa una notifica di Home Assistant, che scompare se la conferma arriva più tardi. Se la cappa si sta ricollegando al cloud, il comando la aspetta per un massimo di 30 secondi e, se il cloud lo rifiuta perché non raggiunge la cappa, viene inviato di nuovo una sola volta quando la cappa è tornata. Un comando accettato dal cloud non viene mai ripetuto.
 - **Il sensore della qualità dell'aria indica *Sconosciuto*.** La cappa comunica questo valore solo mentre lo misura, di solito in modalità automatica.
 
 ## Guide

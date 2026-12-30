@@ -2,6 +2,13 @@
 
 Bugs known in every release. This page is generated.
 
+## 2.0.0-beta.6
+
+- **BUG-030** (medium, open): When the cloud leaves out the state of the hood, the old values stay without an end; at the first read the fan and the lights look off instead of unknown.
+- **BUG-034** (low, open): If the cloud sends the filters in an unexpected form, every entity is unavailable.
+- **BUG-035** (low, open): If the first read does not have the model of the hood, some functions are missing until the integration is reloaded.
+- **BUG-038** (low, open): On a hood that never reports the mode of the fan, the notification of a command not confirmed can appear, or stay, although the speed has changed. Not seen on a real hood; the Illusion reports it.
+
 ## 2.0.0-beta.5
 
 - **BUG-030** (medium, open): When the cloud leaves out the state of the hood, the old values stay without an end; at the first read the fan and the lights look off instead of unknown.
@@ -9,6 +16,9 @@ Bugs known in every release. This page is generated.
 - **BUG-034** (low, open): If the cloud sends the filters in an unexpected form, every entity is unavailable.
 - **BUG-035** (low, open): If the first read does not have the model of the hood, some functions are missing until the integration is reloaded.
 - **BUG-038** (low, open): On a hood that never reports the mode of the fan, the notification of a command not confirmed can appear, or stay, although the speed has changed. Not seen on a real hood; the Illusion reports it.
+- **BUG-041** (medium, open): Some faults of the Elica cloud during the sign-in are taken for a wrong password, and Home Assistant asks to sign in again.
+- **BUG-042** (low, open): When the Elica cloud answers that the requests are too many, the reads go on at the same pace.
+- **BUG-043** (low, open): After a short loss of the live messages the state can stay old for up to five minutes.
 
 ## 2.0.0-beta.4
 
@@ -20,6 +30,9 @@ Bugs known in every release. This page is generated.
 - **BUG-038** (low, open): On a hood that never reports the mode of the fan, the notification of a command not confirmed can appear, or stay, although the speed has changed. Not seen on a real hood; the Illusion reports it.
 - **BUG-039** (medium, corrected in 2.0.0-beta.5): A command carried out by the hood but reported after two minutes is shown as undone after 40 seconds, with a notification.
 - **BUG-040** (low, corrected in 2.0.0-beta.5): If the hood ends or clears a timer and its message goes missing, the timer keeps its last value. Not seen on a real hood.
+- **BUG-041** (medium, open): Some faults of the Elica cloud during the sign-in are taken for a wrong password, and Home Assistant asks to sign in again.
+- **BUG-042** (low, open): When the Elica cloud answers that the requests are too many, the reads go on at the same pace.
+- **BUG-043** (low, open): After a short loss of the live messages the state can stay old for up to five minutes.
 
 ## 2.0.0-beta.3
 
@@ -39,6 +52,9 @@ Bugs known in every release. This page is generated.
 - **BUG-037** (medium, corrected in 2.0.0-beta.5): The switch-off timer goes back to 0 when the motor is turned on after the timer: the hood itself clears it. With the motor already on, the timer works. Seen on a real hood, the Illusion.
 - **BUG-039** (medium, corrected in 2.0.0-beta.5): A command carried out by the hood but reported after two minutes is shown as undone after 40 seconds, with a notification.
 - **BUG-040** (low, corrected in 2.0.0-beta.5): If the hood ends or clears a timer and its message goes missing, the timer keeps its last value. Not seen on a real hood.
+- **BUG-041** (medium, open): Some faults of the Elica cloud during the sign-in are taken for a wrong password, and Home Assistant asks to sign in again.
+- **BUG-042** (low, open): When the Elica cloud answers that the requests are too many, the reads go on at the same pace.
+- **BUG-043** (low, open): After a short loss of the live messages the state can stay old for up to five minutes.
 
 ## 2.0.0-beta.2
 
@@ -63,6 +79,9 @@ Bugs known in every release. This page is generated.
 - **BUG-037** (medium, corrected in 2.0.0-beta.5): The switch-off timer goes back to 0 when the motor is turned on after the timer: the hood itself clears it. With the motor already on, the timer works. Seen on a real hood, the Illusion.
 - **BUG-039** (medium, corrected in 2.0.0-beta.5): A command carried out by the hood but reported after two minutes is shown as undone after 40 seconds, with a notification.
 - **BUG-040** (low, corrected in 2.0.0-beta.5): If the hood ends or clears a timer and its message goes missing, the timer keeps its last value. Not seen on a real hood.
+- **BUG-041** (medium, open): Some faults of the Elica cloud during the sign-in are taken for a wrong password, and Home Assistant asks to sign in again.
+- **BUG-042** (low, open): When the Elica cloud answers that the requests are too many, the reads go on at the same pace.
+- **BUG-043** (low, open): After a short loss of the live messages the state can stay old for up to five minutes.
 
 ## 2.0.0-beta.1
 
@@ -88,6 +107,9 @@ Bugs known in every release. This page is generated.
 - **BUG-037** (medium, corrected in 2.0.0-beta.5): The switch-off timer goes back to 0 when the motor is turned on after the timer: the hood itself clears it. With the motor already on, the timer works. Seen on a real hood, the Illusion.
 - **BUG-039** (medium, corrected in 2.0.0-beta.5): A command carried out by the hood but reported after two minutes is shown as undone after 40 seconds, with a notification.
 - **BUG-040** (low, corrected in 2.0.0-beta.5): If the hood ends or clears a timer and its message goes missing, the timer keeps its last value. Not seen on a real hood.
+- **BUG-041** (medium, open): Some faults of the Elica cloud during the sign-in are taken for a wrong password, and Home Assistant asks to sign in again.
+- **BUG-042** (low, open): When the Elica cloud answers that the requests are too many, the reads go on at the same pace.
+- **BUG-043** (low, open): After a short loss of the live messages the state can stay old for up to five minutes.
 
 ## 1.0.0
 
@@ -103,3 +125,6 @@ Bugs known in every release. This page is generated.
 - **BUG-013** (low, corrected in 2.0.0-beta.1): The device page shows the cloud identifier as the serial number of the hood.
 - **BUG-014** (low, corrected in 2.0.0-beta.1): The Alexa example for the skill set up by hand does not say the language: Home Assistant then uses American English.
 - **BUG-023** (low, corrected in 2.0.0-beta.3): An option emptied in the dialog keeps its old value without a word. Write 0 for a code, or the original address of the server.
+- **BUG-041** (medium, open): Some faults of the Elica cloud during the sign-in are taken for a wrong password, and Home Assistant asks to sign in again.
+- **BUG-042** (low, open): When the Elica cloud answers that the requests are too many, the reads go on at the same pace.
+- **BUG-043** (low, open): After a short loss of the live messages the state can stay old for up to five minutes.

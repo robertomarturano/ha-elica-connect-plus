@@ -38,7 +38,6 @@ from .const import (
     DEFAULT_MQTT_HOST,
     DEFAULT_MQTT_PORT,
     DOMAIN,
-    OPT_AGGRESSIVE_KEEPALIVE,
     OPT_AUTO_FEATURES,
     OPT_CAP_AIR_QUALITY,
     OPT_CAP_AMBIENT_BRIGHTNESS,
@@ -55,7 +54,7 @@ from .const import (
     OPT_SPEED_TEXT_SENSOR,
 )
 from .coordinator import ElicaConfigEntry
-from .elica_api import CloudClient, ElicaAuthError, ElicaConnectionError, Hood, Session
+from .elica_api import CloudClient, ElicaAuthError, ElicaError, Hood, Session
 from .localization import AUTOMATIC, LANGUAGES, language_choice, localized_key
 
 if TYPE_CHECKING:
@@ -88,7 +87,6 @@ PAGES: dict[str, tuple[tuple[str, Any, Any], ...]] = {
         (OPT_CAP_SPEED_TIMER, 0, _number(0, 999)),
     ),
     "connection": (
-        (OPT_AGGRESSIVE_KEEPALIVE, False, BooleanSelector()),
         (OPT_MQTT_HOST, DEFAULT_MQTT_HOST, TextSelector()),
         (OPT_MQTT_PORT, DEFAULT_MQTT_PORT, _number(1, 65535)),
     ),
@@ -142,7 +140,7 @@ class ElicaConfigFlow(ConfigFlow, domain=DOMAIN):
             hoods = await CloudClient(session).devices()
         except ElicaAuthError:
             return "invalid_auth"
-        except ElicaConnectionError:
+        except ElicaError:
             return "cannot_connect"
         except Exception:
             _LOGGER.exception("The Elica account could not be read")

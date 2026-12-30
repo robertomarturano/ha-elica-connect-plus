@@ -12,7 +12,7 @@ there before is on screen again.
 
 import time
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from .elica_api import Code, is_auto
 
@@ -34,8 +34,13 @@ class Command:
     number: int
     codes: tuple[int, ...]
     asked: float
-    # False while it waits for its turn.
+    # False while it waits for its turn, and after a refusal.
     sent: bool = False
+    tried: bool = False
+    # When it was first sent no older command could still change its codes. Decided then: what
+    # the hood says later about the older one does not tell whether it can still act.
+    alone: bool = False
+    wishes: dict[int, Wish] = field(default_factory=dict, repr=False)
     # Both None until the cloud has accepted it.
     accepted: float | None = None
     end: float | None = None
@@ -108,6 +113,28 @@ class HoodCodes:
     def is_certain(self, code: int) -> bool:
         """Tell whether no command can still change what the hood has reported."""
         return code not in self._queues and code not in self._doubts
+
+    def refused(self, command: Command) -> None:
+        """It has had no effect: until it is sent again no message can answer it."""
+        command.sent = False
+
+    def settle_if_done(self, command: Command) -> bool:
+        """Tell whether the hood has said, since the command was asked, that it is as asked.
+
+        Never after an older command that could still act: then only sending again is safe.
+        """
+        # The hood reports only the changes: one code is enough, the rest was already as asked.
+        done = command.alone and any(
+            self._reported_at.get(code, 0) > command.asked for code in command.codes
+        ) and all(self._is_done(code, wish) for code, wish in command.wishes.items())
+        if done:
+            self._settle(command)
+        return done
+
+    def is_last(self, command: Command) -> bool:
+        """Tell whether nothing newer was asked for its codes."""
+        return all(queue[-1].command.number <= command.number
+                   for code in command.codes if (queue := self._queues.get(code)))
 
     # --- what the hood says
 
@@ -205,12 +232,23 @@ class HoodCodes:
             unsure = value is not None and before == value
             # Automatic mode asks for no speed.
             asked = tuple(old for old in older if old.value is not None) if unsure else ()
-            queue.append(Wish(command, value, before, idle, asked))
+            command.wishes[code] = Wish(command, value, before, idle, asked)
+            queue.append(command.wishes[code])
         return command
 
     def sent(self, command: Command) -> None:
-        """It is its turn: from now on the hood can answer it."""
-        command.sent = True
+        """It is its turn: from now on the hood can answer it. Also when it is sent again."""
+        if not command.tried:
+            command.alone = all(
+                self._queues[code][0] is wish and code not in self._doubts
+                for code, wish in command.wishes.items()
+            )
+        for code, wish in command.wishes.items():
+            # A message during the first request may have answered it too early.
+            queue = self._queues.setdefault(code, [])
+            if wish not in queue:
+                queue.append(wish)
+        command.sent = command.tried = True
 
     def accepted(self, command: Command) -> None:
         """The cloud has taken the command: it replaces the older ones, and the hood has its time."""

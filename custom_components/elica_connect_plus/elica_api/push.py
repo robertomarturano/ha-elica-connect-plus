@@ -39,7 +39,10 @@ class PushListener(Protocol):
         """Our link with the broker went up or down."""
 
     def push_auth_rejected(self) -> None:
-        """The broker refused the credentials."""
+        """The broker refused the credentials or the subscription."""
+
+    def push_problem(self, problem: str) -> None:
+        """The live messages do not arrive."""
 
 
 class PushClient:
@@ -79,6 +82,8 @@ class PushClient:
         client.tls_set_context(self._tls_context)
         client.reconnect_delay_set(min_delay=1, max_delay=120)
         client.on_connect = self._on_connect
+        client.on_connect_fail = self._on_connect_fail
+        client.on_subscribe = self._on_subscribe
         client.on_disconnect = self._on_disconnect
         client.on_message = self._on_message
         self._client = client
@@ -112,11 +117,27 @@ class PushClient:
     def _on_connect(self, client: Any, _userdata: Any, _flags: Any, reason: Any, _props: Any) -> None:
         if not reason.is_failure:
             client.subscribe(self._topic, qos=1)
-            self._deliver(self._listener.push_link_changed, True)
         elif reason.value in _CREDENTIALS_REFUSED:
             self._deliver(self._listener.push_auth_rejected)
         else:
-            _LOGGER.debug("Broker not available: %s", reason)
+            self._tell(f"broker not available: {reason}")
+
+    def _on_connect_fail(self, _client: Any, _userdata: Any) -> None:
+        self._tell("broker not reachable")
+
+    def _on_subscribe(
+        self, _client: Any, _userdata: Any, _mid: Any, reasons: Any, _props: Any
+    ) -> None:
+        # Only now the messages can arrive.
+        if any(reason.is_failure for reason in reasons):
+            self._tell("subscription refused")
+            # paho would not ask again on a link that is up: a new sign-in does, less and less often.
+            self._deliver(self._listener.push_auth_rejected)
+        else:
+            self._deliver(self._listener.push_link_changed, True)
+
+    def _tell(self, problem: str) -> None:
+        self._deliver(self._listener.push_problem, problem)
 
     def _on_disconnect(self, _client: Any, _userdata: Any, _flags: Any, reason: Any, _props: Any) -> None:
         _LOGGER.debug("Broker link lost: %s", reason)

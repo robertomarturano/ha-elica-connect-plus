@@ -15,7 +15,7 @@ from typing import Any
 
 import aiohttp
 
-from .errors import ElicaAuthError, ElicaConnectionError, ElicaResponseError
+from .errors import ElicaAuthError, ElicaConnectionError, ElicaLimitError, ElicaResponseError
 
 BASE_URL = "https://cloudprod.elica.com/eiot-api/v1"
 
@@ -28,7 +28,8 @@ _APPLICATION_UUID = "c48d13c2352cc536"
 
 _REQUEST_TIMEOUT = aiohttp.ClientTimeout(total=20)
 _RENEW_BEFORE_END = 120
-_REFUSED = (400, 401, 403)
+# Errors of a sign-in that speak of the account; the others are faults (RFC 6749, 5.2).
+_ACCOUNT_ERRORS = ("invalid_grant", "access_denied", "unauthorized")
 
 
 @dataclass(frozen=True, slots=True)
@@ -47,6 +48,22 @@ def _claims(token: str) -> Mapping[str, Any]:
     except (IndexError, ValueError):
         return {}
     return claims if isinstance(claims, Mapping) else {}
+
+
+def _is_refusal(status: int, text: str) -> bool:
+    """Tell a refused account from a fault: also a filter in between answers 400 or 403."""
+    if status not in (400, 403):
+        return status == 401
+    try:
+        answer = json.loads(text)
+    except ValueError:
+        return False
+    return isinstance(answer, Mapping) and answer.get("error") in _ACCOUNT_ERRORS
+
+
+def _seconds(value: str | None) -> float | None:
+    """Pause asked by the cloud; the form with a date is not used."""
+    return float(value) if value and value.isascii() and value.isdigit() else None
 
 
 class Session:
@@ -82,10 +99,13 @@ class Session:
                 timeout=_REQUEST_TIMEOUT,
             ) as reply:
                 status, text = reply.status, await reply.text()
+                pause = _seconds(reply.headers.get("Retry-After"))
         except (aiohttp.ClientError, TimeoutError, UnicodeDecodeError) as err:
             raise ElicaConnectionError(f"Elica cloud not reachable: {type(err).__name__}") from err
-        if status == 429 or status >= 500:
-            raise ElicaConnectionError(f"Elica cloud out of service (HTTP {status})")
+        if status == 429:
+            raise ElicaLimitError("Too many requests for the Elica cloud (HTTP 429)", pause)
+        if status >= 500:
+            raise ElicaConnectionError(f"Elica cloud out of service (HTTP {status})", status)
         return status, text
 
     async def login(self) -> None:
@@ -139,7 +159,7 @@ class Session:
             headers={"Authorization": f"Basic {basic}"},
             data={**form, "app_uuid": _APPLICATION_UUID},
         )
-        if status in _REFUSED:
+        if _is_refusal(status, text):
             raise ElicaAuthError("The Elica account was refused")
         answer = decode(status, text)
         token = answer.get("access_token") if isinstance(answer, Mapping) else None

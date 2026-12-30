@@ -76,7 +76,7 @@ Verwijder de integratie onder *Instellingen → Apparaten en diensten*. Verwijde
 
 **Versie 1.0.0 wordt verwijderd zodra 2.0.0 is gepubliceerd.** Je kunt haar dan niet meer downloaden. Waar ze al is geïnstalleerd, blijft ze werken, maar ze krijgt geen correcties meer: werk bij zodra 2.0.0 uitkomt.
 
-De entiteiten en hun ID's blijven gelijk. Alleen de weergegeven naam van de ventilator verandert: die is nu gelijk aan de naam van de afzuigkap. Bij bestaande installaties staat de optie *Functies herkennen aan het model* uit. Schakel die zelf in als je de functies van het model wilt gebruiken. In de [release-opmerkingen](docs/releases/2.0.0-beta.5.md) (in het Engels) lees je wat er aan de percentages van de ventilator verandert.
+De entiteiten en hun ID's blijven gelijk. Alleen de weergegeven naam van de ventilator verandert: die is nu gelijk aan de naam van de afzuigkap. Bij bestaande installaties staat de optie *Functies herkennen aan het model* uit. Schakel die zelf in als je de functies van het model wilt gebruiken. In de [release-opmerkingen](docs/releases/2.0.0-beta.6.md) (in het Engels) lees je wat er aan de percentages van de ventilator verandert.
 
 ## Opties
 
@@ -105,7 +105,6 @@ Je vindt de opties in *Instellingen → Apparaten en diensten → Elica Connect 
 
 | Optie | Wat de optie doet |
 |---|---|
-| Wifiverbinding van de afzuigkap actief houden | Stuurt bij elke uitlezing de huidige helderheid opnieuw naar de afzuigkap. Alleen voor afzuigkappen die de wifiverbinding verliezen. |
 | Server voor live-updates | Wijzig dit alleen als Elica het serveradres verandert. |
 | Poort voor live-updates | Normaal 8883, altijd versleuteld. |
 
@@ -136,7 +135,7 @@ De afzuigkap heeft geen lokale bediening. Zonder internet of zonder de Elica-clo
 - **De entiteiten zijn niet beschikbaar.** De Elica-cloud reageert al 5 minuten niet, of de afzuigkap is al 5 minuten niet met de cloud verbonden. De verbindingssensor laat zien wat er aan de hand is. Controleer of de app werkt en wacht daarna even: de integratie probeert het automatisch opnieuw.
 - **Home Assistant vraagt je om je opnieuw aan te melden.** Het wachtwoord is gewijzigd. Vul het nieuwe wachtwoord in bij het verzoek om je opnieuw aan te melden, of kies *Opnieuw configureren*.
 - **De verbindingssensor toont *Verbroken*.** De afzuigkap heeft geen verbinding met de cloud. Controleer de wifiverbinding. Komt de verbinding niet terug, haal de afzuigkap dan een minuut van de stroom.
-- **Na een opdracht keert de afzuigkap terug naar de vorige toestand.** De cloud heeft de opdracht geweigerd of de afzuigkap heeft die niet uitgevoerd. Bij een weigering lees je de reden in een foutmelding. In de andere gevallen toont Home Assistant de gekozen waarde tot de afzuigkap haar toestand meldt, hooguit drieënhalve minuut. Is de opdracht verloren gegaan of kon de afzuigkap dat niet melden, dan verschijnt de vorige toestand weer en krijg je een melding in Home Assistant. Die verdwijnt als de bevestiging later alsnog binnenkomt. De integratie herhaalt een opdracht nooit automatisch.
+- **Na een opdracht keert de afzuigkap terug naar de vorige toestand.** De cloud heeft de opdracht geweigerd of de afzuigkap heeft die niet uitgevoerd. Bij een weigering lees je de reden in een foutmelding. In de andere gevallen toont Home Assistant de gekozen waarde tot de afzuigkap haar toestand meldt, hooguit drieënhalve minuut. Is de opdracht verloren gegaan of kon de afzuigkap dat niet melden, dan verschijnt de vorige toestand weer en krijg je een melding in Home Assistant. Die verdwijnt als de bevestiging later alsnog binnenkomt. Maakt de afzuigkap net opnieuw verbinding met de cloud, dan wacht de opdracht daar hooguit 30 seconden op. Weigert de cloud de opdracht omdat de afzuigkap niet bereikbaar is, dan wordt die één keer opnieuw verzonden zodra de afzuigkap terug is. Een opdracht die de cloud heeft geaccepteerd, wordt nooit herhaald.
 - **De luchtkwaliteit is onbekend.** De afzuigkap geeft de luchtkwaliteit alleen door zolang hij die meet, meestal in de automatische modus.
 
 ## Handleidingen

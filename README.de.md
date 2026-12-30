@@ -76,7 +76,7 @@ Lösche den Eintrag unter *Einstellungen → Geräte & Dienste*. Entferne die In
 
 **Die Version 1.0.0 wird mit der Veröffentlichung von 2.0.0 entfernt.** Sie lässt sich dann nicht mehr herunterladen. Wo sie bereits installiert ist, funktioniert sie weiter, erhält aber keine Korrekturen mehr: Aktualisiere, sobald 2.0.0 erscheint.
 
-Die Entitäten und ihre IDs bleiben gleich, nur der Lüfter trägt jetzt den Namen der Haube. Bei bestehenden Installationen ist die Erkennung anhand des Modells deaktiviert. Du kannst sie in den Optionen aktivieren. Was sich an den Prozentwerten des Lüfters ändert, steht in den [Versionshinweisen](docs/releases/2.0.0-beta.5.md) (auf Englisch).
+Die Entitäten und ihre IDs bleiben gleich, nur der Lüfter trägt jetzt den Namen der Haube. Bei bestehenden Installationen ist die Erkennung anhand des Modells deaktiviert. Du kannst sie in den Optionen aktivieren. Was sich an den Prozentwerten des Lüfters ändert, steht in den [Versionshinweisen](docs/releases/2.0.0-beta.6.md) (auf Englisch).
 
 ## Optionen
 
@@ -105,7 +105,6 @@ Du findest die Optionen unter *Einstellungen → Geräte & Dienste → Elica Con
 
 | Option | Wirkung |
 |---|---|
-| WLAN-Verbindung der Haube aktiv halten | Sendet der Haube bei jeder Abfrage erneut die aktuelle Helligkeit. Nur für Hauben, die die WLAN-Verbindung verlieren. |
 | Server für Live-Aktualisierungen | Nur ändern, wenn Elica die Serveradresse ändert. |
 | Port für Live-Aktualisierungen | Normalerweise 8883, immer verschlüsselt. |
 
@@ -136,7 +135,7 @@ Die Haube lässt sich nicht lokal steuern. Ohne Internet oder ohne die Elica-Clo
 - **Die Entitäten sind nicht verfügbar.** Seit 5 Minuten antwortet entweder die Elica-Cloud nicht, oder die Haube ist nicht mit ihr verbunden. Welcher Fall vorliegt, siehst du am Verbindungssensor. Prüfe, ob die App funktioniert, und warte dann ab. Die Integration versucht es automatisch erneut.
 - **Home Assistant verlangt eine neue Anmeldung.** Das Passwort hat sich geändert. Gib das neue in der Aufforderung zur erneuten Anmeldung ein oder wähle *Neu konfigurieren*.
 - **Der Verbindungssensor zeigt *Getrennt*.** Die Haube ist nicht mit der Cloud verbunden. Prüfe ihre WLAN-Verbindung. Hilft das nicht, trenne die Haube eine Minute lang vom Strom.
-- **Nach einem Befehl kehrt die Haube in den vorherigen Zustand zurück.** Die Cloud hat den Befehl abgelehnt, oder die Haube hat ihn nicht ausgeführt. Bei einer Ablehnung nennt eine Fehlermeldung den Grund. Andernfalls zeigt Home Assistant den gewählten Wert an, bis die Haube ihren Zustand meldet, höchstens dreieinhalb Minuten lang. Ist der Befehl verloren gegangen oder konnte die Haube es nicht melden, erscheint wieder der vorherige Zustand, und eine Benachrichtigung in Home Assistant weist dich darauf hin. Sie verschwindet, wenn die Bestätigung später eintrifft. Die Integration wiederholt einen Befehl nie automatisch.
+- **Nach einem Befehl kehrt die Haube in den vorherigen Zustand zurück.** Die Cloud hat den Befehl abgelehnt, oder die Haube hat ihn nicht ausgeführt. Bei einer Ablehnung nennt eine Fehlermeldung den Grund. Andernfalls zeigt Home Assistant den gewählten Wert an, bis die Haube ihren Zustand meldet, höchstens dreieinhalb Minuten lang. Ist der Befehl verloren gegangen oder konnte die Haube es nicht melden, erscheint wieder der vorherige Zustand, und eine Benachrichtigung in Home Assistant weist dich darauf hin. Sie verschwindet, wenn die Bestätigung später eintrifft. Während die Haube sich wieder mit der Cloud verbindet, wartet ein Befehl bis zu 30 Sekunden auf sie. Lehnt die Cloud ihn ab, weil sie die Haube nicht erreicht, sendet ihn die Integration ein einziges Mal erneut, sobald die Haube wieder da ist. Ein von der Cloud angenommener Befehl wird nie wiederholt.
 - **Die Luftqualität ist unbekannt.** Die Haube übermittelt sie nur, während sie misst, also meist im Automatikbetrieb.
 
 ## Anleitungen
