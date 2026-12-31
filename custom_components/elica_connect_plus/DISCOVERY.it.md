@@ -26,7 +26,7 @@ I codici 11, 72, 128, 129 e 131, il significato del codice 5 e i valori 20, 24 e
 
 ## Usare la ricerca dei codici
 
-1. In *Impostazioni → Dispositivi e servizi → Elica Connect Plus → Configura → Supporto e discovery* attiva **Ricerca dei codici: scrivili nel registro**. Non serve riavviare Home Assistant.
+1. In *Impostazioni → Dispositivi e servizi → Elica Connect Plus → Configura → Supporto e discovery → Ricerca dei codici* attiva **Ricerca dei codici: scrivili nel registro**. Non serve riavviare Home Assistant.
 2. Apri *Impostazioni → Sistema → Registri*, scegli *Mostra i registri grezzi* dal menu ⋮ e cerca `DISCOVERY`.
 3. Cambia **una sola** impostazione con l'app o il telecomando. Il registro mostra il codice che è cambiato, per esempio `🔍 DISCOVERY | changes: 97 (light_color): 50→0`. Un codice dal significato sconosciuto è contrassegnato con `[UNKNOWN]`.
 4. Per averne conferma, riporta l'impostazione al valore di prima e controlla che cambi lo stesso codice.

@@ -14,6 +14,7 @@ from .coordinator import ElicaConfigEntry, ElicaCoordinator
 from .discovery import async_set_log_level
 from .elica_api import CloudClient, Session
 from .frontend import async_setup_scripts
+from .log_lines import start as keep_last_lines
 
 PLATFORMS = [
     Platform.BINARY_SENSOR,
@@ -27,6 +28,7 @@ PLATFORMS = [
 
 async def async_setup_entry(hass: HomeAssistant, entry: ElicaConfigEntry) -> bool:
     """Read the hood, create its entities, then listen to the live messages."""
+    keep_last_lines()
     session = Session(
         async_get_clientsession(hass), entry.data[CONF_EMAIL], entry.data[CONF_PASSWORD]
     )

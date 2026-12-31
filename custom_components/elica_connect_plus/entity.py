@@ -55,8 +55,9 @@ class ElicaEntity(CoordinatorEntity[ElicaCoordinator]):
     @property
     def available(self) -> bool:
         """The cloud answers and, where needed, reaches the hood."""
-        lost = self._needs_hood and self.coordinator.hood_connected is False
-        return super().available and not lost
+        coordinator = self.coordinator
+        lost = coordinator.hood_connected is False or not coordinator.state_is_recent
+        return super().available and not (self._needs_hood and lost)
 
     def code(self, code: int) -> int | None:
         """Value of a code, as the hood reports it."""

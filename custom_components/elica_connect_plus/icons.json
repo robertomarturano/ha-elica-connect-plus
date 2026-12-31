@@ -162,6 +162,12 @@
       "timer_end": {
         "default": "mdi:timer-check-outline"
       },
+      "light_level": {
+        "default": "mdi:brightness-6"
+      },
+      "light_tone": {
+        "default": "mdi:palette"
+      },
       "filter_lang_en": {
         "default": "mdi:air-filter"
       },
@@ -308,6 +314,48 @@
       },
       "timer_end_lang_pt": {
         "default": "mdi:timer-check-outline"
+      },
+      "light_level_lang_en": {
+        "default": "mdi:brightness-6"
+      },
+      "light_level_lang_it": {
+        "default": "mdi:brightness-6"
+      },
+      "light_level_lang_de": {
+        "default": "mdi:brightness-6"
+      },
+      "light_level_lang_es": {
+        "default": "mdi:brightness-6"
+      },
+      "light_level_lang_fr": {
+        "default": "mdi:brightness-6"
+      },
+      "light_level_lang_nl": {
+        "default": "mdi:brightness-6"
+      },
+      "light_level_lang_pt": {
+        "default": "mdi:brightness-6"
+      },
+      "light_tone_lang_en": {
+        "default": "mdi:palette"
+      },
+      "light_tone_lang_it": {
+        "default": "mdi:palette"
+      },
+      "light_tone_lang_de": {
+        "default": "mdi:palette"
+      },
+      "light_tone_lang_es": {
+        "default": "mdi:palette"
+      },
+      "light_tone_lang_fr": {
+        "default": "mdi:palette"
+      },
+      "light_tone_lang_nl": {
+        "default": "mdi:palette"
+      },
+      "light_tone_lang_pt": {
+        "default": "mdi:palette"
       }
     },
     "update": {

@@ -27,6 +27,8 @@ Cada versión de la integración se prueba con todas las versiones mensuales de 
 - **Ventilador**, con el nombre de la campana — velocidades predefinidas (baja, media, alta, intensiva y boost) y modo automático
 - **Luz** — brillo, blanco regulable y cinco tonos predefinidos
 - **Luz ambiental** — segunda luz, si la campana la tiene
+- **Brillo de la luz** — porcentaje mientras la luz está encendida; con la luz apagada, el valor es desconocido
+- **Tono de la luz** — mientras la luz está encendida, nombre y temperatura en kelvin, por ejemplo *Cálida (3650 K)*; solo con blanco regulable
 - **Temporizador** — minutos que faltan para que la campana se apague
 - **Fin del temporizador** — hora a la que el temporizador apaga el motor
 - **Filtro** — eficiencia del filtro de grasa, en porcentaje
@@ -76,7 +78,7 @@ Elimina la integración en *Configuración → Dispositivos y servicios*, elimí
 
 **La versión 1.0.0 se retirará cuando se publique la 2.0.0.** Ya no se podrá descargar. Donde ya esté instalada seguirá funcionando, pero no recibirá correcciones: actualiza en cuanto salga la 2.0.0.
 
-Las entidades y sus ID no cambian, pero el ventilador lleva ahora el nombre de la campana. En las instalaciones existentes la detección según el modelo está desactivada; puedes activarla en las opciones. Los cambios en los porcentajes del ventilador se explican en las [notas de la versión](docs/releases/2.0.0-beta.6.md) (en inglés).
+Las entidades y sus ID no cambian, pero el ventilador lleva ahora el nombre de la campana. En las instalaciones existentes la detección según el modelo está desactivada; puedes activarla en las opciones. Los cambios en los porcentajes del ventilador se explican en las [notas de la versión](docs/releases/2.0.0-beta.8.md) (en inglés).
 
 ## Opciones
 
@@ -122,6 +124,8 @@ Las opciones están en *Configuración → Dispositivos y servicios → Elica Co
 
 ### Soporte y discovery
 
+Con *Informar de un problema* describes lo ocurrido, lees y descargas un archivo con los datos técnicos y abres en GitHub el informe ya rellenado. La integración no envía nada: eres tú quien adjunta el archivo y envía el informe con su cuenta de GitHub.
+
 | Opción | Para qué sirve |
 |---|---|
 | Búsqueda de códigos: anotar los cambios en el registro | Cada cambio se anota con el prefijo 🔍 DISCOVERY. Desactiva la opción cuando termines, porque el registro crece muy deprisa. |
@@ -137,6 +141,7 @@ La campana no se puede controlar de forma local: sin internet o sin la nube de E
 - **El sensor de conexión indica *Desconectado*.** La campana no está conectada a la nube. Comprueba su conexión Wi-Fi; si no se recupera, corta la corriente de la campana durante un minuto.
 - **Un cambio se deshace al poco tiempo.** La nube ha rechazado la orden o la campana no la ha ejecutado. Si la orden se ha rechazado, un mensaje de error explica el motivo. En los demás casos Home Assistant muestra el valor que has elegido hasta que la campana comunica su estado, como máximo durante tres minutos y medio: si la orden se ha perdido, o la campana no ha podido comunicarlo, vuelve el estado anterior y te avisa una notificación de Home Assistant, que desaparece si la confirmación llega más tarde. Si la campana se está reconectando a la nube, la orden la espera durante 30 segundos como máximo y, si la nube la rechaza porque no llega a la campana, se envía de nuevo una sola vez cuando la campana vuelve. Una orden aceptada por la nube nunca se repite.
 - **La calidad del aire aparece como *Desconocido*.** La campana solo comunica este dato mientras lo mide, normalmente en modo automático.
+- **El problema continúa.** Informa de él en *Configuración → Dispositivos y servicios → Elica Connect Plus → Configurar → Soporte y discovery → Informar de un problema*.
 
 ## Guías
 

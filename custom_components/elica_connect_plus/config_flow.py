@@ -10,6 +10,7 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any
 
 from homeassistant.config_entries import (
+    ConfigEntryState,
     ConfigFlow,
     ConfigFlowResult,
     OptionsFlow,
@@ -38,6 +39,7 @@ from .const import (
     DEFAULT_MQTT_HOST,
     DEFAULT_MQTT_PORT,
     DOMAIN,
+    GITHUB_REPOSITORY,
     OPT_AUTO_FEATURES,
     OPT_CAP_AIR_QUALITY,
     OPT_CAP_AMBIENT_BRIGHTNESS,
@@ -56,6 +58,7 @@ from .const import (
 from .coordinator import ElicaConfigEntry
 from .elica_api import CloudClient, ElicaAuthError, ElicaError, Hood, Session
 from .localization import AUTOMATIC, LANGUAGES, language_choice, localized_key
+from .problem_report import async_report_content, download_link, issue_address
 
 if TYPE_CHECKING:
     # From 2026.10 Home Assistant serves this library under the old name.
@@ -91,9 +94,12 @@ PAGES: dict[str, tuple[tuple[str, Any, Any], ...]] = {
         (OPT_MQTT_PORT, DEFAULT_MQTT_PORT, _number(1, 65535)),
     ),
     "release_check": ((OPT_CHECK_RELEASES, True, BooleanSelector()),),
-    "support": ((OPT_DISCOVERY_MODE, False, BooleanSelector()),),
+    "discovery": ((OPT_DISCOVERY_MODE, False, BooleanSelector()),),
 }
 MENU = ["functions", "codes", "connection", "language", "release_check", "support"]
+SUPPORT_MENU = ["report", "discovery"]
+CONF_DESCRIPTION = "description"
+CONF_CONTENT = "content"
 
 
 def _account_form(email: str) -> vol.Schema:
@@ -231,6 +237,8 @@ class ElicaConfigFlow(ConfigFlow, domain=DOMAIN):
 class ElicaOptionsFlow(OptionsFlowWithReload):
     """A menu of pages; each one saves its own options and keeps the others."""
 
+    _description = ""
+
     def _key(self, key: str) -> str:
         return localized_key(key, self.config_entry.options)
 
@@ -280,8 +288,67 @@ class ElicaOptionsFlow(OptionsFlowWithReload):
     async def async_step_support(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
+        """Show what helps to solve a problem."""
+        return self.async_show_menu(step_id=self._key("support"), menu_options=SUPPORT_MENU)
+
+    async def async_step_discovery(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
         """Search of the codes."""
-        return await self._page("support", user_input)
+        return await self._page("discovery", user_input)
+
+    def _not_loaded(self) -> ConfigFlowResult:
+        issues = f"https://github.com/{GITHUB_REPOSITORY}/issues/new/choose"
+        return self.async_abort(
+            reason=self._key("not_loaded"), description_placeholders={"issues": issues}
+        )
+
+    async def async_step_report(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Describe a problem."""
+        entry: ElicaConfigEntry = self.config_entry
+        if entry.state is not ConfigEntryState.LOADED:
+            return self._not_loaded()
+        errors, text = {}, ""
+        if user_input is not None:
+            text = user_input[CONF_DESCRIPTION]
+            if not text.strip():
+                errors[CONF_DESCRIPTION] = self._key("no_description")
+            elif issue_address(self.hass, entry, text) is None:
+                errors[CONF_DESCRIPTION] = self._key("description_too_long")
+            else:
+                self._description = text
+                return await self.async_step_report_ready()
+        field = vol.Required(CONF_DESCRIPTION, description={"suggested_value": text})
+        schema = vol.Schema({field: TextSelector(TextSelectorConfig(multiline=True))})
+        return self.async_show_form(
+            step_id=self._key("report"), data_schema=schema, errors=errors, last_step=False
+        )
+
+    async def async_step_report_ready(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Show what the file holds, and the two links. Nothing is sent and nothing is saved."""
+        entry: ElicaConfigEntry = self.config_entry
+        if user_input is not None:
+            return self.async_create_entry(data=dict(entry.options))
+        if entry.state is not ConfigEntryState.LOADED:
+            return self._not_loaded()
+        content = await async_report_content(self.hass, entry)
+        field = vol.Optional(CONF_CONTENT, description={"suggested_value": content})
+        schema = vol.Schema(
+            {field: TextSelector(TextSelectorConfig(multiline=True, read_only=True))}
+        )
+        return self.async_show_form(
+            step_id=self._key("report_ready"),
+            data_schema=schema,
+            description_placeholders={
+                "file": download_link(self.hass, entry),
+                "issue": issue_address(self.hass, entry, self._description) or "",
+            },
+            last_step=True,
+        )
 
     async def async_step_language(
         self, user_input: dict[str, Any] | None = None
@@ -304,7 +371,7 @@ class ElicaOptionsFlow(OptionsFlowWithReload):
 for _language in LANGUAGES:
     for _flow, _steps in (
         (ElicaConfigFlow, ("reauth_confirm", "reconfigure")),
-        (ElicaOptionsFlow, ("init", *MENU)),
+        (ElicaOptionsFlow, ("init", *MENU, *SUPPORT_MENU, "report_ready")),
     ):
         for _step in _steps:
             _method = f"async_step_{_step}"

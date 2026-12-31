@@ -7,6 +7,9 @@ name: Bug report
 description: Something is not working
 labels: [bug]
 body:
+  - type: markdown
+    attributes:
+      value: "From version 2.0.0-beta.8 the integration fills in this form and prepares the file to attach: Settings → Devices & services → Elica Connect Plus → Configure → Support and discovery → Report a problem."
   - type: input
     id: ha-version
     attributes:

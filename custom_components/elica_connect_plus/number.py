@@ -42,9 +42,10 @@ class ElicaTimer(ElicaControl, NumberEntity):
     _attr_native_unit_of_measurement = UnitOfTime.MINUTES
 
     @property
-    def native_value(self) -> int:
-        """Minutes left."""
-        return self.code(self.coordinator.features.timer) or 0
+    def native_value(self) -> int | None:
+        """Minutes left. The cloud leaves the timer out while there is none."""
+        minutes = self.code(self.coordinator.features.timer)
+        return 0 if minutes is None and self.coordinator.data else minutes
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
@@ -56,7 +57,7 @@ class ElicaTimer(ElicaControl, NumberEntity):
         return {
             "elica_timer": 1,
             OPT_LANGUAGE: language_choice(coordinator.config_entry.options),
-            "timer_active": self.native_value > 0,
+            "timer_active": (self.native_value or 0) > 0,
             "timer_ends_at": ends.isoformat() if ends and not pending else None,
             "timer_pending": pending,
             "timer_confirmation": (

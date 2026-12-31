@@ -27,6 +27,8 @@ Chaque version de l'intégration est testée avec toutes les versions mensuelles
 - **Ventilateur**, qui porte le nom de la hotte — vitesses prédéfinies (faible, moyenne, élevée, intensive, boost) et mode automatique
 - **Éclairage** — luminosité, blanc réglable et cinq teintes nommées
 - **Éclairage d'ambiance** — second éclairage, si la hotte en a un
+- **Luminosité de l'éclairage** — pourcentage tant que l'éclairage est allumé ; lorsqu'il est éteint, la valeur est inconnue
+- **Teinte de l'éclairage** — tant que l'éclairage est allumé, nom et température en kelvins, par exemple *Chaude (3650 K)* ; uniquement avec le blanc réglable
 - **Minuterie** — nombre de minutes avant l'arrêt de la hotte
 - **Fin de la minuterie** — heure à laquelle la minuterie arrête le moteur
 - **Filtre** — efficacité du filtre à graisse
@@ -76,7 +78,7 @@ Supprimez l'entrée dans *Paramètres → Appareils et services*, puis l'intégr
 
 **La version 1.0.0 sera retirée à la publication de la 2.0.0.** Il ne sera plus possible de la télécharger. Là où elle est déjà installée, elle continuera de fonctionner, mais ne recevra plus de corrections : passez à la 2.0.0 dès sa sortie.
 
-Les entités et leurs ID ne changent pas ; le ventilateur porte maintenant le nom de la hotte. Sur les installations existantes, la reconnaissance d'après le modèle est désactivée ; vous pouvez l'activer dans les options. Les changements concernant les pourcentages du ventilateur sont décrits dans les [notes de version](docs/releases/2.0.0-beta.6.md) (en anglais).
+Les entités et leurs ID ne changent pas ; le ventilateur porte maintenant le nom de la hotte. Sur les installations existantes, la reconnaissance d'après le modèle est désactivée ; vous pouvez l'activer dans les options. Les changements concernant les pourcentages du ventilateur sont décrits dans les [notes de version](docs/releases/2.0.0-beta.8.md) (en anglais).
 
 ## Options
 
@@ -122,6 +124,8 @@ Les options se trouvent dans *Paramètres → Appareils et services → Elica Co
 
 ### Assistance et discovery
 
+Avec *Signaler un problème*, vous décrivez ce qui s'est passé, vous lisez et téléchargez un fichier contenant les données techniques, puis vous ouvrez sur GitHub le signalement déjà rempli. L'intégration n'envoie rien : c'est vous qui joignez le fichier et envoyez le signalement avec votre compte GitHub.
+
 | Option | À quoi elle sert |
 |---|---|
 | Recherche des codes : les inscrire dans le journal | Chaque changement est inscrit dans le journal avec le préfixe 🔍 DISCOVERY. Désactivez cette option dès que vous avez terminé, car le journal grossit vite. |
@@ -137,6 +141,7 @@ La hotte ne peut pas être commandée localement : sans internet ou sans le clo
 - **Le capteur de connexion indique *Déconnecté*.** La hotte n'est plus connectée au cloud. Vérifiez sa connexion Wi-Fi ; si elle ne se rétablit pas, coupez l'alimentation électrique de la hotte pendant une minute.
 - **Après une commande, la hotte revient à son état précédent.** Le cloud l'a refusée ou la hotte ne l'a pas exécutée. En cas de refus, un message d'erreur en explique la raison. Sinon, Home Assistant affiche la valeur choisie jusqu'à ce que la hotte communique son état, pendant trois minutes et demie au maximum ; si la commande s'est perdue ou si la hotte n'a pas pu le signaler, l'état précédent réapparaît et une notification de Home Assistant vous prévient ; elle disparaît si la confirmation arrive plus tard. Si la hotte est en train de se reconnecter au cloud, la commande l'attend pendant 30 secondes au maximum ; si le cloud la refuse parce qu'il ne parvient pas à joindre la hotte, elle est renvoyée une seule fois au retour de la hotte. Une commande acceptée par le cloud n'est jamais répétée.
 - **La qualité de l'air est inconnue.** La hotte ne la communique que pendant qu'elle la mesure, en général en mode automatique.
+- **Le problème persiste.** Signalez-le dans *Paramètres → Appareils et services → Elica Connect Plus → Configurer → Assistance et discovery → Signaler un problème*.
 
 ## Guides
 

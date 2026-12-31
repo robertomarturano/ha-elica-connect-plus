@@ -49,22 +49,23 @@ class ElicaFan(ElicaControl, FanEntity):
         self._attr_preset_modes = [*([AUTO] if self._auto else []), *self._speeds]
 
     @property
-    def _level(self) -> int:
-        return min(max(self.code(Code.FAN_SPEED) or 0, 0), len(self._speeds))
+    def _level(self) -> int | None:
+        speed = self.code(Code.FAN_SPEED)
+        return None if speed is None else min(max(speed, 0), len(self._speeds))
 
     @property
     def _is_auto(self) -> bool:
         return is_auto(self.code(Code.FAN_MODE), self._auto)
 
     @property
-    def is_on(self) -> bool:
+    def is_on(self) -> bool | None:
         """In automatic mode the hood is on even with the motor still."""
-        return self.motor_on or False
+        return self.motor_on
 
     @property
-    def percentage(self) -> int:
+    def percentage(self) -> int | None:
         """Current speed."""
-        return self._level * 100 // len(self._speeds)
+        return None if self._level is None else self._level * 100 // len(self._speeds)
 
     @property
     def preset_mode(self) -> str | None:

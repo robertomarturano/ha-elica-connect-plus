@@ -19,7 +19,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from .const import DOMAIN
+from .const import COLDEST, DOMAIN, EFFECTS, WARMEST, kelvin
 from .coordinator import ElicaConfigEntry, ElicaCoordinator
 from .elica_api import Code
 from .entity import ElicaControl
@@ -27,10 +27,6 @@ from .localization import localized_key
 
 # The coordinator queues the commands of all the platforms.
 PARALLEL_UPDATES = 0
-
-WARMEST, COLDEST = 2700, 6500
-# Named points of the colour scale of the hood, 0 warm to 100 cold.
-EFFECTS = {"very_warm": 0, "warm": 25, "neutral": 50, "cool": 75, "very_cool": 100}
 
 
 async def async_setup_entry(
@@ -64,29 +60,27 @@ class ElicaLight(ElicaControl, LightEntity):
             self._attr_effect_list = list(EFFECTS)
 
     @property
-    def _level(self) -> int:
-        return self.code(self._level_code) or 0
+    def _level(self) -> int | None:
+        return self.code(self._level_code)
 
     @property
     def _color(self) -> int | None:
-        return (self.code(self._color_code) or 0) if self._color_code else None
+        return self.code(self._color_code) if self._color_code else None
 
     @property
-    def is_on(self) -> bool:
+    def is_on(self) -> bool | None:
         """Any brightness above zero."""
-        return self._level > 0
+        return None if self._level is None else self._level > 0
 
     @property
-    def brightness(self) -> int:
+    def brightness(self) -> int | None:
         """Percentage of the hood on the scale of Home Assistant."""
-        return round(self._level * 255 / 100)
+        return None if self._level is None else round(self._level * 255 / 100)
 
     @property
     def color_temp_kelvin(self) -> int | None:
         """Colour on a linear scale."""
-        if self._color is None:
-            return None
-        return round(WARMEST + self._color * (COLDEST - WARMEST) / 100)
+        return None if self._color is None else kelvin(self._color)
 
     @property
     def effect(self) -> str | None:

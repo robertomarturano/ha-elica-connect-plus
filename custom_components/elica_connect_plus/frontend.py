@@ -44,7 +44,7 @@ async def async_setup_scripts(hass: HomeAssistant, entry: ElicaConfigEntry) -> N
             if LOADED not in hass.data:
                 hass.data[LOADED] = None
                 _LOGGER.warning(
-                    "No timer dialog and no icons in the settings, a file cannot be read: %s", err
+                    "No timer dialog and no icons in the settings, a file cannot be read: %s", err.strerror
                 )
             return
         base = f"/{DOMAIN}/{mark}"

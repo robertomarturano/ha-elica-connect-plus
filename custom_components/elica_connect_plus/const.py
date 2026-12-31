@@ -13,6 +13,8 @@ GITHUB_REPOSITORY: Final = "robertomarturano/ha-elica-connect-plus"
 
 CONF_DEVICE_ID: Final = "device_id"
 CONF_DEVICE_NAME: Final = "device_name"
+# Last model read, for the starts at which the cloud leaves it out.
+CONF_MODEL_INDEX: Final = "model_index"
 
 # Stored in existing entries: never rename. A code of 0 means "not set".
 OPT_AUTO_FEATURES: Final = "auto_features"
@@ -32,3 +34,14 @@ OPT_LANGUAGE: Final = "integration_language"
 
 DEFAULT_MQTT_HOST: Final = "cloudprodmqtt.elica.com"
 DEFAULT_MQTT_PORT: Final = 8883
+
+# Colour of the light: 0 warm to 100 cold for the hood, kelvin for Home Assistant.
+WARMEST: Final = 2700
+COLDEST: Final = 6500
+# Named points of the scale of the hood.
+EFFECTS: Final = {"very_warm": 0, "warm": 25, "neutral": 50, "cool": 75, "very_cool": 100}
+
+
+def kelvin(color: int) -> int:
+    """Colour of the hood on a linear scale; computed, not measured."""
+    return round(WARMEST + color * (COLDEST - WARMEST) / 100)

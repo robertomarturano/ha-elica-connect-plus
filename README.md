@@ -2,7 +2,7 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 [![Validate](https://github.com/robertomarturano/ha-elica-connect-plus/actions/workflows/validate.yml/badge.svg)](https://github.com/robertomarturano/ha-elica-connect-plus/actions/workflows/validate.yml)
-![Version](https://img.shields.io/badge/version-2.0.0--beta.6-blue.svg)
+![Version](https://img.shields.io/badge/version-2.0.0--beta.8-blue.svg)
 ![HA min](https://img.shields.io/badge/Home%20Assistant-2026.7%2B-41BDF5.svg)
 
 Home Assistant integration for **Elica Connect** range hoods made by [Elica](https://www.elica.com), the ones controlled with the Elica Connect app. It works through the Elica cloud, with its own client library.
@@ -32,6 +32,8 @@ Every version of the integration is checked on all the monthly releases of Home 
 - **Fan**, with the name of the hood — speeds with a name (low, medium, high, intensive, boost) and automatic mode
 - **Light** — brightness, adjustable white and five named tones
 - **Ambient light** — second light, where present
+- **Light brightness** — while the light is on, in percent; unknown when it is off
+- **Light tone** — while the light is on, name and temperature in kelvin, such as *Warm (3650 K)*; only with adjustable white
 - **Timer** — minutes before the hood switches off
 - **Timer end** — time at which the timer switches the motor off
 - **Filter** — efficiency of the grease filter
@@ -81,7 +83,7 @@ Delete the entry in *Settings → Devices & services*. Then remove it in the Mar
 
 **Version 1.0.0 will be removed when 2.0.0 is published.** It will no longer be possible to download it. Where it is already installed it keeps working, but it will not receive corrections: update as soon as 2.0.0 is out.
 
-The entities and their IDs stay the same; the fan now has the name of the hood. The recognition by model is off for existing installations: turn it on in the options. Read the [release notes](docs/releases/2.0.0-beta.6.md) for the changes to the percentages of the fan.
+The entities and their IDs stay the same; the fan now has the name of the hood. The recognition by model is off for existing installations: turn it on in the options. Read the [release notes](docs/releases/2.0.0-beta.8.md) for the changes to the percentages of the fan.
 
 ## Options
 
@@ -127,6 +129,8 @@ They are in *Settings → Devices & services → Elica Connect Plus → Configur
 
 ### Support and discovery
 
+With *Report a problem* you describe what happened, read and download a file with the technical data, and open the report on GitHub already filled in. The integration sends nothing: you attach the file and send the report, with your GitHub account.
+
 | Option | What it does |
 |---|---|
 | Discovery: write the codes in the log | Every change is written with the prefix 🔍 DISCOVERY. Turn it off when you have finished: the log grows quickly. |
@@ -142,6 +146,7 @@ The hood has no local control: without internet, or without the Elica cloud, it 
 - **The connection sensor shows *Disconnected*.** The hood is not reaching the cloud. Check its Wi-Fi; if it does not come back, disconnect it from the power for a minute.
 - **After a command the hood returns to its previous state.** The cloud refused it or the hood did not carry it out. An error message explains a refusal. Otherwise Home Assistant shows the value you chose until the hood reports its state, for three and a half minutes at most: if the command was lost, or the hood could not report it, the previous state comes back and a notification of Home Assistant tells you; it disappears if the confirmation arrives later. If the hood is reconnecting to the cloud, a command waits for it for up to 30 seconds, and if the cloud refuses it because it does not reach the hood, it is sent once more when the hood is back. A command that the cloud has accepted is never sent again.
 - **The air quality is unknown.** The hood publishes it only while it measures it, usually in automatic mode.
+- **The problem remains.** Report it from *Settings → Devices & services → Elica Connect Plus → Configure → Support and discovery → Report a problem*.
 
 ## Guides
 

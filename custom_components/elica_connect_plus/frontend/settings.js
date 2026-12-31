@@ -9,6 +9,7 @@
 export const ICONS = {
   functions: "mdi:fan", codes: "mdi:numeric", connection: "mdi:cloud-sync",
   language: "mdi:translate", release_check: "mdi:update", support: "mdi:lifebuoy",
+  report: "mdi:bug-outline", discovery: "mdi:magnify",
 };
 export const BACK = {
   en: "Main menu", it: "Menu principale", de: "Hauptmenü", es: "Menú principal",

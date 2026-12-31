@@ -27,6 +27,8 @@ Cada versão da integração é testada com todas as versões mensais do Home As
 - **Ventilador**, com o nome do exaustor — velocidades predefinidas (baixa, média, alta, intensiva e boost) e modo automático
 - **Luz** — brilho, branco regulável e cinco tons predefinidos
 - **Luz ambiente** — segunda luz, nos exaustores que a têm
+- **Brilho da luz** — percentagem enquanto a luz está acesa; com a luz apagada, o valor é desconhecido
+- **Tom da luz** — enquanto a luz está acesa, nome e temperatura em kelvin, por exemplo *Quente (3650 K)*; apenas com branco regulável
 - **Temporizador** — minutos que faltam para o exaustor se desligar
 - **Fim do temporizador** — hora a que o temporizador desliga o motor
 - **Filtro** — eficiência do filtro de gorduras, em percentagem
@@ -76,7 +78,7 @@ Elimine a integração em *Configuração → Dispositivos & serviços*. Em segu
 
 **A versão 1.0.0 será removida quando a 2.0.0 for publicada.** Deixará de ser possível transferi-la. Onde já estiver instalada, continua a funcionar, mas não receberá correções: atualize assim que a 2.0.0 for publicada.
 
-As entidades e os respetivos ID mantêm-se, mas o ventilador passa a ter o nome do exaustor. Nas instalações existentes, o reconhecimento das funções pelo modelo está desativado; pode ativá-lo nas opções. As alterações às percentagens do ventilador são explicadas nas [notas da versão](docs/releases/2.0.0-beta.6.md) (em inglês).
+As entidades e os respetivos ID mantêm-se, mas o ventilador passa a ter o nome do exaustor. Nas instalações existentes, o reconhecimento das funções pelo modelo está desativado; pode ativá-lo nas opções. As alterações às percentagens do ventilador são explicadas nas [notas da versão](docs/releases/2.0.0-beta.8.md) (em inglês).
 
 ## Opções
 
@@ -122,6 +124,8 @@ As opções encontram-se em *Configuração → Dispositivos & serviços → Eli
 
 ### Suporte e discovery
 
+Com *Comunicar um problema*, descreve o que aconteceu, lê e descarrega um ficheiro com os dados técnicos e abre no GitHub o relatório já preenchido. A integração não envia nada: é o utilizador que anexa o ficheiro e envia o relatório com a sua conta do GitHub.
+
 | Opção | Para que serve |
 |---|---|
 | Pesquisa de códigos: anotar as alterações no registo | Cada alteração é anotada com o prefixo 🔍 DISCOVERY. Desative a opção quando terminar, porque o registo cresce rapidamente. |
@@ -137,6 +141,7 @@ O exaustor não permite controlo local: sem internet ou sem a nuvem da Elica, n�
 - **O sensor de ligação indica *Desligado*.** O exaustor não está ligado à nuvem. Verifique a ligação Wi-Fi do exaustor; se não for restabelecida, desligue o exaustor da corrente durante um minuto.
 - **Depois de um comando, o exaustor volta ao estado anterior.** A nuvem recusou o comando ou o exaustor não o executou. Em caso de recusa, uma mensagem de erro explica o motivo. Nos outros casos, o Home Assistant apresenta o valor escolhido até o exaustor comunicar o seu estado, durante três minutos e meio no máximo: se o comando se perdeu, ou o exaustor não conseguiu comunicá-lo, volta o estado anterior e uma notificação do Home Assistant avisa; esta desaparece se a confirmação chegar mais tarde. Se o exaustor estiver a restabelecer a ligação à nuvem, o comando espera por ele durante 30 segundos no máximo e, se a nuvem o recusar por não conseguir contactar o exaustor, é enviado de novo uma única vez quando o exaustor voltar. Um comando aceite pela nuvem nunca é repetido.
 - **A qualidade do ar aparece como *Desconhecido*.** O exaustor só comunica este valor enquanto o mede, normalmente no modo automático.
+- **O problema continua.** Comunique-o em *Configuração → Dispositivos & serviços → Elica Connect Plus → Configurar → Suporte e discovery → Comunicar um problema*.
 
 ## Guias
 

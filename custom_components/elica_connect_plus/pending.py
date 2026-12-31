@@ -13,6 +13,8 @@ there before is on screen again.
 import time
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from typing import Any
 
 from .elica_api import Code, is_auto
 
@@ -28,12 +30,33 @@ TIMER_LAG = 30
 
 
 @dataclass(eq=False, slots=True)
+class CommandRecord:
+    """What happened to a command, for the diagnostics; it keeps nothing else alive."""
+
+    number: int
+    codes: dict[int, int]
+    asked: float
+    time: str
+    # One for each request: two if it was sent again.
+    answers: list[dict[str, Any]] = field(default_factory=list)
+    outcome: str | None = None
+    seconds: float | None = None
+
+    def end(self, outcome: str) -> None:
+        """Note how it ended; only the first word counts, except for one that comes true late."""
+        if self.outcome is None or (self.outcome, outcome) == ("lost", "confirmed_late"):
+            self.outcome = outcome
+            self.seconds = round(time.monotonic() - self.asked, 1)
+
+
+@dataclass(eq=False, slots=True)
 class Command:
     """Codes sent together."""
 
     number: int
     codes: tuple[int, ...]
     asked: float
+    record: CommandRecord
     # False while it waits for its turn, and after a refusal.
     sent: bool = False
     tried: bool = False
@@ -63,6 +86,8 @@ class Wish:
     # The value of before is the one asked for, but these older commands may have changed it: only
     # a message can tell.
     older: tuple[Wish, ...] = ()
+    # It was idle before the long wait, which makes every wish expect an answer.
+    already: bool = False
 
     @property
     def unsure(self) -> bool:
@@ -110,12 +135,26 @@ class HoodCodes:
         """Values that the hood did not confirm in time."""
         return {c: lost.wish.value for c, lost in self._lost.items() if lost.wish.value is not None}
 
+    @property
+    def is_busy(self) -> bool:
+        """Tell whether a command still waits for the hood."""
+        return bool(self._queues)
+
+    def outcome(self, record: CommandRecord) -> str:
+        """How a command ended, or that it still waits."""
+        if record.outcome is not None:
+            return record.outcome
+        queued = {w.command.number for queue in self._queues.values() for w in queue}
+        return "waiting" if record.number in queued else "replaced"
+
     def is_certain(self, code: int) -> bool:
         """Tell whether no command can still change what the hood has reported."""
         return code not in self._queues and code not in self._doubts
 
     def refused(self, command: Command) -> None:
         """It has had no effect: until it is sent again no message can answer it."""
+        # Nor has a message during the request, which came too early.
+        command.record.outcome = command.record.seconds = None
         command.sent = False
 
     def settle_if_done(self, command: Command) -> bool:
@@ -143,7 +182,7 @@ class HoodCodes:
 
         Tell whether it shows that a command was lost.
         """
-        confirmed = set()
+        confirmed, true = set(), set()
         self.reported |= codes
         for code in codes:
             self._reported_at[code] = time.monotonic()
@@ -157,10 +196,14 @@ class HoodCodes:
             if done:
                 # The older ones have been carried out before, or never will be.
                 confirmed |= {wish.command for wish in queue[: done[-1] + 1]}
+                true |= {queue[n].command for n in done}
                 self._keep(code, queue[done[-1] + 1 :])
             elif queue and queue[-1].command.end and self._is_idle(queue[-1].command):
                 # Nothing was on its way: somebody has moved the hood after the command.
+                queue[-1].command.record.end("moved_by_others")
                 self.refuse(queue[-1].command)
+        for command in confirmed - true:
+            command.record.end("replaced")
         for command in confirmed:
             # The hood reports only the changes: the rest was already as asked. A code that it
             # has never reported will not be reported now.
@@ -186,6 +229,7 @@ class HoodCodes:
             self._lose(command, [code for code, _ in wrong])
             return True
         # Neither the old value nor the one asked for: somebody else has moved the hood.
+        command.record.end("moved_by_others")
         self.refuse(command)
         return False
 
@@ -208,7 +252,8 @@ class HoodCodes:
         for command in {queue[-1].command for queue in self._queues.values()}:
             # An old value proves nothing, the new one does.
             if command.late and all(
-                self._is_done(c, wish) and not wish.unsure for c, wish in self._wishes(command)
+                (self._is_done(c, wish) and not wish.unsure) or self._is_silent(command, c)
+                for c, wish in self._wishes(command)
             ):
                 self._settle(command)
 
@@ -221,7 +266,9 @@ class HoodCodes:
             # Mode and speed of the motor are one choice.
             values.setdefault(Code.FAN_SPEED, None)
         self._asked += 1
-        command = Command(self._asked, tuple(values), time.monotonic())
+        now = time.monotonic()
+        record = CommandRecord(self._asked, dict(codes), now, datetime.now(UTC).isoformat())
+        command = Command(self._asked, tuple(values), now, record)
         for code, value in values.items():
             before = self.reported.get(code)
             idle = value is None or (self.is_certain(code) and before == value)
@@ -265,11 +312,13 @@ class HoodCodes:
 
     def refuse(self, command: Command) -> None:
         """The command had no effect."""
+        command.record.end("refused" if command.tried else "not_sent")
         for code in command.codes:
             self._drop(code, lambda wish: wish.command is command)
 
     def abandon(self, command: Command) -> None:
         """Without an answer nobody knows what the hood received: show what it reports."""
+        command.record.end("no_answer")
         now = time.monotonic()
         self._doubts |= {code: (wish, now) for code, wish in self._wishes(command)}
         for code in command.codes:
@@ -315,8 +364,8 @@ class HoodCodes:
         wishes = self._wishes(command)
         lost = [
             code for code, wish in wishes
-            if not self._is_done(code, wish)
-            or not (read or wish.idle or self._reported_at.get(code, 0) > command.asked)
+            if not (read or wish.idle or self._reported_at.get(code, 0) > command.asked)
+            or not (self._is_done(code, wish) or self._is_silent(command, code))
         ]
         if patient and not command.late:
             # The last read proves nothing about them, the complete state will.
@@ -328,7 +377,7 @@ class HoodCodes:
             command.late = True
             command.end = command.accepted + LONGEST_WAIT
             for code, wish in wishes:
-                wish.before, wish.idle = self.reported.get(code), False
+                wish.before, wish.already, wish.idle = self.reported.get(code), wish.idle, False
             return False
         self._lose(command, lost)
         return True
@@ -336,6 +385,7 @@ class HoodCodes:
     def _lose(self, command: Command, lost: list[int]) -> None:
         """Show what the hood reports, and remember what it was asked."""
         wishes = self._wishes(command)
+        command.record.end("lost")
         self.refuse(command)
         self._lost |= {
             code: Lost(wish, self.reported.get(code))
@@ -361,6 +411,7 @@ class HoodCodes:
 
     def _settle(self, command: Command) -> None:
         """The hood is as asked."""
+        command.record.end("confirmed")
         for code, _ in self._wishes(command):
             self._doubts.pop(code, None)
         self.refuse(command)
@@ -380,9 +431,19 @@ class HoodCodes:
             return
         if lost.wish.value is not None and self._is_done(code, lost.wish):
             del self._lost[code]
+            command = lost.wish.command
+            self._lost = {
+                c: other for c, other in self._lost.items()
+                if c in self.reported or other.wish.command is not command
+            }
             if code == Code.FAN_MODE:
                 # The speed waited for it.
                 self._look_at_lost(Code.FAN_SPEED)
+            if all(
+                self._is_done(c, wish) or self._is_silent(command, c)
+                for c, wish in command.wishes.items()
+            ):
+                command.record.end("confirmed_late")
         elif not self._is_still(code, lost.shown):
             # The other codes of the command may not change, and would never say it.
             command = lost.wish.command
@@ -394,6 +455,14 @@ class HoodCodes:
         if code == Code.FAN_MODE and is_auto(before, self.auto):
             return is_auto(value, self.auto)
         return value == before or (code == self.timer and 0 < (value or 0) < (before or 0))
+
+    def _is_silent(self, command: Command, code: int) -> bool:
+        """Tell whether the hood never reports a code, and another one of the command came true."""
+        return code not in self.reported and any(
+            other in self.reported and wish.value is not None
+            and not (wish.idle or wish.already) and self._is_done(other, wish)
+            for other, wish in command.wishes.items()
+        )
 
     def _is_done(self, code: int, wish: Wish) -> bool:
         """Tell whether the reported value is the effect of a command."""

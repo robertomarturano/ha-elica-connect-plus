@@ -371,6 +371,30 @@
       },
       "support": {
         "title": "Suporte e discovery",
+        "menu_options": {
+          "report": "Comunicar um problema",
+          "discovery": "Pesquisa de códigos"
+        }
+      },
+      "report": {
+        "title": "Comunicar um problema",
+        "description": "Descreva o problema: na página seguinte, descarrega um ficheiro com os dados técnicos e abre no GitHub o relatório já preenchido. Nada é enviado até que o faça a partir daí. É necessária uma conta do GitHub.",
+        "data": {
+          "description": "O que aconteceu e o que esperava?"
+        },
+        "data_description": {
+          "description": "O relatório é público: não escreva nomes, moradas, e-mails nem palavras-passe. A hora do problema é muito útil."
+        }
+      },
+      "report_ready": {
+        "title": "Relatório pronto",
+        "description": "1. Descarregue o ficheiro: {file}\n2. [Abra o relatório no GitHub]({issue}): os campos já estão preenchidos.\n3. Arraste o ficheiro para o campo dos diagnósticos, releia tudo e envie.\n\nO texto abaixo é o que a integração escreve no ficheiro: os e-mails, as palavras-passe e os identificadores foram retirados. Leia-o antes de o anexar, porque no GitHub é público. No ficheiro descarregado, o Home Assistant acrescenta alguns dados do sistema, como a versão e o fuso horário, e a lista das integrações personalizadas.\n\nA ligação para o ficheiro é válida durante 30 minutos. O botão *Enviar* desta janela apenas a fecha: o relatório é enviado no GitHub.",
+        "data": {
+          "content": "Conteúdo do ficheiro"
+        }
+      },
+      "discovery": {
+        "title": "Pesquisa de códigos",
         "data": {
           "discovery_mode": "Pesquisa de códigos: anotar as alterações no registo"
         },
@@ -454,6 +478,30 @@
       },
       "support_lang_en": {
         "title": "Support and discovery",
+        "menu_options": {
+          "report": "Report a problem",
+          "discovery": "Discovery of the codes"
+        }
+      },
+      "report_lang_en": {
+        "title": "Report a problem",
+        "description": "Describe the problem: on the next page you download a file with the technical data and open the report on GitHub, already filled in. Nothing is sent until you do it there. You need a GitHub account.",
+        "data": {
+          "description": "What happened, and what did you expect?"
+        },
+        "data_description": {
+          "description": "The report is public: do not write names, addresses, emails or passwords. The time of the problem helps a lot."
+        }
+      },
+      "report_ready_lang_en": {
+        "title": "Report ready",
+        "description": "1. Download the file: {file}\n2. [Open the report on GitHub]({issue}): the fields are already filled in.\n3. Drag the file into the diagnostics field, read everything again and send.\n\nThe text below is what the integration writes in the file: emails, passwords and identifiers are removed. Read it before you attach it, because on GitHub it is public. In the downloaded file Home Assistant adds data about your system, such as version and time zone, and the list of your custom integrations.\n\nThe link to the file works for 30 minutes. The *Submit* button of this window only closes it: the report is sent on GitHub.",
+        "data": {
+          "content": "Content of the file"
+        }
+      },
+      "discovery_lang_en": {
+        "title": "Discovery of the codes",
         "data": {
           "discovery_mode": "Discovery: write the codes in the log"
         },
@@ -537,6 +585,30 @@
       },
       "support_lang_it": {
         "title": "Supporto e discovery",
+        "menu_options": {
+          "report": "Segnala un problema",
+          "discovery": "Ricerca dei codici"
+        }
+      },
+      "report_lang_it": {
+        "title": "Segnala un problema",
+        "description": "Descrivi il problema: nella pagina successiva scarichi un file con i dati tecnici e apri su GitHub la segnalazione già compilata. Non viene inviato nulla finché non lo fai tu da lì. Serve un account GitHub.",
+        "data": {
+          "description": "Che cosa è successo e che cosa ti aspettavi?"
+        },
+        "data_description": {
+          "description": "La segnalazione è pubblica: non scrivere nomi, indirizzi, email o password. L'ora in cui si è verificato il problema è molto utile."
+        }
+      },
+      "report_ready_lang_it": {
+        "title": "Segnalazione pronta",
+        "description": "1. Scarica il file: {file}\n2. [Apri la segnalazione su GitHub]({issue}): i campi sono già compilati.\n3. Trascina il file nel campo della diagnostica, rileggi tutto e invia.\n\nIl testo qui sotto è ciò che l'integrazione scrive nel file: email, password e identificativi sono stati tolti. Leggilo prima di allegarlo, perché su GitHub è pubblico. Nel file scaricato Home Assistant aggiunge alcuni dati del tuo sistema, come la versione e il fuso orario, e l'elenco delle integrazioni personalizzate.\n\nIl collegamento al file vale 30 minuti. Il pulsante *Invia* di questa finestra la chiude soltanto: la segnalazione si invia su GitHub.",
+        "data": {
+          "content": "Contenuto del file"
+        }
+      },
+      "discovery_lang_it": {
+        "title": "Ricerca dei codici",
         "data": {
           "discovery_mode": "Ricerca dei codici: scrivili nel registro"
         },
@@ -620,6 +692,30 @@
       },
       "support_lang_de": {
         "title": "Support und Discovery",
+        "menu_options": {
+          "report": "Problem melden",
+          "discovery": "Codesuche"
+        }
+      },
+      "report_lang_de": {
+        "title": "Problem melden",
+        "description": "Beschreibe das Problem: Auf der nächsten Seite lädst du eine Datei mit den technischen Daten herunter und öffnest auf GitHub die bereits ausgefüllte Meldung. Es wird nichts gesendet, bis du sie dort selbst abschickst. Du brauchst ein GitHub-Konto.",
+        "data": {
+          "description": "Was ist passiert, und was hast du erwartet?"
+        },
+        "data_description": {
+          "description": "Die Meldung ist öffentlich: Gib keine Namen, Adressen, E-Mail-Adressen oder Passwörter an. Die Uhrzeit des Problems hilft sehr."
+        }
+      },
+      "report_ready_lang_de": {
+        "title": "Meldung bereit",
+        "description": "1. Lade die Datei herunter: {file}\n2. [Öffne die Meldung auf GitHub]({issue}): Die Felder sind bereits ausgefüllt.\n3. Ziehe die Datei in das Feld für die Diagnosedaten, lies alles noch einmal durch und schicke die Meldung ab.\n\nDer Text unten ist das, was die Integration in die Datei schreibt: E-Mail-Adressen, Passwörter und Kennungen wurden entfernt. Lies ihn, bevor du die Datei anhängst, denn auf GitHub ist sie öffentlich. In der heruntergeladenen Datei ergänzt Home Assistant Angaben zu deinem System, zum Beispiel Version und Zeitzone, und die Liste deiner benutzerdefinierten Integrationen.\n\nDer Link zur Datei ist 30 Minuten gültig. Die Schaltfläche *OK* schließt nur dieses Fenster: Abgeschickt wird die Meldung auf GitHub.",
+        "data": {
+          "content": "Inhalt der Datei"
+        }
+      },
+      "discovery_lang_de": {
+        "title": "Codesuche",
         "data": {
           "discovery_mode": "Codesuche: Codes ins Protokoll schreiben"
         },
@@ -703,6 +799,30 @@
       },
       "support_lang_es": {
         "title": "Soporte y discovery",
+        "menu_options": {
+          "report": "Informar de un problema",
+          "discovery": "Búsqueda de códigos"
+        }
+      },
+      "report_lang_es": {
+        "title": "Informar de un problema",
+        "description": "Describe el problema: en la página siguiente descargas un archivo con los datos técnicos y abres en GitHub el informe ya rellenado. No se envía nada hasta que lo hagas tú desde allí. Necesitas una cuenta de GitHub.",
+        "data": {
+          "description": "¿Qué ha ocurrido y qué esperabas?"
+        },
+        "data_description": {
+          "description": "El informe es público: no escribas nombres, direcciones, correos electrónicos ni contraseñas. La hora a la que ocurrió el problema es muy útil."
+        }
+      },
+      "report_ready_lang_es": {
+        "title": "Informe preparado",
+        "description": "1. Descarga el archivo: {file}\n2. [Abre el informe en GitHub]({issue}): los campos ya están rellenados.\n3. Arrastra el archivo al campo de los diagnósticos, repásalo todo y envíalo.\n\nEl texto de abajo es lo que la integración escribe en el archivo: se han eliminado los correos electrónicos, las contraseñas y los identificadores. Léelo antes de adjuntarlo, porque en GitHub es público. En el archivo descargado, Home Assistant añade algunos datos de tu sistema, como la versión y la zona horaria, y la lista de integraciones personalizadas.\n\nEl enlace al archivo es válido durante 30 minutos. El botón *Enviar* de esta ventana solo la cierra: el informe se envía en GitHub.",
+        "data": {
+          "content": "Contenido del archivo"
+        }
+      },
+      "discovery_lang_es": {
+        "title": "Búsqueda de códigos",
         "data": {
           "discovery_mode": "Búsqueda de códigos: anotar los cambios en el registro"
         },
@@ -786,6 +906,30 @@
       },
       "support_lang_fr": {
         "title": "Assistance et discovery",
+        "menu_options": {
+          "report": "Signaler un problème",
+          "discovery": "Recherche des codes"
+        }
+      },
+      "report_lang_fr": {
+        "title": "Signaler un problème",
+        "description": "Décrivez le problème : à la page suivante, vous téléchargez un fichier contenant les données techniques et vous ouvrez sur GitHub le signalement déjà rempli. Rien n'est envoyé tant que vous ne le faites pas vous-même sur GitHub. Un compte GitHub est nécessaire.",
+        "data": {
+          "description": "Que s'est-il passé et à quoi vous attendiez-vous ?"
+        },
+        "data_description": {
+          "description": "Le signalement est public : n'indiquez ni nom, ni adresse, ni e-mail, ni mot de passe. L'heure du problème est très utile."
+        }
+      },
+      "report_ready_lang_fr": {
+        "title": "Signalement prêt",
+        "description": "1. Téléchargez le fichier : {file}\n2. [Ouvrez le signalement sur GitHub]({issue}) : les champs sont déjà remplis.\n3. Faites glisser le fichier dans le champ des diagnostics, relisez l'ensemble et envoyez.\n\nLe texte ci-dessous est ce que l'intégration écrit dans le fichier : les e-mails, les mots de passe et les identifiants ont été retirés. Lisez-le avant de le joindre, car il est public sur GitHub. Dans le fichier téléchargé, Home Assistant ajoute des données sur votre système, comme la version et le fuseau horaire, ainsi que la liste de vos intégrations personnalisées.\n\nLe lien vers le fichier est valable 30 minutes. Le bouton *Valider* de cette fenêtre ne fait que la fermer : le signalement s'envoie sur GitHub.",
+        "data": {
+          "content": "Contenu du fichier"
+        }
+      },
+      "discovery_lang_fr": {
+        "title": "Recherche des codes",
         "data": {
           "discovery_mode": "Recherche des codes : les inscrire dans le journal"
         },
@@ -869,6 +1013,30 @@
       },
       "support_lang_nl": {
         "title": "Ondersteuning en discovery",
+        "menu_options": {
+          "report": "Een probleem melden",
+          "discovery": "Codes zoeken"
+        }
+      },
+      "report_lang_nl": {
+        "title": "Een probleem melden",
+        "description": "Beschrijf het probleem: op de volgende pagina download je een bestand met de technische gegevens en open je op GitHub de melding, die al is ingevuld. Er wordt niets verzonden totdat je dat daar zelf doet. Je hebt een GitHub-account nodig.",
+        "data": {
+          "description": "Wat is er gebeurd en wat had je verwacht?"
+        },
+        "data_description": {
+          "description": "De melding is openbaar: vermeld geen namen, adressen, e-mailadressen of wachtwoorden. Het tijdstip van het probleem helpt erg."
+        }
+      },
+      "report_ready_lang_nl": {
+        "title": "Melding klaar",
+        "description": "1. Download het bestand: {file}\n2. [Open de melding op GitHub]({issue}): de velden zijn al ingevuld.\n3. Sleep het bestand naar het veld voor de diagnostische gegevens, lees alles nog eens door en verzend de melding.\n\nDe tekst hieronder is wat de integratie in het bestand schrijft: e-mailadressen, wachtwoorden en identificatienummers zijn verwijderd. Lees de tekst voordat je het bestand toevoegt, want op GitHub is het openbaar. In het gedownloade bestand voegt Home Assistant gegevens over je systeem toe, zoals de versie en de tijdzone, en de lijst met je aangepaste integraties.\n\nDe link naar het bestand is 30 minuten geldig. Met de knop *Verzend* sluit je alleen dit venster: de melding verzend je op GitHub.",
+        "data": {
+          "content": "Inhoud van het bestand"
+        }
+      },
+      "discovery_lang_nl": {
+        "title": "Codes zoeken",
         "data": {
           "discovery_mode": "Codes zoeken: codes in het logboek schrijven"
         },
@@ -952,6 +1120,30 @@
       },
       "support_lang_pt": {
         "title": "Suporte e discovery",
+        "menu_options": {
+          "report": "Comunicar um problema",
+          "discovery": "Pesquisa de códigos"
+        }
+      },
+      "report_lang_pt": {
+        "title": "Comunicar um problema",
+        "description": "Descreva o problema: na página seguinte, descarrega um ficheiro com os dados técnicos e abre no GitHub o relatório já preenchido. Nada é enviado até que o faça a partir daí. É necessária uma conta do GitHub.",
+        "data": {
+          "description": "O que aconteceu e o que esperava?"
+        },
+        "data_description": {
+          "description": "O relatório é público: não escreva nomes, moradas, e-mails nem palavras-passe. A hora do problema é muito útil."
+        }
+      },
+      "report_ready_lang_pt": {
+        "title": "Relatório pronto",
+        "description": "1. Descarregue o ficheiro: {file}\n2. [Abra o relatório no GitHub]({issue}): os campos já estão preenchidos.\n3. Arraste o ficheiro para o campo dos diagnósticos, releia tudo e envie.\n\nO texto abaixo é o que a integração escreve no ficheiro: os e-mails, as palavras-passe e os identificadores foram retirados. Leia-o antes de o anexar, porque no GitHub é público. No ficheiro descarregado, o Home Assistant acrescenta alguns dados do sistema, como a versão e o fuso horário, e a lista das integrações personalizadas.\n\nA ligação para o ficheiro é válida durante 30 minutos. O botão *Enviar* desta janela apenas a fecha: o relatório é enviado no GitHub.",
+        "data": {
+          "content": "Conteúdo do ficheiro"
+        }
+      },
+      "discovery_lang_pt": {
+        "title": "Pesquisa de códigos",
         "data": {
           "discovery_mode": "Pesquisa de códigos: anotar as alterações no registo"
         },
@@ -959,6 +1151,34 @@
           "discovery_mode": "Cada alteração é anotada com o prefixo 🔍 DISCOVERY. Desative a opção quando terminar, porque o registo cresce rapidamente."
         }
       }
+    },
+    "error": {
+      "no_description": "Descreva o problema.",
+      "description_too_long": "O texto é demasiado longo para a ligação ao GitHub. Encurte-o aqui e acrescente o resto no GitHub.",
+      "no_description_lang_en": "Describe the problem.",
+      "description_too_long_lang_en": "The text is too long for the link to GitHub. Shorten it here and add the rest on GitHub.",
+      "no_description_lang_it": "Descrivi il problema.",
+      "description_too_long_lang_it": "Il testo è troppo lungo per il collegamento a GitHub. Accorcialo qui e aggiungi il resto su GitHub.",
+      "no_description_lang_de": "Beschreibe das Problem.",
+      "description_too_long_lang_de": "Der Text ist zu lang für den Link zu GitHub. Kürze ihn hier und ergänze den Rest auf GitHub.",
+      "no_description_lang_es": "Describe el problema.",
+      "description_too_long_lang_es": "El texto es demasiado largo para el enlace a GitHub. Acórtalo aquí y añade el resto en GitHub.",
+      "no_description_lang_fr": "Décrivez le problème.",
+      "description_too_long_lang_fr": "Le texte est trop long pour le lien vers GitHub. Raccourcissez-le ici et ajoutez la suite sur GitHub.",
+      "no_description_lang_nl": "Beschrijf het probleem.",
+      "description_too_long_lang_nl": "De tekst is te lang voor de link naar GitHub. Maak de tekst hier korter en voeg de rest toe op GitHub.",
+      "no_description_lang_pt": "Descreva o problema.",
+      "description_too_long_lang_pt": "O texto é demasiado longo para a ligação ao GitHub. Encurte-o aqui e acrescente o resto no GitHub."
+    },
+    "abort": {
+      "not_loaded": "A integração não está em funcionamento, pelo que não há dados técnicos para descarregar. Mesmo assim, pode abrir um relatório manualmente: [Comunicar no GitHub]({issues}).",
+      "not_loaded_lang_en": "The integration is not running, so there is no technical data to download. You can still open a report by hand: [Report on GitHub]({issues}).",
+      "not_loaded_lang_it": "L'integrazione non è in funzione, quindi non ci sono dati tecnici da scaricare. Puoi comunque aprire una segnalazione a mano: [Segnala su GitHub]({issues}).",
+      "not_loaded_lang_de": "Die Integration läuft nicht, deshalb gibt es keine technischen Daten zum Herunterladen. Du kannst trotzdem selbst eine Meldung öffnen: [Auf GitHub melden]({issues}).",
+      "not_loaded_lang_es": "La integración no está en funcionamiento, así que no hay datos técnicos que descargar. Aun así, puedes abrir un informe a mano: [Informar en GitHub]({issues}).",
+      "not_loaded_lang_fr": "L'intégration n'est pas en service, il n'y a donc pas de données techniques à télécharger. Vous pouvez tout de même ouvrir un signalement vous-même : [Signaler sur GitHub]({issues}).",
+      "not_loaded_lang_nl": "De integratie is niet actief, dus er zijn geen technische gegevens om te downloaden. Je kunt wel zelf een melding openen: [Melden op GitHub]({issues}).",
+      "not_loaded_lang_pt": "A integração não está em funcionamento, pelo que não há dados técnicos para descarregar. Mesmo assim, pode abrir um relatório manualmente: [Comunicar no GitHub]({issues})."
     }
   },
   "entity": {
@@ -1391,6 +1611,12 @@
       "fault_code": {
         "name": "Código de avaria"
       },
+      "light_level": {
+        "name": "Brilho da luz"
+      },
+      "light_tone": {
+        "name": "Tom da luz"
+      },
       "filter_lang_en": {
         "name": "Filter"
       },
@@ -1426,6 +1652,12 @@
       },
       "fault_code_lang_en": {
         "name": "Fault code"
+      },
+      "light_level_lang_en": {
+        "name": "Light brightness"
+      },
+      "light_tone_lang_en": {
+        "name": "Light tone"
       },
       "filter_lang_it": {
         "name": "Filtro"
@@ -1463,6 +1695,12 @@
       "fault_code_lang_it": {
         "name": "Codice di guasto"
       },
+      "light_level_lang_it": {
+        "name": "Luminosità della luce"
+      },
+      "light_tone_lang_it": {
+        "name": "Tonalità della luce"
+      },
       "filter_lang_de": {
         "name": "Filter"
       },
@@ -1498,6 +1736,12 @@
       },
       "fault_code_lang_de": {
         "name": "Fehlercode"
+      },
+      "light_level_lang_de": {
+        "name": "Helligkeit des Lichts"
+      },
+      "light_tone_lang_de": {
+        "name": "Weißton des Lichts"
       },
       "filter_lang_es": {
         "name": "Filtro"
@@ -1535,6 +1779,12 @@
       "fault_code_lang_es": {
         "name": "Código de avería"
       },
+      "light_level_lang_es": {
+        "name": "Brillo de la luz"
+      },
+      "light_tone_lang_es": {
+        "name": "Tono de la luz"
+      },
       "filter_lang_fr": {
         "name": "Filtre"
       },
@@ -1570,6 +1820,12 @@
       },
       "fault_code_lang_fr": {
         "name": "Code de défaut"
+      },
+      "light_level_lang_fr": {
+        "name": "Luminosité de l'éclairage"
+      },
+      "light_tone_lang_fr": {
+        "name": "Teinte de l'éclairage"
       },
       "filter_lang_nl": {
         "name": "Filter"
@@ -1607,6 +1863,12 @@
       "fault_code_lang_nl": {
         "name": "Storingscode"
       },
+      "light_level_lang_nl": {
+        "name": "Helderheid van het licht"
+      },
+      "light_tone_lang_nl": {
+        "name": "Wittint van het licht"
+      },
       "filter_lang_pt": {
         "name": "Filtro"
       },
@@ -1642,6 +1904,12 @@
       },
       "fault_code_lang_pt": {
         "name": "Código de avaria"
+      },
+      "light_level_lang_pt": {
+        "name": "Brilho da luz"
+      },
+      "light_tone_lang_pt": {
+        "name": "Tom da luz"
       }
     },
     "update": {

@@ -15,3 +15,4 @@
 | [ADR-0011](ADR-0011-confirmation-of-the-commands.md) | Confirmation of the commands and age of the values |
 | [ADR-0012](ADR-0012-complete-state-of-the-hood.md) | The complete state of the hood tells how a command went |
 | [ADR-0013](ADR-0013-a-hood-that-is-reconnecting.md) | A command waits for a hood that is reconnecting |
+| [ADR-0014](ADR-0014-report-of-a-problem.md) | The user sends the report of a problem |

@@ -5,6 +5,45 @@ All notable changes to this project are documented here. The format follows
 adheres to [Semantic Versioning](https://semver.org/). A number such as BUG-001 is
 the one of the corrected bug in the [known bugs](docs/releases/known-bugs.md).
 
+## [2.0.0-beta.8] - 2026-12-31
+
+Only on the `beta` branch, until its release.
+
+### Added
+
+- Two sensors with the brightness and the tone of the light that is on. The tone has its name
+  and the temperature, such as `Warm (3650 K)`; both are `unknown` while the light is off
+
+## [2.0.0-beta.7] - 2026-12-30
+
+Not published on its own: its changes arrive with 2.0.0-beta.8.
+
+### Added
+
+- *Report a problem*, in the settings under *Support and discovery*: describe what happened,
+  read and download one file with the technical data, and open the report on GitHub already
+  filled in. The integration sends nothing
+- Diagnostics: the last 50 commands with the answers of the cloud and how they ended, and the
+  last 200 lines of the log of the integration, without private data
+
+### Changed
+
+- *Support and discovery* is now a small menu; the discovery option is on its own page
+- A fan, a light or a speed that the hood has never reported is `unknown`, no longer off.
+  Check the automations that expect `off` just after a start
+
+### Fixed
+
+- When the cloud leaves out the state of the hood, the old values no longer stay without an
+  end: after 5 minutes without news the entities that depend on them are unavailable (BUG-030)
+- Filters described in an unexpected form no longer make every entity unavailable (BUG-034)
+- The model of the hood is remembered: a start at which the cloud leaves it out no longer
+  loses functions. A model told later restarts the integration once (BUG-035)
+- On hoods that never report the mode of the fan, a speed that has changed is no longer told
+  as a lost command (BUG-038)
+- The diagnostics hide every text of the cloud that is not technical, whatever the name of its
+  field, and an address of the live messages written by the user (BUG-044)
+
 ## [2.0.0-beta.6] - 2026-12-30
 
 Only on the `beta` branch, until its release.

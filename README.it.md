@@ -27,6 +27,8 @@ Ogni versione dell'integrazione viene provata su tutte le versioni mensili di Ho
 - **Ventola**, che prende il nome della cappa — velocità predefinite (bassa, media, alta, intensiva, boost) e modalità automatica
 - **Luce** — luminosità, bianco regolabile e cinque tonalità predefinite
 - **Luce ambiente** — la seconda luce, sulle cappe che ce l'hanno
+- **Luminosità della luce** — la percentuale, mentre la luce è accesa; a luce spenta il valore è sconosciuto
+- **Tonalità della luce** — mentre la luce è accesa, il nome e la temperatura in kelvin, per esempio *Calda (3650 K)*; solo con il bianco regolabile
 - **Timer** — i minuti che mancano allo spegnimento della cappa
 - **Fine timer** — l'ora in cui il timer spegne il motore
 - **Filtro** — l'efficienza del filtro antigrasso
@@ -76,7 +78,7 @@ Elimina la voce dell'integrazione in *Impostazioni → Dispositivi e servizi*, p
 
 **La versione 1.0.0 sarà rimossa alla pubblicazione della 2.0.0.** Non sarà più possibile scaricarla. Dove è già installata continua a funzionare, ma non riceverà correzioni: aggiorna appena esce la 2.0.0.
 
-Le entità e i loro ID non cambiano; la ventola ora prende il nome della cappa. Nelle installazioni esistenti il riconoscimento in base al modello è disattivato e si può attivare nelle opzioni. Per sapere come cambiano le percentuali della ventola leggi le [note di versione](docs/releases/2.0.0-beta.6.md) (in inglese).
+Le entità e i loro ID non cambiano; la ventola ora prende il nome della cappa. Nelle installazioni esistenti il riconoscimento in base al modello è disattivato e si può attivare nelle opzioni. Per sapere come cambiano le percentuali della ventola leggi le [note di versione](docs/releases/2.0.0-beta.8.md) (in inglese).
 
 ## Opzioni
 
@@ -122,6 +124,8 @@ Le opzioni si trovano in *Impostazioni → Dispositivi e servizi → Elica Conne
 
 ### Supporto e discovery
 
+Con *Segnala un problema* descrivi che cosa è successo, leggi e scarichi un file con i dati tecnici e apri su GitHub la segnalazione già compilata. L'integrazione non invia nulla: sei tu ad allegare il file e a inviare la segnalazione, con il tuo account GitHub.
+
 | Opzione | A cosa serve |
 |---|---|
 | Ricerca dei codici: scrivili nel registro | Ogni cambiamento viene scritto nel registro con il prefisso 🔍 DISCOVERY. Disattiva l'opzione quando hai finito, perché il registro cresce in fretta. |
@@ -137,6 +141,7 @@ La cappa non ha un controllo locale: senza internet, o se il cloud Elica non fun
 - **Il sensore di collegamento indica *Disconnesso*.** La cappa non è connessa al cloud. Controlla la connessione Wi-Fi della cappa; se non si ripristina, togli corrente alla cappa per un minuto.
 - **Dopo un comando la cappa torna allo stato precedente.** Il cloud ha rifiutato il comando, oppure la cappa non lo ha eseguito. Se il comando è stato rifiutato, un messaggio di errore spiega il motivo. Negli altri casi Home Assistant mostra il valore che hai scelto finché la cappa non comunica il suo stato, al massimo per tre minuti e mezzo: se il comando è andato perso, o la cappa non è riuscita a comunicarlo, torna lo stato precedente e ti avvisa una notifica di Home Assistant, che scompare se la conferma arriva più tardi. Se la cappa si sta ricollegando al cloud, il comando la aspetta per un massimo di 30 secondi e, se il cloud lo rifiuta perché non raggiunge la cappa, viene inviato di nuovo una sola volta quando la cappa è tornata. Un comando accettato dal cloud non viene mai ripetuto.
 - **Il sensore della qualità dell'aria indica *Sconosciuto*.** La cappa comunica questo valore solo mentre lo misura, di solito in modalità automatica.
+- **Il problema rimane.** Segnalalo da *Impostazioni → Dispositivi e servizi → Elica Connect Plus → Configura → Supporto e discovery → Segnala un problema*.
 
 ## Guide
 

@@ -26,7 +26,7 @@ Die Codes 11, 72, 128, 129 und 131, die Bedeutung von Code 5 und die Werte 20, 2
 
 ## Codes mit der Codesuche finden
 
-1. Aktiviere unter *Einstellungen → Geräte & Dienste → Elica Connect Plus → Konfigurieren → Support und Discovery* die Option **Codesuche: Codes ins Protokoll schreiben**. Ein Neustart ist nicht nötig.
+1. Aktiviere unter *Einstellungen → Geräte & Dienste → Elica Connect Plus → Konfigurieren → Support und Discovery → Codesuche* die Option **Codesuche: Codes ins Protokoll schreiben**. Ein Neustart ist nicht nötig.
 2. Öffne *Einstellungen → System → Protokolle*, wähle im Menü ⋮ *Unveränderte Protokolle anzeigen* und suche nach `DISCOVERY`.
 3. Ändere mit der App oder der Fernbedienung nur **eine** Einstellung. Im Protokoll erscheint der Code, dessen Wert sich geändert hat, zum Beispiel `🔍 DISCOVERY | changes: 97 (light_color): 50→0`. Codes mit unbekannter Bedeutung sind mit `[UNKNOWN]` gekennzeichnet.
 4. Mach die Änderung zur Kontrolle wieder rückgängig und prüfe, ob derselbe Code erscheint.

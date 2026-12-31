@@ -15,6 +15,7 @@ from typing import Any
 
 from homeassistant.components import persistent_notification
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
 from homeassistant.core import HassJob, HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers import update_coordinator
@@ -26,6 +27,8 @@ from homeassistant.util.ssl import client_context
 
 from .const import (
     CONF_DEVICE_ID,
+    CONF_DEVICE_NAME,
+    CONF_MODEL_INDEX,
     DEFAULT_MQTT_HOST,
     DEFAULT_MQTT_PORT,
     DOMAIN,
@@ -48,7 +51,8 @@ from .elica_api import (
 )
 from .features import Features
 from .localization import localized_key
-from .pending import Command, HoodCodes
+from .log_lines import LAST_LINES
+from .pending import Command, CommandRecord, HoodCodes
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -75,7 +79,7 @@ FILTER_TOLERANCE = 3600
 LOGIN_PAUSE = 60
 LONGEST_LOGIN_PAUSE = 3600
 KEPT_MESSAGES = 50
-KEPT_ANSWERS = 20
+KEPT_COMMANDS = 50
 # How long a command waits for a hood that has just left the cloud: usually it is back sooner.
 RETURN_TIME = 30
 # The hood counts whole minutes: a small difference is not a change of the end of the timer.
@@ -109,8 +113,8 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         self.sending = asyncio.Lock()
         # Raw messages, in memory only: they leave through the diagnostics, hidden.
         self.messages: deque[tuple[str, Any]] = deque(maxlen=KEPT_MESSAGES)
-        # What the cloud answered to the last commands.
-        self.answers: deque[dict[str, Any]] = deque(maxlen=KEPT_ANSWERS)
+        # The last commands: what was asked, what the cloud answered, how they ended.
+        self.commands: deque[CommandRecord] = deque(maxlen=KEPT_COMMANDS)
         self.counters = Counters()
         self._session = session
         self.codes = HoodCodes()
@@ -130,6 +134,11 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         self._read_pause = timedelta(0)
         self._last_read = 0.0
         self._last_good_read = 0.0
+        # The last read with the state of the hood, and since when the reads come without it.
+        self._last_state_read = 0.0
+        self._stateless_since: float | None = None
+        # The entities were chosen without knowing the model.
+        self._model_unknown = False
         self._last_message = 0.0
         self._failing_since: float | None = None
         self._timers: dict[str, Callable[[], None]] = {}
@@ -139,6 +148,8 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
 
     async def _async_update_data(self) -> dict[int, int]:
         self._last_read = started = time.monotonic()
+        # Home Assistant writes the title of the entry in the log: it can change at any time.
+        LAST_LINES.remember(self.private_values)
         try:
             hood = await self.cloud.device(self.device_id)
         except ElicaAuthError as err:
@@ -164,18 +175,27 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
             self._set_pace()
         if self.data is None:
             # The model decides which entities exist: it is read once.
-            self.features = Features.resolve(self.config_entry.options, hood.model_index)
+            index = self._index_of(hood)
+            self._model_unknown = index is None
+            self.features = Features.resolve(self.config_entry.options, index)
             self.codes.auto, self.codes.timer = self.features.auto, self.features.timer
+        silent_since = self._failing_since or started
         if self._failing_since is not None:
             self._failing_since = None
             # After a longer fault Home Assistant writes it by itself.
             if self.last_update_success:
                 _LOGGER.info("The hood can be read again")
         self._last_good_read = time.monotonic()
+        if hood.codes:
+            self._last_state_read = self._last_good_read
+            self._stateless_since = None
+        elif self._stateless_since is None:
+            self._stateless_since = silent_since
         # Without news nothing else would tell the filter that its time is over.
         self._after("filter", FILTER_TOLERANCE, self.async_update_listeners)
         self.hood = hood
         self.codes.read(hood.codes, started)
+        self._note_model(hood)
         if self.features.timer in hood.codes or not self.codes.reported.get(self.features.timer):
             self._note_timer(live=False)
         self._update_notice()
@@ -183,6 +203,36 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
             # Later reads are not used: they were seen saying "false" with a working hood.
             self._note_hood(True)
         return dict(self.codes.reported)
+
+    @property
+    def model_index(self) -> int | None:
+        """Model of the hood, if it was ever told."""
+        return self._index_of(self.hood)
+
+    def _index_of(self, hood: Hood) -> int | None:
+        """Model in the answer of the cloud, or the last one it told."""
+        if hood.model_index is not None:
+            return hood.model_index
+        known: int | None = self.config_entry.data.get(CONF_MODEL_INDEX)
+        return known
+
+    @callback
+    def _note_model(self, hood: Hood) -> None:
+        """Remember the model; one that comes late can add functions, which need a new start."""
+        entry, index = self.config_entry, hood.model_index
+        if index is None:
+            return
+        if entry.data.get(CONF_MODEL_INDEX) != index:
+            self.hass.config_entries.async_update_entry(
+                entry, data={**entry.data, CONF_MODEL_INDEX: index}
+            )
+        if not self._model_unknown or self.codes.is_busy or self.sending.locked():
+            return
+        # Remembered by now: the next start knows it, so this happens once.
+        self._model_unknown = False
+        if Features.resolve(entry.options, index) != self.features:
+            _LOGGER.info("The model of the hood is known now, the integration starts again")
+            self.hass.config_entries.async_schedule_reload(entry.entry_id)
 
     def _failure(self, err: ElicaError) -> UpdateFailed:
         failure = CloudUnreachable if isinstance(err, ElicaConnectionError) else UpdateFailed
@@ -228,9 +278,33 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
             self.timer_end = end
 
     @property
+    def private_values(self) -> set[str]:
+        """What identifies the account and the hood: it must not leave with the diagnostics."""
+        entry, data = self.config_entry, self.config_entry.data
+        mqtt = self._session.mqtt_credentials
+        found = [
+            entry.title, data[CONF_EMAIL], data[CONF_PASSWORD],
+            data[CONF_DEVICE_ID], data[CONF_DEVICE_NAME],
+        ]
+        # A failed first read leaves no hood.
+        if self.data is not None:
+            hood = self.hood
+            found += [hood.id, hood.name, hood.cuid, hood.serial_number]
+        if mqtt:
+            found += [mqtt.username, mqtt.password]
+        return {str(value) for value in found if value}
+
+    @property
     def closed(self) -> bool:
         """Tell whether the entry has been unloaded."""
         return self._closed
+
+    @property
+    def state_is_recent(self) -> bool:
+        """Tell whether the values of the hood are still worth, when the reads come without them."""
+        if self._stateless_since is None or not self.codes.reported:
+            return True
+        return time.monotonic() - max(self._stateless_since, self._last_message) < VALUES_TOLERANCE
 
     @property
     def read_is_recent(self) -> bool:
@@ -243,6 +317,7 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
     def async_ask(self, codes: dict[int, int]) -> Command:
         """Note a command that is about to be sent."""
         command = self.codes.ask(codes)
+        self.commands.append(command.record)
         if self._return_codes.intersection(command.codes):
             # The older one is not worth waiting for any more.
             self._end_return()
@@ -283,9 +358,8 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
     @callback
     def note_answer(self, command: Command, answer: CommandAnswer | None, status: int | None) -> None:
         """Keep what the cloud said about a command, for the diagnostics."""
-        self.answers.append({
+        command.record.answers.append({
             "time": dt_util.utcnow().isoformat(),
-            "codes": [int(code) for code in command.codes],
             "status": answer.status if answer else status,
             "acknowledged": answer.acknowledged if answer else None,
             "timedout": answer.timedout if answer else None,
@@ -321,7 +395,7 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         late = self.codes.overdue()
         if late and not self._read_pause:
             await self.async_refresh()
-        read = self._last_good_read >= started
+        read = self._last_state_read >= started
         if self._closed:
             return
         # Only the live messages bring the complete state of the hood; a short loss does not count.

@@ -16,14 +16,22 @@ from homeassistant.components.sensor import (
     SensorEntityDescription,
     SensorStateClass,
 )
-from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfTime
-from homeassistant.core import HomeAssistant
+from homeassistant.const import (
+    EVENT_CORE_CONFIG_UPDATE,
+    PERCENTAGE,
+    EntityCategory,
+    UnitOfTemperature,
+    UnitOfTime,
+)
+from homeassistant.core import Event, HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+from homeassistant.helpers.translation import async_get_translations
 
-from .const import OPT_SPEED_TEXT_SENSOR
+from .const import DOMAIN, EFFECTS, OPT_SPEED_TEXT_SENSOR, kelvin
 from .coordinator import ElicaConfigEntry, ElicaCoordinator
 from .elica_api import FILTERS_WITH_CHARCOAL, Code
 from .entity import ElicaEntity
+from .localization import localized_key
 
 # The coordinator reads the data.
 PARALLEL_UPDATES = 0
@@ -71,7 +79,12 @@ async def async_setup_entry(
 ) -> None:
     """Add the readings this hood offers."""
     coordinator = entry.runtime_data
-    entities: list[ElicaEntity] = [GreaseFilterSensor(coordinator, "filter")]
+    entities: list[ElicaEntity] = [
+        GreaseFilterSensor(coordinator, "filter"),
+        LightLevelSensor(coordinator, "light_level"),
+    ]
+    if coordinator.features.color:
+        entities.append(LightToneSensor(coordinator, "light_tone"))
     if coordinator.features.air_quality:
         entities.append(AirQualitySensor(coordinator, "air_quality"))
     if entry.options.get(OPT_SPEED_TEXT_SENSOR):
@@ -95,6 +108,91 @@ class CodeSensor(ElicaEntity, SensorEntity):
     def native_value(self) -> int | None:
         """Value of the code."""
         return self.code(self.entity_description.find(self.coordinator))
+
+
+class LightSensor(ElicaEntity, SensorEntity):
+    """Reading of the main light, which exists only while the light is on."""
+
+    @property
+    def _level(self) -> int | None:
+        """Percentage that the hood reports; none while the light is off."""
+        level = self.code(Code.LIGHT)
+        return level if level in range(1, 101) else None
+
+
+class LightLevelSensor(LightSensor):
+    """Brightness of the light that is on."""
+
+    _attr_native_unit_of_measurement = PERCENTAGE
+    _attr_state_class = SensorStateClass.MEASUREMENT
+
+    @property
+    def native_value(self) -> int | None:
+        """Percentage of the hood."""
+        return self._level
+
+
+class LightToneSensor(LightSensor):
+    """Tone of the light that is on: name of the nearest point, and kelvin.
+
+    The state is one text in the language of the hood, or of Home Assistant. Automations have
+    the attributes, which do not change with the language.
+    """
+
+    def __init__(self, coordinator: ElicaCoordinator, key: str) -> None:
+        super().__init__(coordinator, key)
+        self._names: dict[str, str] = {}
+
+    async def async_added_to_hass(self) -> None:
+        """Read the names now, and again when Home Assistant changes language."""
+        await super().async_added_to_hass()
+        self.async_on_remove(
+            self.hass.bus.async_listen(EVENT_CORE_CONFIG_UPDATE, self._async_config_changed)
+        )
+        await self._async_read_names()
+
+    async def _async_config_changed(self, event: Event) -> None:
+        if "language" in event.data:
+            await self._async_read_names()
+            self.async_write_ha_state()
+
+    async def _async_read_names(self) -> None:
+        """Keep the names: Home Assistant can clear its own copy before a restart."""
+        language = self.hass.config.language
+        texts = await async_get_translations(self.hass, language, "entity", [DOMAIN])
+        if language != self.hass.config.language:
+            return
+        light = localized_key("light", self.coordinator.config_entry.options)
+        start = f"component.{DOMAIN}.entity.light.{light}.state_attributes.effect.state."
+        self._names = {tone: texts[start + tone] for tone in EFFECTS if start + tone in texts}
+
+    @property
+    def _color(self) -> int | None:
+        color = self.code(self.coordinator.features.color)
+        return color if self._level and color in range(101) else None
+
+    @property
+    def _tone(self) -> str | None:
+        if (color := self._color) is None:
+            return None
+        return min(EFFECTS, key=lambda name: abs(EFFECTS[name] - color))
+
+    @property
+    def native_value(self) -> str | None:
+        """Name, the same as the effect of the light, with the temperature in brackets."""
+        if self._color is None or self._tone is None:
+            return None
+        temperature = f"{kelvin(self._color)} {UnitOfTemperature.KELVIN}"
+        name = self._names.get(self._tone)
+        return f"{name} ({temperature})" if name else temperature
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """Tone and temperature apart, for automations."""
+        return {
+            "tone": self._tone,
+            "color_temp_kelvin": None if self._color is None else kelvin(self._color),
+        }
 
 
 class TimerEndSensor(ElicaEntity, SensorEntity):
@@ -169,5 +267,7 @@ class SpeedNameSensor(ElicaEntity, SensorEntity):
     @property
     def native_value(self) -> str | None:
         """Name of the speed."""
-        level = self.code(Code.FAN_SPEED) or 0
-        return self._names[level] if level in range(len(self._names)) else None
+        level = self.code(Code.FAN_SPEED)
+        if level is None or not 0 <= level < len(self._names):
+            return None
+        return self._names[level]

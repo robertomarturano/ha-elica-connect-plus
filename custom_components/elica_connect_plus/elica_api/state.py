@@ -35,6 +35,14 @@ def parse_codes(raw: Any) -> dict[int, int]:
     return codes
 
 
+def _whole(value: Any) -> int | None:
+    """Keep a number, never a text or a truth value."""
+    try:
+        return None if isinstance(value, bool | str) else int(value)
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
 @dataclass(frozen=True, slots=True)
 class FilterInfo:
     """A filter as the cloud describes it."""
@@ -71,6 +79,7 @@ class Hood:
             raise ElicaResponseError("The cloud described a device without identifier")
         configuration = raw.get("configuration")
         index = raw.get("dataModelIdx")
+        filters = raw.get("filters")
         return cls(
             id=identifier,
             name=_first(raw, "name", "deviceName", "alias") or "Elica Hood",
@@ -81,8 +90,10 @@ class Hood:
             serial_number=_first(raw, "serialNumber", "serial"),
             connected=_flag(raw.get("connected")),
             filters=tuple(
-                FilterInfo(f.get("type"), f.get("efficiency"), f.get("status"), f.get("lastReset"))
-                for f in raw.get("filters") or ()
+                FilterInfo(
+                    f.get("type"), _whole(f.get("efficiency")), f.get("status"), f.get("lastReset")
+                )
+                for f in (filters if isinstance(filters, list) else ())
                 if isinstance(f, Mapping)
             ),
             codes=parse_codes(raw.get("dataModel")),
