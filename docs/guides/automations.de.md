@@ -104,7 +104,7 @@ actions:
 
 ### Zehn Minuten Nachlauf mit dem Timer der Haube
 
-Der Timer läuft in der Haube selbst. Sie schaltet sich also auch dann aus, wenn Home Assistant in der Zwischenzeit neu startet. Verwende dieses Beispiel nicht zusammen mit dem vorigen. Beim Einstellen des Timers muss der Motor bereits laufen: siehe [Timer](timer.de.md).
+Der Timer hängt nicht von Home Assistant ab: Er läuft auch weiter, wenn Home Assistant in der Zwischenzeit neu startet. Verwende dieses Beispiel nicht zusammen mit dem vorigen. Beim Einstellen des Timers muss der Motor bereits laufen: siehe [Timer](timer.de.md).
 
 ```yaml
 alias: Haube - zehn Minuten Nachlauf

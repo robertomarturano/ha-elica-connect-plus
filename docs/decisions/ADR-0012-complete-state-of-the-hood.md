@@ -1,7 +1,7 @@
 # ADR-0012 — The complete state of the hood tells how a command went
 
 ## Status
-Accepted — 30 December 2026. It replaces the end of the wait of [ADR-0011](ADR-0011-confirmation-of-the-commands.md); the rest of that decision holds.
+Accepted — 30 December 2026. It replaces the end of the wait of [ADR-0011](ADR-0011-confirmation-of-the-commands.md); the rest of that decision holds. [ADR-0015](ADR-0015-timer-after-a-new-speed.md) adds one case in which the timer is set again.
 
 ## Context
 On the observed hood the message about a change can go missing. On 30 December 2026 three commands had no confirmation after 40 seconds: two had been carried out at once and were reported after 123 and 126 seconds, one had been lost. In each case the answer came with the complete state that the hood sends by itself about every three minutes, or after it joins the network again. Going back to the old state after 40 seconds was wrong two times out of three.

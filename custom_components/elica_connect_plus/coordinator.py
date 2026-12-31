@@ -9,7 +9,8 @@ import asyncio
 import logging
 import time
 from collections import deque
-from collections.abc import Callable, Coroutine, Iterable
+from collections.abc import Callable, Coroutine, Iterable, Iterator
+from contextlib import contextmanager
 from datetime import datetime, timedelta
 from typing import Any
 
@@ -17,7 +18,7 @@ from homeassistant.components import persistent_notification
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
 from homeassistant.core import HassJob, HomeAssistant, callback
-from homeassistant.exceptions import ConfigEntryAuthFailed
+from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
 from homeassistant.helpers import update_coordinator
 from homeassistant.helpers.event import async_call_later
 from homeassistant.helpers.translation import async_get_translations
@@ -40,19 +41,24 @@ from .counters import Counters
 from .discovery import describe
 from .elica_api import (
     CloudClient,
+    Code,
     CommandAnswer,
     ElicaAuthError,
     ElicaConnectionError,
     ElicaError,
     ElicaLimitError,
+    ElicaResponseError,
     Hood,
     PushClient,
     Session,
+    is_auto,
 )
+from .events import Events
 from .features import Features
 from .localization import localized_key
 from .log_lines import LAST_LINES
 from .pending import Command, CommandRecord, HoodCodes
+from .timer_keeper import TimerKeeper
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -116,6 +122,7 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         # The last commands: what was asked, what the cloud answered, how they ended.
         self.commands: deque[CommandRecord] = deque(maxlen=KEPT_COMMANDS)
         self.counters = Counters()
+        self.events = Events()
         self._session = session
         self.codes = HoodCodes()
         self._push: PushClient | None = None
@@ -145,6 +152,9 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         # When the hood will switch the motor off, from the minutes it reports.
         self.timer_end: datetime | None = None
         self._timer_minutes = 0
+        # A new speed clears the timer: its entity sets it again.
+        self.timer_keeper = TimerKeeper()
+        self.set_timer_again: Callable[[int], Coroutine[Any, Any, None]] | None = None
 
     async def _async_update_data(self) -> dict[int, int]:
         self._last_read = started = time.monotonic()
@@ -159,6 +169,7 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
             ) from err
         except ElicaError as err:
             self.counters.add("failed_reads")
+            self.events.add(failed_read=type(err).__name__, status=err.status)
             if isinstance(err, ElicaLimitError):
                 self._slow_down(err.retry_after)
             if self.data is not None:
@@ -182,6 +193,7 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         silent_since = self._failing_since or started
         if self._failing_since is not None:
             self._failing_since = None
+            self.events.add(read="again")
             # After a longer fault Home Assistant writes it by itself.
             if self.last_update_success:
                 _LOGGER.info("The hood can be read again")
@@ -194,11 +206,17 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         # Without news nothing else would tell the filter that its time is over.
         self._after("filter", FILTER_TOLERANCE, self.async_update_listeners)
         self.hood = hood
+        before = dict(self.codes.reported)
         self.codes.read(hood.codes, started)
+        # What the read has changed: the hood may have reported something newer meanwhile.
+        self.events.add_codes("read", self.codes.reported, before, self.features.air_quality)
+        if before.get(self.features.timer) and not self.codes.reported.get(self.features.timer):
+            self.timer_keeper.timer_at_zero()
         self._note_model(hood)
         if self.features.timer in hood.codes or not self.codes.reported.get(self.features.timer):
             self._note_timer(live=False)
         self._update_notice()
+        self._keep_timer()
         if self.hood_connected is None and hood.connected:
             # Later reads are not used: they were seen saying "false" with a working hood.
             self._note_hood(True)
@@ -277,6 +295,69 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         if self.timer_end is None or (abs(end - self.timer_end) > tolerance and not repeated):
             self.timer_end = end
 
+    @contextmanager
+    def changing_speed(self, *, running: bool) -> Iterator[None]:
+        """Send a new speed without losing the timer that runs."""
+        self.timer_keeper.begin(self._timer_end_asked() if running else None)
+        # Without an answer the hood may have changed speed: only a sure refusal counts.
+        done = True
+        try:
+            yield
+        except HomeAssistantError as err:
+            cause = err.__cause__
+            done = isinstance(cause, ElicaError) and not (
+                isinstance(cause, ElicaAuthError)
+                or (isinstance(cause, ElicaResponseError) and cause.status is not None)
+            )
+            raise
+        finally:
+            self.timer_keeper.finish(done=done)
+            self._keep_timer()
+
+    @contextmanager
+    def stopping_motor(self) -> Iterator[None]:
+        """The timer goes with the motor, but only if the motor is really switched off."""
+        with self.changing_speed(running=True):
+            yield
+            self.forget_timer()
+
+    @callback
+    def forget_timer(self) -> None:
+        """Somebody has chosen something else."""
+        self.timer_keeper.forget()
+        persistent_notification.async_dismiss(self.hass, self._timer_notice_id)
+
+    def _timer_end_asked(self) -> datetime | None:
+        """End of the timer that runs, or of the one that waits for the hood."""
+        if (minutes := self.codes.waiting.get(self.features.timer)) is None:
+            told = self.timer_end
+        elif minutes and (asked := self.codes.asked_at(self.features.timer)) is not None:
+            waited = timedelta(seconds=time.monotonic() - asked)
+            told = dt_util.utcnow() - waited + timedelta(minutes=minutes)
+        else:
+            return None
+        return self.timer_keeper.first_end(told) if told else None
+
+    @callback
+    def _keep_timer(self) -> None:
+        """Set the timer again if a new speed has cleared it."""
+        if self._closed or self.set_timer_again is None:
+            return
+        if minutes := self.timer_keeper.minutes_due(dt_util.utcnow()):
+            self.counters.add("timers_set_again")
+            self.events.add(timer_set_again=minutes)
+            self._run(self.set_timer_again(minutes))
+
+    async def async_tell_timer_lost(self) -> None:
+        """Say that the motor may not stop by itself any more."""
+        code = self.features.timer
+        await self._notify(
+            self._timer_notice_id,
+            "timer_not_kept",
+            # Not if it runs all the same, or if somebody has chosen something else.
+            lambda: self.timer_keeper.is_wanted and not self.codes.shown(code),
+        )
+
     @property
     def private_values(self) -> set[str]:
         """What identifies the account and the hood: it must not leave with the diagnostics."""
@@ -305,6 +386,16 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         if self._stateless_since is None or not self.codes.reported:
             return True
         return time.monotonic() - max(self._stateless_since, self._last_message) < VALUES_TOLERANCE
+
+    @property
+    def last_times(self) -> dict[str, str | None]:
+        """When the cloud and the hood were last heard, for the diagnostics."""
+        now, clock = dt_util.utcnow(), time.monotonic()
+        found = {"last_good_read": self._last_good_read, "last_message": self._last_message}
+        return {
+            name: (now - timedelta(seconds=clock - when)).isoformat() if when else None
+            for name, when in found.items()
+        }
 
     @property
     def read_is_recent(self) -> bool:
@@ -410,26 +501,44 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
     def _notice_id(self) -> str:
         return f"{DOMAIN}_{self.config_entry.entry_id}"
 
-    async def _show_notice(self) -> None:
-        self.counters.add("lost_commands")
-        _LOGGER.warning("The hood did not carry out a command: %s", self.codes.unconfirmed)
+    @property
+    def _timer_notice_id(self) -> str:
+        return f"{self._notice_id}_timer"
+
+    async def _notify(
+        self, notice_id: str, text: str, wanted: Callable[[], object]
+    ) -> None:
         texts = await async_get_translations(
             self.hass, self.hass.config.language, "exceptions", [DOMAIN]
         )
-        key = localized_key("command_unconfirmed", self.config_entry.options)
-        # It may have been confirmed, or the entry unloaded, in the meantime.
-        if self.codes.unconfirmed and not self._closed:
+        key = localized_key(text, self.config_entry.options)
+        # Things may have changed, or the entry been unloaded, in the meantime.
+        if wanted() and not self._closed:
             persistent_notification.async_create(
                 self.hass,
                 texts[f"component.{DOMAIN}.exceptions.{key}.message"],
                 self.config_entry.title,
-                self._notice_id,
+                notice_id,
             )
+
+    async def _show_notice(self) -> None:
+        self.counters.add("lost_commands")
+        _LOGGER.warning("The hood did not carry out a command: %s", self.codes.unconfirmed)
+        await self._notify(
+            self._notice_id, "command_unconfirmed", lambda: self.codes.unconfirmed
+        )
 
     @callback
     def _update_notice(self) -> None:
         if not self.codes.unconfirmed:
             persistent_notification.async_dismiss(self.hass, self._notice_id)
+        reported = self.codes.reported
+        still = not reported.get(Code.FAN_SPEED, 1) and not is_auto(
+            reported.get(Code.FAN_MODE), self.codes.auto
+        )
+        if still or reported.get(self.codes.timer):
+            # The motor has stopped, or a timer runs again.
+            persistent_notification.async_dismiss(self.hass, self._timer_notice_id)
 
     # --- background work
 
@@ -507,7 +616,8 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         """Release everything when the entry is unloaded."""
         self._closed = True
         self._end_return()
-        persistent_notification.async_dismiss(self.hass, self._notice_id)
+        for notice_id in (self._notice_id, self._timer_notice_id):
+            persistent_notification.async_dismiss(self.hass, notice_id)
         for name in list(self._timers):
             self._cancel(name)
         await super().async_shutdown()
@@ -525,16 +635,20 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         if self.config_entry.options.get(OPT_DISCOVERY_MODE):
             for line in describe(self.codes.reported, codes, self.features.codes):
                 _LOGGER.info(line)
+        self.events.add_codes("message", codes, self.codes.reported, self.features.air_quality)
         lost = self.codes.message(codes)
         if self.features.timer in codes:
+            if not codes[self.features.timer]:
+                self.timer_keeper.timer_at_zero()
             self._note_timer(live=True)
         self._update_notice()
         if lost:
             self._run(self._show_notice())
         self._last_message = time.monotonic()
         self._watch_values()
-        self.push_hood_connected(True)
+        self._note_link(connected=True)
         self.async_set_updated_data(dict(self.codes.reported))
+        self._keep_timer()
         # Every message puts the next read off: do not let it wait forever.
         interval = self.update_interval
         if interval and time.monotonic() - self._last_read > interval.total_seconds():
@@ -543,6 +657,11 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
     @callback
     def push_hood_connected(self, connected: bool) -> None:
         """Receive a notice about the hood."""
+        self.events.add(hood_connected=connected)
+        self._note_link(connected=connected)
+
+    @callback
+    def _note_link(self, *, connected: bool) -> None:
         if not connected and self.hood_seen is not False:
             self._lost_at = time.monotonic()
             self.counters.add("hood_disconnections")
@@ -556,6 +675,8 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
     def push_link_changed(self, up: bool) -> None:
         """Slow the reads down while the live messages arrive."""
         was_active, self.push_active = self.push_active, up
+        if was_active != up:
+            self.events.add(live_messages=up)
         if was_active and not up:
             self.counters.add("link_losses")
         if up:
@@ -610,6 +731,7 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
             # Just signed in: it is not an old password of the broker.
             self.push_problem("access refused after a new sign-in")
         self._refused = True
+        self.events.add(live_messages="refused")
         if "login" not in self._timers:
             self._renewing = True
             self._run(self._renew_push())
@@ -630,6 +752,7 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
             return
         except ElicaError as err:
             _LOGGER.debug("Sign-in for the live messages failed: %s", err)
+            self.events.add(failed_sign_in=type(err).__name__, status=err.status)
             self._refused = True
         else:
             if not self._closed:

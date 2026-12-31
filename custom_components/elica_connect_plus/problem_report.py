@@ -23,6 +23,8 @@ from .diagnostics import async_get_config_entry_diagnostics
 LONGEST_ADDRESS = 7500
 LONGEST_TITLE = 70
 DOWNLOAD_TIME = timedelta(minutes=30)
+# Written in the field of GitHub where the file goes, in the language of that form.
+DROP_HERE = f"Drop the downloaded file here: config_entry-{DOMAIN}-….json"
 
 
 @callback
@@ -41,6 +43,7 @@ def issue_address(hass: HomeAssistant, entry: ElicaConfigEntry, description: str
         "integration-version": str(async_get_loaded_integration(hass, DOMAIN).version),
         "hood-model": f"index {'unknown' if index is None else index}, product {product or 'unknown'}",
         "description": description.strip(),
+        "diagnostics": DROP_HERE,
     }
     address = f"https://github.com/{GITHUB_REPOSITORY}/issues/new?{urlencode(fields, quote_via=quote)}"
     return address if len(address) <= LONGEST_ADDRESS else None

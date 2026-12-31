@@ -2,13 +2,27 @@
 
 Bugs known in every release. This page is generated.
 
-## 2.0.0-beta.8
+## 2.0.0-beta.11
 
 No known bugs.
+
+## 2.0.0-beta.10
+
+No known bugs.
+
+## 2.0.0-beta.9
+
+- **BUG-046** (low, corrected in 2.0.0-beta.11): On the last page of the report of a problem, Enter pressed on a link opens it but also sends the page: "Options saved" takes the place of the steps, and the description has to be written again. The options do not change.
+
+## 2.0.0-beta.8
+
+- **BUG-045** (low, corrected in 2.0.0-beta.9): In the diagnostics a command for the automatic mode is told as changed by others when the hood reports the mode and its speed together. The hood and the entities are right.
+- **BUG-046** (low, corrected in 2.0.0-beta.11): On the last page of the report of a problem, Enter pressed on a link opens it but also sends the page: "Options saved" takes the place of the steps, and the description has to be written again. The options do not change.
 
 ## 2.0.0-beta.7
 
-No known bugs.
+- **BUG-045** (low, corrected in 2.0.0-beta.9): In the diagnostics a command for the automatic mode is told as changed by others when the hood reports the mode and its speed together. The hood and the entities are right.
+- **BUG-046** (low, corrected in 2.0.0-beta.11): On the last page of the report of a problem, Enter pressed on a link opens it but also sends the page: "Options saved" takes the place of the steps, and the description has to be written again. The options do not change.
 
 ## 2.0.0-beta.6
 

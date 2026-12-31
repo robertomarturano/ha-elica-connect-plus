@@ -147,6 +147,11 @@ class HoodCodes:
         queued = {w.command.number for queue in self._queues.values() for w in queue}
         return "waiting" if record.number in queued else "replaced"
 
+    def asked_at(self, code: int) -> float | None:
+        """When the value on screen was asked, if the hood has not confirmed it yet."""
+        queue = self._queues.get(code)
+        return queue[-1].command.asked if queue else None
+
     def is_certain(self, code: int) -> bool:
         """Tell whether no command can still change what the hood has reported."""
         return code not in self._queues and code not in self._doubts
@@ -198,7 +203,11 @@ class HoodCodes:
                 confirmed |= {wish.command for wish in queue[: done[-1] + 1]}
                 true |= {queue[n].command for n in done}
                 self._keep(code, queue[done[-1] + 1 :])
-            elif queue and queue[-1].command.end and self._is_idle(queue[-1].command):
+            elif (
+                queue and queue[-1].command.end and self._is_idle(queue[-1].command)
+                # The same message may have confirmed it by another code, and left this one free.
+                and not (queue[-1].command in confirmed and self._is_done(code, queue[-1]))
+            ):
                 # Nothing was on its way: somebody has moved the hood after the command.
                 queue[-1].command.record.end("moved_by_others")
                 self.refuse(queue[-1].command)

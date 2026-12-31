@@ -5,6 +5,53 @@ All notable changes to this project are documented here. The format follows
 adheres to [Semantic Versioning](https://semver.org/). A number such as BUG-001 is
 the one of the corrected bug in the [known bugs](docs/releases/known-bugs.md).
 
+## [2.0.0-beta.11] - 2026-12-31
+
+Only on the `beta` branch, until its release.
+
+### Changed
+
+- The last page of *Report a problem* has the same buttons as the others: back to the main menu, and
+  *Finish*, which closes the window
+
+### Fixed
+
+- On the last page of *Report a problem*, Enter on a link only opens the link; the page with the
+  steps stays (BUG-046)
+
+## [2.0.0-beta.10] - 2026-12-31
+
+Not published on its own: its changes arrive with 2.0.0-beta.11.
+
+### Changed
+
+- *Report a problem* has three pages: the description, the content of the file, then what to do on
+  GitHub. The last page has no *Submit* button, which only closed the window and seemed to send the
+  report. It says where the file goes, and the field on GitHub says it too
+
+## [2.0.0-beta.9] - 2026-12-31
+
+Not published on its own: its changes arrive with 2.0.0-beta.11.
+
+### Added
+
+- The diagnostics, and so the report of a problem, hold the last 500 events with their time, also
+  without discovery: codes changed, disconnections of the hood, failed reads. Also the times of the
+  start, of the last read and of the last message
+
+### Changed
+
+- A change of speed from Home Assistant no longer leaves the motor without its timer: the timer is
+  cleared by the new speed, and the integration sets it again with the minutes left. It can end about a
+  minute early. If it cannot be set, a notification tells it
+
+### Fixed
+
+- In the diagnostics a command for the automatic mode is no longer told as changed by others
+  (BUG-045)
+- The sensor of the tone stays also with a damaged file of the translations, with the temperature
+  only
+
 ## [2.0.0-beta.8] - 2026-12-31
 
 Only on the `beta` branch, until its release.

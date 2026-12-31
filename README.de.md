@@ -78,7 +78,7 @@ Lösche den Eintrag unter *Einstellungen → Geräte & Dienste*. Entferne die In
 
 **Die Version 1.0.0 wird mit der Veröffentlichung von 2.0.0 entfernt.** Sie lässt sich dann nicht mehr herunterladen. Wo sie bereits installiert ist, funktioniert sie weiter, erhält aber keine Korrekturen mehr: Aktualisiere, sobald 2.0.0 erscheint.
 
-Die Entitäten und ihre IDs bleiben gleich, nur der Lüfter trägt jetzt den Namen der Haube. Bei bestehenden Installationen ist die Erkennung anhand des Modells deaktiviert. Du kannst sie in den Optionen aktivieren. Was sich an den Prozentwerten des Lüfters ändert, steht in den [Versionshinweisen](docs/releases/2.0.0-beta.8.md) (auf Englisch).
+Die Entitäten und ihre IDs bleiben gleich, nur der Lüfter trägt jetzt den Namen der Haube. Bei bestehenden Installationen ist die Erkennung anhand des Modells deaktiviert. Du kannst sie in den Optionen aktivieren. Was sich an den Prozentwerten des Lüfters ändert, steht in den [Versionshinweisen](docs/releases/2.0.0-beta.11.md) (auf Englisch).
 
 ## Optionen
 

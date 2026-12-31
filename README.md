@@ -2,7 +2,7 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 [![Validate](https://github.com/robertomarturano/ha-elica-connect-plus/actions/workflows/validate.yml/badge.svg)](https://github.com/robertomarturano/ha-elica-connect-plus/actions/workflows/validate.yml)
-![Version](https://img.shields.io/badge/version-2.0.0--beta.8-blue.svg)
+![Version](https://img.shields.io/badge/version-2.0.0--beta.11-blue.svg)
 ![HA min](https://img.shields.io/badge/Home%20Assistant-2026.7%2B-41BDF5.svg)
 
 Home Assistant integration for **Elica Connect** range hoods made by [Elica](https://www.elica.com), the ones controlled with the Elica Connect app. It works through the Elica cloud, with its own client library.
@@ -83,7 +83,7 @@ Delete the entry in *Settings → Devices & services*. Then remove it in the Mar
 
 **Version 1.0.0 will be removed when 2.0.0 is published.** It will no longer be possible to download it. Where it is already installed it keeps working, but it will not receive corrections: update as soon as 2.0.0 is out.
 
-The entities and their IDs stay the same; the fan now has the name of the hood. The recognition by model is off for existing installations: turn it on in the options. Read the [release notes](docs/releases/2.0.0-beta.8.md) for the changes to the percentages of the fan.
+The entities and their IDs stay the same; the fan now has the name of the hood. The recognition by model is off for existing installations: turn it on in the options. Read the [release notes](docs/releases/2.0.0-beta.11.md) for the changes to the percentages of the fan.
 
 ## Options
 

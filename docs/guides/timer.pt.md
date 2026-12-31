@@ -2,13 +2,16 @@
 
 🇬🇧 [English](timer.md) · 🇮🇹 [Italiano](timer.it.md) · 🇩🇪 [Deutsch](timer.de.md) · 🇪🇸 [Español](timer.es.md) · 🇫🇷 [Français](timer.fr.md) · 🇳🇱 [Nederlands](timer.nl.md)
 
-O temporizador desliga o motor do exaustor. É gerido pelo próprio exaustor, pelo que funciona mesmo que o Home Assistant seja reiniciado entretanto. Só foi testado num Illusion.
+O temporizador desliga o motor do exaustor. Não depende do Home Assistant, pelo que continua mesmo que o Home Assistant seja reiniciado entretanto. Só foi testado num Illusion.
+
+**Não confie apenas no temporizador quando sair de casa.** Se o exaustor estiver sem ligação à rede no momento em que o temporizador termina, o motor poderá parar com atraso ou não parar.
 
 ## A janela do temporizador
 
 Abra a entidade do temporizador na página do exaustor ou num painel. Escolha horas e minutos, ou uma duração rápida (10, 20 ou 30 minutos, 1 ou 2 horas), e prima **Iniciar**. **Parar temporizador** anula-o. Para escolher outra duração, pare o temporizador e inicie-o de novo.
 
 - **O motor tem de estar ligado.** Se definir o temporizador com o motor desligado, o exaustor anula-o assim que o motor arranca: por isso, o Home Assistant recusa-o e avisa.
+- **Uma mudança de velocidade anula o temporizador.** Se mudar a velocidade no Home Assistant ou escolher o modo automático, o temporizador é novamente definido com os minutos restantes. Se não for possível, uma notificação avisa. Depois de uma mudança feita na aplicação ou no telecomando, tem de o definir de novo.
 - A janela faz a contagem decrescente segundo a segundo. O exaustor só comunica minutos inteiros: o tempo apresentado é corrigido a cada uma das suas mensagens e o motor pode parar até um minuto antes da duração escolhida.
 - Depois de **Iniciar** ou **Parar temporizador** pode aparecer «A aguardar confirmação…». Se o exaustor não confirmar o temporizador, a janela e uma notificação do Home Assistant avisam.
 - Se a janela não abrir, recarregue a página (Ctrl+F5). O controlo numérico habitual do Home Assistant continua a funcionar.

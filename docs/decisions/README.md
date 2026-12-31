@@ -16,3 +16,4 @@
 | [ADR-0012](ADR-0012-complete-state-of-the-hood.md) | The complete state of the hood tells how a command went |
 | [ADR-0013](ADR-0013-a-hood-that-is-reconnecting.md) | A command waits for a hood that is reconnecting |
 | [ADR-0014](ADR-0014-report-of-a-problem.md) | The user sends the report of a problem |
+| [ADR-0015](ADR-0015-timer-after-a-new-speed.md) | The timer is set again after a new speed |

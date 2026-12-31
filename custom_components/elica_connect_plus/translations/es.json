@@ -378,7 +378,7 @@
       },
       "report": {
         "title": "Informar de un problema",
-        "description": "Describe el problema: en la página siguiente descargas un archivo con los datos técnicos y abres en GitHub el informe ya rellenado. No se envía nada hasta que lo hagas tú desde allí. Necesitas una cuenta de GitHub.",
+        "description": "Describe el problema. En las páginas siguientes lees los datos técnicos, los descargas en un archivo y abres en GitHub el informe ya rellenado. No se envía nada hasta que lo hagas tú desde allí. Necesitas una cuenta de GitHub.",
         "data": {
           "description": "¿Qué ha ocurrido y qué esperabas?"
         },
@@ -386,12 +386,17 @@
           "description": "El informe es público: no escribas nombres, direcciones, correos electrónicos ni contraseñas. La hora a la que ocurrió el problema es muy útil."
         }
       },
-      "report_ready": {
-        "title": "Informe preparado",
-        "description": "1. Descarga el archivo: {file}\n2. [Abre el informe en GitHub]({issue}): los campos ya están rellenados.\n3. Arrastra el archivo al campo de los diagnósticos, repásalo todo y envíalo.\n\nEl texto de abajo es lo que la integración escribe en el archivo: se han eliminado los correos electrónicos, las contraseñas y los identificadores. Léelo antes de adjuntarlo, porque en GitHub es público. En el archivo descargado, Home Assistant añade algunos datos de tu sistema, como la versión y la zona horaria, y la lista de integraciones personalizadas.\n\nEl enlace al archivo es válido durante 30 minutos. El botón *Enviar* de esta ventana solo la cierra: el informe se envía en GitHub.",
+      "report_content": {
+        "title": "Leer el archivo",
+        "description": "Esto es lo que la integración escribe en el archivo: se han eliminado los correos electrónicos, las contraseñas y los identificadores. Léelo ahora, porque en GitHub será público. El archivo se descarga en la página siguiente.\n\nEn el archivo descargado, Home Assistant añade algunos datos de tu sistema, como la versión y la zona horaria, y la lista de integraciones personalizadas.",
         "data": {
           "content": "Contenido del archivo"
         }
+      },
+      "report_ready": {
+        "title": "Enviar en GitHub",
+        "description": "1. Descarga el archivo: {file}\n2. [Abre el informe en GitHub]({issue}): los campos ya están rellenados.\n3. En GitHub, baja hasta el último campo, **Diagnostics download**, y arrastra allí el archivo descargado. Desde el teléfono, toca el clip que hay debajo del campo y elige el archivo.\n4. Repásalo todo y pulsa **Create** en GitHub: solo entonces se envía el informe.\n\nEl enlace al archivo es válido durante 30 minutos. Cuando hayas acabado, pulsa **Terminar**.",
+        "submit": "Terminar"
       },
       "discovery": {
         "title": "Búsqueda de códigos",
@@ -485,7 +490,7 @@
       },
       "report_lang_en": {
         "title": "Report a problem",
-        "description": "Describe the problem: on the next page you download a file with the technical data and open the report on GitHub, already filled in. Nothing is sent until you do it there. You need a GitHub account.",
+        "description": "Describe the problem. On the next pages you read the technical data, download them in a file and open the report on GitHub, already filled in. Nothing is sent until you do it there. You need a GitHub account.",
         "data": {
           "description": "What happened, and what did you expect?"
         },
@@ -493,12 +498,17 @@
           "description": "The report is public: do not write names, addresses, emails or passwords. The time of the problem helps a lot."
         }
       },
-      "report_ready_lang_en": {
-        "title": "Report ready",
-        "description": "1. Download the file: {file}\n2. [Open the report on GitHub]({issue}): the fields are already filled in.\n3. Drag the file into the diagnostics field, read everything again and send.\n\nThe text below is what the integration writes in the file: emails, passwords and identifiers are removed. Read it before you attach it, because on GitHub it is public. In the downloaded file Home Assistant adds data about your system, such as version and time zone, and the list of your custom integrations.\n\nThe link to the file works for 30 minutes. The *Submit* button of this window only closes it: the report is sent on GitHub.",
+      "report_content_lang_en": {
+        "title": "Read the file",
+        "description": "This is what the integration writes in the file: emails, passwords and identifiers are removed. Read it now, because on GitHub it will be public. You download the file on the next page.\n\nIn the downloaded file Home Assistant adds data about your system, such as version and time zone, and the list of your custom integrations.",
         "data": {
           "content": "Content of the file"
         }
+      },
+      "report_ready_lang_en": {
+        "title": "Send on GitHub",
+        "description": "1. Download the file: {file}\n2. [Open the report on GitHub]({issue}): the fields are already filled in.\n3. On GitHub, scroll down to the last field, **Diagnostics download**, and drag the downloaded file into it. On a phone, tap the paper clip below the field and choose the file.\n4. Read everything again and press **Create** on GitHub: only then is the report sent.\n\nThe link to the file works for 30 minutes. When you have finished, press **Finish**.",
+        "submit": "Finish"
       },
       "discovery_lang_en": {
         "title": "Discovery of the codes",
@@ -592,7 +602,7 @@
       },
       "report_lang_it": {
         "title": "Segnala un problema",
-        "description": "Descrivi il problema: nella pagina successiva scarichi un file con i dati tecnici e apri su GitHub la segnalazione già compilata. Non viene inviato nulla finché non lo fai tu da lì. Serve un account GitHub.",
+        "description": "Descrivi il problema. Nelle pagine successive leggi i dati tecnici, li scarichi in un file e apri su GitHub la segnalazione già compilata. Non viene inviato nulla finché non lo fai tu da lì. Serve un account GitHub.",
         "data": {
           "description": "Che cosa è successo e che cosa ti aspettavi?"
         },
@@ -600,12 +610,17 @@
           "description": "La segnalazione è pubblica: non scrivere nomi, indirizzi, email o password. L'ora in cui si è verificato il problema è molto utile."
         }
       },
-      "report_ready_lang_it": {
-        "title": "Segnalazione pronta",
-        "description": "1. Scarica il file: {file}\n2. [Apri la segnalazione su GitHub]({issue}): i campi sono già compilati.\n3. Trascina il file nel campo della diagnostica, rileggi tutto e invia.\n\nIl testo qui sotto è ciò che l'integrazione scrive nel file: email, password e identificativi sono stati tolti. Leggilo prima di allegarlo, perché su GitHub è pubblico. Nel file scaricato Home Assistant aggiunge alcuni dati del tuo sistema, come la versione e il fuso orario, e l'elenco delle integrazioni personalizzate.\n\nIl collegamento al file vale 30 minuti. Il pulsante *Invia* di questa finestra la chiude soltanto: la segnalazione si invia su GitHub.",
+      "report_content_lang_it": {
+        "title": "Leggi il file",
+        "description": "Questo è ciò che l'integrazione scrive nel file: email, password e identificativi sono stati tolti. Leggilo adesso, perché su GitHub sarà pubblico. Il file si scarica nella pagina successiva.\n\nNel file scaricato Home Assistant aggiunge alcuni dati del tuo sistema, come la versione e il fuso orario, e l'elenco delle integrazioni personalizzate.",
         "data": {
           "content": "Contenuto del file"
         }
+      },
+      "report_ready_lang_it": {
+        "title": "Invia su GitHub",
+        "description": "1. Scarica il file: {file}\n2. [Apri la segnalazione su GitHub]({issue}): i campi sono già compilati.\n3. Su GitHub scorri fino all'ultimo campo, **Diagnostics download**, e trascina lì il file scaricato. Dal telefono tocca la graffetta sotto il campo e scegli il file.\n4. Rileggi tutto e premi **Create** su GitHub: solo così la segnalazione viene inviata.\n\nIl collegamento al file vale 30 minuti. Quando hai finito, premi **Fine**.",
+        "submit": "Fine"
       },
       "discovery_lang_it": {
         "title": "Ricerca dei codici",
@@ -699,7 +714,7 @@
       },
       "report_lang_de": {
         "title": "Problem melden",
-        "description": "Beschreibe das Problem: Auf der nächsten Seite lädst du eine Datei mit den technischen Daten herunter und öffnest auf GitHub die bereits ausgefüllte Meldung. Es wird nichts gesendet, bis du sie dort selbst abschickst. Du brauchst ein GitHub-Konto.",
+        "description": "Beschreibe das Problem. Auf den nächsten Seiten liest du die technischen Daten, lädst sie als Datei herunter und öffnest auf GitHub die bereits ausgefüllte Meldung. Es wird nichts gesendet, bis du sie dort selbst abschickst. Du brauchst ein GitHub-Konto.",
         "data": {
           "description": "Was ist passiert, und was hast du erwartet?"
         },
@@ -707,12 +722,17 @@
           "description": "Die Meldung ist öffentlich: Gib keine Namen, Adressen, E-Mail-Adressen oder Passwörter an. Die Uhrzeit des Problems hilft sehr."
         }
       },
-      "report_ready_lang_de": {
-        "title": "Meldung bereit",
-        "description": "1. Lade die Datei herunter: {file}\n2. [Öffne die Meldung auf GitHub]({issue}): Die Felder sind bereits ausgefüllt.\n3. Ziehe die Datei in das Feld für die Diagnosedaten, lies alles noch einmal durch und schicke die Meldung ab.\n\nDer Text unten ist das, was die Integration in die Datei schreibt: E-Mail-Adressen, Passwörter und Kennungen wurden entfernt. Lies ihn, bevor du die Datei anhängst, denn auf GitHub ist sie öffentlich. In der heruntergeladenen Datei ergänzt Home Assistant Angaben zu deinem System, zum Beispiel Version und Zeitzone, und die Liste deiner benutzerdefinierten Integrationen.\n\nDer Link zur Datei ist 30 Minuten gültig. Die Schaltfläche *OK* schließt nur dieses Fenster: Abgeschickt wird die Meldung auf GitHub.",
+      "report_content_lang_de": {
+        "title": "Datei lesen",
+        "description": "Das schreibt die Integration in die Datei: E-Mail-Adressen, Passwörter und Kennungen wurden entfernt. Lies den Text jetzt, denn auf GitHub ist er öffentlich. Die Datei lädst du auf der nächsten Seite herunter.\n\nIn der heruntergeladenen Datei ergänzt Home Assistant Angaben zu deinem System, zum Beispiel Version und Zeitzone, und die Liste deiner benutzerdefinierten Integrationen.",
         "data": {
           "content": "Inhalt der Datei"
         }
+      },
+      "report_ready_lang_de": {
+        "title": "Auf GitHub abschicken",
+        "description": "1. Lade die Datei herunter: {file}\n2. [Öffne die Meldung auf GitHub]({issue}): Die Felder sind bereits ausgefüllt.\n3. Scrolle auf GitHub bis zum letzten Feld, **Diagnostics download**, und ziehe die heruntergeladene Datei hinein. Tippe auf dem Smartphone auf die Büroklammer unter dem Feld und wähle die Datei aus.\n4. Lies alles noch einmal durch und klicke auf GitHub auf **Create**: Erst dann wird die Meldung abgeschickt.\n\nDer Link zur Datei ist 30 Minuten gültig. Wenn du alles erledigt hast, klicke auf **Fertig**.",
+        "submit": "Fertig"
       },
       "discovery_lang_de": {
         "title": "Codesuche",
@@ -806,7 +826,7 @@
       },
       "report_lang_es": {
         "title": "Informar de un problema",
-        "description": "Describe el problema: en la página siguiente descargas un archivo con los datos técnicos y abres en GitHub el informe ya rellenado. No se envía nada hasta que lo hagas tú desde allí. Necesitas una cuenta de GitHub.",
+        "description": "Describe el problema. En las páginas siguientes lees los datos técnicos, los descargas en un archivo y abres en GitHub el informe ya rellenado. No se envía nada hasta que lo hagas tú desde allí. Necesitas una cuenta de GitHub.",
         "data": {
           "description": "¿Qué ha ocurrido y qué esperabas?"
         },
@@ -814,12 +834,17 @@
           "description": "El informe es público: no escribas nombres, direcciones, correos electrónicos ni contraseñas. La hora a la que ocurrió el problema es muy útil."
         }
       },
-      "report_ready_lang_es": {
-        "title": "Informe preparado",
-        "description": "1. Descarga el archivo: {file}\n2. [Abre el informe en GitHub]({issue}): los campos ya están rellenados.\n3. Arrastra el archivo al campo de los diagnósticos, repásalo todo y envíalo.\n\nEl texto de abajo es lo que la integración escribe en el archivo: se han eliminado los correos electrónicos, las contraseñas y los identificadores. Léelo antes de adjuntarlo, porque en GitHub es público. En el archivo descargado, Home Assistant añade algunos datos de tu sistema, como la versión y la zona horaria, y la lista de integraciones personalizadas.\n\nEl enlace al archivo es válido durante 30 minutos. El botón *Enviar* de esta ventana solo la cierra: el informe se envía en GitHub.",
+      "report_content_lang_es": {
+        "title": "Leer el archivo",
+        "description": "Esto es lo que la integración escribe en el archivo: se han eliminado los correos electrónicos, las contraseñas y los identificadores. Léelo ahora, porque en GitHub será público. El archivo se descarga en la página siguiente.\n\nEn el archivo descargado, Home Assistant añade algunos datos de tu sistema, como la versión y la zona horaria, y la lista de integraciones personalizadas.",
         "data": {
           "content": "Contenido del archivo"
         }
+      },
+      "report_ready_lang_es": {
+        "title": "Enviar en GitHub",
+        "description": "1. Descarga el archivo: {file}\n2. [Abre el informe en GitHub]({issue}): los campos ya están rellenados.\n3. En GitHub, baja hasta el último campo, **Diagnostics download**, y arrastra allí el archivo descargado. Desde el teléfono, toca el clip que hay debajo del campo y elige el archivo.\n4. Repásalo todo y pulsa **Create** en GitHub: solo entonces se envía el informe.\n\nEl enlace al archivo es válido durante 30 minutos. Cuando hayas acabado, pulsa **Terminar**.",
+        "submit": "Terminar"
       },
       "discovery_lang_es": {
         "title": "Búsqueda de códigos",
@@ -913,7 +938,7 @@
       },
       "report_lang_fr": {
         "title": "Signaler un problème",
-        "description": "Décrivez le problème : à la page suivante, vous téléchargez un fichier contenant les données techniques et vous ouvrez sur GitHub le signalement déjà rempli. Rien n'est envoyé tant que vous ne le faites pas vous-même sur GitHub. Un compte GitHub est nécessaire.",
+        "description": "Décrivez le problème. Dans les pages suivantes, vous lisez les données techniques, vous les téléchargez dans un fichier et vous ouvrez sur GitHub le signalement déjà rempli. Rien n'est envoyé tant que vous ne le faites pas vous-même sur GitHub. Un compte GitHub est nécessaire.",
         "data": {
           "description": "Que s'est-il passé et à quoi vous attendiez-vous ?"
         },
@@ -921,12 +946,17 @@
           "description": "Le signalement est public : n'indiquez ni nom, ni adresse, ni e-mail, ni mot de passe. L'heure du problème est très utile."
         }
       },
-      "report_ready_lang_fr": {
-        "title": "Signalement prêt",
-        "description": "1. Téléchargez le fichier : {file}\n2. [Ouvrez le signalement sur GitHub]({issue}) : les champs sont déjà remplis.\n3. Faites glisser le fichier dans le champ des diagnostics, relisez l'ensemble et envoyez.\n\nLe texte ci-dessous est ce que l'intégration écrit dans le fichier : les e-mails, les mots de passe et les identifiants ont été retirés. Lisez-le avant de le joindre, car il est public sur GitHub. Dans le fichier téléchargé, Home Assistant ajoute des données sur votre système, comme la version et le fuseau horaire, ainsi que la liste de vos intégrations personnalisées.\n\nLe lien vers le fichier est valable 30 minutes. Le bouton *Valider* de cette fenêtre ne fait que la fermer : le signalement s'envoie sur GitHub.",
+      "report_content_lang_fr": {
+        "title": "Lire le fichier",
+        "description": "Voici ce que l'intégration écrit dans le fichier : les e-mails, les mots de passe et les identifiants ont été retirés. Lisez-le maintenant, car il sera public sur GitHub. Le fichier se télécharge à la page suivante.\n\nDans le fichier téléchargé, Home Assistant ajoute des données sur votre système, comme la version et le fuseau horaire, ainsi que la liste de vos intégrations personnalisées.",
         "data": {
           "content": "Contenu du fichier"
         }
+      },
+      "report_ready_lang_fr": {
+        "title": "Envoyer sur GitHub",
+        "description": "1. Téléchargez le fichier : {file}\n2. [Ouvrez le signalement sur GitHub]({issue}) : les champs sont déjà remplis.\n3. Sur GitHub, descendez jusqu'au dernier champ, **Diagnostics download**, et faites-y glisser le fichier téléchargé. Sur un téléphone, touchez le trombone sous le champ et choisissez le fichier.\n4. Relisez l'ensemble et appuyez sur **Create** sur GitHub : c'est seulement à ce moment-là que le signalement est envoyé.\n\nLe lien vers le fichier est valable 30 minutes. Quand vous avez fini, appuyez sur **Terminer**.",
+        "submit": "Terminer"
       },
       "discovery_lang_fr": {
         "title": "Recherche des codes",
@@ -1020,7 +1050,7 @@
       },
       "report_lang_nl": {
         "title": "Een probleem melden",
-        "description": "Beschrijf het probleem: op de volgende pagina download je een bestand met de technische gegevens en open je op GitHub de melding, die al is ingevuld. Er wordt niets verzonden totdat je dat daar zelf doet. Je hebt een GitHub-account nodig.",
+        "description": "Beschrijf het probleem. Op de volgende pagina's lees je de technische gegevens, download je ze als bestand en open je op GitHub de melding, die al is ingevuld. Er wordt niets verzonden totdat je dat daar zelf doet. Je hebt een GitHub-account nodig.",
         "data": {
           "description": "Wat is er gebeurd en wat had je verwacht?"
         },
@@ -1028,12 +1058,17 @@
           "description": "De melding is openbaar: vermeld geen namen, adressen, e-mailadressen of wachtwoorden. Het tijdstip van het probleem helpt erg."
         }
       },
-      "report_ready_lang_nl": {
-        "title": "Melding klaar",
-        "description": "1. Download het bestand: {file}\n2. [Open de melding op GitHub]({issue}): de velden zijn al ingevuld.\n3. Sleep het bestand naar het veld voor de diagnostische gegevens, lees alles nog eens door en verzend de melding.\n\nDe tekst hieronder is wat de integratie in het bestand schrijft: e-mailadressen, wachtwoorden en identificatienummers zijn verwijderd. Lees de tekst voordat je het bestand toevoegt, want op GitHub is het openbaar. In het gedownloade bestand voegt Home Assistant gegevens over je systeem toe, zoals de versie en de tijdzone, en de lijst met je aangepaste integraties.\n\nDe link naar het bestand is 30 minuten geldig. Met de knop *Verzend* sluit je alleen dit venster: de melding verzend je op GitHub.",
+      "report_content_lang_nl": {
+        "title": "Bestand lezen",
+        "description": "Dit is wat de integratie in het bestand schrijft: e-mailadressen, wachtwoorden en identificatienummers zijn verwijderd. Lees de tekst nu, want op GitHub is die openbaar. Het bestand download je op de volgende pagina.\n\nIn het gedownloade bestand voegt Home Assistant gegevens over je systeem toe, zoals de versie en de tijdzone, en de lijst met je aangepaste integraties.",
         "data": {
           "content": "Inhoud van het bestand"
         }
+      },
+      "report_ready_lang_nl": {
+        "title": "Verzenden op GitHub",
+        "description": "1. Download het bestand: {file}\n2. [Open de melding op GitHub]({issue}): de velden zijn al ingevuld.\n3. Scrol op GitHub naar het laatste veld, **Diagnostics download**, en sleep het gedownloade bestand daarheen. Tik op een telefoon op de paperclip onder het veld en kies het bestand.\n4. Lees alles nog eens door en klik op GitHub op **Create**: pas dan wordt de melding verzonden.\n\nDe link naar het bestand is 30 minuten geldig. Klik op **Klaar** als je alles hebt gedaan.",
+        "submit": "Klaar"
       },
       "discovery_lang_nl": {
         "title": "Codes zoeken",
@@ -1127,7 +1162,7 @@
       },
       "report_lang_pt": {
         "title": "Comunicar um problema",
-        "description": "Descreva o problema: na página seguinte, descarrega um ficheiro com os dados técnicos e abre no GitHub o relatório já preenchido. Nada é enviado até que o faça a partir daí. É necessária uma conta do GitHub.",
+        "description": "Descreva o problema. Nas páginas seguintes, lê os dados técnicos, descarrega-os num ficheiro e abre no GitHub o relatório já preenchido. Nada é enviado até que o faça a partir daí. É necessária uma conta do GitHub.",
         "data": {
           "description": "O que aconteceu e o que esperava?"
         },
@@ -1135,12 +1170,17 @@
           "description": "O relatório é público: não escreva nomes, moradas, e-mails nem palavras-passe. A hora do problema é muito útil."
         }
       },
-      "report_ready_lang_pt": {
-        "title": "Relatório pronto",
-        "description": "1. Descarregue o ficheiro: {file}\n2. [Abra o relatório no GitHub]({issue}): os campos já estão preenchidos.\n3. Arraste o ficheiro para o campo dos diagnósticos, releia tudo e envie.\n\nO texto abaixo é o que a integração escreve no ficheiro: os e-mails, as palavras-passe e os identificadores foram retirados. Leia-o antes de o anexar, porque no GitHub é público. No ficheiro descarregado, o Home Assistant acrescenta alguns dados do sistema, como a versão e o fuso horário, e a lista das integrações personalizadas.\n\nA ligação para o ficheiro é válida durante 30 minutos. O botão *Enviar* desta janela apenas a fecha: o relatório é enviado no GitHub.",
+      "report_content_lang_pt": {
+        "title": "Ler o ficheiro",
+        "description": "Isto é o que a integração escreve no ficheiro: os e-mails, as palavras-passe e os identificadores foram retirados. Leia-o agora, porque no GitHub será público. O ficheiro é descarregado na página seguinte.\n\nNo ficheiro descarregado, o Home Assistant acrescenta alguns dados do sistema, como a versão e o fuso horário, e a lista das integrações personalizadas.",
         "data": {
           "content": "Conteúdo do ficheiro"
         }
+      },
+      "report_ready_lang_pt": {
+        "title": "Enviar no GitHub",
+        "description": "1. Descarregue o ficheiro: {file}\n2. [Abra o relatório no GitHub]({issue}): os campos já estão preenchidos.\n3. No GitHub, desça até ao último campo, **Diagnostics download**, e arraste para lá o ficheiro descarregado. No telemóvel, toque no clipe por baixo do campo e escolha o ficheiro.\n4. Releia tudo e prima **Create** no GitHub: só então o relatório é enviado.\n\nA ligação para o ficheiro é válida durante 30 minutos. Quando acabar, prima **Terminar**.",
+        "submit": "Terminar"
       },
       "discovery_lang_pt": {
         "title": "Pesquisa de códigos",
@@ -1967,6 +2007,9 @@
     "unknown_effect": {
       "message": "La luz no tiene ningún tono llamado {effect}"
     },
+    "timer_not_kept": {
+      "message": "El cambio de velocidad ha anulado el temporizador y no se ha podido volver a programar: es posible que el motor no se apague automáticamente. Programa de nuevo el temporizador."
+    },
     "account_refused_lang_en": {
       "message": "The Elica cloud no longer accepts this account"
     },
@@ -1993,6 +2036,9 @@
     },
     "unknown_effect_lang_en": {
       "message": "The light has no tone called {effect}"
+    },
+    "timer_not_kept_lang_en": {
+      "message": "The change of speed has cleared the timer, and it could not be set again: the motor may not switch off by itself. Set the timer again."
     },
     "account_refused_lang_it": {
       "message": "Il cloud Elica non accetta più questo account"
@@ -2021,6 +2067,9 @@
     "unknown_effect_lang_it": {
       "message": "Tonalità non disponibile per questa luce: {effect}"
     },
+    "timer_not_kept_lang_it": {
+      "message": "Il cambio di velocità ha annullato il timer e non è stato possibile reimpostarlo: il motore potrebbe non spegnersi da solo. Imposta di nuovo il timer."
+    },
     "account_refused_lang_de": {
       "message": "Die Elica-Cloud akzeptiert dieses Konto nicht mehr"
     },
@@ -2047,6 +2096,9 @@
     },
     "unknown_effect_lang_de": {
       "message": "Den Weißton „{effect}“ gibt es bei diesem Licht nicht"
+    },
+    "timer_not_kept_lang_de": {
+      "message": "Durch den Wechsel der Stufe wurde der Timer gelöscht und konnte nicht wieder eingestellt werden: Der Motor schaltet sich möglicherweise nicht automatisch aus. Stelle den Timer neu ein."
     },
     "account_refused_lang_es": {
       "message": "La nube de Elica ya no acepta esta cuenta"
@@ -2075,6 +2127,9 @@
     "unknown_effect_lang_es": {
       "message": "La luz no tiene ningún tono llamado {effect}"
     },
+    "timer_not_kept_lang_es": {
+      "message": "El cambio de velocidad ha anulado el temporizador y no se ha podido volver a programar: es posible que el motor no se apague automáticamente. Programa de nuevo el temporizador."
+    },
     "account_refused_lang_fr": {
       "message": "Le cloud Elica n'accepte plus ce compte"
     },
@@ -2101,6 +2156,9 @@
     },
     "unknown_effect_lang_fr": {
       "message": "L'éclairage n'a pas de teinte nommée {effect}"
+    },
+    "timer_not_kept_lang_fr": {
+      "message": "Le changement de vitesse a annulé la minuterie et elle n'a pas pu être réglée de nouveau : le moteur risque de ne pas s'arrêter automatiquement. Réglez de nouveau la minuterie."
     },
     "account_refused_lang_nl": {
       "message": "De Elica-cloud accepteert dit account niet meer"
@@ -2129,6 +2187,9 @@
     "unknown_effect_lang_nl": {
       "message": "De wittint “{effect}” bestaat niet voor deze lamp"
     },
+    "timer_not_kept_lang_nl": {
+      "message": "Door het wijzigen van de snelheid is de timer gewist en hij kon niet opnieuw worden ingesteld: de motor schakelt mogelijk niet automatisch uit. Stel de timer opnieuw in."
+    },
     "account_refused_lang_pt": {
       "message": "A nuvem da Elica deixou de aceitar esta conta"
     },
@@ -2155,6 +2216,9 @@
     },
     "unknown_effect_lang_pt": {
       "message": "A luz não tem nenhum tom chamado {effect}"
+    },
+    "timer_not_kept_lang_pt": {
+      "message": "A mudança de velocidade anulou o temporizador e não foi possível defini-lo novamente: o motor poderá não se desligar automaticamente. Defina de novo o temporizador."
     }
   },
   "selector": {

@@ -5,12 +5,13 @@
 
 """Switch-off timer of the hood."""
 
+import logging
 from typing import Any
 
 from homeassistant.components.number import NumberDeviceClass, NumberEntity, NumberMode
 from homeassistant.const import UnitOfTime
-from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import ServiceValidationError
+from homeassistant.core import Context, HomeAssistant, callback
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .const import DOMAIN, OPT_LANGUAGE
@@ -18,6 +19,8 @@ from .coordinator import ElicaConfigEntry
 from .elica_api import MODE_AUTO, Code
 from .entity import ElicaControl
 from .localization import language_choice, localized_key
+
+_LOGGER = logging.getLogger(__name__)
 
 # The coordinator queues the commands of all the platforms.
 PARALLEL_UPDATES = 0
@@ -66,8 +69,35 @@ class ElicaTimer(ElicaControl, NumberEntity):
             "motor_on": self.motor_on,
         }
 
+    async def async_added_to_hass(self) -> None:
+        """Be ready to set the timer again when a new speed clears it."""
+        await super().async_added_to_hass()
+        self.coordinator.set_timer_again = self._async_set_again
+        self.async_on_remove(self._leave)
+
+    @callback
+    def _leave(self) -> None:
+        self.coordinator.set_timer_again = None
+
+    async def _async_set_again(self, minutes: int) -> None:
+        # Nobody has asked for it just now: it is not a new wish of who chose the speed.
+        self.async_set_context(Context())
+        try:
+            await self._async_set_minutes(minutes)
+        except HomeAssistantError as err:
+            if self.motor_on is False:
+                # Switched off in the meantime, or asked to: its answer decides.
+                self.coordinator.timer_keeper.put_off()
+                return
+            _LOGGER.warning("The timer was cleared by a new speed and cannot be set again: %s", err)
+            await self.coordinator.async_tell_timer_lost()
+
     async def async_set_native_value(self, value: float) -> None:
         """Start, change or cancel the countdown."""
+        self.coordinator.forget_timer()
+        await self._async_set_minutes(value)
+
+    async def _async_set_minutes(self, value: float) -> None:
         # A value shown in hours comes back as a fraction; only a real zero cancels.
         code, minutes = self.coordinator.features.timer, max(1, round(value)) if value > 0 else 0
         check = self._check_motor if minutes and code == Code.TIMER else None

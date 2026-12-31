@@ -4,7 +4,8 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
 // Completes the settings dialog of this integration: an icon for each entry of the menu, a button
-// back to the menu and colour flags in the list of the languages, which Windows does not have.
+// back to the menu, colour flags in the list of the languages, which Windows does not have, and a
+// last page of the report that only closes, without "Options saved": nothing is saved there.
 // Home Assistant offers none of them. If its dialog changes they go missing and nothing else does.
 export const ICONS = {
   functions: "mdi:fan", codes: "mdi:numeric", connection: "mdi:cloud-sync",
@@ -73,6 +74,24 @@ function addBack(footer, flow, isClosed) {
     }
   });
   footer.prepend(button);
+}
+
+const isLastPage = (form) => /^report_ready(_lang_[a-z]{2})?$/.test(form?.step?.step_id ?? "");
+
+/** The last button of the report closes the window, as its name says, and sends nothing. */
+function finish(event, dialog) {
+  const button = event.composedPath().find((node) => node.slot === "primaryAction");
+  if (!isLastPage(button?.getRootNode().querySelector?.("step-flow-form"))) return;
+  if (typeof dialog.closeDialog !== "function") return; // Home Assistant goes on by itself
+  event.stopImmediatePropagation();
+  dialog.closeDialog();
+}
+
+/** There Enter only opens the link it is pressed on: Home Assistant would send the page too. */
+function openLinkOnly(event) {
+  if (event.key !== "Enter") return;
+  const form = event.composedPath().find((node) => node.localName === "step-flow-form");
+  if (isLastPage(form)) event.stopImmediatePropagation();
 }
 
 const isLanguageList = (element) =>
@@ -145,6 +164,11 @@ export function install(fontAddress) {
     const onClosed = (event) => event.target === dialog && stop();
     dialog.addEventListener("dialog-closed", onClosed);
     stops.push(() => dialog.removeEventListener("dialog-closed", onClosed));
+    const onClick = (event) => finish(event, dialog);
+    for (const [name, listener] of [["click", onClick], ["keydown", openLinkOnly]]) {
+      dialog.addEventListener(name, listener, true);
+      stops.push(() => dialog.removeEventListener(name, listener, true));
+    }
     open.add(stop);
     stops.push(
       follow(dialog, (element) => {

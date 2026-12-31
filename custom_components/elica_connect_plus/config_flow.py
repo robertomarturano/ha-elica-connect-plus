@@ -319,20 +319,20 @@ class ElicaOptionsFlow(OptionsFlowWithReload):
                 errors[CONF_DESCRIPTION] = self._key("description_too_long")
             else:
                 self._description = text
-                return await self.async_step_report_ready()
+                return await self.async_step_report_content()
         field = vol.Required(CONF_DESCRIPTION, description={"suggested_value": text})
         schema = vol.Schema({field: TextSelector(TextSelectorConfig(multiline=True))})
         return self.async_show_form(
             step_id=self._key("report"), data_schema=schema, errors=errors, last_step=False
         )
 
-    async def async_step_report_ready(
+    async def async_step_report_content(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Show what the file holds, and the two links. Nothing is sent and nothing is saved."""
-        entry: ElicaConfigEntry = self.config_entry
+        """Show what the file holds, before it is downloaded."""
         if user_input is not None:
-            return self.async_create_entry(data=dict(entry.options))
+            return await self.async_step_report_ready()
+        entry: ElicaConfigEntry = self.config_entry
         if entry.state is not ConfigEntryState.LOADED:
             return self._not_loaded()
         content = await async_report_content(self.hass, entry)
@@ -341,13 +341,29 @@ class ElicaOptionsFlow(OptionsFlowWithReload):
             {field: TextSelector(TextSelectorConfig(multiline=True, read_only=True))}
         )
         return self.async_show_form(
+            step_id=self._key("report_content"), data_schema=schema, last_step=False
+        )
+
+    async def async_step_report_ready(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Show what to do on GitHub. Nothing is sent and nothing is saved.
+
+        The script of the settings closes the window at the last button. Without it Home Assistant
+        gets the same options back, and says that they are saved.
+        """
+        entry: ElicaConfigEntry = self.config_entry
+        if user_input is not None:
+            return self.async_create_entry(data=dict(entry.options))
+        if entry.state is not ConfigEntryState.LOADED:
+            return self._not_loaded()
+        return self.async_show_form(
             step_id=self._key("report_ready"),
-            data_schema=schema,
+            data_schema=vol.Schema({}),
             description_placeholders={
                 "file": download_link(self.hass, entry),
                 "issue": issue_address(self.hass, entry, self._description) or "",
             },
-            last_step=True,
         )
 
     async def async_step_language(
@@ -371,7 +387,7 @@ class ElicaOptionsFlow(OptionsFlowWithReload):
 for _language in LANGUAGES:
     for _flow, _steps in (
         (ElicaConfigFlow, ("reauth_confirm", "reconfigure")),
-        (ElicaOptionsFlow, ("init", *MENU, *SUPPORT_MENU, "report_ready")),
+        (ElicaOptionsFlow, ("init", *MENU, *SUPPORT_MENU, "report_content", "report_ready")),
     ):
         for _step in _steps:
             _method = f"async_step_{_step}"

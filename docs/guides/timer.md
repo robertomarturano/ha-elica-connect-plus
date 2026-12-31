@@ -2,13 +2,16 @@
 
 🇮🇹 [Italiano](timer.it.md) · 🇩🇪 [Deutsch](timer.de.md) · 🇪🇸 [Español](timer.es.md) · 🇫🇷 [Français](timer.fr.md) · 🇳🇱 [Nederlands](timer.nl.md) · 🇵🇹 [Português](timer.pt.md)
 
-The timer switches the motor of the hood off. It runs in the hood, so it works even if Home Assistant is restarted in the meantime. It has been tried only on an Illusion.
+The timer switches the motor of the hood off. Home Assistant does not run it, so it goes on even if Home Assistant is restarted in the meantime. It has been tried only on an Illusion.
+
+**Do not rely only on the timer when you leave the house.** If the hood is disconnected from the network when the timer ends, the motor may stop late, or not stop at all.
 
 ## The timer window
 
 Open the timer entity from the page of the hood or from a dashboard. Choose hours and minutes, or a quick duration (10, 20 or 30 minutes, 1 or 2 hours), then press **Start**. **Stop timer** cancels it. To choose another duration, stop the timer and start it again.
 
 - **The motor must be on.** If the timer is set with the motor off, the hood clears it as soon as the motor starts: for this reason Home Assistant refuses it and says so.
+- **A new speed clears the timer.** If you change the speed from Home Assistant, or choose the automatic mode, the timer is set again with the minutes left. If this fails, a notification tells you. After a change from the app or the remote control, set it again yourself.
 - The window counts down every second. The hood reports only whole minutes: the time shown is corrected at each of its messages, and the motor can stop up to a minute earlier than the duration chosen.
 - After **Start** or **Stop timer** you may read “Waiting for confirmation…”. If the hood does not confirm the timer, the window and a notification of Home Assistant tell you.
 - If the window does not open, load the page again (Ctrl+F5). The usual number of Home Assistant keeps working.

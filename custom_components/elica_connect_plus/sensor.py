@@ -5,6 +5,7 @@
 
 """Readings of the hood."""
 
+import logging
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime
@@ -24,6 +25,7 @@ from homeassistant.const import (
     UnitOfTime,
 )
 from homeassistant.core import Event, HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.translation import async_get_translations
 
@@ -32,6 +34,8 @@ from .coordinator import ElicaConfigEntry, ElicaCoordinator
 from .elica_api import FILTERS_WITH_CHARCOAL, Code
 from .entity import ElicaEntity
 from .localization import localized_key
+
+_LOGGER = logging.getLogger(__name__)
 
 # The coordinator reads the data.
 PARALLEL_UPDATES = 0
@@ -159,7 +163,12 @@ class LightToneSensor(LightSensor):
     async def _async_read_names(self) -> None:
         """Keep the names: Home Assistant can clear its own copy before a restart."""
         language = self.hass.config.language
-        texts = await async_get_translations(self.hass, language, "entity", [DOMAIN])
+        try:
+            texts = await async_get_translations(self.hass, language, "entity", [DOMAIN])
+        except (HomeAssistantError, OSError, ValueError) as err:
+            # A damaged file of the integration: the temperature is enough.
+            _LOGGER.warning("The names of the tones cannot be read: %s", type(err).__name__)
+            return
         if language != self.hass.config.language:
             return
         light = localized_key("light", self.coordinator.config_entry.options)

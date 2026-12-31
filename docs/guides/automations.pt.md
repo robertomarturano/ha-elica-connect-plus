@@ -104,7 +104,7 @@ actions:
 
 ### Mais dez minutos, com o temporizador do exaustor
 
-É o próprio exaustor que faz a contagem, pelo que se desliga mesmo que o Home Assistant seja reiniciado entretanto. Não utilize este exemplo em conjunto com o anterior. Ao definir o temporizador, o motor já tem de estar ligado: consulte [Temporizador](timer.pt.md).
+O temporizador não depende do Home Assistant: continua mesmo que o Home Assistant seja reiniciado entretanto. Não utilize este exemplo em conjunto com o anterior. Ao definir o temporizador, o motor já tem de estar ligado: consulte [Temporizador](timer.pt.md).
 
 ```yaml
 alias: Exaustor - mais dez minutos depois de cozinhar

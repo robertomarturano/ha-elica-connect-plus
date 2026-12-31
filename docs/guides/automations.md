@@ -104,7 +104,7 @@ actions:
 
 ### Ten more minutes, with the timer of the hood
 
-The hood counts by itself: it switches off even if Home Assistant is restarted in the meantime. Do not use it together with the previous one. The motor must already be on when the timer is set: see [Timer](timer.md).
+The timer does not depend on Home Assistant: it goes on even if Home Assistant is restarted in the meantime. Do not use it together with the previous one. The motor must already be on when the timer is set: see [Timer](timer.md).
 
 ```yaml
 alias: Hood - ten more minutes after cooking

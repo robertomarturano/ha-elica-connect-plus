@@ -83,19 +83,30 @@ class ElicaFan(ElicaControl, FanEntity):
         elif percentage is not None:
             await self.async_set_percentage(percentage)
         else:
-            await self.async_send(self._model.command(1))
+            await self._move(self._model.command(1))
 
     async def async_turn_off(self, **kwargs: Any) -> None:
-        """Stop the motor."""
-        await self.async_send(self._model.command(0))
+        """Stop the motor; the timer goes with it."""
+        with self.coordinator.stopping_motor():
+            await self.async_send(self._model.command(0))
 
     async def async_set_percentage(self, percentage: int) -> None:
         """Choose the first speed that reaches the percentage."""
-        await self.async_send(self._model.command(math.ceil(percentage * len(self._speeds) / 100)))
+        level = math.ceil(percentage * len(self._speeds) / 100)
+        if not level:
+            await self.async_turn_off()
+        else:
+            await self._move(self._model.command(level))
 
     async def async_set_preset_mode(self, preset_mode: str) -> None:
         """Choose a named speed or the automatic mode."""
         if preset_mode == AUTO:
-            await self.async_send({Code.FAN_MODE: self._auto})
+            await self._move({Code.FAN_MODE: self._auto})
         else:
-            await self.async_send(self._model.command(self._speeds.index(preset_mode) + 1))
+            await self._move(self._model.command(self._speeds.index(preset_mode) + 1))
+
+    async def _move(self, codes: dict[int, int]) -> None:
+        """Keep the motor on in another way, and its timer too."""
+        # A timer older than the motor is cleared by its start, and stays cleared (ADR-0012).
+        with self.coordinator.changing_speed(running=self.motor_on is not False):
+            await self.async_send(codes)

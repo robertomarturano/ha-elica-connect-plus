@@ -2,13 +2,16 @@
 
 🇬🇧 [English](timer.md) · 🇩🇪 [Deutsch](timer.de.md) · 🇪🇸 [Español](timer.es.md) · 🇫🇷 [Français](timer.fr.md) · 🇳🇱 [Nederlands](timer.nl.md) · 🇵🇹 [Português](timer.pt.md)
 
-Il timer spegne il motore della cappa. È gestito dalla cappa, quindi funziona anche se nel frattempo Home Assistant viene riavviato. È stato provato solo su una Illusion.
+Il timer spegne il motore della cappa. Non dipende da Home Assistant, quindi continua anche se nel frattempo Home Assistant viene riavviato. È stato provato solo su una Illusion.
+
+**Non affidarti solo al timer quando esci di casa.** Se la cappa è scollegata dalla rete nel momento in cui il timer finisce, il motore potrebbe fermarsi in ritardo o non fermarsi affatto.
 
 ## La finestra del timer
 
 Apri l'entità del timer dalla pagina della cappa o da una plancia. Scegli ore e minuti, oppure una durata rapida (10, 20 o 30 minuti, 1 o 2 ore), poi premi **Avvia**. **Ferma timer** lo annulla. Per scegliere un'altra durata, ferma il timer e avvialo di nuovo.
 
 - **Il motore deve essere acceso.** Se imposti il timer a motore spento, la cappa lo azzera appena il motore parte: per questo Home Assistant lo rifiuta e ti avvisa.
+- **Un cambio di velocità annulla il timer.** Se cambi velocità da Home Assistant, o scegli la modalità automatica, il timer viene reimpostato con i minuti rimasti. Se non è possibile, te lo dice una notifica. Dopo un cambio dall'app o dal telecomando devi reimpostarlo tu.
 - La finestra conta alla rovescia ogni secondo. La cappa comunica solo minuti interi: il tempo mostrato si corregge a ogni suo messaggio e il motore può fermarsi fino a un minuto prima della durata scelta.
 - Dopo **Avvia** o **Ferma timer** può comparire «In attesa di conferma…». Se la cappa non conferma il timer, te lo dicono la finestra e una notifica di Home Assistant.
 - Se la finestra non si apre, ricarica la pagina (Ctrl+F5). Il normale controllo numerico di Home Assistant continua a funzionare.

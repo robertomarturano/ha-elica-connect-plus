@@ -104,7 +104,7 @@ actions:
 
 ### Altri dieci minuti, con il timer della cappa
 
-Il conto alla rovescia è gestito dalla cappa, che quindi si spegne anche se nel frattempo Home Assistant viene riavviato. Non usare questo esempio insieme al precedente. Quando si imposta il timer il motore deve essere già acceso: vedi [Timer](timer.it.md).
+Il timer non dipende da Home Assistant: continua anche se nel frattempo Home Assistant viene riavviato. Non usare questo esempio insieme al precedente. Quando si imposta il timer il motore deve essere già acceso: vedi [Timer](timer.it.md).
 
 ```yaml
 alias: Cappa - altri dieci minuti dopo la cottura

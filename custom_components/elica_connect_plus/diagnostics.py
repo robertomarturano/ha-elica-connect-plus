@@ -11,6 +11,7 @@ from typing import Any
 from homeassistant.components.diagnostics import REDACTED, async_redact_data
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
 from homeassistant.core import HomeAssistant
+from homeassistant.util import dt as dt_util
 
 from .const import (
     CONF_DEVICE_ID,
@@ -50,6 +51,14 @@ def _hide_text(content: Any, technical: Collection[str] = ()) -> Any:
     ):
         return REDACTED
     return "**TEXT**" if isinstance(content, str) and content != REDACTED else content
+
+
+def _codes(codes: Mapping[Any, int]) -> dict[str, Any]:
+    """Codes with their values, without the numbers too long for a hood."""
+    return {
+        str(int(code)): _hide_text(value) for code, value in sorted(codes.items())
+        if len(str(int(code))) <= LONGEST_NUMBER
+    }
 
 
 def _hide_known(content: Any, private: set[str]) -> Any:
@@ -93,6 +102,12 @@ async def async_get_config_entry_diagnostics(
             "recognized": coordinator.features.recognized,
             "verified": coordinator.features.model.verified,
         },
+        "language": hass.config.language,
+        "times": {
+            "started": coordinator.events.started,
+            "written": dt_util.utcnow().isoformat(),
+            **coordinator.last_times,
+        },
         "hood_connected": coordinator.hood_connected,
         "commands": {
             "waiting": {str(code): value for code, value in coordinator.codes.waiting.items()},
@@ -113,7 +128,11 @@ async def async_get_config_entry_diagnostics(
         "mqtt_active": coordinator.push_active,
         "update_interval_seconds": interval.total_seconds() if interval else None,
         "last_update_success": coordinator.last_update_success,
-        "state_cache": {str(code): value for code, value in sorted(coordinator.data.items())},
+        "state_cache": _codes(coordinator.data),
+        "last_events": [
+            {**event, "changed": _codes(event["changed"])} if "changed" in event else event
+            for event in coordinator.events.report()
+        ],
         "last_messages": [
             {"time": when, "content": _hide_text(async_redact_data(content, PRIVATE))}
             for when, content in coordinator.messages

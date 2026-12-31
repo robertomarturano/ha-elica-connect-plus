@@ -104,7 +104,7 @@ actions:
 
 ### Tien minuten nadraaien met de timer van de afzuigkap
 
-De timer loopt in de afzuigkap zelf. Daardoor schakelt de afzuigkap ook uit als Home Assistant intussen opnieuw wordt gestart. Gebruik dit voorbeeld niet samen met het vorige. Bij het instellen van de timer moet de motor al draaien: zie [Timer](timer.nl.md).
+De timer is niet afhankelijk van Home Assistant: hij loopt door als Home Assistant intussen opnieuw wordt gestart. Gebruik dit voorbeeld niet samen met het vorige. Bij het instellen van de timer moet de motor al draaien: zie [Timer](timer.nl.md).
 
 ```yaml
 alias: Afzuigkap - tien minuten nadraaien na het koken
