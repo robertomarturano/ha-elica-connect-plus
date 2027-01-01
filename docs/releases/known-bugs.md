@@ -4,25 +4,28 @@ Bugs known in every release. This page is generated.
 
 ## 2.0.0-beta.11
 
-No known bugs.
+- **BUG-047** (low, open): In the diagnostics the counter of the disconnections of the hood is too low: a disconnection of which the cloud tells only the return is not counted, about one in five. The entities are right.
 
 ## 2.0.0-beta.10
 
-No known bugs.
+- **BUG-047** (low, open): In the diagnostics the counter of the disconnections of the hood is too low: a disconnection of which the cloud tells only the return is not counted, about one in five. The entities are right.
 
 ## 2.0.0-beta.9
 
 - **BUG-046** (low, corrected in 2.0.0-beta.11): On the last page of the report of a problem, Enter pressed on a link opens it but also sends the page: "Options saved" takes the place of the steps, and the description has to be written again. The options do not change.
+- **BUG-047** (low, open): In the diagnostics the counter of the disconnections of the hood is too low: a disconnection of which the cloud tells only the return is not counted, about one in five. The entities are right.
 
 ## 2.0.0-beta.8
 
 - **BUG-045** (low, corrected in 2.0.0-beta.9): In the diagnostics a command for the automatic mode is told as changed by others when the hood reports the mode and its speed together. The hood and the entities are right.
 - **BUG-046** (low, corrected in 2.0.0-beta.11): On the last page of the report of a problem, Enter pressed on a link opens it but also sends the page: "Options saved" takes the place of the steps, and the description has to be written again. The options do not change.
+- **BUG-047** (low, open): In the diagnostics the counter of the disconnections of the hood is too low: a disconnection of which the cloud tells only the return is not counted, about one in five. The entities are right.
 
 ## 2.0.0-beta.7
 
 - **BUG-045** (low, corrected in 2.0.0-beta.9): In the diagnostics a command for the automatic mode is told as changed by others when the hood reports the mode and its speed together. The hood and the entities are right.
 - **BUG-046** (low, corrected in 2.0.0-beta.11): On the last page of the report of a problem, Enter pressed on a link opens it but also sends the page: "Options saved" takes the place of the steps, and the description has to be written again. The options do not change.
+- **BUG-047** (low, open): In the diagnostics the counter of the disconnections of the hood is too low: a disconnection of which the cloud tells only the return is not counted, about one in five. The entities are right.
 
 ## 2.0.0-beta.6
 
@@ -31,6 +34,7 @@ No known bugs.
 - **BUG-035** (low, corrected in 2.0.0-beta.7): If the first read does not have the model of the hood, some functions are missing until the integration is reloaded.
 - **BUG-038** (low, corrected in 2.0.0-beta.7): On a hood that never reports the mode of the fan, the notification of a command not confirmed can appear, or stay, although the speed has changed. Not seen on a real hood; the Illusion reports it.
 - **BUG-044** (medium, corrected in 2.0.0-beta.7): The downloaded diagnostics can hold the name of the hood, or other texts of the cloud, when they arrive under an unexpected name, and the address of a live message server written by the user.
+- **BUG-047** (low, open): In the diagnostics the counter of the disconnections of the hood is too low: a disconnection of which the cloud tells only the return is not counted, about one in five. The entities are right.
 
 ## 2.0.0-beta.5
 

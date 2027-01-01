@@ -7,7 +7,7 @@ the one of the corrected bug in the [known bugs](docs/releases/known-bugs.md).
 
 ## [2.0.0-beta.11] - 2026-12-31
 
-Only on the `beta` branch, until its release.
+First pre-release of version 2.
 
 ### Changed
 
