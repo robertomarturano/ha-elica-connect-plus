@@ -2,9 +2,30 @@
 
 Integración de Home Assistant para las campanas extractoras **Elica Connect** de [Elica](https://www.elica.com), es decir, las que se controlan con la aplicación Elica Connect. Funciona a través de la nube de Elica y usa una biblioteca de conexión propia.
 
-🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇫🇷 [Français](README.fr.md) · 🇳🇱 [Nederlands](README.nl.md) · 🇵🇹 [Português](README.pt.md)
+![](docs/images/flags/gb.svg) [English](README.md) · ![](docs/images/flags/it.svg) [Italiano](README.it.md) · ![](docs/images/flags/de.svg) [Deutsch](README.de.md) · ![](docs/images/flags/fr.svg) [Français](README.fr.md) · ![](docs/images/flags/nl.svg) [Nederlands](README.nl.md) · ![](docs/images/flags/pt.svg) [Português](README.pt.md)
 
 > Probada en: **Elica Illusion** (modelo 7, código de producto PRF0172645B). En [Compatibilidad](docs/guides/compatibility.es.md) se indica qué se ha verificado con esta versión y qué no.
+
+<!-- index:start -->
+**Índice**
+
+1. [Versiones de Home Assistant](#versiones-de-home-assistant)
+2. [Qué puedes hacer](#qué-puedes-hacer)
+3. [Entidades](#entidades)
+4. [Cómo llegan los datos](#cómo-llegan-los-datos)
+5. [Campanas](#campanas)
+6. [Instalación](#instalación)
+7. [Eliminación](#eliminación)
+8. [Actualizar desde la 1.0](#actualizar-desde-la-10)
+9. [Opciones](#opciones)
+10. [Limitaciones](#limitaciones)
+11. [Si algo no funciona](#si-algo-no-funciona)
+12. [Guías](#guías)
+13. [Desarrollo](#desarrollo)
+14. [Licencia](#licencia)
+15. [Agradecimientos](#agradecimientos)
+16. [Aviso legal](#aviso-legal)
+<!-- index:end -->
 
 ## Versiones de Home Assistant
 
@@ -78,7 +99,7 @@ Elimina la integración en *Configuración → Dispositivos y servicios*, elimí
 
 **La versión 1.0.0 se retirará cuando se publique la 2.0.0.** Ya no se podrá descargar. Donde ya esté instalada seguirá funcionando, pero no recibirá correcciones: actualiza en cuanto salga la 2.0.0.
 
-Las entidades y sus ID no cambian, pero el ventilador lleva ahora el nombre de la campana. En las instalaciones existentes la detección según el modelo está desactivada; puedes activarla en las opciones. Los cambios en los porcentajes del ventilador se explican en las [notas de la versión](docs/releases/2.0.0-beta.12.md) (en inglés).
+Las entidades y sus ID no cambian, pero el ventilador lleva ahora el nombre de la campana. En las instalaciones existentes la detección según el modelo está desactivada; puedes activarla en las opciones. Los cambios en los porcentajes del ventilador se explican en las [notas de la versión](docs/releases/2.0.0-beta.13.md) (en inglés).
 
 ## Opciones
 

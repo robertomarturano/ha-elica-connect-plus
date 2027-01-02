@@ -1,6 +1,6 @@
 # De codes van een afzuigkap vinden
 
-🇬🇧 [English](DISCOVERY.md) · 🇮🇹 [Italiano](DISCOVERY.it.md) · 🇩🇪 [Deutsch](DISCOVERY.de.md) · 🇪🇸 [Español](DISCOVERY.es.md) · 🇫🇷 [Français](DISCOVERY.fr.md) · 🇵🇹 [Português](DISCOVERY.pt.md)
+![](../../docs/images/flags/gb.svg) [English](DISCOVERY.md) · ![](../../docs/images/flags/it.svg) [Italiano](DISCOVERY.it.md) · ![](../../docs/images/flags/de.svg) [Deutsch](DISCOVERY.de.md) · ![](../../docs/images/flags/es.svg) [Español](DISCOVERY.es.md) · ![](../../docs/images/flags/fr.svg) [Français](DISCOVERY.fr.md) · ![](../../docs/images/flags/pt.svg) [Português](DISCOVERY.pt.md)
 
 Elke functie van een Elica-afzuigkap heeft een nummer, de code, en een waarde. De integratie kent de modellen 1 tot en met 9. Heb je een andere afzuigkap of wil je een functie met de hand inschakelen, dan zoek je de code eenmalig op en vul je die in bij de opties.
 

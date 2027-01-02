@@ -1,6 +1,6 @@
 # Documentatie
 
-🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇵🇹 [Português](README.pt.md)
+![](images/flags/gb.svg) [English](README.md) · ![](images/flags/it.svg) [Italiano](README.it.md) · ![](images/flags/de.svg) [Deutsch](README.de.md) · ![](images/flags/es.svg) [Español](README.es.md) · ![](images/flags/fr.svg) [Français](README.fr.md) · ![](images/flags/pt.svg) [Português](README.pt.md)
 
 Begin met de [README](../README.nl.md). Daar lees je alles over installatie, opties, beperkingen en problemen.
 

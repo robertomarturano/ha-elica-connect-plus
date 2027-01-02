@@ -2,14 +2,35 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 [![Validate](https://github.com/robertomarturano/ha-elica-connect-plus/actions/workflows/validate.yml/badge.svg)](https://github.com/robertomarturano/ha-elica-connect-plus/actions/workflows/validate.yml)
-![Version](https://img.shields.io/badge/version-2.0.0--beta.12-blue.svg)
+![Version](https://img.shields.io/badge/version-2.0.0--beta.13-blue.svg)
 ![HA min](https://img.shields.io/badge/Home%20Assistant-2026.7%2B-41BDF5.svg)
 
 Home Assistant integration for **Elica Connect** range hoods made by [Elica](https://www.elica.com), the ones controlled with the Elica Connect app. It works through the Elica cloud, with its own client library.
 
-🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇳🇱 [Nederlands](README.nl.md) · 🇵🇹 [Português](README.pt.md)
+![](docs/images/flags/it.svg) [Italiano](README.it.md) · ![](docs/images/flags/de.svg) [Deutsch](README.de.md) · ![](docs/images/flags/es.svg) [Español](README.es.md) · ![](docs/images/flags/fr.svg) [Français](README.fr.md) · ![](docs/images/flags/nl.svg) [Nederlands](README.nl.md) · ![](docs/images/flags/pt.svg) [Português](README.pt.md)
 
 > Tried on: **Elica Illusion** (model 7, product code PRF0172645B). [Compatibility](docs/guides/compatibility.md) says what has been verified with this version and what has not.
+
+<!-- index:start -->
+**Contents**
+
+1. [Home Assistant versions](#home-assistant-versions)
+2. [What you can do with it](#what-you-can-do-with-it)
+3. [Entities](#entities)
+4. [How the data arrives](#how-the-data-arrives)
+5. [Hoods](#hoods)
+6. [Installation](#installation)
+7. [Removal](#removal)
+8. [Updating from 1.0](#updating-from-10)
+9. [Options](#options)
+10. [Limits](#limits)
+11. [If something does not work](#if-something-does-not-work)
+12. [Guides](#guides)
+13. [Development](#development)
+14. [Licence](#licence)
+15. [Thanks](#thanks)
+16. [Disclaimer](#disclaimer)
+<!-- index:end -->
 
 ## Home Assistant versions
 
@@ -83,7 +104,7 @@ Delete the entry in *Settings → Devices & services*. Then remove it in the Mar
 
 **Version 1.0.0 will be removed when 2.0.0 is published.** It will no longer be possible to download it. Where it is already installed it keeps working, but it will not receive corrections: update as soon as 2.0.0 is out.
 
-The entities and their IDs stay the same; the fan now has the name of the hood. The recognition by model is off for existing installations: turn it on in the options. Read the [release notes](docs/releases/2.0.0-beta.12.md) for the changes to the percentages of the fan.
+The entities and their IDs stay the same; the fan now has the name of the hood. The recognition by model is off for existing installations: turn it on in the options. Read the [release notes](docs/releases/2.0.0-beta.13.md) for the changes to the percentages of the fan.
 
 ## Options
 

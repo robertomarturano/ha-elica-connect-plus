@@ -1,6 +1,6 @@
 # Timer
 
-🇬🇧 [English](timer.md) · 🇩🇪 [Deutsch](timer.de.md) · 🇪🇸 [Español](timer.es.md) · 🇫🇷 [Français](timer.fr.md) · 🇳🇱 [Nederlands](timer.nl.md) · 🇵🇹 [Português](timer.pt.md)
+![](../images/flags/gb.svg) [English](timer.md) · ![](../images/flags/de.svg) [Deutsch](timer.de.md) · ![](../images/flags/es.svg) [Español](timer.es.md) · ![](../images/flags/fr.svg) [Français](timer.fr.md) · ![](../images/flags/nl.svg) [Nederlands](timer.nl.md) · ![](../images/flags/pt.svg) [Português](timer.pt.md)
 
 Il timer spegne il motore della cappa. Non dipende da Home Assistant, quindi continua anche se nel frattempo Home Assistant viene riavviato. È stato provato solo su una Illusion.
 

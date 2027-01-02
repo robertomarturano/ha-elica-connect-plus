@@ -1,8 +1,23 @@
 # Alexa
 
-🇮🇹 [Italiano](alexa.it.md) · 🇩🇪 [Deutsch](alexa.de.md) · 🇪🇸 [Español](alexa.es.md) · 🇫🇷 [Français](alexa.fr.md) · 🇳🇱 [Nederlands](alexa.nl.md) · 🇵🇹 [Português](alexa.pt.md)
+![](../images/flags/it.svg) [Italiano](alexa.it.md) · ![](../images/flags/de.svg) [Deutsch](alexa.de.md) · ![](../images/flags/es.svg) [Español](alexa.es.md) · ![](../images/flags/fr.svg) [Français](alexa.fr.md) · ![](../images/flags/nl.svg) [Nederlands](alexa.nl.md) · ![](../images/flags/pt.svg) [Português](alexa.pt.md)
 
 How to command the hood by voice and how to make an Echo speak. Nothing here is part of the integration: it is the configuration of your Home Assistant.
+
+<!-- index:start -->
+**Contents**
+
+1. [What you need](#what-you-need)
+2. [Expose the hood](#expose-the-hood)
+   1. [Name](#name)
+   2. [With the skill set up by hand](#with-the-skill-set-up-by-hand)
+3. [What you can say](#what-you-can-say)
+4. [Speeds with a name, tones and timer](#speeds-with-a-name-tones-and-timer)
+5. [Spoken messages](#spoken-messages)
+   1. [Filter to be washed](#filter-to-be-washed)
+   2. [Hood left on](#hood-left-on)
+6. [If something does not work](#if-something-does-not-work)
+<!-- index:end -->
 
 ## What you need
 

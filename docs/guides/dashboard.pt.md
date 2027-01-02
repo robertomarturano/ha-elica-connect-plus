@@ -1,8 +1,28 @@
 # Painel
 
-🇬🇧 [English](dashboard.md) · 🇮🇹 [Italiano](dashboard.it.md) · 🇩🇪 [Deutsch](dashboard.de.md) · 🇪🇸 [Español](dashboard.es.md) · 🇫🇷 [Français](dashboard.fr.md) · 🇳🇱 [Nederlands](dashboard.nl.md)
+![](../images/flags/gb.svg) [English](dashboard.md) · ![](../images/flags/it.svg) [Italiano](dashboard.it.md) · ![](../images/flags/de.svg) [Deutsch](dashboard.de.md) · ![](../images/flags/es.svg) [Español](dashboard.es.md) · ![](../images/flags/fr.svg) [Français](dashboard.fr.md) · ![](../images/flags/nl.svg) [Nederlands](dashboard.nl.md)
 
 Cartões para o exaustor, do mais simples ao mais completo. Para os adicionar, escolha *Configurar painel → Adicionar cartão → Manual* e cole o YAML.
+
+<!-- index:start -->
+**Índice**
+
+1. [Antes de começar](#antes-de-começar)
+2. [Tudo num só cartão](#tudo-num-só-cartão)
+3. [Tons da luz](#tons-da-luz)
+4. [Temporizador](#temporizador)
+   1. [Botões](#botões)
+   2. [Minutos restantes](#minutos-restantes)
+5. [Filtro e qualidade do ar](#filtro-e-qualidade-do-ar)
+   1. [Estado do filtro num manómetro](#estado-do-filtro-num-manómetro)
+   2. [Últimas doze horas](#últimas-doze-horas)
+   3. [Crachá no topo da página](#crachá-no-topo-da-página)
+6. [Problemas](#problemas)
+   1. [Aviso quando o exaustor está sem ligação](#aviso-quando-o-exaustor-está-sem-ligação)
+   2. [Detalhes](#detalhes)
+7. [Botões redondos que mostram a velocidade ativa](#botões-redondos-que-mostram-a-velocidade-ativa)
+8. [Se um cartão não funcionar](#se-um-cartão-não-funcionar)
+<!-- index:end -->
 
 ## Antes de começar
 

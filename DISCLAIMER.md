@@ -1,8 +1,8 @@
 # Disclaimer
 
-🇬🇧 English · 🇮🇹 Italiano · 🇩🇪 Deutsch · 🇪🇸 Español · 🇫🇷 Français · 🇳🇱 Nederlands · 🇵🇹 Português
+![](docs/images/flags/gb.svg) English · ![](docs/images/flags/it.svg) Italiano · ![](docs/images/flags/de.svg) Deutsch · ![](docs/images/flags/es.svg) Español · ![](docs/images/flags/fr.svg) Français · ![](docs/images/flags/nl.svg) Nederlands · ![](docs/images/flags/pt.svg) Português
 
-## 🇬🇧 English
+## ![](docs/images/flags/gb.svg) English
 
 **Independent project.** Elica Connect Plus is a personal, unofficial project. It is not affiliated with, authorized or endorsed by Elica S.p.A. or the companies of its group, nor by Home Assistant.
 
@@ -18,7 +18,7 @@
 
 **Liability.** The software is provided "as is", without warranty. To the maximum extent permitted by law, the author and the contributors are not liable for damages arising from its use or from the inability to use it, including damage to appliances or property, loss of data and problems with the account. Rights and liabilities that the law does not allow to be excluded remain unaffected.
 
-## 🇮🇹 Italiano
+## ![](docs/images/flags/it.svg) Italiano
 
 **Progetto indipendente.** Elica Connect Plus è un progetto personale e non ufficiale. Non è affiliato, autorizzato né approvato da Elica S.p.A. o dalle società del suo gruppo, e nemmeno da Home Assistant.
 
@@ -34,7 +34,7 @@
 
 **Responsabilità.** Il software è fornito «così com'è», senza garanzie. Nella misura massima consentita dalla legge, l'autore e chi contribuisce non rispondono dei danni derivanti dall'uso o dall'impossibilità di usarlo, compresi danni ad apparecchi o cose, perdita di dati e problemi con l'account. Restano salvi i diritti e le responsabilità che la legge non permette di escludere.
 
-## 🇩🇪 Deutsch
+## ![](docs/images/flags/de.svg) Deutsch
 
 **Unabhängiges Projekt.** Elica Connect Plus ist ein persönliches, inoffizielles Projekt. Es ist weder mit Elica S.p.A. oder den Unternehmen der Elica-Gruppe verbunden noch von ihnen oder von Home Assistant autorisiert oder unterstützt.
 
@@ -50,7 +50,7 @@
 
 **Haftung.** Die Software wird „wie besehen“ und ohne Gewährleistung bereitgestellt. Soweit gesetzlich zulässig, haften der Autor und die Mitwirkenden nicht für Schäden, die aus der Nutzung oder der fehlenden Nutzbarkeit entstehen, einschließlich Schäden an Geräten oder Eigentum, Datenverlust und Kontoproblemen. Rechte und Haftungen, die sich gesetzlich nicht ausschließen lassen, bleiben unberührt.
 
-## 🇪🇸 Español
+## ![](docs/images/flags/es.svg) Español
 
 **Proyecto independiente.** Elica Connect Plus es un proyecto personal y no oficial. No está afiliado a Elica S.p.A. ni a las empresas de su grupo, ni cuenta con su autorización o respaldo; tampoco con los de Home Assistant.
 
@@ -66,7 +66,7 @@
 
 **Responsabilidad.** El software se proporciona «tal cual», sin garantías. En la máxima medida permitida por la ley, el autor y los colaboradores no responden de los daños derivados de su uso o de la imposibilidad de usarlo, incluidos los daños a aparatos o bienes, la pérdida de datos y los problemas con la cuenta. Quedan a salvo los derechos y las responsabilidades que la ley no permite excluir.
 
-## 🇫🇷 Français
+## ![](docs/images/flags/fr.svg) Français
 
 **Projet indépendant.** Elica Connect Plus est un projet personnel et non officiel. Il n'est ni affilié à Elica S.p.A. ou aux sociétés de son groupe, ni autorisé ou approuvé par elles, ni par Home Assistant.
 
@@ -82,7 +82,7 @@
 
 **Responsabilité.** Le logiciel est fourni « tel quel », sans garantie. Dans toute la mesure permise par la loi, l'auteur et les contributeurs ne répondent pas des dommages résultant de son utilisation ou de l'impossibilité de l'utiliser, y compris les dommages aux appareils ou aux biens, la perte de données et les problèmes de compte. Les droits et responsabilités que la loi ne permet pas d'exclure restent inchangés.
 
-## 🇳🇱 Nederlands
+## ![](docs/images/flags/nl.svg) Nederlands
 
 **Onafhankelijk project.** Elica Connect Plus is een persoonlijk, niet-officieel project. Het is niet gelieerd aan Elica S.p.A. of de bedrijven van haar groep, en is niet door hen of door Home Assistant geautoriseerd of goedgekeurd.
 
@@ -98,7 +98,7 @@
 
 **Aansprakelijkheid.** De software wordt geleverd in de huidige staat (“as is”), zonder garantie. Voor zover de wet dat toestaat, zijn de auteur en de bijdragers niet aansprakelijk voor schade door het gebruik of door het niet kunnen gebruiken ervan, met inbegrip van schade aan apparaten of eigendommen, gegevensverlies en problemen met het account. Rechten en aansprakelijkheden die wettelijk niet kunnen worden uitgesloten, blijven gelden.
 
-## 🇵🇹 Português
+## ![](docs/images/flags/pt.svg) Português
 
 **Projeto independente.** O Elica Connect Plus é um projeto pessoal e não oficial. Não está afiliado à Elica S.p.A. nem às empresas do seu grupo, nem é autorizado ou aprovado por elas ou pelo Home Assistant.
 

@@ -2,9 +2,30 @@
 
 Integração do Home Assistant para os exaustores **Elica Connect** da [Elica](https://www.elica.com), ou seja, os que se controlam com a aplicação Elica Connect. Funciona através da nuvem da Elica, com a qual comunica por meio de uma biblioteca própria.
 
-🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇳🇱 [Nederlands](README.nl.md)
+![](docs/images/flags/gb.svg) [English](README.md) · ![](docs/images/flags/it.svg) [Italiano](README.it.md) · ![](docs/images/flags/de.svg) [Deutsch](README.de.md) · ![](docs/images/flags/es.svg) [Español](README.es.md) · ![](docs/images/flags/fr.svg) [Français](README.fr.md) · ![](docs/images/flags/nl.svg) [Nederlands](README.nl.md)
 
 > Testada com: **Elica Illusion** (modelo 7, código de produto PRF0172645B). A página [Compatibilidade](docs/guides/compatibility.pt.md) indica o que foi verificado com esta versão e o que ainda não foi.
+
+<!-- index:start -->
+**Índice**
+
+1. [Versões do Home Assistant](#versões-do-home-assistant)
+2. [O que pode fazer](#o-que-pode-fazer)
+3. [Entidades](#entidades)
+4. [Como chegam os dados](#como-chegam-os-dados)
+5. [Exaustores](#exaustores)
+6. [Instalação](#instalação)
+7. [Remoção](#remoção)
+8. [Atualizar a partir da versão 1.0](#atualizar-a-partir-da-versão-10)
+9. [Opções](#opções)
+10. [Limitações](#limitações)
+11. [Se algo não funcionar](#se-algo-não-funcionar)
+12. [Guias](#guias)
+13. [Desenvolvimento](#desenvolvimento)
+14. [Licença](#licença)
+15. [Agradecimentos](#agradecimentos)
+16. [Aviso legal](#aviso-legal)
+<!-- index:end -->
 
 ## Versões do Home Assistant
 
@@ -78,7 +99,7 @@ Elimine a integração em *Configuração → Dispositivos & serviços*. Em segu
 
 **A versão 1.0.0 será removida quando a 2.0.0 for publicada.** Deixará de ser possível transferi-la. Onde já estiver instalada, continua a funcionar, mas não receberá correções: atualize assim que a 2.0.0 for publicada.
 
-As entidades e os respetivos ID mantêm-se, mas o ventilador passa a ter o nome do exaustor. Nas instalações existentes, o reconhecimento das funções pelo modelo está desativado; pode ativá-lo nas opções. As alterações às percentagens do ventilador são explicadas nas [notas da versão](docs/releases/2.0.0-beta.12.md) (em inglês).
+As entidades e os respetivos ID mantêm-se, mas o ventilador passa a ter o nome do exaustor. Nas instalações existentes, o reconhecimento das funções pelo modelo está desativado; pode ativá-lo nas opções. As alterações às percentagens do ventilador são explicadas nas [notas da versão](docs/releases/2.0.0-beta.13.md) (em inglês).
 
 ## Opções
 

@@ -1,0 +1,7 @@
+<!--
+Required Notice: Copyright © 2026 Roberto Marturano, robertomarturano.it
+Free for noncommercial use under the PolyForm Noncommercial License 1.0.0: see LICENSE.
+Commercial use requires the written permission of the author.
+SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" width="21" height="14"><path fill="#046A38" d="M0 0h24v40H0z"/><path fill="#DA291C" d="M24 0h36v40H24z"/><circle cx="24" cy="20" r="9.2" fill="none" stroke="#FFE900" stroke-width="2"/><path fill="#FFFFFF" stroke="#DA291C" stroke-width="2" d="M18.5 14h11v7a5.5 5.5 0 0 1-11 0z"/><path fill="#002D72" d="M23 16h2v2.5h-2zM23 19h2v2.5h-2zM23 22h2v2.5h-2zM20.3 19h2v2.5h-2zM25.7 19h2v2.5h-2z"/><path fill="none" stroke="#808080" stroke-opacity=".5" d="M.5.5h59v39H.5z"/></svg>

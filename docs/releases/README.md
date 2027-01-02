@@ -1,5 +1,6 @@
 # Release notes
 
+- [2.0.0-beta.13](2.0.0-beta.13.md) — only on the `beta` branch
 - [2.0.0-beta.12](2.0.0-beta.12.md) — only on the `beta` branch
 - [2.0.0-beta.11](2.0.0-beta.11.md) — pre-release
 - [2.0.0-beta.10](2.0.0-beta.10.md) — not published on its own

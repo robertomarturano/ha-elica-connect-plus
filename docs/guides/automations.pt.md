@@ -1,8 +1,34 @@
 # Automações
 
-🇬🇧 [English](automations.md) · 🇮🇹 [Italiano](automations.it.md) · 🇩🇪 [Deutsch](automations.de.md) · 🇪🇸 [Español](automations.es.md) · 🇫🇷 [Français](automations.fr.md) · 🇳🇱 [Nederlands](automations.nl.md)
+![](../images/flags/gb.svg) [English](automations.md) · ![](../images/flags/it.svg) [Italiano](automations.it.md) · ![](../images/flags/de.svg) [Deutsch](automations.de.md) · ![](../images/flags/es.svg) [Español](automations.es.md) · ![](../images/flags/fr.svg) [Français](automations.fr.md) · ![](../images/flags/nl.svg) [Nederlands](automations.nl.md)
 
 Treze exemplos prontos a colar, um em cada bloco. Para os adicionar, aceda a *Configuração → Automatizações & cenários → Criar automatização → Criar automatização → ⋮ → Editar em YAML*.
+
+<!-- index:start -->
+**Índice**
+
+1. [Antes de começar](#antes-de-começar)
+2. [Valores que pode utilizar](#valores-que-pode-utilizar)
+3. [Cozinhar](#cozinhar)
+   1. [Ligar o exaustor ao cozinhar](#ligar-o-exaustor-ao-cozinhar)
+   2. [Adaptar a velocidade à placa](#adaptar-a-velocidade-à-placa)
+   3. [Desligar depois de cozinhar](#desligar-depois-de-cozinhar)
+   4. [Mais dez minutos, com o temporizador do exaustor](#mais-dez-minutos-com-o-temporizador-do-exaustor)
+4. [Qualidade do ar](#qualidade-do-ar)
+   1. [Modo automático quando a qualidade do ar piora](#modo-automático-quando-a-qualidade-do-ar-piora)
+   2. [Notificação quando a qualidade do ar continua muito má](#notificação-quando-a-qualidade-do-ar-continua-muito-má)
+5. [Luz](#luz)
+   1. [Acender e apagar a luz com o ventilador](#acender-e-apagar-a-luz-com-o-ventilador)
+   2. [Luz de presença durante a noite](#luz-de-presença-durante-a-noite)
+6. [Filtro](#filtro)
+   1. [Lembrete para lavar o filtro](#lembrete-para-lavar-o-filtro)
+7. [Segurança e avarias](#segurança-e-avarias)
+   1. [Exaustor esquecido ligado](#exaustor-esquecido-ligado)
+   2. [Desligar tudo quando não há ninguém em casa](#desligar-tudo-quando-não-há-ninguém-em-casa)
+   3. [Exaustor sem ligação](#exaustor-sem-ligação)
+   4. [Avaria](#avaria)
+8. [A ter em conta](#a-ter-em-conta)
+<!-- index:end -->
 
 ## Antes de começar
 

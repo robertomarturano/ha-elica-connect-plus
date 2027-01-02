@@ -1,8 +1,28 @@
 # Dashboard
 
-🇬🇧 [English](dashboard.md) · 🇮🇹 [Italiano](dashboard.it.md) · 🇩🇪 [Deutsch](dashboard.de.md) · 🇪🇸 [Español](dashboard.es.md) · 🇫🇷 [Français](dashboard.fr.md) · 🇵🇹 [Português](dashboard.pt.md)
+![](../images/flags/gb.svg) [English](dashboard.md) · ![](../images/flags/it.svg) [Italiano](dashboard.it.md) · ![](../images/flags/de.svg) [Deutsch](dashboard.de.md) · ![](../images/flags/es.svg) [Español](dashboard.es.md) · ![](../images/flags/fr.svg) [Français](dashboard.fr.md) · ![](../images/flags/pt.svg) [Português](dashboard.pt.md)
 
 Kaarten voor de afzuigkap, van eenvoudig tot uitgebreid. Kies *Wijzig dashboard → Kaart toevoegen → Handmatig* en plak de YAML-code.
+
+<!-- index:start -->
+**Inhoud**
+
+1. [Voordat je begint](#voordat-je-begint)
+2. [Alles in één kaart](#alles-in-één-kaart)
+3. [Wittinten](#wittinten)
+4. [Timer](#timer)
+   1. [Knoppen](#knoppen)
+   2. [Resterende minuten](#resterende-minuten)
+5. [Filter en luchtkwaliteit](#filter-en-luchtkwaliteit)
+   1. [Filter als graadmeter](#filter-als-graadmeter)
+   2. [De laatste twaalf uur](#de-laatste-twaalf-uur)
+   3. [Badge boven aan de pagina](#badge-boven-aan-de-pagina)
+6. [Problemen](#problemen)
+   1. [Waarschuwing als de afzuigkap offline is](#waarschuwing-als-de-afzuigkap-offline-is)
+   2. [Details](#details)
+7. [Ronde knoppen die de actieve snelheid tonen](#ronde-knoppen-die-de-actieve-snelheid-tonen)
+8. [Als een kaart niet werkt](#als-een-kaart-niet-werkt)
+<!-- index:end -->
 
 ## Voordat je begint
 

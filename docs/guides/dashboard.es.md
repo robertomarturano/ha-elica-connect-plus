@@ -1,8 +1,28 @@
 # Panel de control
 
-🇬🇧 [English](dashboard.md) · 🇮🇹 [Italiano](dashboard.it.md) · 🇩🇪 [Deutsch](dashboard.de.md) · 🇫🇷 [Français](dashboard.fr.md) · 🇳🇱 [Nederlands](dashboard.nl.md) · 🇵🇹 [Português](dashboard.pt.md)
+![](../images/flags/gb.svg) [English](dashboard.md) · ![](../images/flags/it.svg) [Italiano](dashboard.it.md) · ![](../images/flags/de.svg) [Deutsch](dashboard.de.md) · ![](../images/flags/fr.svg) [Français](dashboard.fr.md) · ![](../images/flags/nl.svg) [Nederlands](dashboard.nl.md) · ![](../images/flags/pt.svg) [Português](dashboard.pt.md)
 
 Tarjetas para la campana, de la más sencilla a la más completa. Para añadirlas, elige *Editar panel de control → Añadir tarjeta → Manual* y pega el YAML.
+
+<!-- index:start -->
+**Índice**
+
+1. [Antes de empezar](#antes-de-empezar)
+2. [Todo en una tarjeta](#todo-en-una-tarjeta)
+3. [Tonos de la luz](#tonos-de-la-luz)
+4. [Temporizador](#temporizador)
+   1. [Botones](#botones)
+   2. [Minutos restantes](#minutos-restantes)
+5. [Filtro y calidad del aire](#filtro-y-calidad-del-aire)
+   1. [Estado del filtro en un indicador](#estado-del-filtro-en-un-indicador)
+   2. [Últimas doce horas](#últimas-doce-horas)
+   3. [Insignia en la parte superior de la página](#insignia-en-la-parte-superior-de-la-página)
+6. [Problemas](#problemas)
+   1. [Aviso cuando la campana está desconectada](#aviso-cuando-la-campana-está-desconectada)
+   2. [Detalles](#detalles)
+7. [Botones redondos que muestran la velocidad activa](#botones-redondos-que-muestran-la-velocidad-activa)
+8. [Si una tarjeta no funciona](#si-una-tarjeta-no-funciona)
+<!-- index:end -->
 
 ## Antes de empezar
 

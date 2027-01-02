@@ -1,8 +1,34 @@
 # Automazioni
 
-🇬🇧 [English](automations.md) · 🇩🇪 [Deutsch](automations.de.md) · 🇪🇸 [Español](automations.es.md) · 🇫🇷 [Français](automations.fr.md) · 🇳🇱 [Nederlands](automations.nl.md) · 🇵🇹 [Português](automations.pt.md)
+![](../images/flags/gb.svg) [English](automations.md) · ![](../images/flags/de.svg) [Deutsch](automations.de.md) · ![](../images/flags/es.svg) [Español](automations.es.md) · ![](../images/flags/fr.svg) [Français](automations.fr.md) · ![](../images/flags/nl.svg) [Nederlands](automations.nl.md) · ![](../images/flags/pt.svg) [Português](automations.pt.md)
 
 Qui trovi tredici esempi pronti da incollare; ogni blocco è un'automazione completa. Per usarne uno apri *Impostazioni → Automazioni e scenari → Crea automazione → Crea una nuova automazione → ⋮ → Modifica in YAML* e incolla il blocco.
+
+<!-- index:start -->
+**Indice**
+
+1. [Prima di iniziare](#prima-di-iniziare)
+2. [Valori che puoi usare](#valori-che-puoi-usare)
+3. [Cottura](#cottura)
+   1. [Accendere la cappa mentre si cucina](#accendere-la-cappa-mentre-si-cucina)
+   2. [Seguire il piano cottura](#seguire-il-piano-cottura)
+   3. [Spegnere dopo la cottura](#spegnere-dopo-la-cottura)
+   4. [Altri dieci minuti, con il timer della cappa](#altri-dieci-minuti-con-il-timer-della-cappa)
+4. [Qualità dell'aria](#qualità-dellaria)
+   1. [Modalità automatica quando la qualità dell'aria peggiora](#modalità-automatica-quando-la-qualità-dellaria-peggiora)
+   2. [Notifica quando la qualità dell'aria resta pessima](#notifica-quando-la-qualità-dellaria-resta-pessima)
+5. [Luce](#luce)
+   1. [Luce insieme alla ventola](#luce-insieme-alla-ventola)
+   2. [Luce di cortesia di notte](#luce-di-cortesia-di-notte)
+6. [Filtro](#filtro)
+   1. [Promemoria per il lavaggio](#promemoria-per-il-lavaggio)
+7. [Sicurezza e guasti](#sicurezza-e-guasti)
+   1. [Cappa rimasta accesa](#cappa-rimasta-accesa)
+   2. [Spegnere tutto quando non c'è nessuno](#spegnere-tutto-quando-non-cè-nessuno)
+   3. [Cappa fuori rete](#cappa-fuori-rete)
+   4. [Guasto](#guasto)
+8. [Da sapere](#da-sapere)
+<!-- index:end -->
 
 ## Prima di iniziare
 

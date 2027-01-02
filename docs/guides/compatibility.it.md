@@ -1,6 +1,6 @@
 # Compatibilità
 
-🇬🇧 [English](compatibility.md) · 🇩🇪 [Deutsch](compatibility.de.md) · 🇪🇸 [Español](compatibility.es.md) · 🇫🇷 [Français](compatibility.fr.md) · 🇳🇱 [Nederlands](compatibility.nl.md) · 🇵🇹 [Português](compatibility.pt.md)
+![](../images/flags/gb.svg) [English](compatibility.md) · ![](../images/flags/de.svg) [Deutsch](compatibility.de.md) · ![](../images/flags/es.svg) [Español](compatibility.es.md) · ![](../images/flags/fr.svg) [Français](compatibility.fr.md) · ![](../images/flags/nl.svg) [Nederlands](compatibility.nl.md) · ![](../images/flags/pt.svg) [Português](compatibility.pt.md)
 
 Questa pagina elenca le versioni di Home Assistant e le cappe con cui funziona l'integrazione, e spiega come sono state verificate.
 

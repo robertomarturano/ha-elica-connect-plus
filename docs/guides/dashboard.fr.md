@@ -1,8 +1,28 @@
 # Tableau de bord
 
-🇬🇧 [English](dashboard.md) · 🇮🇹 [Italiano](dashboard.it.md) · 🇩🇪 [Deutsch](dashboard.de.md) · 🇪🇸 [Español](dashboard.es.md) · 🇳🇱 [Nederlands](dashboard.nl.md) · 🇵🇹 [Português](dashboard.pt.md)
+![](../images/flags/gb.svg) [English](dashboard.md) · ![](../images/flags/it.svg) [Italiano](dashboard.it.md) · ![](../images/flags/de.svg) [Deutsch](dashboard.de.md) · ![](../images/flags/es.svg) [Español](dashboard.es.md) · ![](../images/flags/nl.svg) [Nederlands](dashboard.nl.md) · ![](../images/flags/pt.svg) [Português](dashboard.pt.md)
 
 Voici des cartes pour la hotte, de la plus simple à la plus complète. Pour les ajouter, choisissez *Modifier le tableau de bord → Ajouter une carte → Manuel*, puis collez le YAML.
+
+<!-- index:start -->
+**Sommaire**
+
+1. [Avant de commencer](#avant-de-commencer)
+2. [Tout dans une seule carte](#tout-dans-une-seule-carte)
+3. [Teintes de l'éclairage](#teintes-de-léclairage)
+4. [Minuterie](#minuterie)
+   1. [Boutons](#boutons)
+   2. [Minutes restantes](#minutes-restantes)
+5. [Filtre et qualité de l'air](#filtre-et-qualité-de-lair)
+   1. [Jauge du filtre](#jauge-du-filtre)
+   2. [Douze dernières heures](#douze-dernières-heures)
+   3. [Badge en haut de la page](#badge-en-haut-de-la-page)
+6. [Problèmes](#problèmes)
+   1. [Avertissement quand la hotte est hors ligne](#avertissement-quand-la-hotte-est-hors-ligne)
+   2. [Détails](#détails)
+7. [Boutons ronds qui indiquent la vitesse active](#boutons-ronds-qui-indiquent-la-vitesse-active)
+8. [Si une carte ne fonctionne pas](#si-une-carte-ne-fonctionne-pas)
+<!-- index:end -->
 
 ## Avant de commencer
 

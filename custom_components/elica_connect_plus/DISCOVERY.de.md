@@ -1,6 +1,6 @@
 # Die Codes einer Haube finden
 
-🇬🇧 [English](DISCOVERY.md) · 🇮🇹 [Italiano](DISCOVERY.it.md) · 🇪🇸 [Español](DISCOVERY.es.md) · 🇫🇷 [Français](DISCOVERY.fr.md) · 🇳🇱 [Nederlands](DISCOVERY.nl.md) · 🇵🇹 [Português](DISCOVERY.pt.md)
+![](../../docs/images/flags/gb.svg) [English](DISCOVERY.md) · ![](../../docs/images/flags/it.svg) [Italiano](DISCOVERY.it.md) · ![](../../docs/images/flags/es.svg) [Español](DISCOVERY.es.md) · ![](../../docs/images/flags/fr.svg) [Français](DISCOVERY.fr.md) · ![](../../docs/images/flags/nl.svg) [Nederlands](DISCOVERY.nl.md) · ![](../../docs/images/flags/pt.svg) [Português](DISCOVERY.pt.md)
 
 Jede Funktion einer Elica-Haube hat eine Nummer, den Code, und einen Wert. Die Integration kennt die Modelle 1 bis 9. Hast du eine andere Haube oder möchtest du eine Funktion von Hand aktivieren, suchst du den Code einmal und trägst ihn in die Optionen ein.
 

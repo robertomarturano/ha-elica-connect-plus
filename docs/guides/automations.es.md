@@ -1,8 +1,34 @@
 # Automatizaciones
 
-🇬🇧 [English](automations.md) · 🇮🇹 [Italiano](automations.it.md) · 🇩🇪 [Deutsch](automations.de.md) · 🇫🇷 [Français](automations.fr.md) · 🇳🇱 [Nederlands](automations.nl.md) · 🇵🇹 [Português](automations.pt.md)
+![](../images/flags/gb.svg) [English](automations.md) · ![](../images/flags/it.svg) [Italiano](automations.it.md) · ![](../images/flags/de.svg) [Deutsch](automations.de.md) · ![](../images/flags/fr.svg) [Français](automations.fr.md) · ![](../images/flags/nl.svg) [Nederlands](automations.nl.md) · ![](../images/flags/pt.svg) [Português](automations.pt.md)
 
 Trece ejemplos listos para pegar, uno en cada bloque. Para añadirlos, ve a *Configuración → Automatizaciones y escenas → Crear automatización → Crear nueva automatización → ⋮ → Editar en YAML*.
+
+<!-- index:start -->
+**Índice**
+
+1. [Antes de empezar](#antes-de-empezar)
+2. [Valores que puedes usar](#valores-que-puedes-usar)
+3. [Cocinar](#cocinar)
+   1. [Encender la campana al cocinar](#encender-la-campana-al-cocinar)
+   2. [Adaptar la velocidad a la placa](#adaptar-la-velocidad-a-la-placa)
+   3. [Apagar después de cocinar](#apagar-después-de-cocinar)
+   4. [Diez minutos más, con el temporizador de la campana](#diez-minutos-más-con-el-temporizador-de-la-campana)
+4. [Calidad del aire](#calidad-del-aire)
+   1. [Modo automático cuando empeora la calidad del aire](#modo-automático-cuando-empeora-la-calidad-del-aire)
+   2. [Notificación si la calidad del aire sigue siendo muy mala](#notificación-si-la-calidad-del-aire-sigue-siendo-muy-mala)
+5. [Luz](#luz)
+   1. [Encender y apagar la luz con el ventilador](#encender-y-apagar-la-luz-con-el-ventilador)
+   2. [Luz de cortesía por la noche](#luz-de-cortesía-por-la-noche)
+6. [Filtro](#filtro)
+   1. [Recordatorio para lavar el filtro](#recordatorio-para-lavar-el-filtro)
+7. [Seguridad y averías](#seguridad-y-averías)
+   1. [La campana sigue encendida](#la-campana-sigue-encendida)
+   2. [Apagar todo cuando no hay nadie](#apagar-todo-cuando-no-hay-nadie)
+   3. [Campana desconectada](#campana-desconectada)
+   4. [Avería](#avería)
+8. [Ten en cuenta](#ten-en-cuenta)
+<!-- index:end -->
 
 ## Antes de empezar
 

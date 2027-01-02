@@ -1,6 +1,6 @@
 # Temporizador
 
-🇬🇧 [English](timer.md) · 🇮🇹 [Italiano](timer.it.md) · 🇩🇪 [Deutsch](timer.de.md) · 🇫🇷 [Français](timer.fr.md) · 🇳🇱 [Nederlands](timer.nl.md) · 🇵🇹 [Português](timer.pt.md)
+![](../images/flags/gb.svg) [English](timer.md) · ![](../images/flags/it.svg) [Italiano](timer.it.md) · ![](../images/flags/de.svg) [Deutsch](timer.de.md) · ![](../images/flags/fr.svg) [Français](timer.fr.md) · ![](../images/flags/nl.svg) [Nederlands](timer.nl.md) · ![](../images/flags/pt.svg) [Português](timer.pt.md)
 
 El temporizador apaga el motor de la campana. No depende de Home Assistant, así que sigue en marcha aunque Home Assistant se reinicie mientras tanto. Solo se ha probado en una Illusion.
 

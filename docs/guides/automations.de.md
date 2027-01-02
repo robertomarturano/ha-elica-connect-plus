@@ -1,8 +1,34 @@
 # Automationen
 
-🇬🇧 [English](automations.md) · 🇮🇹 [Italiano](automations.it.md) · 🇪🇸 [Español](automations.es.md) · 🇫🇷 [Français](automations.fr.md) · 🇳🇱 [Nederlands](automations.nl.md) · 🇵🇹 [Português](automations.pt.md)
+![](../images/flags/gb.svg) [English](automations.md) · ![](../images/flags/it.svg) [Italiano](automations.it.md) · ![](../images/flags/es.svg) [Español](automations.es.md) · ![](../images/flags/fr.svg) [Français](automations.fr.md) · ![](../images/flags/nl.svg) [Nederlands](automations.nl.md) · ![](../images/flags/pt.svg) [Português](automations.pt.md)
 
 Hier findest du dreizehn fertige Beispiele, eines pro Block. Zum Einfügen öffnest du *Einstellungen → Automationen & Szenen → Automation erstellen → Neue Automation erstellen → ⋮ → In YAML bearbeiten*.
+
+<!-- index:start -->
+**Inhalt**
+
+1. [Bevor du beginnst](#bevor-du-beginnst)
+2. [Mögliche Werte](#mögliche-werte)
+3. [Kochen](#kochen)
+   1. [Die Haube beim Kochen einschalten](#die-haube-beim-kochen-einschalten)
+   2. [Die Stufe an das Kochfeld anpassen](#die-stufe-an-das-kochfeld-anpassen)
+   3. [Nach dem Kochen ausschalten](#nach-dem-kochen-ausschalten)
+   4. [Zehn Minuten Nachlauf mit dem Timer der Haube](#zehn-minuten-nachlauf-mit-dem-timer-der-haube)
+4. [Luftqualität](#luftqualität)
+   1. [Automatikbetrieb, wenn die Luft schlechter wird](#automatikbetrieb-wenn-die-luft-schlechter-wird)
+   2. [Benachrichtigung, wenn die Luft sehr schlecht bleibt](#benachrichtigung-wenn-die-luft-sehr-schlecht-bleibt)
+5. [Licht](#licht)
+   1. [Licht zusammen mit dem Lüfter](#licht-zusammen-mit-dem-lüfter)
+   2. [Orientierungslicht bei Nacht](#orientierungslicht-bei-nacht)
+6. [Filter](#filter)
+   1. [An die Filterreinigung erinnern](#an-die-filterreinigung-erinnern)
+7. [Sicherheit und Störungen](#sicherheit-und-störungen)
+   1. [Haube noch an](#haube-noch-an)
+   2. [Alles ausschalten, wenn niemand zu Hause ist](#alles-ausschalten-wenn-niemand-zu-hause-ist)
+   3. [Haube offline](#haube-offline)
+   4. [Störung](#störung)
+8. [Gut zu wissen](#gut-zu-wissen)
+<!-- index:end -->
 
 ## Bevor du beginnst
 

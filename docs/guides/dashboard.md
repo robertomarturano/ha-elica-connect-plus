@@ -1,8 +1,28 @@
 # Dashboard
 
-🇮🇹 [Italiano](dashboard.it.md) · 🇩🇪 [Deutsch](dashboard.de.md) · 🇪🇸 [Español](dashboard.es.md) · 🇫🇷 [Français](dashboard.fr.md) · 🇳🇱 [Nederlands](dashboard.nl.md) · 🇵🇹 [Português](dashboard.pt.md)
+![](../images/flags/it.svg) [Italiano](dashboard.it.md) · ![](../images/flags/de.svg) [Deutsch](dashboard.de.md) · ![](../images/flags/es.svg) [Español](dashboard.es.md) · ![](../images/flags/fr.svg) [Français](dashboard.fr.md) · ![](../images/flags/nl.svg) [Nederlands](dashboard.nl.md) · ![](../images/flags/pt.svg) [Português](dashboard.pt.md)
 
 Cards for the hood, from the simplest to the most complete. Add them with *Edit dashboard → Add card → Manual*, then paste the YAML.
+
+<!-- index:start -->
+**Contents**
+
+1. [Before you start](#before-you-start)
+2. [Everything in one card](#everything-in-one-card)
+3. [Tones of the light](#tones-of-the-light)
+4. [Timer](#timer)
+   1. [Buttons](#buttons)
+   2. [Minutes left](#minutes-left)
+5. [Filter and air](#filter-and-air)
+   1. [Filter as a gauge](#filter-as-a-gauge)
+   2. [Last twelve hours](#last-twelve-hours)
+   3. [Badge at the top of the page](#badge-at-the-top-of-the-page)
+6. [Problems](#problems)
+   1. [Warning when the hood is offline](#warning-when-the-hood-is-offline)
+   2. [Details](#details)
+7. [Round buttons that show the active speed](#round-buttons-that-show-the-active-speed)
+8. [If a card does not work](#if-a-card-does-not-work)
+<!-- index:end -->
 
 ## Before you start
 

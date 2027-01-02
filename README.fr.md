@@ -2,9 +2,30 @@
 
 Intégration Home Assistant pour les hottes **Elica Connect** d'[Elica](https://www.elica.com), c'est-à-dire celles que l'on commande avec l'application Elica Connect. Elle passe par le cloud Elica, au moyen de sa propre bibliothèque.
 
-🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇳🇱 [Nederlands](README.nl.md) · 🇵🇹 [Português](README.pt.md)
+![](docs/images/flags/gb.svg) [English](README.md) · ![](docs/images/flags/it.svg) [Italiano](README.it.md) · ![](docs/images/flags/de.svg) [Deutsch](README.de.md) · ![](docs/images/flags/es.svg) [Español](README.es.md) · ![](docs/images/flags/nl.svg) [Nederlands](README.nl.md) · ![](docs/images/flags/pt.svg) [Português](README.pt.md)
 
 > Testée sur : **Elica Illusion** (modèle 7, code produit PRF0172645B). La page [Compatibilité](docs/guides/compatibility.fr.md) indique ce qui a été vérifié avec cette version et ce qui ne l'a pas été.
+
+<!-- index:start -->
+**Sommaire**
+
+1. [Versions de Home Assistant](#versions-de-home-assistant)
+2. [Ce que vous pouvez faire](#ce-que-vous-pouvez-faire)
+3. [Entités](#entités)
+4. [Comment les données sont mises à jour](#comment-les-données-sont-mises-à-jour)
+5. [Hottes](#hottes)
+6. [Installation](#installation)
+7. [Suppression](#suppression)
+8. [Mise à jour depuis la 1.0](#mise-à-jour-depuis-la-10)
+9. [Options](#options)
+10. [Limites](#limites)
+11. [Si quelque chose ne fonctionne pas](#si-quelque-chose-ne-fonctionne-pas)
+12. [Guides](#guides)
+13. [Développement](#développement)
+14. [Licence](#licence)
+15. [Remerciements](#remerciements)
+16. [Avertissement](#avertissement)
+<!-- index:end -->
 
 ## Versions de Home Assistant
 
@@ -78,7 +99,7 @@ Supprimez l'entrée dans *Paramètres → Appareils et services*, puis l'intégr
 
 **La version 1.0.0 sera retirée à la publication de la 2.0.0.** Il ne sera plus possible de la télécharger. Là où elle est déjà installée, elle continuera de fonctionner, mais ne recevra plus de corrections : passez à la 2.0.0 dès sa sortie.
 
-Les entités et leurs ID ne changent pas ; le ventilateur porte maintenant le nom de la hotte. Sur les installations existantes, la reconnaissance d'après le modèle est désactivée ; vous pouvez l'activer dans les options. Les changements concernant les pourcentages du ventilateur sont décrits dans les [notes de version](docs/releases/2.0.0-beta.12.md) (en anglais).
+Les entités et leurs ID ne changent pas ; le ventilateur porte maintenant le nom de la hotte. Sur les installations existantes, la reconnaissance d'après le modèle est désactivée ; vous pouvez l'activer dans les options. Les changements concernant les pourcentages du ventilateur sont décrits dans les [notes de version](docs/releases/2.0.0-beta.13.md) (en anglais).
 
 ## Options
 

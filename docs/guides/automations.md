@@ -1,8 +1,34 @@
 # Automations
 
-🇮🇹 [Italiano](automations.it.md) · 🇩🇪 [Deutsch](automations.de.md) · 🇪🇸 [Español](automations.es.md) · 🇫🇷 [Français](automations.fr.md) · 🇳🇱 [Nederlands](automations.nl.md) · 🇵🇹 [Português](automations.pt.md)
+![](../images/flags/it.svg) [Italiano](automations.it.md) · ![](../images/flags/de.svg) [Deutsch](automations.de.md) · ![](../images/flags/es.svg) [Español](automations.es.md) · ![](../images/flags/fr.svg) [Français](automations.fr.md) · ![](../images/flags/nl.svg) [Nederlands](automations.nl.md) · ![](../images/flags/pt.svg) [Português](automations.pt.md)
 
 Thirteen examples ready to paste, one for each block: *Settings → Automations & scenes → Create automation → Create new automation → ⋮ → Edit in YAML*.
+
+<!-- index:start -->
+**Contents**
+
+1. [Before you start](#before-you-start)
+2. [Values you can use](#values-you-can-use)
+3. [Cooking](#cooking)
+   1. [Start the hood while cooking](#start-the-hood-while-cooking)
+   2. [Follow the hob](#follow-the-hob)
+   3. [Switch off after cooking](#switch-off-after-cooking)
+   4. [Ten more minutes, with the timer of the hood](#ten-more-minutes-with-the-timer-of-the-hood)
+4. [Air](#air)
+   1. [Automatic mode when the air gets worse](#automatic-mode-when-the-air-gets-worse)
+   2. [Notice when the air stays very poor](#notice-when-the-air-stays-very-poor)
+5. [Light](#light)
+   1. [Light together with the fan](#light-together-with-the-fan)
+   2. [Courtesy light at night](#courtesy-light-at-night)
+6. [Filter](#filter)
+   1. [Remember to wash it](#remember-to-wash-it)
+7. [Safety and faults](#safety-and-faults)
+   1. [Hood left on](#hood-left-on)
+   2. [Switch everything off when nobody is home](#switch-everything-off-when-nobody-is-home)
+   3. [Hood offline](#hood-offline)
+   4. [Fault](#fault)
+8. [Good to know](#good-to-know)
+<!-- index:end -->
 
 ## Before you start
 

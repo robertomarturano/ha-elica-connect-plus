@@ -1,8 +1,23 @@
 # Alexa
 
-🇬🇧 [English](alexa.md) · 🇮🇹 [Italiano](alexa.it.md) · 🇩🇪 [Deutsch](alexa.de.md) · 🇪🇸 [Español](alexa.es.md) · 🇳🇱 [Nederlands](alexa.nl.md) · 🇵🇹 [Português](alexa.pt.md)
+![](../images/flags/gb.svg) [English](alexa.md) · ![](../images/flags/it.svg) [Italiano](alexa.it.md) · ![](../images/flags/de.svg) [Deutsch](alexa.de.md) · ![](../images/flags/es.svg) [Español](alexa.es.md) · ![](../images/flags/nl.svg) [Nederlands](alexa.nl.md) · ![](../images/flags/pt.svg) [Português](alexa.pt.md)
 
 Cette page explique comment commander la hotte à la voix et comment diffuser des annonces sur un Echo. Rien de tout cela ne fait partie de l'intégration : il s'agit de la configuration de votre Home Assistant.
+
+<!-- index:start -->
+**Sommaire**
+
+1. [Ce qu'il faut](#ce-quil-faut)
+2. [Exposer la hotte](#exposer-la-hotte)
+   1. [Nom](#nom)
+   2. [Avec la skill configurée manuellement](#avec-la-skill-configurée-manuellement)
+3. [Ce que vous pouvez dire](#ce-que-vous-pouvez-dire)
+4. [Vitesses prédéfinies, teintes et minuterie](#vitesses-prédéfinies-teintes-et-minuterie)
+5. [Annonces vocales](#annonces-vocales)
+   1. [Filtre à laver](#filtre-à-laver)
+   2. [Hotte restée allumée](#hotte-restée-allumée)
+6. [Si quelque chose ne fonctionne pas](#si-quelque-chose-ne-fonctionne-pas)
+<!-- index:end -->
 
 ## Ce qu'il faut
 

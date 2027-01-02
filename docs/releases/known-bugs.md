@@ -2,34 +2,43 @@
 
 Bugs known in every release. This page is generated.
 
-## 2.0.0-beta.12
+## 2.0.0-beta.13
 
 No known bugs.
+
+## 2.0.0-beta.12
+
+- **BUG-048** (low, corrected in 2.0.0-beta.13): On Windows the pages of the documentation show two letters, such as GB or IT, in place of the flags of the languages. The names and the links are right.
 
 ## 2.0.0-beta.11
 
 - **BUG-047** (low, corrected in 2.0.0-beta.12): In the diagnostics the counter of the disconnections of the hood is too low: a disconnection of which the cloud tells only the return is not counted, about one in five. The entities are right.
+- **BUG-048** (low, corrected in 2.0.0-beta.13): On Windows the pages of the documentation show two letters, such as GB or IT, in place of the flags of the languages. The names and the links are right.
 
 ## 2.0.0-beta.10
 
 - **BUG-047** (low, corrected in 2.0.0-beta.12): In the diagnostics the counter of the disconnections of the hood is too low: a disconnection of which the cloud tells only the return is not counted, about one in five. The entities are right.
+- **BUG-048** (low, corrected in 2.0.0-beta.13): On Windows the pages of the documentation show two letters, such as GB or IT, in place of the flags of the languages. The names and the links are right.
 
 ## 2.0.0-beta.9
 
 - **BUG-046** (low, corrected in 2.0.0-beta.11): On the last page of the report of a problem, Enter pressed on a link opens it but also sends the page: "Options saved" takes the place of the steps, and the description has to be written again. The options do not change.
 - **BUG-047** (low, corrected in 2.0.0-beta.12): In the diagnostics the counter of the disconnections of the hood is too low: a disconnection of which the cloud tells only the return is not counted, about one in five. The entities are right.
+- **BUG-048** (low, corrected in 2.0.0-beta.13): On Windows the pages of the documentation show two letters, such as GB or IT, in place of the flags of the languages. The names and the links are right.
 
 ## 2.0.0-beta.8
 
 - **BUG-045** (low, corrected in 2.0.0-beta.9): In the diagnostics a command for the automatic mode is told as changed by others when the hood reports the mode and its speed together. The hood and the entities are right.
 - **BUG-046** (low, corrected in 2.0.0-beta.11): On the last page of the report of a problem, Enter pressed on a link opens it but also sends the page: "Options saved" takes the place of the steps, and the description has to be written again. The options do not change.
 - **BUG-047** (low, corrected in 2.0.0-beta.12): In the diagnostics the counter of the disconnections of the hood is too low: a disconnection of which the cloud tells only the return is not counted, about one in five. The entities are right.
+- **BUG-048** (low, corrected in 2.0.0-beta.13): On Windows the pages of the documentation show two letters, such as GB or IT, in place of the flags of the languages. The names and the links are right.
 
 ## 2.0.0-beta.7
 
 - **BUG-045** (low, corrected in 2.0.0-beta.9): In the diagnostics a command for the automatic mode is told as changed by others when the hood reports the mode and its speed together. The hood and the entities are right.
 - **BUG-046** (low, corrected in 2.0.0-beta.11): On the last page of the report of a problem, Enter pressed on a link opens it but also sends the page: "Options saved" takes the place of the steps, and the description has to be written again. The options do not change.
 - **BUG-047** (low, corrected in 2.0.0-beta.12): In the diagnostics the counter of the disconnections of the hood is too low: a disconnection of which the cloud tells only the return is not counted, about one in five. The entities are right.
+- **BUG-048** (low, corrected in 2.0.0-beta.13): On Windows the pages of the documentation show two letters, such as GB or IT, in place of the flags of the languages. The names and the links are right.
 
 ## 2.0.0-beta.6
 
@@ -39,6 +48,7 @@ No known bugs.
 - **BUG-038** (low, corrected in 2.0.0-beta.7): On a hood that never reports the mode of the fan, the notification of a command not confirmed can appear, or stay, although the speed has changed. Not seen on a real hood; the Illusion reports it.
 - **BUG-044** (medium, corrected in 2.0.0-beta.7): The downloaded diagnostics can hold the name of the hood, or other texts of the cloud, when they arrive under an unexpected name, and the address of a live message server written by the user.
 - **BUG-047** (low, corrected in 2.0.0-beta.12): In the diagnostics the counter of the disconnections of the hood is too low: a disconnection of which the cloud tells only the return is not counted, about one in five. The entities are right.
+- **BUG-048** (low, corrected in 2.0.0-beta.13): On Windows the pages of the documentation show two letters, such as GB or IT, in place of the flags of the languages. The names and the links are right.
 
 ## 2.0.0-beta.5
 
@@ -51,6 +61,7 @@ No known bugs.
 - **BUG-042** (low, corrected in 2.0.0-beta.6): When the Elica cloud answers that the requests are too many, the reads go on at the same pace.
 - **BUG-043** (low, corrected in 2.0.0-beta.6): After a short loss of the live messages the state can stay old for up to five minutes.
 - **BUG-044** (medium, corrected in 2.0.0-beta.7): The downloaded diagnostics can hold the name of the hood, or other texts of the cloud, when they arrive under an unexpected name, and the address of a live message server written by the user.
+- **BUG-048** (low, corrected in 2.0.0-beta.13): On Windows the pages of the documentation show two letters, such as GB or IT, in place of the flags of the languages. The names and the links are right.
 
 ## 2.0.0-beta.4
 
@@ -66,6 +77,7 @@ No known bugs.
 - **BUG-042** (low, corrected in 2.0.0-beta.6): When the Elica cloud answers that the requests are too many, the reads go on at the same pace.
 - **BUG-043** (low, corrected in 2.0.0-beta.6): After a short loss of the live messages the state can stay old for up to five minutes.
 - **BUG-044** (medium, corrected in 2.0.0-beta.7): The downloaded diagnostics can hold the name of the hood, or other texts of the cloud, when they arrive under an unexpected name, and the address of a live message server written by the user.
+- **BUG-048** (low, corrected in 2.0.0-beta.13): On Windows the pages of the documentation show two letters, such as GB or IT, in place of the flags of the languages. The names and the links are right.
 
 ## 2.0.0-beta.3
 
@@ -89,6 +101,7 @@ No known bugs.
 - **BUG-042** (low, corrected in 2.0.0-beta.6): When the Elica cloud answers that the requests are too many, the reads go on at the same pace.
 - **BUG-043** (low, corrected in 2.0.0-beta.6): After a short loss of the live messages the state can stay old for up to five minutes.
 - **BUG-044** (medium, corrected in 2.0.0-beta.7): The downloaded diagnostics can hold the name of the hood, or other texts of the cloud, when they arrive under an unexpected name, and the address of a live message server written by the user.
+- **BUG-048** (low, corrected in 2.0.0-beta.13): On Windows the pages of the documentation show two letters, such as GB or IT, in place of the flags of the languages. The names and the links are right.
 
 ## 2.0.0-beta.2
 
@@ -117,6 +130,7 @@ No known bugs.
 - **BUG-042** (low, corrected in 2.0.0-beta.6): When the Elica cloud answers that the requests are too many, the reads go on at the same pace.
 - **BUG-043** (low, corrected in 2.0.0-beta.6): After a short loss of the live messages the state can stay old for up to five minutes.
 - **BUG-044** (medium, corrected in 2.0.0-beta.7): The downloaded diagnostics can hold the name of the hood, or other texts of the cloud, when they arrive under an unexpected name, and the address of a live message server written by the user.
+- **BUG-048** (low, corrected in 2.0.0-beta.13): On Windows the pages of the documentation show two letters, such as GB or IT, in place of the flags of the languages. The names and the links are right.
 
 ## 2.0.0-beta.1
 
@@ -146,6 +160,7 @@ No known bugs.
 - **BUG-042** (low, corrected in 2.0.0-beta.6): When the Elica cloud answers that the requests are too many, the reads go on at the same pace.
 - **BUG-043** (low, corrected in 2.0.0-beta.6): After a short loss of the live messages the state can stay old for up to five minutes.
 - **BUG-044** (medium, corrected in 2.0.0-beta.7): The downloaded diagnostics can hold the name of the hood, or other texts of the cloud, when they arrive under an unexpected name, and the address of a live message server written by the user.
+- **BUG-048** (low, corrected in 2.0.0-beta.13): On Windows the pages of the documentation show two letters, such as GB or IT, in place of the flags of the languages. The names and the links are right.
 
 ## 1.0.0
 
@@ -164,3 +179,4 @@ No known bugs.
 - **BUG-041** (medium, corrected in 2.0.0-beta.6): Some faults of the Elica cloud during the sign-in are taken for a wrong password, and Home Assistant asks to sign in again.
 - **BUG-042** (low, corrected in 2.0.0-beta.6): When the Elica cloud answers that the requests are too many, the reads go on at the same pace.
 - **BUG-043** (low, corrected in 2.0.0-beta.6): After a short loss of the live messages the state can stay old for up to five minutes.
+- **BUG-048** (low, corrected in 2.0.0-beta.13): On Windows the pages of the documentation show two letters, such as GB or IT, in place of the flags of the languages. The names and the links are right.

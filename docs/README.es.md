@@ -1,6 +1,6 @@
 # Documentación
 
-🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇫🇷 [Français](README.fr.md) · 🇳🇱 [Nederlands](README.nl.md) · 🇵🇹 [Português](README.pt.md)
+![](images/flags/gb.svg) [English](README.md) · ![](images/flags/it.svg) [Italiano](README.it.md) · ![](images/flags/de.svg) [Deutsch](README.de.md) · ![](images/flags/fr.svg) [Français](README.fr.md) · ![](images/flags/nl.svg) [Nederlands](README.nl.md) · ![](images/flags/pt.svg) [Português](README.pt.md)
 
 Empieza por el [README](../README.es.md), que explica la instalación, las opciones, las limitaciones y cómo resolver problemas.
 

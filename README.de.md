@@ -2,9 +2,30 @@
 
 Home-Assistant-Integration für **Elica-Connect**-Dunstabzugshauben von [Elica](https://www.elica.com), also für alle Hauben, die sich mit der Elica-Connect-App steuern lassen. Die Integration nutzt die Elica-Cloud und eine eigene Client-Bibliothek.
 
-🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇳🇱 [Nederlands](README.nl.md) · 🇵🇹 [Português](README.pt.md)
+![](docs/images/flags/gb.svg) [English](README.md) · ![](docs/images/flags/it.svg) [Italiano](README.it.md) · ![](docs/images/flags/es.svg) [Español](README.es.md) · ![](docs/images/flags/fr.svg) [Français](README.fr.md) · ![](docs/images/flags/nl.svg) [Nederlands](README.nl.md) · ![](docs/images/flags/pt.svg) [Português](README.pt.md)
 
 > Getestet mit der **Elica Illusion** (Modell 7, Produktcode PRF0172645B). Was mit dieser Version bereits geprüft wurde und was nicht, steht unter [Kompatibilität](docs/guides/compatibility.de.md).
+
+<!-- index:start -->
+**Inhalt**
+
+1. [Versionen von Home Assistant](#versionen-von-home-assistant)
+2. [Was du damit machen kannst](#was-du-damit-machen-kannst)
+3. [Entitäten](#entitäten)
+4. [So kommen die Daten an](#so-kommen-die-daten-an)
+5. [Hauben](#hauben)
+6. [Installation](#installation)
+7. [Entfernen](#entfernen)
+8. [Aktualisieren von 1.0](#aktualisieren-von-10)
+9. [Optionen](#optionen)
+10. [Einschränkungen](#einschränkungen)
+11. [Wenn etwas nicht funktioniert](#wenn-etwas-nicht-funktioniert)
+12. [Anleitungen](#anleitungen)
+13. [Entwicklung](#entwicklung)
+14. [Lizenz](#lizenz)
+15. [Danksagung](#danksagung)
+16. [Haftungsausschluss](#haftungsausschluss)
+<!-- index:end -->
 
 ## Versionen von Home Assistant
 
@@ -78,7 +99,7 @@ Lösche den Eintrag unter *Einstellungen → Geräte & Dienste*. Entferne die In
 
 **Die Version 1.0.0 wird mit der Veröffentlichung von 2.0.0 entfernt.** Sie lässt sich dann nicht mehr herunterladen. Wo sie bereits installiert ist, funktioniert sie weiter, erhält aber keine Korrekturen mehr: Aktualisiere, sobald 2.0.0 erscheint.
 
-Die Entitäten und ihre IDs bleiben gleich, nur der Lüfter trägt jetzt den Namen der Haube. Bei bestehenden Installationen ist die Erkennung anhand des Modells deaktiviert. Du kannst sie in den Optionen aktivieren. Was sich an den Prozentwerten des Lüfters ändert, steht in den [Versionshinweisen](docs/releases/2.0.0-beta.12.md) (auf Englisch).
+Die Entitäten und ihre IDs bleiben gleich, nur der Lüfter trägt jetzt den Namen der Haube. Bei bestehenden Installationen ist die Erkennung anhand des Modells deaktiviert. Du kannst sie in den Optionen aktivieren. Was sich an den Prozentwerten des Lüfters ändert, steht in den [Versionshinweisen](docs/releases/2.0.0-beta.13.md) (auf Englisch).
 
 ## Optionen
 

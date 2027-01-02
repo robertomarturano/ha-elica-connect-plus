@@ -1,8 +1,23 @@
 # Alexa
 
-🇬🇧 [English](alexa.md) · 🇮🇹 [Italiano](alexa.it.md) · 🇪🇸 [Español](alexa.es.md) · 🇫🇷 [Français](alexa.fr.md) · 🇳🇱 [Nederlands](alexa.nl.md) · 🇵🇹 [Português](alexa.pt.md)
+![](../images/flags/gb.svg) [English](alexa.md) · ![](../images/flags/it.svg) [Italiano](alexa.it.md) · ![](../images/flags/es.svg) [Español](alexa.es.md) · ![](../images/flags/fr.svg) [Français](alexa.fr.md) · ![](../images/flags/nl.svg) [Nederlands](alexa.nl.md) · ![](../images/flags/pt.svg) [Português](alexa.pt.md)
 
 So steuerst du die Haube per Sprache und lässt einen Echo Ansagen machen. Das alles gehört nicht zur Integration, sondern zur Konfiguration deines Home Assistant.
+
+<!-- index:start -->
+**Inhalt**
+
+1. [Was du brauchst](#was-du-brauchst)
+2. [Die Haube verfügbar machen](#die-haube-verfügbar-machen)
+   1. [Name](#name)
+   2. [Mit dem von Hand eingerichteten Skill](#mit-dem-von-hand-eingerichteten-skill)
+3. [Was du sagen kannst](#was-du-sagen-kannst)
+4. [Feste Stufen, Weißtöne und Timer](#feste-stufen-weißtöne-und-timer)
+5. [Ansagen](#ansagen)
+   1. [Filter reinigen](#filter-reinigen)
+   2. [Haube noch an](#haube-noch-an)
+6. [Wenn etwas nicht funktioniert](#wenn-etwas-nicht-funktioniert)
+<!-- index:end -->
 
 ## Was du brauchst
 

@@ -1,6 +1,6 @@
 # Timer
 
-🇬🇧 [English](timer.md) · 🇮🇹 [Italiano](timer.it.md) · 🇩🇪 [Deutsch](timer.de.md) · 🇪🇸 [Español](timer.es.md) · 🇫🇷 [Français](timer.fr.md) · 🇵🇹 [Português](timer.pt.md)
+![](../images/flags/gb.svg) [English](timer.md) · ![](../images/flags/it.svg) [Italiano](timer.it.md) · ![](../images/flags/de.svg) [Deutsch](timer.de.md) · ![](../images/flags/es.svg) [Español](timer.es.md) · ![](../images/flags/fr.svg) [Français](timer.fr.md) · ![](../images/flags/pt.svg) [Português](timer.pt.md)
 
 De timer schakelt de motor van de afzuigkap uit. De timer is niet afhankelijk van Home Assistant en loopt dus door als Home Assistant intussen opnieuw wordt gestart. Hij is alleen getest op een Illusion.
 

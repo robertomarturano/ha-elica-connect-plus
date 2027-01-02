@@ -1,8 +1,28 @@
 # Plancia
 
-🇬🇧 [English](dashboard.md) · 🇩🇪 [Deutsch](dashboard.de.md) · 🇪🇸 [Español](dashboard.es.md) · 🇫🇷 [Français](dashboard.fr.md) · 🇳🇱 [Nederlands](dashboard.nl.md) · 🇵🇹 [Português](dashboard.pt.md)
+![](../images/flags/gb.svg) [English](dashboard.md) · ![](../images/flags/de.svg) [Deutsch](dashboard.de.md) · ![](../images/flags/es.svg) [Español](dashboard.es.md) · ![](../images/flags/fr.svg) [Français](dashboard.fr.md) · ![](../images/flags/nl.svg) [Nederlands](dashboard.nl.md) · ![](../images/flags/pt.svg) [Português](dashboard.pt.md)
 
 Qui trovi le schede per la cappa, dalla più semplice alla più completa. Per aggiungerne una scegli *Modifica plancia → Aggiungi scheda → Manuale* e incolla il codice YAML.
+
+<!-- index:start -->
+**Indice**
+
+1. [Prima di iniziare](#prima-di-iniziare)
+2. [Tutto in una scheda](#tutto-in-una-scheda)
+3. [Tonalità della luce](#tonalità-della-luce)
+4. [Timer](#timer)
+   1. [Pulsanti](#pulsanti)
+   2. [Minuti che mancano](#minuti-che-mancano)
+5. [Filtro e qualità dell'aria](#filtro-e-qualità-dellaria)
+   1. [Efficienza del filtro con la scheda Indicatore](#efficienza-del-filtro-con-la-scheda-indicatore)
+   2. [Ultime dodici ore](#ultime-dodici-ore)
+   3. [Distintivo in cima alla pagina](#distintivo-in-cima-alla-pagina)
+6. [Problemi](#problemi)
+   1. [Avviso quando la cappa è fuori rete](#avviso-quando-la-cappa-è-fuori-rete)
+   2. [Dettagli](#dettagli)
+7. [Pulsanti rotondi che mostrano la velocità attiva](#pulsanti-rotondi-che-mostrano-la-velocità-attiva)
+8. [Se una scheda non funziona](#se-una-scheda-non-funziona)
+<!-- index:end -->
 
 ## Prima di iniziare
 

@@ -5,6 +5,20 @@ All notable changes to this project are documented here. The format follows
 adheres to [Semantic Versioning](https://semver.org/). A number such as BUG-001 is
 the one of the corrected bug in the [known bugs](docs/releases/known-bugs.md).
 
+## [2.0.0-beta.13] - 2027-01-02
+
+Only on the `beta` branch, until its release.
+
+### Added
+
+- The README and the long guides, *Automations*, *Dashboard* and *Alexa*, begin with an index of their
+  chapters
+
+### Fixed
+
+- On Windows the pages of the documentation show the flags of the languages, no longer two letters such
+  as GB or IT (BUG-048)
+
 ## [2.0.0-beta.12] - 2027-01-02
 
 Only on the `beta` branch, until its release.

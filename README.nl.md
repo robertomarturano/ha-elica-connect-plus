@@ -2,9 +2,30 @@
 
 Home Assistant-integratie voor **Elica Connect**-afzuigkappen van [Elica](https://www.elica.com): de modellen die je met de Elica Connect-app bedient. De integratie werkt via de Elica-cloud en gebruikt een eigen clientbibliotheek.
 
-🇬🇧 [English](README.md) · 🇮🇹 [Italiano](README.it.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇵🇹 [Português](README.pt.md)
+![](docs/images/flags/gb.svg) [English](README.md) · ![](docs/images/flags/it.svg) [Italiano](README.it.md) · ![](docs/images/flags/de.svg) [Deutsch](README.de.md) · ![](docs/images/flags/es.svg) [Español](README.es.md) · ![](docs/images/flags/fr.svg) [Français](README.fr.md) · ![](docs/images/flags/pt.svg) [Português](README.pt.md)
 
 > Getest met de **Elica Illusion** (model 7, productcode PRF0172645B). Op de pagina [Compatibiliteit](docs/guides/compatibility.nl.md) lees je wat er met deze versie is gecontroleerd en wat nog niet.
+
+<!-- index:start -->
+**Inhoud**
+
+1. [Versies van Home Assistant](#versies-van-home-assistant)
+2. [Wat je ermee kunt doen](#wat-je-ermee-kunt-doen)
+3. [Entiteiten](#entiteiten)
+4. [Hoe de gegevens binnenkomen](#hoe-de-gegevens-binnenkomen)
+5. [Afzuigkappen](#afzuigkappen)
+6. [Installatie](#installatie)
+7. [Verwijderen](#verwijderen)
+8. [Bijwerken vanaf 1.0](#bijwerken-vanaf-10)
+9. [Opties](#opties)
+10. [Beperkingen](#beperkingen)
+11. [Als iets niet werkt](#als-iets-niet-werkt)
+12. [Handleidingen](#handleidingen)
+13. [Ontwikkeling](#ontwikkeling)
+14. [Licentie](#licentie)
+15. [Met dank aan](#met-dank-aan)
+16. [Disclaimer](#disclaimer)
+<!-- index:end -->
 
 ## Versies van Home Assistant
 
@@ -78,7 +99,7 @@ Verwijder de integratie onder *Instellingen → Apparaten en diensten*. Verwijde
 
 **Versie 1.0.0 wordt verwijderd zodra 2.0.0 is gepubliceerd.** Je kunt haar dan niet meer downloaden. Waar ze al is geïnstalleerd, blijft ze werken, maar ze krijgt geen correcties meer: werk bij zodra 2.0.0 uitkomt.
 
-De entiteiten en hun ID's blijven gelijk. Alleen de weergegeven naam van de ventilator verandert: die is nu gelijk aan de naam van de afzuigkap. Bij bestaande installaties staat de optie *Functies herkennen aan het model* uit. Schakel die zelf in als je de functies van het model wilt gebruiken. In de [release-opmerkingen](docs/releases/2.0.0-beta.12.md) (in het Engels) lees je wat er aan de percentages van de ventilator verandert.
+De entiteiten en hun ID's blijven gelijk. Alleen de weergegeven naam van de ventilator verandert: die is nu gelijk aan de naam van de afzuigkap. Bij bestaande installaties staat de optie *Functies herkennen aan het model* uit. Schakel die zelf in als je de functies van het model wilt gebruiken. In de [release-opmerkingen](docs/releases/2.0.0-beta.13.md) (in het Engels) lees je wat er aan de percentages van de ventilator verandert.
 
 ## Opties
 

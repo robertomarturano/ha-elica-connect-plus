@@ -1,8 +1,28 @@
 # Dashboard
 
-🇬🇧 [English](dashboard.md) · 🇮🇹 [Italiano](dashboard.it.md) · 🇪🇸 [Español](dashboard.es.md) · 🇫🇷 [Français](dashboard.fr.md) · 🇳🇱 [Nederlands](dashboard.nl.md) · 🇵🇹 [Português](dashboard.pt.md)
+![](../images/flags/gb.svg) [English](dashboard.md) · ![](../images/flags/it.svg) [Italiano](dashboard.it.md) · ![](../images/flags/es.svg) [Español](dashboard.es.md) · ![](../images/flags/fr.svg) [Français](dashboard.fr.md) · ![](../images/flags/nl.svg) [Nederlands](dashboard.nl.md) · ![](../images/flags/pt.svg) [Português](dashboard.pt.md)
 
 Hier findest du Karten für die Haube, von einfach bis umfangreich. Wähle *Dashboard bearbeiten → Karte hinzufügen → Manuell* und füge das YAML ein.
+
+<!-- index:start -->
+**Inhalt**
+
+1. [Bevor du beginnst](#bevor-du-beginnst)
+2. [Alles in einer Karte](#alles-in-einer-karte)
+3. [Weißtöne](#weißtöne)
+4. [Timer](#timer)
+   1. [Tasten](#tasten)
+   2. [Verbleibende Minuten](#verbleibende-minuten)
+5. [Filter und Luftqualität](#filter-und-luftqualität)
+   1. [Filter als Analoganzeige](#filter-als-analoganzeige)
+   2. [Letzte zwölf Stunden](#letzte-zwölf-stunden)
+   3. [Badge oben auf der Seite](#badge-oben-auf-der-seite)
+6. [Probleme](#probleme)
+   1. [Warnung, wenn die Haube offline ist](#warnung-wenn-die-haube-offline-ist)
+   2. [Details](#details)
+7. [Runde Tasten mit Anzeige der aktiven Stufe](#runde-tasten-mit-anzeige-der-aktiven-stufe)
+8. [Wenn eine Karte nicht funktioniert](#wenn-eine-karte-nicht-funktioniert)
+<!-- index:end -->
 
 ## Bevor du beginnst
 

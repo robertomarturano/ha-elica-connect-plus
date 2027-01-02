@@ -1,6 +1,6 @@
 # Encontrar os códigos de um exaustor
 
-🇬🇧 [English](DISCOVERY.md) · 🇮🇹 [Italiano](DISCOVERY.it.md) · 🇩🇪 [Deutsch](DISCOVERY.de.md) · 🇪🇸 [Español](DISCOVERY.es.md) · 🇫🇷 [Français](DISCOVERY.fr.md) · 🇳🇱 [Nederlands](DISCOVERY.nl.md)
+![](../../docs/images/flags/gb.svg) [English](DISCOVERY.md) · ![](../../docs/images/flags/it.svg) [Italiano](DISCOVERY.it.md) · ![](../../docs/images/flags/de.svg) [Deutsch](DISCOVERY.de.md) · ![](../../docs/images/flags/es.svg) [Español](DISCOVERY.es.md) · ![](../../docs/images/flags/fr.svg) [Français](DISCOVERY.fr.md) · ![](../../docs/images/flags/nl.svg) [Nederlands](DISCOVERY.nl.md)
 
 Cada função de um exaustor Elica é identificada por um número, o código, ao qual corresponde um valor. A integração já conhece os modelos 1 a 9. Se tiver outro exaustor, ou se quiser ativar uma função manualmente, basta encontrar o código uma vez e introduzi-lo nas opções.
 

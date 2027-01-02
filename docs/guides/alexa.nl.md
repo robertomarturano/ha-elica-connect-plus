@@ -1,8 +1,23 @@
 # Alexa
 
-🇬🇧 [English](alexa.md) · 🇮🇹 [Italiano](alexa.it.md) · 🇩🇪 [Deutsch](alexa.de.md) · 🇪🇸 [Español](alexa.es.md) · 🇫🇷 [Français](alexa.fr.md) · 🇵🇹 [Português](alexa.pt.md)
+![](../images/flags/gb.svg) [English](alexa.md) · ![](../images/flags/it.svg) [Italiano](alexa.it.md) · ![](../images/flags/de.svg) [Deutsch](alexa.de.md) · ![](../images/flags/es.svg) [Español](alexa.es.md) · ![](../images/flags/fr.svg) [Français](alexa.fr.md) · ![](../images/flags/pt.svg) [Português](alexa.pt.md)
 
 Zo bedien je de afzuigkap met je stem en laat je een Echo berichten uitspreken. Dit alles hoort niet bij de integratie, maar bij de configuratie van je eigen Home Assistant.
+
+<!-- index:start -->
+**Inhoud**
+
+1. [Wat je nodig hebt](#wat-je-nodig-hebt)
+2. [De afzuigkap beschikbaar maken](#de-afzuigkap-beschikbaar-maken)
+   1. [Naam](#naam)
+   2. [Met de skill die je met de hand hebt ingesteld](#met-de-skill-die-je-met-de-hand-hebt-ingesteld)
+3. [Wat je kunt zeggen](#wat-je-kunt-zeggen)
+4. [Vaste snelheden, wittinten en timer](#vaste-snelheden-wittinten-en-timer)
+5. [Gesproken berichten](#gesproken-berichten)
+   1. [Filter reinigen](#filter-reinigen)
+   2. [Afzuigkap staat nog aan](#afzuigkap-staat-nog-aan)
+6. [Als iets niet werkt](#als-iets-niet-werkt)
+<!-- index:end -->
 
 ## Wat je nodig hebt
 

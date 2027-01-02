@@ -1,8 +1,34 @@
 # Automatisations
 
-🇬🇧 [English](automations.md) · 🇮🇹 [Italiano](automations.it.md) · 🇩🇪 [Deutsch](automations.de.md) · 🇪🇸 [Español](automations.es.md) · 🇳🇱 [Nederlands](automations.nl.md) · 🇵🇹 [Português](automations.pt.md)
+![](../images/flags/gb.svg) [English](automations.md) · ![](../images/flags/it.svg) [Italiano](automations.it.md) · ![](../images/flags/de.svg) [Deutsch](automations.de.md) · ![](../images/flags/es.svg) [Español](automations.es.md) · ![](../images/flags/nl.svg) [Nederlands](automations.nl.md) · ![](../images/flags/pt.svg) [Português](automations.pt.md)
 
 Voici treize exemples à copier-coller, un par bloc. Pour les ajouter, ouvrez *Paramètres → Automatisations et scènes → Créer une automatisation → Créer une nouvelle automatisation → ⋮ → Modifier en YAML*.
+
+<!-- index:start -->
+**Sommaire**
+
+1. [Avant de commencer](#avant-de-commencer)
+2. [Valeurs utilisables](#valeurs-utilisables)
+3. [Cuisson](#cuisson)
+   1. [Démarrer la hotte pendant la cuisson](#démarrer-la-hotte-pendant-la-cuisson)
+   2. [Suivre la plaque](#suivre-la-plaque)
+   3. [Arrêter après la cuisson](#arrêter-après-la-cuisson)
+   4. [Dix minutes de plus, avec la minuterie de la hotte](#dix-minutes-de-plus-avec-la-minuterie-de-la-hotte)
+4. [Air](#air)
+   1. [Passer en mode automatique quand l'air se dégrade](#passer-en-mode-automatique-quand-lair-se-dégrade)
+   2. [Notification quand l'air reste très mauvais](#notification-quand-lair-reste-très-mauvais)
+5. [Éclairage](#éclairage)
+   1. [Allumer l'éclairage avec le ventilateur](#allumer-léclairage-avec-le-ventilateur)
+   2. [Veilleuse la nuit](#veilleuse-la-nuit)
+6. [Filtre](#filtre)
+   1. [Rappel pour laver le filtre](#rappel-pour-laver-le-filtre)
+7. [Sécurité et défauts](#sécurité-et-défauts)
+   1. [Hotte restée allumée](#hotte-restée-allumée)
+   2. [Tout éteindre quand il n'y a personne](#tout-éteindre-quand-il-ny-a-personne)
+   3. [Hotte hors ligne](#hotte-hors-ligne)
+   4. [Défaut](#défaut)
+8. [Bon à savoir](#bon-à-savoir)
+<!-- index:end -->
 
 ## Avant de commencer
 

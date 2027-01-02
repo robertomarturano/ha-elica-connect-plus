@@ -2,9 +2,30 @@
 
 Integrazione di Home Assistant per le cappe **Elica Connect** di [Elica](https://www.elica.com), cioè quelle che si comandano con l'app Elica Connect. Funziona tramite il cloud Elica e usa una libreria sviluppata appositamente per questo progetto.
 
-🇬🇧 [English](README.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇳🇱 [Nederlands](README.nl.md) · 🇵🇹 [Português](README.pt.md)
+![](docs/images/flags/gb.svg) [English](README.md) · ![](docs/images/flags/de.svg) [Deutsch](README.de.md) · ![](docs/images/flags/es.svg) [Español](README.es.md) · ![](docs/images/flags/fr.svg) [Français](README.fr.md) · ![](docs/images/flags/nl.svg) [Nederlands](README.nl.md) · ![](docs/images/flags/pt.svg) [Português](README.pt.md)
 
 > Provata su: **Elica Illusion** (modello 7, codice prodotto PRF0172645B). La pagina [Compatibilità](docs/guides/compatibility.it.md) dice che cosa è stato verificato con questa versione e che cosa no.
+
+<!-- index:start -->
+**Indice**
+
+1. [Versioni di Home Assistant](#versioni-di-home-assistant)
+2. [Cosa ci puoi fare](#cosa-ci-puoi-fare)
+3. [Entità](#entità)
+4. [Come arrivano i dati](#come-arrivano-i-dati)
+5. [Cappe](#cappe)
+6. [Installazione](#installazione)
+7. [Rimozione](#rimozione)
+8. [Aggiornare dalla 1.0](#aggiornare-dalla-10)
+9. [Opzioni](#opzioni)
+10. [Limiti](#limiti)
+11. [Se qualcosa non funziona](#se-qualcosa-non-funziona)
+12. [Guide](#guide)
+13. [Sviluppo](#sviluppo)
+14. [Licenza](#licenza)
+15. [Ringraziamenti](#ringraziamenti)
+16. [Disclaimer](#disclaimer)
+<!-- index:end -->
 
 ## Versioni di Home Assistant
 
@@ -78,7 +99,7 @@ Elimina la voce dell'integrazione in *Impostazioni → Dispositivi e servizi*, p
 
 **La versione 1.0.0 sarà rimossa alla pubblicazione della 2.0.0.** Non sarà più possibile scaricarla. Dove è già installata continua a funzionare, ma non riceverà correzioni: aggiorna appena esce la 2.0.0.
 
-Le entità e i loro ID non cambiano; la ventola ora prende il nome della cappa. Nelle installazioni esistenti il riconoscimento in base al modello è disattivato e si può attivare nelle opzioni. Per sapere come cambiano le percentuali della ventola leggi le [note di versione](docs/releases/2.0.0-beta.12.md) (in inglese).
+Le entità e i loro ID non cambiano; la ventola ora prende il nome della cappa. Nelle installazioni esistenti il riconoscimento in base al modello è disattivato e si può attivare nelle opzioni. Per sapere come cambiano le percentuali della ventola leggi le [note di versione](docs/releases/2.0.0-beta.13.md) (in inglese).
 
 ## Opzioni
 

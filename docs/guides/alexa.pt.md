@@ -1,8 +1,23 @@
 # Alexa
 
-🇬🇧 [English](alexa.md) · 🇮🇹 [Italiano](alexa.it.md) · 🇩🇪 [Deutsch](alexa.de.md) · 🇪🇸 [Español](alexa.es.md) · 🇫🇷 [Français](alexa.fr.md) · 🇳🇱 [Nederlands](alexa.nl.md)
+![](../images/flags/gb.svg) [English](alexa.md) · ![](../images/flags/it.svg) [Italiano](alexa.it.md) · ![](../images/flags/de.svg) [Deutsch](alexa.de.md) · ![](../images/flags/es.svg) [Español](alexa.es.md) · ![](../images/flags/fr.svg) [Français](alexa.fr.md) · ![](../images/flags/nl.svg) [Nederlands](alexa.nl.md)
 
 Como controlar o exaustor por voz e reproduzir anúncios de voz num Echo. Nada disto faz parte da integração: configura-se no seu próprio Home Assistant.
+
+<!-- index:start -->
+**Índice**
+
+1. [O que é necessário](#o-que-é-necessário)
+2. [Expor o exaustor](#expor-o-exaustor)
+   1. [Nome](#nome)
+   2. [Com a skill configurada manualmente](#com-a-skill-configurada-manualmente)
+3. [O que pode dizer](#o-que-pode-dizer)
+4. [Velocidades predefinidas, tons e temporizador](#velocidades-predefinidas-tons-e-temporizador)
+5. [Anúncios de voz](#anúncios-de-voz)
+   1. [Lembrete para lavar o filtro](#lembrete-para-lavar-o-filtro)
+   2. [Exaustor esquecido ligado](#exaustor-esquecido-ligado)
+6. [Se algo não funcionar](#se-algo-não-funcionar)
+<!-- index:end -->
 
 ## O que é necessário
 

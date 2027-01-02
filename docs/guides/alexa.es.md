@@ -1,8 +1,23 @@
 # Alexa
 
-🇬🇧 [English](alexa.md) · 🇮🇹 [Italiano](alexa.it.md) · 🇩🇪 [Deutsch](alexa.de.md) · 🇫🇷 [Français](alexa.fr.md) · 🇳🇱 [Nederlands](alexa.nl.md) · 🇵🇹 [Português](alexa.pt.md)
+![](../images/flags/gb.svg) [English](alexa.md) · ![](../images/flags/it.svg) [Italiano](alexa.it.md) · ![](../images/flags/de.svg) [Deutsch](alexa.de.md) · ![](../images/flags/fr.svg) [Français](alexa.fr.md) · ![](../images/flags/nl.svg) [Nederlands](alexa.nl.md) · ![](../images/flags/pt.svg) [Português](alexa.pt.md)
 
 Cómo controlar la campana con la voz y reproducir mensajes de voz en un Echo. Nada de esto forma parte de la integración: se configura en tu propio Home Assistant.
+
+<!-- index:start -->
+**Índice**
+
+1. [Qué necesitas](#qué-necesitas)
+2. [Exponer la campana](#exponer-la-campana)
+   1. [Nombre](#nombre)
+   2. [Con la skill configurada a mano](#con-la-skill-configurada-a-mano)
+3. [Qué puedes decir](#qué-puedes-decir)
+4. [Velocidades predefinidas, tonos y temporizador](#velocidades-predefinidas-tonos-y-temporizador)
+5. [Mensajes de voz](#mensajes-de-voz)
+   1. [Recordatorio para lavar el filtro](#recordatorio-para-lavar-el-filtro)
+   2. [La campana sigue encendida](#la-campana-sigue-encendida)
+6. [Si algo no funciona](#si-algo-no-funciona)
+<!-- index:end -->
 
 ## Qué necesitas
 

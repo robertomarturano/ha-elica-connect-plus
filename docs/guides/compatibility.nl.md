@@ -1,6 +1,6 @@
 # Compatibiliteit
 
-🇬🇧 [English](compatibility.md) · 🇮🇹 [Italiano](compatibility.it.md) · 🇩🇪 [Deutsch](compatibility.de.md) · 🇪🇸 [Español](compatibility.es.md) · 🇫🇷 [Français](compatibility.fr.md) · 🇵🇹 [Português](compatibility.pt.md)
+![](../images/flags/gb.svg) [English](compatibility.md) · ![](../images/flags/it.svg) [Italiano](compatibility.it.md) · ![](../images/flags/de.svg) [Deutsch](compatibility.de.md) · ![](../images/flags/es.svg) [Español](compatibility.es.md) · ![](../images/flags/fr.svg) [Français](compatibility.fr.md) · ![](../images/flags/pt.svg) [Português](compatibility.pt.md)
 
 Op deze pagina zie je welke versies en modellen worden ondersteund en hoe ze zijn gecontroleerd.
 

@@ -1,8 +1,23 @@
 # Alexa
 
-🇬🇧 [English](alexa.md) · 🇩🇪 [Deutsch](alexa.de.md) · 🇪🇸 [Español](alexa.es.md) · 🇫🇷 [Français](alexa.fr.md) · 🇳🇱 [Nederlands](alexa.nl.md) · 🇵🇹 [Português](alexa.pt.md)
+![](../images/flags/gb.svg) [English](alexa.md) · ![](../images/flags/de.svg) [Deutsch](alexa.de.md) · ![](../images/flags/es.svg) [Español](alexa.es.md) · ![](../images/flags/fr.svg) [Français](alexa.fr.md) · ![](../images/flags/nl.svg) [Nederlands](alexa.nl.md) · ![](../images/flags/pt.svg) [Português](alexa.pt.md)
 
 Questa guida spiega come comandare la cappa a voce e come far parlare un Echo. Nulla di quanto descritto fa parte dell'integrazione: si tratta di configurare il tuo Home Assistant.
+
+<!-- index:start -->
+**Indice**
+
+1. [Cosa serve](#cosa-serve)
+2. [Esporre la cappa](#esporre-la-cappa)
+   1. [Nome](#nome)
+   2. [Con la skill configurata a mano](#con-la-skill-configurata-a-mano)
+3. [Cosa puoi dire](#cosa-puoi-dire)
+4. [Velocità predefinite, tonalità e timer](#velocità-predefinite-tonalità-e-timer)
+5. [Annunci vocali](#annunci-vocali)
+   1. [Filtro da lavare](#filtro-da-lavare)
+   2. [Cappa rimasta accesa](#cappa-rimasta-accesa)
+6. [Se qualcosa non funziona](#se-qualcosa-non-funziona)
+<!-- index:end -->
 
 ## Cosa serve
 

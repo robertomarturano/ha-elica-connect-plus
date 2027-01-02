@@ -1,8 +1,34 @@
 # Automatiseringen
 
-🇬🇧 [English](automations.md) · 🇮🇹 [Italiano](automations.it.md) · 🇩🇪 [Deutsch](automations.de.md) · 🇪🇸 [Español](automations.es.md) · 🇫🇷 [Français](automations.fr.md) · 🇵🇹 [Português](automations.pt.md)
+![](../images/flags/gb.svg) [English](automations.md) · ![](../images/flags/it.svg) [Italiano](automations.it.md) · ![](../images/flags/de.svg) [Deutsch](automations.de.md) · ![](../images/flags/es.svg) [Español](automations.es.md) · ![](../images/flags/fr.svg) [Français](automations.fr.md) · ![](../images/flags/pt.svg) [Português](automations.pt.md)
 
 Dertien kant-en-klare voorbeelden, elk in een eigen blok. Kopieer een voorbeeld, ga naar *Instellingen → Automatiseringen en scènes → Automatisering aanmaken → Nieuwe automatisering aanmaken → ⋮ → Bewerken in YAML* en plak het daar.
+
+<!-- index:start -->
+**Inhoud**
+
+1. [Voordat je begint](#voordat-je-begint)
+2. [Waarden die je kunt gebruiken](#waarden-die-je-kunt-gebruiken)
+3. [Koken](#koken)
+   1. [De afzuigkap inschakelen tijdens het koken](#de-afzuigkap-inschakelen-tijdens-het-koken)
+   2. [De snelheid aanpassen aan de kookplaat](#de-snelheid-aanpassen-aan-de-kookplaat)
+   3. [Uitschakelen na het koken](#uitschakelen-na-het-koken)
+   4. [Tien minuten nadraaien met de timer van de afzuigkap](#tien-minuten-nadraaien-met-de-timer-van-de-afzuigkap)
+4. [Luchtkwaliteit](#luchtkwaliteit)
+   1. [Automatische modus als de lucht slechter wordt](#automatische-modus-als-de-lucht-slechter-wordt)
+   2. [Melding als de lucht zeer slecht blijft](#melding-als-de-lucht-zeer-slecht-blijft)
+5. [Licht](#licht)
+   1. [Licht samen met de ventilator](#licht-samen-met-de-ventilator)
+   2. [Oriëntatieverlichting 's nachts](#oriëntatieverlichting-s-nachts)
+6. [Filter](#filter)
+   1. [Herinnering om het filter te reinigen](#herinnering-om-het-filter-te-reinigen)
+7. [Veiligheid en storingen](#veiligheid-en-storingen)
+   1. [Afzuigkap staat nog aan](#afzuigkap-staat-nog-aan)
+   2. [Alles uitschakelen als er niemand thuis is](#alles-uitschakelen-als-er-niemand-thuis-is)
+   3. [Afzuigkap offline](#afzuigkap-offline)
+   4. [Storing](#storing)
+8. [Goed om te weten](#goed-om-te-weten)
+<!-- index:end -->
 
 ## Voordat je begint
 
