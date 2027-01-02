@@ -78,7 +78,7 @@ Verwijder de integratie onder *Instellingen → Apparaten en diensten*. Verwijde
 
 **Versie 1.0.0 wordt verwijderd zodra 2.0.0 is gepubliceerd.** Je kunt haar dan niet meer downloaden. Waar ze al is geïnstalleerd, blijft ze werken, maar ze krijgt geen correcties meer: werk bij zodra 2.0.0 uitkomt.
 
-De entiteiten en hun ID's blijven gelijk. Alleen de weergegeven naam van de ventilator verandert: die is nu gelijk aan de naam van de afzuigkap. Bij bestaande installaties staat de optie *Functies herkennen aan het model* uit. Schakel die zelf in als je de functies van het model wilt gebruiken. In de [release-opmerkingen](docs/releases/2.0.0-beta.11.md) (in het Engels) lees je wat er aan de percentages van de ventilator verandert.
+De entiteiten en hun ID's blijven gelijk. Alleen de weergegeven naam van de ventilator verandert: die is nu gelijk aan de naam van de afzuigkap. Bij bestaande installaties staat de optie *Functies herkennen aan het model* uit. Schakel die zelf in als je de functies van het model wilt gebruiken. In de [release-opmerkingen](docs/releases/2.0.0-beta.12.md) (in het Engels) lees je wat er aan de percentages van de ventilator verandert.
 
 ## Opties
 

@@ -9,20 +9,29 @@ Cada função de um exaustor Elica é identificada por um número, o código, ao
 | Código | Significado | Valores |
 |---|---|---|
 | 5 | avarias | 0–255 |
+| 6 | avarias do painel de comandos | 0–255 |
 | 11 | tipo de placa de cozinha | 0–3 |
+| 45 | calibração do sensor | 0–255 |
+| 48 | perfil do motor | 0–2 |
+| 53 | atuador | 0–4 |
 | 64 | modo do ventilador | 1 manual, 4, 5 e 8 boost, 16, 20 e 24 automático, 129 desligamento retardado |
+| 68 | primeiro temporizador do ventilador | minutos |
 | 69 | temporizador da velocidade | minutos: 15 na velocidade 4, 5 na velocidade 5 |
+| 70 | modo da luz | 0 manual, 1 automático |
+| 71 | comando remoto | 0/1 |
 | 72 | comandos remotos ativados | 0/1 |
+| 80 | estilo do painel de comandos, só no modelo 6 | não descritos |
 | 96 | luz principal | 0–100 |
-| 97 | cor da luz principal | 0 quente, 100 frio |
+| 97 | tom da luz principal | 0 quente, 100 frio |
 | 100 | luz ambiente | 0–100 |
+| 101 | tom da luz ambiente | 0–100 |
 | 110 | velocidade do ventilador | 0–5 |
 | 112 | qualidade do ar | de 1 excelente a 5 muito má |
-| 128, 129 | nível dos filtros de gorduras e de carvão | 0–100 |
+| 128, 129, 130 | nível dos filtros de gorduras, de carvão e auxiliar | 0–100 |
 | 131 | filtros em utilização | 1 só gorduras, 3 gorduras e carvão |
 | 432 | temporizador de desligamento | minutos restantes |
 
-Os códigos 11, 72, 128, 129 e 131, o significado do código 5 e os valores 20, 24 e 129 do código 64 provêm da descrição do fabricante. Os restantes foram verificados num Illusion.
+Os códigos 6, 11, 45, 48, 53, 68, 70, 71, 72, 80, 101 e de 128 a 131, o significado do código 5 e os valores 5, 20, 24 e 129 do código 64 provêm da descrição do fabricante e não foram verificados. Os restantes foram verificados num Illusion.
 
 ## Pesquisar os códigos no registo
 

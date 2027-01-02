@@ -24,8 +24,8 @@ Las pruebas se hacen desde el 27 de diciembre de 2026 con una Elica Illusion y H
 | Función | Estado |
 |---|---|
 | Inicio de sesión, lecturas periódicas y actualizaciones en tiempo real | verificados |
-| Órdenes con las versiones 2.0.0-beta.3 y 2.0.0-beta.4 | velocidades, modo automático, luz y tonos confirmados por la campana, normalmente en 7-21 segundos, a veces al cabo de dos minutos; las órdenes enviadas mientras la campana se reconecta pueden perderse o rechazarse |
-| Temporizador de apagado | funciona si el motor ya está encendido; la campana borra al arrancar el motor un temporizador programado con el motor apagado, por eso la integración lo rechaza |
+| Órdenes, última prueba completa con la versión 2.0.0-beta.8 | velocidades, modo automático, luz y tonos ejecutados y confirmados por la campana, normalmente en 10-45 segundos, a veces al cabo de más de dos minutos; una orden enviada mientras la campana se reconecta puede perderse o rechazarse, y Home Assistant lo avisa |
+| Temporizador de apagado | funciona si el motor ya está encendido y puede terminar alrededor de un minuto antes; se mantiene cuando se elige otra velocidad desde Home Assistant. La campana borra al arrancar el motor un temporizador programado con el motor apagado, por eso la integración lo rechaza |
 | Detección en la red doméstica | no se ha probado, porque la campana ya estaba configurada |
 
 ## Campanas

@@ -9,20 +9,29 @@ Elke functie van een Elica-afzuigkap heeft een nummer, de code, en een waarde. D
 | Code | Betekenis | Waarden |
 |---|---|---|
 | 5 | storingen | 0–255 |
+| 6 | storingen van het bedieningspaneel | 0–255 |
 | 11 | type kookplaat | 0–3 |
+| 45 | kalibratie van de sensor | 0–255 |
+| 48 | motorprofiel | 0–2 |
+| 53 | actuator | 0–4 |
 | 64 | ventilatormodus | 1 handmatig, 4, 5 en 8 boost, 16, 20 en 24 automatisch, 129 vertraagd uitschakelen |
+| 68 | eerste ventilatortimer | minuten |
 | 69 | snelheidstimer | minuten: 15 bij snelheid 4, 5 bij snelheid 5 |
+| 70 | lichtmodus | 0 handmatig, 1 automatisch |
+| 71 | opdracht op afstand | 0/1 |
 | 72 | bediening op afstand ingeschakeld | 0/1 |
+| 80 | stijl van het bedieningspaneel, alleen model 6 | niet beschreven |
 | 96 | hoofdverlichting | 0–100 |
 | 97 | wittint van de hoofdverlichting | 0 warm, 100 koel |
 | 100 | sfeerverlichting | 0–100 |
+| 101 | wittint van de sfeerverlichting | 0–100 |
 | 110 | ventilatorsnelheid | 0–5 |
 | 112 | luchtkwaliteit | van 1 (uitstekend) tot 5 (zeer slecht) |
-| 128, 129 | niveau van het vetfilter en het koolstoffilter | 0–100 |
+| 128, 129, 130 | niveau van het vetfilter, het koolstoffilter en het hulpfilter | 0–100 |
 | 131 | filters in gebruik | 1 vetfilter, 3 ook koolstoffilter |
 | 432 | uitschakeltimer | resterende minuten |
 
-De codes 11, 72, 128, 129 en 131, de betekenis van code 5 en de waarden 20, 24 en 129 van code 64 komen uit de beschrijving van de fabrikant. De andere zijn op een Illusion gecontroleerd.
+De codes 6, 11, 45, 48, 53, 68, 70, 71, 72, 80, 101 en 128 tot en met 131, de betekenis van code 5 en de waarden 5, 20, 24 en 129 van code 64 komen uit de beschrijving van de fabrikant en zijn niet gecontroleerd. De andere zijn op een Illusion gecontroleerd.
 
 ## Codes zoeken via het logboek
 

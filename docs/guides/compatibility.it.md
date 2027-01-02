@@ -24,8 +24,8 @@ Le prove si svolgono su una Elica Illusion con Home Assistant 2026.12.3, dal 27 
 | Funzione | Stato |
 |---|---|
 | Accesso, letture periodiche e aggiornamenti in tempo reale | verificati |
-| Comandi con le versioni 2.0.0-beta.3 e 2.0.0-beta.4 | velocità, modalità automatica, luce e tonalità confermate dalla cappa, di solito in 7-21 secondi, a volte dopo due minuti; i comandi inviati mentre la cappa si ricollega possono andare persi o essere rifiutati |
-| Timer di spegnimento | funziona se il motore è già acceso; un timer impostato a motore spento viene azzerato dalla cappa quando il motore parte, quindi l'integrazione lo rifiuta |
+| Comandi, ultima prova completa con la versione 2.0.0-beta.8 | velocità, modalità automatica, luce e tonalità eseguite e confermate dalla cappa, di solito in 10-45 secondi, a volte dopo più di due minuti; un comando inviato mentre la cappa si ricollega può andare perso o essere rifiutato, e Home Assistant lo segnala |
+| Timer di spegnimento | funziona se il motore è già acceso e può finire circa un minuto prima; resta attivo quando si sceglie una nuova velocità da Home Assistant. Un timer impostato a motore spento viene azzerato dalla cappa quando il motore parte, quindi l'integrazione lo rifiuta |
 | Rilevamento nella rete domestica | non provato: la cappa era già configurata |
 
 ## Cappe

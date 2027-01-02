@@ -24,8 +24,8 @@ Geprüft wird seit dem 27. Dezember 2026 mit einer Elica Illusion und Home Assis
 | Funktion | Stand |
 |---|---|
 | Anmeldung, Abfragen und Live-Aktualisierungen | geprüft |
-| Befehle mit den Versionen 2.0.0-beta.3 und 2.0.0-beta.4 | Stufen, Automatik, Licht und Weißtöne von der Haube bestätigt, meist nach 7 bis 21 Sekunden, manchmal erst nach zwei Minuten; Befehle, die während einer Neuverbindung der Haube gesendet werden, können verloren gehen oder abgelehnt werden |
-| Ausschalttimer | funktioniert bei bereits laufendem Motor; einen bei ausgeschaltetem Motor eingestellten Timer löscht die Haube beim Start des Motors, deshalb lehnt die Integration ihn ab |
+| Befehle, zuletzt mit Version 2.0.0-beta.8 vollständig geprüft | Stufen, Automatikbetrieb, Licht und Weißtöne von der Haube ausgeführt und bestätigt, meist nach 10 bis 45 Sekunden, manchmal erst nach mehr als zwei Minuten; ein Befehl, der während einer Neuverbindung der Haube gesendet wird, kann verloren gehen oder abgelehnt werden, und Home Assistant meldet es |
+| Ausschalttimer | funktioniert bei bereits laufendem Motor und kann etwa eine Minute früher enden; er bleibt aktiv, wenn in Home Assistant eine neue Stufe gewählt wird. Einen bei ausgeschaltetem Motor eingestellten Timer löscht die Haube beim Start des Motors, deshalb lehnt die Integration ihn ab |
 | Erkennung im Heimnetz | nicht geprüft, da die Haube bereits eingerichtet war |
 
 ## Hauben

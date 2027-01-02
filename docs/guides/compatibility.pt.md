@@ -24,8 +24,8 @@ Os testes decorrem desde 27 de dezembro de 2026 com um Elica Illusion e o Home A
 | Função | Estado |
 |---|---|
 | Início de sessão, leituras e atualizações em tempo real | verificados |
-| Comandos com as versões 2.0.0-beta.3 e 2.0.0-beta.4 | velocidades, modo automático, luz e tons confirmados pelo exaustor, geralmente em 7 a 21 segundos, por vezes ao fim de dois minutos; os comandos enviados enquanto o exaustor restabelece a ligação podem perder-se ou ser recusados |
-| Temporizador de desligamento | funciona com o motor já ligado; o exaustor anula, quando o motor arranca, um temporizador definido com o motor desligado, pelo que a integração o recusa |
+| Comandos, último teste completo com a versão 2.0.0-beta.8 | velocidades, modo automático, luz e tons executados e confirmados pelo exaustor, geralmente em 10 a 45 segundos, por vezes ao fim de mais de dois minutos; um comando enviado enquanto o exaustor restabelece a ligação pode perder-se ou ser recusado, e o Home Assistant avisa |
+| Temporizador de desligamento | funciona com o motor já ligado e pode terminar cerca de um minuto antes; mantém-se quando se escolhe outra velocidade no Home Assistant. O exaustor anula, quando o motor arranca, um temporizador definido com o motor desligado, pelo que a integração o recusa |
 | Deteção na rede doméstica | não testada, porque o exaustor já estava configurado |
 
 ## Exaustores

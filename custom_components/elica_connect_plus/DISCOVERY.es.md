@@ -9,20 +9,29 @@ Cada función de una campana Elica se identifica con un número, el código, que
 | Código | Significado | Valores |
 |---|---|---|
 | 5 | averías | 0–255 |
+| 6 | averías del panel de mandos | 0–255 |
 | 11 | tipo de placa de cocina | 0–3 |
+| 45 | calibración del sensor | 0–255 |
+| 48 | perfil del motor | 0–2 |
+| 53 | actuador | 0–4 |
 | 64 | modo del ventilador | 1 manual, 4, 5 y 8 boost, 16, 20 y 24 automático, 129 apagado retardado |
+| 68 | primer temporizador del ventilador | minutos |
 | 69 | temporizador de velocidad | minutos: 15 a la velocidad 4, 5 a la velocidad 5 |
+| 70 | modo de la luz | 0 manual, 1 automático |
+| 71 | orden a distancia | 0/1 |
 | 72 | control remoto habilitado | 0/1 |
+| 80 | estilo del panel de mandos, solo en el modelo 6 | sin describir |
 | 96 | luz principal | 0–100 |
-| 97 | color de la luz principal | 0 cálido, 100 frío |
+| 97 | tono de la luz principal | 0 cálido, 100 frío |
 | 100 | luz ambiental | 0–100 |
+| 101 | tono de la luz ambiental | 0–100 |
 | 110 | velocidad del ventilador | 0–5 |
 | 112 | calidad del aire | de 1 excelente a 5 muy mala |
-| 128, 129 | nivel de los filtros de grasa y carbón | 0–100 |
+| 128, 129, 130 | nivel de los filtros de grasa, de carbón y auxiliar | 0–100 |
 | 131 | filtros en uso | 1 solo grasa, 3 grasa y carbón |
 | 432 | temporizador de apagado | minutos que quedan |
 
-Los códigos 11, 72, 128, 129 y 131, el significado del código 5 y los valores 20, 24 y 129 del código 64 proceden de la descripción del fabricante. Los demás se han verificado en una Illusion.
+Los códigos 6, 11, 45, 48, 53, 68, 70, 71, 72, 80, 101 y del 128 al 131, el significado del código 5 y los valores 5, 20, 24 y 129 del código 64 proceden de la descripción del fabricante y no se han verificado. Los demás se han verificado en una Illusion.
 
 ## Buscar los códigos en el registro
 

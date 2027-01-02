@@ -24,8 +24,8 @@ Sinds 27 december 2026 wordt er getest met een Elica Illusion en Home Assistant 
 | Functie | Stand van zaken |
 |---|---|
 | Aanmelden, uitlezen en live-updates | gecontroleerd |
-| Opdrachten met de versies 2.0.0-beta.3 en 2.0.0-beta.4 | snelheden, automatische stand, licht en wittinten door de afzuigkap bevestigd, meestal binnen 7 tot 21 seconden, soms pas na twee minuten; opdrachten die je verstuurt terwijl de afzuigkap opnieuw verbinding maakt, kunnen verloren gaan of geweigerd worden |
-| Uitschakeltimer | werkt als de motor al draait; een timer die bij uitgeschakelde motor is ingesteld, wist de afzuigkap zodra de motor start, daarom weigert de integratie die |
+| Opdrachten, voor het laatst volledig getest met versie 2.0.0-beta.8 | snelheden, automatische modus, licht en wittinten door de afzuigkap uitgevoerd en bevestigd, meestal binnen 10 tot 45 seconden, soms pas na meer dan twee minuten; een opdracht die je verstuurt terwijl de afzuigkap opnieuw verbinding maakt, kan verloren gaan of geweigerd worden, en Home Assistant meldt dat |
+| Uitschakeltimer | werkt als de motor al draait en kan ongeveer een minuut eerder aflopen; de timer blijft actief als je in Home Assistant een andere snelheid kiest. Een timer die bij uitgeschakelde motor is ingesteld, wist de afzuigkap zodra de motor start, daarom weigert de integratie die |
 | Automatisch vinden in het thuisnetwerk | niet getest: de afzuigkap was al ingesteld |
 
 ## Afzuigkappen

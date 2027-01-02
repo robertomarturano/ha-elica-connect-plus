@@ -24,8 +24,8 @@ Les essais se font sur une Elica Illusion avec Home Assistant 2026.12.3, depuis 
 | Fonction | État |
 |---|---|
 | Connexion au compte, lectures périodiques et mises à jour en temps réel | vérifiées |
-| Commandes avec les versions 2.0.0-beta.3 et 2.0.0-beta.4 | vitesses, mode automatique, éclairage et teintes confirmés par la hotte, en général en 7 à 21 secondes, parfois au bout de deux minutes ; les commandes envoyées pendant que la hotte se reconnecte peuvent être perdues ou refusées |
-| Minuterie d'arrêt | fonctionne si le moteur tourne déjà ; la hotte annule au démarrage du moteur une minuterie réglée moteur éteint, c'est pourquoi l'intégration la refuse |
+| Commandes, dernier essai complet avec la version 2.0.0-beta.8 | vitesses, mode automatique, éclairage et teintes exécutés et confirmés par la hotte, en général en 10 à 45 secondes, parfois au bout de plus de deux minutes ; une commande envoyée pendant que la hotte se reconnecte peut être perdue ou refusée, et Home Assistant le signale |
+| Minuterie d'arrêt | fonctionne si le moteur tourne déjà et peut se terminer environ une minute plus tôt ; elle reste active lorsqu'une nouvelle vitesse est choisie depuis Home Assistant. La hotte annule au démarrage du moteur une minuterie réglée moteur éteint, c'est pourquoi l'intégration la refuse |
 | Détection sur le réseau domestique | pas essayée : la hotte était déjà configurée |
 
 ## Hottes

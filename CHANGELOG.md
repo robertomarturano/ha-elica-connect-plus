@@ -5,6 +5,22 @@ All notable changes to this project are documented here. The format follows
 adheres to [Semantic Versioning](https://semver.org/). A number such as BUG-001 is
 the one of the corrected bug in the [known bugs](docs/releases/known-bugs.md).
 
+## [2.0.0-beta.12] - 2027-01-02
+
+Only on the `beta` branch, until its release.
+
+### Changed
+
+- The page *Finding the codes of a hood* lists every code that the integration knows, and says which
+  ones have only been read in the description of the manufacturer
+- The guide *Compatibility* tells the last complete tests on a real hood: the commands with 2.0.0-beta.8, the
+  timer with 2.0.0-beta.9
+
+### Fixed
+
+- The diagnostics count also the disconnections of the hood of which the cloud tells only the end,
+  about one in five (BUG-047)
+
 ## [2.0.0-beta.11] - 2026-12-31
 
 First pre-release of version 2.

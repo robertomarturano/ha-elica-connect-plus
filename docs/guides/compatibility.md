@@ -24,8 +24,8 @@ An Elica Illusion with Home Assistant 2026.12.3, since 27 December 2026.
 | Function | State |
 |---|---|
 | Sign-in, reads and live messages | verified |
-| Commands with versions 2.0.0-beta.3 and 2.0.0-beta.4 | speeds, automatic mode, light and tones confirmed by the hood, usually in 7 to 21 seconds, at times after two minutes; the commands sent while the hood reconnects can be lost or refused |
-| Switch-off timer | works with the motor already on; a timer set with the motor off is cleared by the hood when the motor starts, so the integration refuses it |
+| Commands, last complete test with version 2.0.0-beta.8 | speeds, automatic mode, light and tones carried out and confirmed by the hood, usually in 10 to 45 seconds, at times after more than two minutes; a command sent while the hood reconnects can be lost or refused, and Home Assistant tells it |
+| Switch-off timer | works with the motor already on and can end about a minute early; it stays when a new speed is chosen from Home Assistant. A timer set with the motor off is cleared by the hood when the motor starts, so the integration refuses it |
 | Discovery in the home network | not tried: the hood was already set up |
 
 ## Hoods

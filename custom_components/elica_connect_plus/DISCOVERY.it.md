@@ -9,20 +9,29 @@ Ogni funzione di una cappa Elica è identificata da un numero, il codice, a cui 
 | Codice | Significato | Valori |
 |---|---|---|
 | 5 | guasti | 0–255 |
+| 6 | guasti del pannello comandi | 0–255 |
 | 11 | tipo di piano cottura | 0–3 |
+| 45 | calibrazione del sensore | 0–255 |
+| 48 | profilo del motore | 0–2 |
+| 53 | attuatore | 0–4 |
 | 64 | modalità della ventola | 1 manuale; 4, 5 e 8 boost; 16, 20 e 24 automatica; 129 spegnimento ritardato |
+| 68 | primo timer della ventola | minuti |
 | 69 | timer della velocità | minuti: 15 alla velocità 4, 5 alla velocità 5 |
+| 70 | modalità della luce | 0 manuale, 1 automatica |
+| 71 | comando a distanza | 0/1 |
 | 72 | comandi a distanza abilitati | 0/1 |
+| 80 | stile del pannello comandi, solo sul modello 6 | non descritti |
 | 96 | luce principale | 0–100 |
 | 97 | tonalità della luce principale | da 0 (calda) a 100 (fredda) |
 | 100 | luce ambiente | 0–100 |
+| 101 | tonalità della luce ambiente | 0–100 |
 | 110 | velocità della ventola | 0–5 |
 | 112 | qualità dell'aria | da 1 (ottima) a 5 (pessima) |
-| 128, 129 | livello del filtro antigrasso e del filtro al carbone | 0–100 |
+| 128, 129, 130 | livello del filtro antigrasso, del filtro al carbone e del filtro ausiliario | 0–100 |
 | 131 | filtri in uso | 1 solo antigrasso, 3 antigrasso e al carbone |
 | 432 | timer di spegnimento | minuti che mancano |
 
-I codici 11, 72, 128, 129 e 131, il significato del codice 5 e i valori 20, 24 e 129 del codice 64 provengono dalle specifiche del produttore. Tutti gli altri sono stati verificati su una Illusion.
+I codici 6, 11, 45, 48, 53, 68, 70, 71, 72, 80, 101 e da 128 a 131, il significato del codice 5 e i valori 5, 20, 24 e 129 del codice 64 provengono dalle specifiche del produttore e non sono stati verificati. Tutti gli altri sono stati verificati su una Illusion.
 
 ## Usare la ricerca dei codici
 

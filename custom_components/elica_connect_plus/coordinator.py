@@ -114,6 +114,8 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
         self.hood_connected: bool | None = None
         # The last word of the cloud about the hood, without waiting to be sure.
         self.hood_seen: bool | None = None
+        # The last notice alone: a message with the state also says that the hood is there.
+        self._last_notice: bool | None = None
         self.push_active = False
         # One command at a time, in order: fan, lights and timer are the same hood.
         self.sending = asyncio.Lock()
@@ -658,6 +660,10 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
     def push_hood_connected(self, connected: bool) -> None:
         """Receive a notice about the hood."""
         self.events.add(hood_connected=connected)
+        if connected and self._last_notice:
+            # Of some disconnections the cloud tells only the end.
+            self.counters.add("hood_disconnections")
+        self._last_notice = connected
         self._note_link(connected=connected)
 
     @callback
@@ -679,6 +685,7 @@ class ElicaCoordinator(DataUpdateCoordinator[dict[int, int]]):
             self.events.add(live_messages=up)
         if was_active and not up:
             self.counters.add("link_losses")
+            self._last_notice = None  # The next one may be only the state.
         if up:
             self._cancel("link")
             self._pause = LOGIN_PAUSE
